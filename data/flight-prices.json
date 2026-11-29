@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-28",
+  "fetched_at": "2026-11-29",
   "source": "Travelpayouts Data API (v3 prices_for_dates, v2 latest, v1 monthly, v1 calendar)",
   "status": "ok",
   "corridors": {
@@ -103,7 +103,7 @@
           "currency": ""
         },
         {
-          "price": 575,
+          "price": 579,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -273,15 +273,6 @@
           "currency": ""
         },
         {
-          "price": 3707,
-          "airline": "SA",
-          "departure_at": "2027-01-11",
-          "return_at": "",
-          "stops": 1,
-          "duration": 755,
-          "currency": ""
-        },
-        {
           "price": 3638,
           "airline": "SA",
           "departure_at": "2027-03-01",
@@ -329,7 +320,7 @@
           "currency": ""
         },
         {
-          "price": 7589,
+          "price": 7560,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -338,7 +329,7 @@
           "currency": ""
         },
         {
-          "price": 7822,
+          "price": 7791,
           "airline": "Flightnetwork",
           "departure_at": "",
           "return_at": "",
@@ -351,7 +342,7 @@
         {
           "endpoint": "v3",
           "origin": "CPT",
-          "n": 10,
+          "n": 9,
           "error": null
         },
         {
@@ -373,7 +364,7 @@
           "error": null
         }
       ],
-      "observations": 15
+      "observations": 14
     },
     "johannesburg-to-harare": {
       "origin": "JNB",
@@ -400,11 +391,11 @@
       },
       "monthly": [
         {
-          "price": 4585,
-          "airline": "4Z",
+          "price": 8135,
+          "airline": "FA",
           "departure_at": "2026-11-29",
           "return_at": "2027-01-06",
-          "stops": 0,
+          "stops": 1,
           "duration": null,
           "currency": ""
         },
@@ -447,7 +438,7 @@
           "currency": ""
         },
         {
-          "price": 3391,
+          "price": 3378,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -456,7 +447,7 @@
           "currency": ""
         },
         {
-          "price": 3454,
+          "price": 3440,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -474,12 +465,12 @@
           "currency": ""
         },
         {
-          "price": 4585,
-          "airline": "4Z",
-          "departure_at": "2026-11-29",
-          "return_at": "2027-01-06",
-          "stops": 0,
-          "duration": null,
+          "price": 8139,
+          "airline": "Tickets",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1170,
           "currency": ""
         }
       ],
@@ -614,15 +605,6 @@
           "currency": ""
         },
         {
-          "price": 1941,
-          "airline": "Kiwi.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 2,
-          "duration": 1335,
-          "currency": ""
-        },
-        {
           "price": 1950,
           "airline": "KQ",
           "departure_at": "2027-01-16",
@@ -632,7 +614,16 @@
           "currency": ""
         },
         {
-          "price": 1966,
+          "price": 1953,
+          "airline": "Kiwi.com",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 2,
+          "duration": 1335,
+          "currency": ""
+        },
+        {
+          "price": 1978,
           "airline": "Wingie",
           "departure_at": "",
           "return_at": "",
@@ -641,12 +632,12 @@
           "currency": ""
         },
         {
-          "price": 2466,
-          "airline": "Farera",
-          "departure_at": "",
-          "return_at": "",
+          "price": 2477,
+          "airline": "WB",
+          "departure_at": "2026-12-18",
+          "return_at": "2026-12-26",
           "stops": 2,
-          "duration": 1790,
+          "duration": null,
           "currency": ""
         }
       ],
