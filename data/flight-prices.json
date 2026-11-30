@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29",
+  "fetched_at": "2026-11-30",
   "source": "Travelpayouts Data API (v3 prices_for_dates, v2 latest, v1 monthly, v1 calendar)",
   "status": "ok",
   "corridors": {
@@ -103,7 +103,7 @@
           "currency": ""
         },
         {
-          "price": 580,
+          "price": 583,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -134,7 +134,7 @@
         {
           "endpoint": "v3",
           "origin": "LON",
-          "n": 2,
+          "n": 3,
           "error": null
         },
         {
@@ -152,13 +152,13 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 15,
+          "n": 16,
           "error": null
         },
         {
           "endpoint": "v3",
           "origin": "LHR",
-          "n": 2,
+          "n": 3,
           "error": null
         },
         {
@@ -176,11 +176,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 15,
+          "n": 16,
           "error": null
         }
       ],
-      "observations": 43
+      "observations": 46
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -320,21 +320,21 @@
           "currency": ""
         },
         {
-          "price": 7568,
+          "price": 3948,
+          "airline": "4Z",
+          "departure_at": "2027-10-09",
+          "return_at": "",
+          "stops": 1,
+          "duration": 395,
+          "currency": ""
+        },
+        {
+          "price": 7614,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
           "stops": 1,
           "duration": 1130,
-          "currency": ""
-        },
-        {
-          "price": 7800,
-          "airline": "Flightnetwork",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 945,
           "currency": ""
         }
       ],
@@ -342,7 +342,7 @@
         {
           "endpoint": "v3",
           "origin": "CPT",
-          "n": 8,
+          "n": 13,
           "error": null
         },
         {
@@ -364,7 +364,7 @@
           "error": null
         }
       ],
-      "observations": 13
+      "observations": 18
     },
     "johannesburg-to-harare": {
       "origin": "JNB",
@@ -372,18 +372,18 @@
       "currency": "ZAR",
       "currency_sym": "R",
       "cheapest_overall": {
-        "price": 1577,
+        "price": 1559,
         "airline": "FA",
-        "departure_at": "2026-12-08",
+        "departure_at": "2026-12-31",
         "return_at": "",
         "stops": 0,
         "duration": 110,
         "currency": ""
       },
       "cheapest_direct": {
-        "price": 1577,
+        "price": 1559,
         "airline": "FA",
-        "departure_at": "2026-12-08",
+        "departure_at": "2026-12-31",
         "return_at": "",
         "stops": 0,
         "duration": 110,
@@ -391,18 +391,18 @@
       },
       "monthly": [
         {
-          "price": 1577,
+          "price": 1559,
           "airline": "FA",
-          "departure_at": "2026-12-08",
+          "departure_at": "2026-12-31",
           "return_at": "",
           "stops": 0,
           "duration": 110,
           "currency": ""
         },
         {
-          "price": 1590,
+          "price": 1560,
           "airline": "FA",
-          "departure_at": "2027-01-30",
+          "departure_at": "2027-01-14",
           "return_at": "",
           "stops": 0,
           "duration": 120,
@@ -420,16 +420,16 @@
       ],
       "by_airline": [
         {
-          "price": 1577,
+          "price": 1559,
           "airline": "FA",
-          "departure_at": "2026-12-08",
+          "departure_at": "2026-12-31",
           "return_at": "",
           "stops": 0,
           "duration": 110,
           "currency": ""
         },
         {
-          "price": 3382,
+          "price": 3389,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -438,7 +438,7 @@
           "currency": ""
         },
         {
-          "price": 3444,
+          "price": 3465,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -460,7 +460,7 @@
         {
           "endpoint": "v3",
           "origin": "JNB",
-          "n": 7,
+          "n": 5,
           "error": null
         },
         {
@@ -478,11 +478,11 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 12,
+          "n": 15,
           "error": null
         }
       ],
-      "observations": 22
+      "observations": 23
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -547,23 +547,23 @@
       "currency": "AED",
       "currency_sym": "AED",
       "cheapest_overall": {
-        "price": 1238,
+        "price": 1242,
         "airline": "FZ",
-        "departure_at": "2026-12-20",
+        "departure_at": "2026-12-03",
         "return_at": "",
         "stops": 1,
-        "duration": 1405,
+        "duration": 985,
         "currency": ""
       },
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 1238,
+          "price": 1242,
           "airline": "FZ",
-          "departure_at": "2026-12-20",
+          "departure_at": "2026-12-03",
           "return_at": "",
           "stops": 1,
-          "duration": 1405,
+          "duration": 985,
           "currency": ""
         },
         {
@@ -578,12 +578,21 @@
       ],
       "by_airline": [
         {
-          "price": 1238,
+          "price": 1242,
           "airline": "FZ",
-          "departure_at": "2026-12-20",
+          "departure_at": "2026-12-03",
           "return_at": "",
           "stops": 1,
-          "duration": 1405,
+          "duration": 985,
+          "currency": ""
+        },
+        {
+          "price": 1908,
+          "airline": "WB",
+          "departure_at": "2026-12-20",
+          "return_at": "",
+          "stops": 2,
+          "duration": 1350,
           "currency": ""
         },
         {
@@ -596,7 +605,7 @@
           "currency": ""
         },
         {
-          "price": 1955,
+          "price": 1967,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -605,21 +614,12 @@
           "currency": ""
         },
         {
-          "price": 1981,
+          "price": 1993,
           "airline": "Wingie",
           "departure_at": "",
           "return_at": "",
           "stops": 2,
           "duration": 1790,
-          "currency": ""
-        },
-        {
-          "price": 2477,
-          "airline": "WB",
-          "departure_at": "2026-12-18",
-          "return_at": "2026-12-26",
-          "stops": 2,
-          "duration": null,
           "currency": ""
         }
       ],
