@@ -727,6 +727,9 @@ var ZIM_RELEVANT_TERMS = [
 ];
 function isZimRelevant(article) {
   if (!article) return false;
+  // Other editions (e.g. /za) cover their own country, not Zimbabwe: their
+  // regional feeds are already scoped, so skip the Zimbabwe keyword filter.
+  if (window.MT_REGION && window.MT_REGION !== "zw") return true;
   if (article.isLocal) return true;
   if (isLocalZimSource(article.source)) return true;
   var blob = ((article.title || "") + " " + (article.description || "")).toLowerCase();
