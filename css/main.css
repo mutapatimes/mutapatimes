@@ -786,7 +786,7 @@ nav a.economy-btn.active {
 }
 .press-marker.original-press {
   color: #fff;
-  background: #c8a96e;
+  background: #c41e1e;
   border: none;
 }
 .press-marker.foreign-press {
@@ -958,7 +958,7 @@ nav a.economy-btn.active {
 .break-caption {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 0.82em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--text);
   text-align: center;
@@ -1080,7 +1080,7 @@ nav a.economy-btn.active {
 .sidebar-portrait-caption {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 0.78em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   line-height: 1.45;
   color: var(--text-light);
@@ -1542,11 +1542,11 @@ h4 { color: var(--ink); font-weight: 700; }
    ========================================================================== */
 .on-this-day { text-align:center; padding:14px 15px; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:12px; }
 .on-this-day-label { font-size:0.58em; font-weight:600; text-transform:uppercase; letter-spacing:0.15em; color:var(--accent); display:block; margin-bottom:4px; }
-.on-this-day-text { font-family:'Playfair Display',serif; font-style:italic; font-size:0.82em; color:rgba(255,255,255,0.55); margin:0; line-height:1.5; }
+.on-this-day-text { font-family:'Playfair Display',serif; font-style: normal; font-size:0.82em; color:rgba(255,255,255,0.55); margin:0; line-height:1.5; }
 
 .shona-proverb { text-align:center; padding:14px 15px 10px; }
 .shona-proverb-label { font-size:0.58em; font-weight:600; text-transform:uppercase; letter-spacing:0.15em; color:rgba(255,255,255,0.25); display:block; margin-bottom:6px; }
-.shona-proverb-text { font-family:'Playfair Display',serif; font-style:italic; font-size:0.95em; color:rgba(255,255,255,0.75); margin:0 0 4px; line-height:1.5; }
+.shona-proverb-text { font-family:'Playfair Display',serif; font-style: normal; font-size:0.95em; color:rgba(255,255,255,0.75); margin:0 0 4px; line-height:1.5; }
 .shona-proverb-translation { font-size:0.72em; color:rgba(255,255,255,0.35); margin:0; letter-spacing:0.04em; }
 
 .reader-location-text { font-size:0.68em; color:rgba(255,255,255,0.25); text-align:center; margin:0; padding:2px 0 10px; letter-spacing:0.06em; }
@@ -1786,7 +1786,7 @@ h4 { color: var(--ink); font-weight: 700; }
   line-height: 1.55;
   color: #2a2a2a;
   margin: 0 0 28px;
-  font-style: italic;
+  font-style: normal;
 }
 .news-cta-wrap {
   text-align: center;
@@ -2176,7 +2176,7 @@ h4 { color: var(--ink); font-weight: 700; }
 .article-body p { margin-bottom:18px; }
 .article-body ul { margin:0 0 18px 20px; padding:0; }
 .article-body li { margin-bottom:6px; }
-.article-body blockquote { border-left:3px solid var(--ink); padding:10px 20px; margin:20px 0; color:var(--text-mid); font-style:italic; }
+.article-body blockquote { border-left:3px solid var(--ink); padding:10px 20px; margin:20px 0; color:var(--text-mid); font-style: normal; }
 .article-body img.article-body-img { max-width:100%; height:auto; margin:20px 0; }
 .article-body a { color: var(--accent); text-decoration:underline; }
 .article-back { margin-top:40px; padding-top:20px; border-top:1px solid var(--rule); }
@@ -2444,7 +2444,7 @@ th, td { width:20%; text-align:center; }
 }
 .person-bio-loading {
   color: var(--text-light);
-  font-style: italic;
+  font-style: normal;
 }
 
 /* "View full profile" link in modal */
@@ -2825,7 +2825,7 @@ a.business-card:hover { text-decoration: none; color: var(--text); }
 .business-detail-profile-link:hover { text-decoration: underline; }
 .business-bio-loading {
   color: var(--text-light);
-  font-style: italic;
+  font-style: normal;
 }
 
 /* ==========================================================================
@@ -4762,7 +4762,7 @@ a.business-card:hover { text-decoration: none; color: var(--text); }
 }
 .terms-content ul li { margin-bottom: 8px; }
 .terms-content strong { color: #1a1a1a; font-weight: 700; }
-.terms-content em { color: #333; font-style: italic; }
+.terms-content em { color: #333; font-style: normal; }
 .terms-content a {
   color: #c0392b; text-decoration: underline;
 }
@@ -6809,7 +6809,7 @@ body.story-viewer-open { overflow: hidden; }
 .zse-ticker-loading {
   padding: 0 14px;
   color: var(--text-light);
-  font-style: italic;
+  font-style: normal;
 }
 @media (max-width: 600px) {
   .zse-ticker-eyebrow { font-size: 0.56rem; padding: 0 10px; }
@@ -6996,7 +6996,7 @@ body.story-viewer-open { overflow: hidden; }
   margin: 0 0 32px;
 }
 .sub-headline em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--accent);
 }
@@ -7103,7 +7103,7 @@ body.story-viewer-open { overflow: hidden; }
 .sub-pillars article { padding: 0; }
 .sub-pillars h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -7226,7 +7226,7 @@ body.story-viewer-open { overflow: hidden; }
   font-size: 0.86rem;
   color: var(--ink);
   margin: 14px 0 0;
-  font-style: italic;
+  font-style: normal;
 }
 .advert-form-status.is-success { color: #2c8e3e; }
 
@@ -7259,7 +7259,7 @@ body.is-scrolled .topbar {
 .topbar-brand {
   justify-self: center;
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   font-size: 1.18rem;
   letter-spacing: 0;
@@ -7422,7 +7422,7 @@ body.is-scrolled .topbar {
 }
 .nav-drawer-search input::placeholder {
   color: var(--text-light);
-  font-style: italic;
+  font-style: normal;
 }
 .nav-drawer-search input:focus {
   outline: none;
@@ -7468,7 +7468,7 @@ body.is-scrolled .topbar {
   padding: 22px 0 4px;
   border-top: 1px solid var(--rule);
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 1rem;
   color: var(--accent);
   text-decoration: none;
@@ -7485,7 +7485,7 @@ body.is-scrolled .topbar {
 }
 .nav-drawer-sub-eyebrow {
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.05rem;
   color: var(--ink);
   margin: 0 0 12px;
@@ -7509,7 +7509,7 @@ body.is-scrolled .topbar {
 .nav-drawer-sub-row input:focus { outline: none; }
 .nav-drawer-sub-row input::placeholder {
   color: var(--text-light);
-  font-style: italic;
+  font-style: normal;
 }
 .nav-drawer-sub-row button {
   flex-shrink: 0;
@@ -7755,7 +7755,7 @@ nav { overflow: visible; }       /* let the dropdown escape the nav box */
   margin: 0 0 16px;
   color: var(--ink);
 }
-.markets-headline em { font-style: italic; font-weight: 400; color: var(--accent); }
+.markets-headline em { font-style: normal; font-weight: 400; color: var(--accent); }
 .markets-deck {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 1rem;
@@ -7850,7 +7850,7 @@ nav { overflow: visible; }       /* let the dropdown escape the nav box */
   padding-top: 8px;
   border-top: 1px solid #e8e6df;
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 0.82rem;
   line-height: 1.35;
   color: var(--text-mid);
@@ -7923,7 +7923,7 @@ nav { overflow: visible; }       /* let the dropdown escape the nav box */
 }
 .markets-cta p {
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.1rem;
   color: var(--text-mid);
 }
@@ -8890,7 +8890,7 @@ body.longform-page .topbar {
 .article-dark-section .article-pullquote blockquote {
   color: #f5e8c8;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
 }
 .article-dark-section .article-pullquote cite {
   color: rgba(245, 232, 200, 0.7);
@@ -9437,9 +9437,9 @@ body.longform-page .topbar {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8a6a1c;
-  background: rgba(176, 128, 35, 0.10);
-  border: 1px solid rgba(176, 128, 35, 0.30);
+  color: #1a1a1a;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 999px;
   padding: 5px 12px;
   margin: 0 0 12px;
@@ -9451,13 +9451,13 @@ body.longform-page .topbar {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #b08023;
+  background: #c41e1e;
   transition: background .15s;
 }
 .author-page-pill:hover {
-  background: #b08023;
+  background: #c41e1e;
   color: #fff;
-  border-color: #b08023;
+  border-color: #c41e1e;
 }
 .author-page-pill:hover::before { background: #fff; }
 .author-page-role {
@@ -11505,7 +11505,7 @@ body:not(.series-page) .mt-context-partners a {
   letter-spacing: 0.04em;
 }
 .mt-context-foot em {
-  font-style: italic;
+  font-style: normal;
   opacity: 0.85;
 }
 
@@ -11803,7 +11803,7 @@ body.series-page .topbar-brand::after {
   top: 50%;
   transform: translate(-50%, -50%);
   font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   font-size: 1.18rem;
   color: var(--ink);
@@ -12328,3 +12328,7 @@ body.series-page .topbar-brand::after {
 .subscribe-label,
 .subscribe-pills { display: none !important; }
 .essential-subscribe-grid { grid-template-columns: 1fr !important; max-width: 640px; }
+
+/* No italics anywhere (Dec 2026). Only the topbar wordmark stays italic. */
+em, i, cite, dfn, var, address, q, blockquote { font-style: normal; }
+.topbar-brand em { font-style: italic; }

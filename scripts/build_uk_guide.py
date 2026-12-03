@@ -677,7 +677,7 @@ def render_head(title, description, canonical_path):
 .uk-title {{ font-family: 'Playfair Display', serif; font-weight: 900;
   font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 1.25rem;
   color: var(--uk-ink); letter-spacing: -0.01em; }}
-.uk-standfirst {{ font-family: 'Playfair Display', serif; font-style: italic;
+.uk-standfirst {{ font-family: 'Playfair Display', serif; font-style: normal;
   font-weight: 400; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.5;
   color: var(--uk-ink-muted); margin: 0 auto; max-width: 36em; }}
 .uk-rule {{ width: 60px; height: 3px; background: var(--uk-accent); border: 0;
@@ -717,7 +717,7 @@ def render_head(title, description, canonical_path):
 .uk-callout-label {{ font-family: 'Inter', sans-serif; font-size: 0.72rem;
   letter-spacing: 0.22em; text-transform: uppercase; color: var(--uk-accent);
   font-weight: 700; margin: 0 0 0.75rem; }}
-.uk-callout p {{ font-family: 'Playfair Display', serif; font-style: italic;
+.uk-callout p {{ font-family: 'Playfair Display', serif; font-style: normal;
   font-size: 1.25rem; line-height: 1.45; margin: 0; color: var(--uk-paper); }}
 .uk-sources {{ max-width: 640px; margin: 3rem auto 1rem; padding: 1.75rem 1.5rem;
   border-top: 2px solid var(--uk-ink); }}
@@ -727,7 +727,7 @@ def render_head(title, description, canonical_path):
 .uk-sources ul {{ font-family: 'Inter', sans-serif; font-size: 0.95rem;
   margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.55; }}
 .uk-sources a {{ color: var(--uk-ink); border-bottom: 1px solid var(--uk-rule); }}
-.uk-sources-note {{ font-family: 'Inter', sans-serif; font-style: italic;
+.uk-sources-note {{ font-family: 'Inter', sans-serif; font-style: normal;
   font-size: 0.82rem; color: var(--uk-ink-muted); margin: 0; line-height: 1.55; }}
 .uk-siblings {{ max-width: 1100px; margin: 3rem auto 4rem; padding: 0 1.5rem; }}
 .uk-siblings-eyebrow {{ font-family: 'Inter', sans-serif; font-size: 0.72rem;

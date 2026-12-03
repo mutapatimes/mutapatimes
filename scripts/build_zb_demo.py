@@ -359,7 +359,7 @@ SPONSORED = [
         "hero": "ZB_GENERIC_PORTRAIT.png",
         "body": '''<p>ZB Bank has become the first financial institution in Zimbabwe to be awarded sustainability certification under the Sustainability Standards Certification Initiative (SSCI) — a framework supported by the European Organisation for Sustainable Development and adopted by the Reserve Bank of Zimbabwe as the new benchmark for the country's banking sector.</p>
 <p>The certification is the public marker of a five-year shift inside the bank. From 2021, ZB embedded sustainability into its strategic pillars; sustainability is now woven through the group's vision, mission and values, alongside the more familiar drivers of profitability and growth.</p>
-<blockquote style="border-left:4px solid #7bba1f;padding:8px 0 8px 18px;margin:20px 0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px;line-height:1.4">
+<blockquote style="border-left:4px solid #7bba1f;padding:8px 0 8px 18px;margin:20px 0;font-family:'Playfair Display',Georgia,serif;font-style: normal;font-size:20px;line-height:1.4">
 We have been certified as a nation, from that point, to say that the manner in which we want to conduct business is meeting the standards required at the international level on a sustainability basis.
 <cite style="display:block;margin-top:10px;font-style:normal;font-family:Inter,sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5a5447">Dr Shepherd Fungura · Group CEO, ZB Financial Holdings</cite>
 </blockquote>

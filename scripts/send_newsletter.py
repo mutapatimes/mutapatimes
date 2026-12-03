@@ -777,7 +777,7 @@ def build_tsumo_html(proverb):
         'text-transform:uppercase;letter-spacing:0.15em;">'
         'Tsumo of the Day</p>'
         f'<p style="font-family:Georgia,\'Times New Roman\',serif;'
-        f'font-style:italic;font-size:15px;color:rgba(255,255,255,0.75);'
+        f'font-style: normal;font-size:15px;color:rgba(255,255,255,0.75);'
         f'margin:0 0 4px;line-height:1.5;">'
         f'\u201c{shona}\u201d</p>'
         f'<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;'
