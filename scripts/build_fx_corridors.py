@@ -48,7 +48,7 @@ CSS = """
 .fxc-shell { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .fxc-section-header { padding: 24px 20px 4px; max-width: 1000px; margin: 0 auto; }
 .fxc-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   font-weight: 700; margin: 0 0 8px; }
 .fxc-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.8em, 4vw, 2.6em); line-height: 1.1; color: var(--ink);
@@ -63,7 +63,7 @@ CSS = """
   display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: baseline;
   justify-content: space-between; }
 .fxc-hero-rate-from { font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.78em; letter-spacing: 0.1em; text-transform: uppercase;
+  font-size: 0.78em; letter-spacing: 0; text-transform: none;
   color: var(--text-light); font-weight: 600; margin: 0 0 4px; }
 .fxc-hero-rate-val { font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700; font-size: clamp(1.8em, 5vw, 3em); line-height: 1.05;
@@ -93,8 +93,8 @@ CSS = """
   font-family: 'Inter', system-ui, sans-serif; font-size: 0.92em;
   background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
 .fxc-prov-table thead th { text-align: left; padding: 10px 14px; background: var(--paper);
-  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-light); white-space: nowrap; }
+  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0;
+  text-transform: none; color: var(--text-light); white-space: nowrap; }
 .fxc-prov-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--rule); color: var(--text); }
 .fxc-prov-table tbody tr:last-child td { border-bottom: 0; }
 .fxc-prov-table tbody tr:hover { background: var(--paper); }
@@ -151,7 +151,7 @@ CSS = """
 
 .fxc-sources { max-width: 720px; margin: 22px auto 6px; padding: 16px 20px;
   border-top: 2px solid var(--ink); font-family: 'Inter', system-ui, sans-serif; }
-.fxc-sources h2 { font-size: 0.74em; letter-spacing: 0.18em; text-transform: uppercase;
+.fxc-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
   margin: 0 0 10px; color: var(--text-light); font-weight: 700; font-family: inherit; }
 .fxc-sources ul { font-size: 0.88em; margin: 0 0 10px; padding-left: 20px; line-height: 1.55; color: var(--text); }
 .fxc-sources a { color: var(--ink); text-decoration: underline; }

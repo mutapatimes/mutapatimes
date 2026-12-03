@@ -179,7 +179,7 @@ def shell(inner):
         '<div style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;line-height:1.6;">'
         '<div style="text-align:center;padding:6px 0 14px;">'
         '<span style="color:#c41e1e;font-weight:900;font-size:24px;font-family:Georgia,serif;">M&middot;T</span>'
-        '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a8a8a;margin-top:2px;">The Mutapa Times Academy</div></div>'
+        '<div style="font-size:12px;letter-spacing:0;text-transform:none;color:#8a8a8a;margin-top:2px;">The Mutapa Times Academy</div></div>'
         + inner
         + '<p style="font-size:12px;color:#9a9a9a;border-top:1px solid #e2e2e2;padding-top:14px;margin-top:26px;">'
         "You are receiving this because you enrolled at The Mutapa Times Academy. If you would rather not get these, just reply and we will remove you.</p>"

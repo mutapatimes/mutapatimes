@@ -628,7 +628,7 @@ def build_wordle_html(wordle):
         '<td style="padding:24px 20px 4px;text-align:center;">'
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;'
         'font-weight:700;color:#c41e1e;margin:0;'
-        'text-transform:uppercase;letter-spacing:0.18em;">'
+        'text-transform:none;letter-spacing:0;">'
         'Today&rsquo;s Shona Wordle'
         '</p>'
         f'<h2 style="font-family:Georgia,\'Times New Roman\',serif;'
@@ -663,8 +663,8 @@ def build_wordle_html(wordle):
         'font-family:Helvetica,Arial,sans-serif;'
         'font-size:12px;font-weight:700;'
         'color:#ffffff;background:#121212;'
-        'text-decoration:none;text-transform:uppercase;'
-        'letter-spacing:0.08em;">'
+        'text-decoration:none;text-transform:none;'
+        'letter-spacing:0;">'
         'Play today&rsquo;s puzzle &rarr;'
         '</a>'
         '</td>'
@@ -731,8 +731,8 @@ def build_stories_rail_html():
             'style="width:80px;height:80px;'
             'font-family:Helvetica,Arial,sans-serif;'
             'font-size:11px;font-weight:700;color:#1a1a1a;'
-            'line-height:1.1;text-transform:uppercase;'
-            f'letter-spacing:0.04em;text-align:center;">{escape_html(label)}'
+            'line-height:1.1;text-transform:none;'
+            f'letter-spacing:0;text-align:center;">{escape_html(label)}'
             '</td></tr>'
             '</table>'
             '</td></tr>'
@@ -774,7 +774,7 @@ def build_tsumo_html(proverb):
         '<td style="background:#1a1a1a;padding:18px 20px;text-align:center;">'
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:9px;'
         'font-weight:600;color:rgba(255,255,255,0.25);margin:0 0 6px;'
-        'text-transform:uppercase;letter-spacing:0.15em;">'
+        'text-transform:none;letter-spacing:0;">'
         'Tsumo of the Day</p>'
         f'<p style="font-family:Georgia,\'Times New Roman\',serif;'
         f'font-style: normal;font-size:15px;color:rgba(255,255,255,0.75);'
@@ -849,7 +849,7 @@ def build_person_of_day_html(person):
         '<tr><td style="border-top:2px solid #1a1a1a;padding-top:8px;">'
         '<p style="font-family:Georgia,\'Times New Roman\',serif;'
         'font-size:11px;font-weight:700;color:#8b8678;margin:0 0 10px;'
-        'text-transform:uppercase;letter-spacing:0.1em;">'
+        'text-transform:none;letter-spacing:0;">'
         'Zimbabwean of the Day</p>'
         '</td></tr>'
         '</table>'
@@ -865,8 +865,8 @@ def build_person_of_day_html(person):
         f'font-size:17px;font-weight:700;color:#1a1a1a;margin:0;line-height:1.3;">'
         f'{name}</p>'
         f'<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;'
-        f'color:#8b8678;margin:3px 0 0;text-transform:uppercase;'
-        f'letter-spacing:0.04em;">{subtitle}</p>'
+        f'color:#8b8678;margin:3px 0 0;text-transform:none;'
+        f'letter-spacing:0;">{subtitle}</p>'
         f'{bio_html}'
         f'{link_html}'
         '</td>'
@@ -929,8 +929,8 @@ def build_originals_html(originals):
         ) if summary else ""
         meta_html = (
             '<p style="font-family:Helvetica,Arial,sans-serif;font-size:10px;'
-            'color:#8b8678;margin:4px 0 0;text-transform:uppercase;'
-            f'letter-spacing:0.05em;">{meta_line}</p>'
+            'color:#8b8678;margin:4px 0 0;text-transform:none;'
+            f'letter-spacing:0;">{meta_line}</p>'
         ) if meta_line else ""
         items += (
             '<tr><td style="padding:12px 20px;background:#ffffff;'
@@ -946,8 +946,8 @@ def build_originals_html(originals):
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
         '<td style="border-top:2px solid #c41e1e;padding-top:8px;">'
         '<h2 style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;'
-        'font-weight:700;color:#c41e1e;margin:0 0 2px;text-transform:uppercase;'
-        'letter-spacing:0.04em;">From our newsroom</h2>'
+        'font-weight:700;color:#c41e1e;margin:0 0 2px;text-transform:none;'
+        'letter-spacing:0;">From our newsroom</h2>'
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:11px;'
         'color:#8b8678;margin:0;">New original reporting from The Mutapa Times</p>'
         '</td></tr></table></td></tr>'
@@ -964,7 +964,7 @@ def build_academy_ad_html():
         'style="background:#faf7ef;border:1px solid #e6d9b8;border-radius:10px;">'
         '<tr><td style="padding:20px 22px;">'
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;'
-        'letter-spacing:0.14em;text-transform:uppercase;color:#8a6a1c;margin:0 0 6px;">'
+        'letter-spacing:0;text-transform:none;color:#8a6a1c;margin:0 0 6px;">'
         'Now open &middot; The Mutapa Times Academy</p>'
         '<h3 style="font-family:Georgia,\'Times New Roman\',serif;font-size:19px;'
         'font-weight:700;color:#121212;margin:0 0 8px;line-height:1.25;">'
@@ -977,7 +977,7 @@ def build_academy_ad_html():
         '<a href="' + SITE_URL + '/academy/?utm_source=newsletter&utm_medium=email&utm_campaign=academy_launch" '
         'target="_blank" style="display:inline-block;padding:10px 24px;'
         'font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;'
-        'text-transform:uppercase;letter-spacing:0.06em;color:#ffffff;background:#b08023;'
+        'text-transform:none;letter-spacing:0;color:#ffffff;background:#b08023;'
         'text-decoration:none;border-radius:4px;">Explore the Academy</a>'
         '</td></tr></table></td></tr>'
     )
@@ -1040,7 +1040,7 @@ def build_zse_html():
         subhtml = f'<div style="font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;color:{subcol};margin-top:2px;">{sub}</div>' if sub else ""
         return (
             '<td width="25%" style="padding:8px 6px;text-align:center;vertical-align:top;">'
-            f'<div style="font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8b8678;">{lbl}</div>'
+            f'<div style="font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:0;text-transform:none;color:#8b8678;">{lbl}</div>'
             f'<div style="font-family:Georgia,serif;font-size:20px;font-weight:700;color:#121212;margin-top:3px;">{val}</div>'
             f'{subhtml}</td>'
         )
@@ -1206,14 +1206,14 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
               <h1 class="masthead-title"
                   style="font-family:Georgia,'Times New Roman',serif;
                          font-size:26px;font-weight:900;color:#121212;
-                         margin:0;letter-spacing:0.03em;text-transform:uppercase;">
+                         margin:0;letter-spacing:0;text-transform:none;">
                 THE MUTAPA TIMES
               </h1>
               <p class="tagline"
                  style="font-family:Helvetica,Arial,sans-serif;
                         font-size:11px;color:#8b8678;
-                        margin:6px 0 0;text-transform:uppercase;
-                        letter-spacing:0.18em;">
+                        margin:6px 0 0;text-transform:none;
+                        letter-spacing:0;">
                 Southern Africa outside-in
               </p>
             </td>
@@ -1225,7 +1225,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                        border-bottom:1px solid #e8e6df;">
               <span style="font-family:Helvetica,Arial,sans-serif;
                            font-size:10px;color:#4a4a44;
-                           text-transform:uppercase;letter-spacing:0.06em;">
+                           text-transform:none;letter-spacing:0;">
                 {date_display} &nbsp;&middot;&nbsp; Published Mon &middot; Wed &middot; Sat
               </span>
             </td>
@@ -1261,8 +1261,8 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                   <td style="border-top:2px solid #121212;padding-top:8px;">
                     <h2 style="font-family:Georgia,'Times New Roman',serif;
                                font-size:16px;font-weight:700;color:#121212;
-                               margin:0 0 2px;text-transform:uppercase;
-                               letter-spacing:0.04em;">
+                               margin:0 0 2px;text-transform:none;
+                               letter-spacing:0;">
                       Top Headlines
                     </h2>
                   </td>
@@ -1281,7 +1281,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                  style="display:inline-block;padding:10px 28px;
                         font-family:Helvetica,Arial,sans-serif;
                         font-size:12px;font-weight:700;
-                        text-transform:uppercase;letter-spacing:0.08em;
+                        text-transform:none;letter-spacing:0;
                         color:#ffffff;background:#c41e1e;
                         text-decoration:none;">
                 Read More at mutapatimes.com

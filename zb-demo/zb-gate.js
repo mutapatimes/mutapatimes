@@ -33,12 +33,12 @@
         'font:400 16px/1.2 Inter,sans-serif;background:#fff;border-radius:4px}' +
       '#zbGate input:focus{outline:2px solid #7bba1f;outline-offset:1px}' +
       '#zbGate button{margin-top:12px;width:100%;padding:12px;background:#1a1a1a;' +
-        'color:#fff;border:0;font:600 14px/1 Inter,sans-serif;letter-spacing:0.04em;' +
-        'text-transform:uppercase;cursor:pointer;border-radius:4px}' +
+        'color:#fff;border:0;font:600 14px/1 Inter,sans-serif;letter-spacing:0;' +
+        'text-transform:none;cursor:pointer;border-radius:4px}' +
       '#zbGate button:hover{background:#4f7c10}' +
       '#zbGate .gate-err{color:#c0392b;font-size:13px;margin:8px 0 0;min-height:18px}' +
-      '#zbGate .gate-tag{margin-top:24px;font-size:11px;letter-spacing:0.1em;' +
-        'text-transform:uppercase;color:#5a5447}';
+      '#zbGate .gate-tag{margin-top:24px;font-size:11px;letter-spacing:0;' +
+        'text-transform:none;color:#5a5447}';
     document.head.appendChild(s);
   }
 

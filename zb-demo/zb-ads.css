@@ -25,8 +25,8 @@
   font-family: Inter, system-ui, sans-serif;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--zb-gold);
 }
 
@@ -36,8 +36,8 @@
   font-family: Inter, system-ui, sans-serif;
   font-weight: 700;
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 12px 22px;
   background: var(--zb-ink);
   color: #fff !important;
@@ -244,8 +244,8 @@
   font-family: Inter, sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .story-thumb.zb-rail-ad::after {
   content: "AD";
@@ -327,8 +327,8 @@
 .zb-sponsor-disclosure strong {
   display: block;
   font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--zb-green-deep);
   margin-bottom: 4px;
 }
@@ -343,8 +343,8 @@
   font-family: Inter, sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 6px 12px;
   z-index: 100;
   pointer-events: none;

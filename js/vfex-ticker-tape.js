@@ -40,7 +40,7 @@
       "#vfex-ticker .vfex-tk-bar{background:#141414;color:#f5e8c8;overflow:hidden;position:relative;",
       "  border-radius:8px;font-family:'Inter',system-ui,sans-serif;height:34px;display:flex;align-items:center;}",
       "#vfex-ticker .vfex-tk-tag{flex:0 0 auto;background:#c41e1e;color:#fff;font-weight:800;",
-      "  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:0 12px;height:34px;",
+      "  font-size:.62rem;letter-spacing:0;text-transform:none;padding:0 12px;height:34px;",
       "  display:flex;align-items:center;}",
       "#vfex-ticker .vfex-tk-view{position:relative;flex:1 1 auto;overflow:hidden;height:34px;",
       "  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);",

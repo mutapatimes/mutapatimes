@@ -670,7 +670,7 @@ def render_head(title, description, canonical_path):
 .uk-hero img {{ width: 100%; height: auto; display: block; }}
 .uk-hero-meta {{ display: flex; justify-content: space-between; align-items: baseline;
   padding: 1rem 2rem 0; font-family: 'Inter', sans-serif; font-size: 0.78rem;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--uk-ink-muted); }}
+  letter-spacing: 0; text-transform: none; color: var(--uk-ink-muted); }}
 .uk-hero-meta .uk-section-tag {{ color: var(--uk-accent); font-weight: 700; }}
 .uk-titleblock {{ max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem 1.5rem;
   text-align: center; }}
@@ -689,7 +689,7 @@ def render_head(title, description, canonical_path):
   text-align: left; }}
 .uk-fact:last-child {{ border-right: 0; }}
 .uk-fact-label {{ font-family: 'Inter', sans-serif; font-size: 0.7rem;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--uk-ink-muted);
+  letter-spacing: 0; text-transform: none; color: var(--uk-ink-muted);
   margin: 0 0 0.45rem; }}
 .uk-fact-value {{ font-family: 'Playfair Display', serif; font-size: 1.1rem;
   line-height: 1.3; color: var(--uk-ink); margin: 0; font-weight: 700; }}
@@ -715,14 +715,14 @@ def render_head(title, description, canonical_path):
 .uk-callout {{ max-width: 780px; margin: 3rem auto; padding: 2rem 2.5rem;
   background: var(--uk-ink); color: var(--uk-paper); position: relative; }}
 .uk-callout-label {{ font-family: 'Inter', sans-serif; font-size: 0.72rem;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--uk-accent);
+  letter-spacing: 0; text-transform: none; color: var(--uk-accent);
   font-weight: 700; margin: 0 0 0.75rem; }}
 .uk-callout p {{ font-family: 'Playfair Display', serif; font-style: normal;
   font-size: 1.25rem; line-height: 1.45; margin: 0; color: var(--uk-paper); }}
 .uk-sources {{ max-width: 640px; margin: 3rem auto 1rem; padding: 1.75rem 1.5rem;
   border-top: 2px solid var(--uk-ink); }}
 .uk-sources h2 {{ font-family: 'Inter', sans-serif; font-size: 0.78rem;
-  letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 1rem;
+  letter-spacing: 0; text-transform: none; margin: 0 0 1rem;
   color: var(--uk-ink-muted); font-weight: 700; }}
 .uk-sources ul {{ font-family: 'Inter', sans-serif; font-size: 0.95rem;
   margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.55; }}
@@ -731,7 +731,7 @@ def render_head(title, description, canonical_path):
   font-size: 0.82rem; color: var(--uk-ink-muted); margin: 0; line-height: 1.55; }}
 .uk-siblings {{ max-width: 1100px; margin: 3rem auto 4rem; padding: 0 1.5rem; }}
 .uk-siblings-eyebrow {{ font-family: 'Inter', sans-serif; font-size: 0.72rem;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--uk-ink-muted);
+  letter-spacing: 0; text-transform: none; color: var(--uk-ink-muted);
   margin: 0 0 1.25rem; font-weight: 700; text-align: center; }}
 .uk-siblings-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem; }}
@@ -758,7 +758,7 @@ def render_head(title, description, canonical_path):
 .uk-hub-card img {{ width: 100%; aspect-ratio: 16/9; object-fit: cover;
   display: block; margin-bottom: 1rem; }}
 .uk-hub-card-eyebrow {{ font-family: 'Inter', sans-serif; font-size: 0.7rem;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--uk-accent);
+  letter-spacing: 0; text-transform: none; color: var(--uk-accent);
   margin: 0 0 0.4rem; font-weight: 700; }}
 .uk-hub-card h3 {{ font-family: 'Playfair Display', serif; font-weight: 700;
   font-size: 1.4rem; line-height: 1.2; margin: 0 0 0.6rem; color: var(--uk-ink); }}

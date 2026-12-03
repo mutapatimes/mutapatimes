@@ -17,8 +17,8 @@
 .ac-chip--streak.is-live { background: var(--accent); color: #fff; }
 
 /* Headings */
-.ac-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--accent); margin: 1.3rem 0 .4rem; }
+.ac-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: var(--accent); margin: 1.3rem 0 .4rem; }
 .ac-h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900;
   font-size: clamp(1.6rem, 4.6vw, 2.3rem); line-height: 1.12; margin: 0 0 1.2rem; }
 .ac-lead { font-size: 1.05rem; color: #3a3a3a; margin: 0 0 1.2rem; }
@@ -38,8 +38,8 @@
 .ac-card h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700;
   font-size: 1.25rem; margin: 0 0 .65rem; }
 .ac-card p { margin: 0 0 .8rem; } .ac-card p:last-child { margin-bottom: 0; }
-.ac-kicker { font-size: .7rem; font-weight: 700; letter-spacing: .12em;
-  text-transform: uppercase; color: #8a8a8a; margin: 0 0 .5rem; }
+.ac-kicker { font-size: .7rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: #8a8a8a; margin: 0 0 .5rem; }
 
 /* Units + lesson map */
 .ac-unit { margin: 1.8rem 0 0; }
@@ -102,7 +102,7 @@ textarea.ac-input { width: 100%; min-height: 110px; resize: vertical; font: inhe
   border: 1.5px solid var(--rule); border-radius: 10px; padding: .8rem .9rem; background: #fff; color: var(--ink); }
 textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-count { font-size: .8rem; color: #8a8a8a; text-align: right; margin: .35rem 0 0; }
-.ac-selfhead { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+.ac-selfhead { font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: none;
   color: #8a8a8a; margin: 0 0 .6rem; }
 .ac-checklist { display: grid; gap: .5rem; margin: 0 0 1rem; }
 .ac-check { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; font-size: .95rem; }
@@ -114,7 +114,7 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-score b { font-family: "Playfair Display", Georgia, serif; font-size: 2.4rem; line-height: 1; }
 .ac-score.pass b { color: #1a7f44; } .ac-score.revise b { color: var(--accent); }
 .ac-score span { font-weight: 700; font-size: .92rem; }
-.ac-fb h3 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+.ac-fb h3 { font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: none;
   color: #8a8a8a; margin: 1rem 0 .45rem; }
 .ac-fb ul { margin: 0; padding-left: 1.15rem; } .ac-fb li { margin: .3rem 0; }
 .ac-model { background: var(--bg); border-radius: 10px; padding: .9rem 1rem; margin-top: 1rem; }
@@ -286,7 +286,7 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-certcard.pass { border-color: #1a7f44; background: #f3f8f4; }
 .ac-certcard h2 { font-family: "Playfair Display", Georgia, serif; margin: .2rem 0 .4rem; font-size: 1.5rem; }
 .ac-certcard p { margin: 0 0 .6rem; } .ac-certcard .ac-btn { margin-top: .4rem; }
-.ac-cert-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.ac-cert-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--accent); }
 
 .ac-cert-form { margin: 0 0 1rem; }
 .ac-cert-label { display: block; font-size: .82rem; font-weight: 700; color: #6a6a6a; margin: 0 0 .35rem; }
@@ -305,11 +305,11 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
   border-radius: 4px 4px 22px 22px; }
 .ac-cert-wm { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
 .ac-cert-wm-big { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.5rem; color: #1a1a1a; }
-.ac-cert-wm-sub { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: .8rem; letter-spacing: .28em;
-  text-transform: uppercase; color: var(--accent); margin-top: .3rem; }
+.ac-cert-wm-sub { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: .8rem; letter-spacing: 0;
+  text-transform: none; color: var(--accent); margin-top: .3rem; }
 .ac-cert-pre { font-family: "Playfair Display", Georgia, serif; font-size: 1rem; color: #3a3a3a; margin: 0 0 .55rem; }
-.ac-cert-name { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.8rem; letter-spacing: .04em;
-  text-transform: uppercase; color: #1a1a1a; margin: 0 0 1.2rem; line-height: 1.1; }
+.ac-cert-name { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.8rem; letter-spacing: 0;
+  text-transform: none; color: #1a1a1a; margin: 0 0 1.2rem; line-height: 1.1; }
 .ac-cert-course { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.7rem; color: var(--accent);
   margin: .3rem 0 .5rem; line-height: 1.15; }
 .ac-cert-sub2 { font-family: "Playfair Display", Georgia, serif; font-size: 1rem; color: #3a3a3a; margin: 0 0 .5rem; }
@@ -319,10 +319,10 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-cert-sigline { display: block; width: 240px; max-width: 72%; border-bottom: 1px solid #1a1a1a; margin: .05rem 0 .5rem; }
 .ac-cert-signame { font-weight: 700; font-size: .92rem; color: #1a1a1a; }
 .ac-cert-sigrole { font-size: .82rem; color: #555; }
-.ac-cert-coc { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; letter-spacing: .28em; text-transform: uppercase;
+.ac-cert-coc { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; letter-spacing: 0; text-transform: none;
   color: #1a1a1a; margin: 1.6rem 0 .35rem; }
-.ac-cert-place { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #6a6a6a; margin: 0; }
-.ac-cert-verify { margin: 1rem 0 0; font-size: .64rem; letter-spacing: .04em; text-transform: uppercase;
+.ac-cert-place { font-size: .7rem; letter-spacing: 0; text-transform: none; color: #6a6a6a; margin: 0; }
+.ac-cert-verify { margin: 1rem 0 0; font-size: .64rem; letter-spacing: 0; text-transform: none;
   color: var(--accent); font-weight: 700; text-align: center; }
 .ac-cert-seal { margin: 1.3rem auto .2rem; line-height: 0; }
 .ac-cert-seal svg { display: inline-block; }
@@ -338,8 +338,8 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-cert-body { padding: 1.4rem 0; }
 .ac-cert::before { z-index: 2; }
 .ac-cert-secnote { font-size: .6rem; letter-spacing: .03em; color: #9a8a6a; margin: .8rem 0 0; }
-.ac-cert-micro { font-size: 4.6px; line-height: 1; letter-spacing: .14em; color: #b08023; opacity: .85;
-  margin: .5rem 0 0; white-space: nowrap; overflow: hidden; text-transform: uppercase; }
+.ac-cert-micro { font-size: 4.6px; line-height: 1; letter-spacing: 0; color: #b08023; opacity: .85;
+  margin: .5rem 0 0; white-space: nowrap; overflow: hidden; text-transform: none; }
 
 .ac-cert-email { margin: 1.6rem 0 0; border-top: 1px dashed var(--rule); padding-top: 1.2rem; }
 .ac-cert-email .ac-cert-input { margin-bottom: .2rem; }
@@ -397,8 +397,8 @@ body.ac-exam-running { padding-top: 2.1rem; }
 
 .ac-exambar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 2.1rem;
   display: flex; align-items: center; justify-content: center; gap: .55rem;
-  background: #0a0a0a; color: #fff; font-weight: 800; letter-spacing: .14em; font-size: .72rem;
-  text-transform: uppercase; border-bottom: 2px solid var(--accent); }
+  background: #0a0a0a; color: #fff; font-weight: 800; letter-spacing: 0; font-size: .72rem;
+  text-transform: none; border-bottom: 2px solid var(--accent); }
 .ac-exambar b { font-variant-numeric: tabular-nums; letter-spacing: .06em; color: #fff; }
 .ac-exambar b.low { color: #ff5a5a; animation: ac-expulse 1s infinite; }
 .ac-exam-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: ac-expulse 1.4s infinite; }
@@ -411,7 +411,7 @@ body.ac-exam-running { padding-top: 2.1rem; }
 .ac-exam-rules ul { margin: .2rem 0 0; padding-left: 1.1rem; }
 .ac-exam-rules li { margin: .35rem 0; }
 .ac-exam-eg { background: var(--bg); border: 1px dashed var(--rule); border-radius: 12px; padding: 1.1rem 1.2rem; margin: 0 0 1.2rem; }
-.ac-exam-eg .tag { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a8a8a; margin: 0 0 .6rem; }
+.ac-exam-eg .tag { font-size: .68rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: #8a8a8a; margin: 0 0 .6rem; }
 .ac-exam-eg .ac-opt { cursor: default; }
 
 /* ============================================================
@@ -454,7 +454,7 @@ body.ac-exam-running { padding-top: 2.1rem; }
    v11: reading-card diagrams (flow, hierarchy, bars, pyramid, pillars)
    ============================================================ */
 .ac-chart { margin: 1rem 0 .3rem; }
-.ac-chart-title { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a8a8a; margin: 0 0 .7rem; }
+.ac-chart-title { font-size: .72rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: #8a8a8a; margin: 0 0 .7rem; }
 
 /* flow / process */
 .ac-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
@@ -585,7 +585,7 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 .ac-cv-locked { border: 1.5px dashed var(--accent); border-radius: 10px; padding: .8rem .9rem; margin: 0 0 .7rem; background: rgba(196,30,30,.05); }
 .ac-cv-locked-h { font-weight: 800; margin: 0; }
 .ac-cv-locked-b { margin: .2rem 0 0; font-size: .9rem; color: #2a2a2a; }
-.ac-cv-locked-note { margin: .4rem 0 0; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ac-cv-locked-note { margin: .4rem 0 0; font-size: .68rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--accent); }
 .ac-cv-hint { font-size: .82rem; color: #8a8a8a; margin: .6rem 0 0; }
 
 /* live preview document */
@@ -598,7 +598,7 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 .cvd-title { font-size: 1rem; font-weight: 700; color: var(--cv-accent); margin: .2rem 0 0; letter-spacing: .01em; }
 .cvd-contact { font-size: .82rem; color: #555; margin: .55rem 0 0; }
 .cvd-section { margin: 1.3rem 0 0; }
-.cvd-sech { font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cv-accent);
+.cvd-sech { font-size: .74rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--cv-accent);
   padding: 0 0 .3rem; margin: 0 0 .6rem; position: relative; }
 .cvd-sech::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2.5px; background: var(--cv-accent); }
 .cvd-sech { border-bottom: 1px solid #ececec; }
@@ -629,7 +629,7 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 .ac-ai-btn:disabled { opacity: .6; cursor: default; }
 .ac-ai-sug { margin: .6rem 0 0; }
 .ac-ai-sug:empty { margin: 0; }
-.ac-ai-sug-label { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .3rem; }
+.ac-ai-sug-label { font-size: .7rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--accent); margin: 0 0 .3rem; }
 .ac-ai-sug-text { font-size: .92rem; line-height: 1.5; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .8rem; margin: 0 0 .5rem; }
 .ac-ai-sug-acts { display: flex; gap: .5rem; }
 .ac-ai-sug-acts .ac-btn { font-size: .85rem; padding: .45rem .9rem; }
@@ -645,7 +645,7 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 .ac-verify-card { border-radius: 14px; padding: 1.6rem 1.5rem; margin: 1.4rem 0 0; border: 1.5px solid var(--rule); background: var(--paper); }
 .ac-verify-card.ok { border-color: #1a7f44; box-shadow: 0 10px 30px rgba(26,127,68,.1); }
 .ac-verify-card.no { border-color: var(--accent); background: rgba(196,30,30,.04); }
-.ac-verify-badge { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+.ac-verify-badge { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: 0; text-transform: none;
   border-radius: 999px; padding: .35rem .8rem; margin: 0 0 .9rem; }
 .ac-verify-badge.ok { background: rgba(26,127,68,.12); color: #1a7f44; }
 .ac-verify-badge.no { background: rgba(196,30,30,.1); color: var(--accent); }
@@ -668,12 +668,12 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
   border: 1.5px solid var(--accent); background: rgba(196,30,30,.05); border-radius: 12px; padding: .9rem 1.1rem;
   font: inherit; transition: background .15s; }
 .ac-readroom-cta:hover { background: rgba(196,30,30,.1); }
-.ac-readroom-k { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.ac-readroom-k { display: block; font-size: .7rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--accent); }
 .ac-readroom-t { display: block; font-weight: 700; margin-top: .15rem; color: var(--ink); }
 .ac-read-count { font-size: .9rem; color: #1a7f44; font-weight: 700; margin: 0 0 .4rem; }
 .ac-read-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1.1rem; }
 .ac-read-card { border: 1.5px solid var(--rule); border-radius: 12px; padding: 1rem 1.1rem; background: var(--paper); display: flex; flex-direction: column; }
-.ac-read-tag { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ac-read-tag { font-size: .68rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--accent); }
 .ac-read-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.25rem; line-height: 1.2; margin: .35rem 0 .4rem; color: #111; }
 .ac-read-sum { font-size: .9rem; color: #444; line-height: 1.5; margin: 0 0 .7rem; }
 .ac-read-card .ac-card-link { margin-top: auto; }
@@ -695,7 +695,7 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 
 /* tutor preview jump-menu (review mode only) */
 .ac-tutornav { border: 1.5px dashed var(--accent); background: rgba(196,30,30,.05); border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.4rem; }
-.ac-tutornav-h { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .7rem; }
+.ac-tutornav-h { font-size: .72rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--accent); margin: 0 0 .7rem; }
 .ac-tutornav-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ac-tutornav-row .ac-btn { font-size: .85rem; padding: .5rem .9rem; }
 .ac-tutornav-note { font-size: .78rem; color: #6a6a6a; margin: .7rem 0 0; line-height: 1.5; }
@@ -739,8 +739,8 @@ textarea.ac-input--long { min-height: 320px; line-height: 1.55; }
 .ac-prose p { line-height: 1.65; margin: 0 0 .9rem; color: #2a2a2a; }
 .ac-prose ul { margin: 0 0 1rem; padding-left: 1.1rem; line-height: 1.6; }
 .ac-prose li { margin: 0 0 .4rem; }
-.ac-prose .ac-kicker-plain { font-size: .74rem; font-weight: 700; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--accent); margin: 0 0 .2rem; }
+.ac-prose .ac-kicker-plain { font-size: .74rem; font-weight: 700; letter-spacing: 0;
+  text-transform: none; color: var(--accent); margin: 0 0 .2rem; }
 .ac-hr { border: 0; border-top: 1px solid var(--rule); margin: 2.2rem 0; }
 
 /* ── v28: fix appbar chip collision (the exercise-chip .ac-chip rule was

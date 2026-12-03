@@ -67,7 +67,7 @@ function submissionHTML(p) {
   var paras = String(p.body || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean)
     .map(function (x) { return '<p style="margin:0 0 12px;">' + esc(x) + '</p>'; }).join("");
   return '<div style="max-width:640px;margin:0 auto;font-family:Georgia,serif;color:#1a1a1a;">' +
-    '<p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c41e1e;font-weight:700;">Mutapa Times Academy &middot; Article submission</p>' +
+    '<p style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:#c41e1e;font-weight:700;">Mutapa Times Academy &middot; Article submission</p>' +
     '<table style="width:100%;font-family:Arial,sans-serif;font-size:13px;color:#444;border-collapse:collapse;margin:0 0 18px;">' +
       '<tr><td style="padding:4px 8px 4px 0;color:#8a8a8a;">From</td><td style="padding:4px 0;">' + esc(p.byline || p.name) + '</td></tr>' +
       '<tr><td style="padding:4px 8px 4px 0;color:#8a8a8a;">Email</td><td style="padding:4px 0;">' + esc(p.email) + '</td></tr>' +
@@ -125,7 +125,7 @@ function certificateHTML(name, score, date, id) {
         '</span>' +
       '</div>' +
       '<p style="font-size:15px;color:#3a3a3a;margin:14px 0 12px;">The Mutapa Times Academy certifies that</p>' +
-      '<p style="font-size:26px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin:0 0 14px;">' + esc(name) + '</p>' +
+      '<p style="font-size:26px;font-weight:bold;letter-spacing:0;text-transform:none;margin:0 0 14px;">' + esc(name) + '</p>' +
       '<p style="font-size:15px;color:#3a3a3a;margin:0 0 8px;">has successfully completed</p>' +
       '<p style="font-size:21px;font-weight:bold;color:#c41e1e;margin:0 0 8px;">Professional Certificate in Journalism</p>' +
       '<p style="font-size:14px;color:#3a3a3a;margin:0 0 6px;">a comprehensive programme in professional journalism and reporting</p>' +
@@ -136,9 +136,9 @@ function certificateHTML(name, score, date, id) {
         '<div style="font-size:13px;font-weight:bold;">Valentine Eluwasi</div>' +
         '<div style="font-size:12px;color:#555555;">Founder and Director, The Mutapa Times</div>' +
       '</div>' +
-      '<p style="font-size:15px;letter-spacing:5px;text-transform:uppercase;margin:26px 0 6px;">Certificate of Completion</p>' +
-      '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6a6a6a;margin:0;">Harare, Zimbabwe &middot; ' + esc(date) + '</p>' +
-      '<p style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#c41e1e;font-weight:bold;margin:14px 0 0;">Verify at mutapatimes.com/academy/verify &middot; ID ' + esc(id) + '</p>' +
+      '<p style="font-size:15px;letter-spacing:0;text-transform:none;margin:26px 0 6px;">Certificate of Completion</p>' +
+      '<p style="font-size:11px;letter-spacing:0;text-transform:none;color:#6a6a6a;margin:0;">Harare, Zimbabwe &middot; ' + esc(date) + '</p>' +
+      '<p style="font-size:10px;letter-spacing:0;text-transform:none;color:#c41e1e;font-weight:bold;margin:14px 0 0;">Verify at mutapatimes.com/academy/verify &middot; ID ' + esc(id) + '</p>' +
     '</div>' +
     '<p style="font-family:Arial,sans-serif;font-size:13px;color:#6a6a6a;text-align:center;margin-top:16px;">' +
       'Add this to your CV and LinkedIn. Anyone can confirm it at <a href="' + verify + '">mutapatimes.com/academy/verify</a>.' +
@@ -202,7 +202,7 @@ async function upsertContact(env, email, attributes, listIds) {
 function emailShell(inner) {
   return '<div style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;line-height:1.6;">' +
     '<div style="text-align:center;padding:6px 0 14px;"><span style="color:#c41e1e;font-weight:900;font-size:24px;font-family:Georgia,serif;">M&middot;T</span>' +
-    '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a8a8a;margin-top:2px;">The Mutapa Times Academy</div></div>' +
+    '<div style="font-size:12px;letter-spacing:0;text-transform:none;color:#8a8a8a;margin-top:2px;">The Mutapa Times Academy</div></div>' +
     inner +
     '<p style="font-size:12px;color:#9a9a9a;border-top:1px solid #e2e2e2;padding-top:14px;margin-top:26px;">' +
     'You are receiving this because you enrolled at The Mutapa Times Academy. If you would rather not get these, just reply and we will remove you.</p>' +

@@ -104,8 +104,8 @@ button {
 .fs-nav-name {
   font-size: 0.85rem;
   font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .fs-nav-links {
@@ -116,8 +116,8 @@ button {
 .fs-nav-links a {
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-dark-gray);
   padding-bottom: 2px;
 }
@@ -163,8 +163,8 @@ button {
 .fs-mobile-overlay a {
   font-size: 1.2rem;
   font-weight: 300;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-dark-gray);
 }
 
@@ -316,16 +316,16 @@ button {
 .fs-hero-name {
   font-size: 2.8rem;
   font-weight: 300;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   margin-bottom: 8px;
 }
 
 .fs-hero-tagline {
   font-size: 0.8rem;
   font-weight: 300;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   opacity: 0.85;
 }
 
@@ -404,8 +404,8 @@ button {
 .fs-page-title {
   font-size: 1.2rem;
   font-weight: 300;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   margin-bottom: 8px;
 }
 
@@ -449,8 +449,8 @@ button {
 .fs-bio-section h2 {
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-mid-gray);
   margin-bottom: 20px;
   padding-bottom: 8px;
@@ -565,8 +565,8 @@ button {
   display: block;
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-mid-gray);
   margin-bottom: 8px;
 }
@@ -611,8 +611,8 @@ button {
   font-family: var(--fs-font);
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-white);
   background: var(--fs-black);
   border: 1px solid var(--fs-black);
@@ -652,8 +652,8 @@ button {
 .fs-contact-info-block h2 {
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-mid-gray);
   margin-bottom: 8px;
 }
@@ -693,8 +693,8 @@ button {
 .fs-link-arrow {
   font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-dark-gray);
   border-bottom: 1px solid var(--fs-dark-gray);
   padding-bottom: 2px;
@@ -713,8 +713,8 @@ button {
 .fs-works-header h1 {
   font-size: 1.2rem;
   font-weight: 300;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Filter */
@@ -728,8 +728,8 @@ button {
 .fs-filter-btn {
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--fs-mid-gray);
   padding-bottom: 2px;
   transition: color var(--fs-transition);

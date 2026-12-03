@@ -206,7 +206,7 @@ CORRIDORS = {
 CSS = """.fl-shell { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .fl-section-header { max-width: 1000px; margin: 0 auto; padding: 24px 20px 8px; }
 .fl-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   font-weight: 700; margin: 0 0 8px; }
 .fl-eyebrow a { color: inherit; text-decoration: none; }
 .fl-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
@@ -220,14 +220,14 @@ CSS = """.fl-shell { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
   gap: 12px; max-width: 1000px; margin: 18px auto 8px; padding: 0 20px; }
 .fl-fact { padding: 12px 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
 .fl-fact-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.66em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   margin: 0 0 4px; font-weight: 600; }
 .fl-fact-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15em;
   line-height: 1.2; color: var(--ink); margin: 0; font-weight: 700; }
 
 .fl-widget-wrap { max-width: 1000px; margin: 14px auto 22px; padding: 0 20px; }
 .fl-widget-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.74em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   margin: 0 0 8px; font-weight: 600; }
 .fl-widget { background: #fff; border: 1px solid var(--rule); border-radius: 9px; padding: 6px; }
 
@@ -242,7 +242,7 @@ CSS = """.fl-shell { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 .fl-prose table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 0.95em; }
 .fl-prose th, .fl-prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
 .fl-prose th { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   background: var(--paper); }
 
 .fl-faq { max-width: 720px; margin: 22px auto; padding: 0 20px; font-family: 'Inter', system-ui, sans-serif; }
@@ -282,7 +282,7 @@ CSS = """.fl-shell { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
 .fl-sources { max-width: 720px; margin: 22px auto 6px; padding: 16px 20px;
   border-top: 2px solid var(--ink); font-family: 'Inter', system-ui, sans-serif; }
-.fl-sources h2 { font-size: 0.74em; letter-spacing: 0.18em; text-transform: uppercase;
+.fl-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
   margin: 0 0 10px; color: var(--text-light); font-weight: 700; font-family: inherit; }
 .fl-sources ul { font-size: 0.88em; margin: 0 0 10px; padding-left: 20px; line-height: 1.55; color: var(--text); }
 .fl-sources a { color: var(--ink); text-decoration: underline; }

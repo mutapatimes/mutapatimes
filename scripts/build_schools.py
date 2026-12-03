@@ -308,7 +308,7 @@ body { background: #fff !important; }
   color: var(--text); transition: border-color 0.15s, transform 0.15s; }
 .sd-news-card:hover { border-color: var(--accent); transform: translateY(-1px);
   text-decoration: none; color: var(--text); }
-.sd-news-date { font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase;
+.sd-news-date { font-size: 0.72em; letter-spacing: 0; text-transform: none;
   color: var(--accent); font-weight: 700; margin: 0 0 6px; }
 .sd-news-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: 1em; line-height: 1.3; color: var(--ink); margin: 0; }
@@ -316,7 +316,7 @@ body { background: #fff !important; }
 /* Section header */
 .sd-section-header { padding: 24px 20px 4px; max-width: 1100px; margin: 0 auto; }
 .sd-section-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   font-weight: 700; margin: 0 0 8px; }
 .sd-section-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.8em, 4vw, 2.6em); line-height: 1.1; color: var(--ink);
@@ -331,7 +331,7 @@ body { background: #fff !important; }
 .sd-fact { padding: 14px 16px; background: var(--paper); border: 1px solid var(--rule);
   border-radius: 8px; }
 .sd-fact-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   margin: 0 0 4px; font-weight: 600; }
 .sd-fact-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4em;
   line-height: 1.15; color: var(--ink); margin: 0; font-weight: 700; }
@@ -377,8 +377,8 @@ body { background: #fff !important; }
   color: var(--accent); font-size: 1.3em; }
 .sd-card-headtext { flex: 1; min-width: 0; }
 .sd-card-loc { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.06em; color: var(--text-light); margin: 0 0 3px;
-  text-transform: uppercase; font-weight: 600; }
+  letter-spacing: 0; color: var(--text-light); margin: 0 0 3px;
+  text-transform: none; font-weight: 600; }
 .sd-card-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: 1.1em; line-height: 1.2; margin: 0; color: var(--ink); }
 .sd-card:hover .sd-card-name { color: var(--accent); }
@@ -397,7 +397,7 @@ body { background: #fff !important; }
 /* Per-school detail page */
 .sd-detail-head { max-width: 820px; margin: 0 auto; padding: 28px 20px 12px; }
 .sd-detail-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   margin: 0 0 10px; font-weight: 700; }
 .sd-detail-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.9em, 4.4vw, 2.8em); line-height: 1.1; margin: 0 0 12px;
@@ -408,7 +408,7 @@ body { background: #fff !important; }
 .sd-detail-rule { width: 48px; height: 3px; background: var(--accent); border: 0;
   margin: 14px 0 0; }
 .sd-detail-loc { font-family: 'Inter', system-ui, sans-serif; font-size: 0.78em;
-  letter-spacing: 0.08em; color: var(--text-light); text-transform: uppercase;
+  letter-spacing: 0; color: var(--text-light); text-transform: none;
   margin: 0 0 6px; font-weight: 600; }
 
 .sd-detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -439,7 +439,7 @@ body { background: #fff !important; }
   padding: 14px 18px; }
 .sd-profile-row { display: contents; }
 .sd-profile dt { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   font-weight: 700; padding-top: 3px; align-self: start; }
 .sd-profile dd { margin: 0; font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.5; color: var(--ink); }
@@ -462,7 +462,7 @@ body { background: #fff !important; }
 .sd-cta { max-width: 720px; margin: 22px auto; padding: 18px 22px;
   background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
   border-radius: 6px; font-family: 'Inter', system-ui, sans-serif; }
-.sd-cta-label { font-size: 0.7em; letter-spacing: 0.18em; text-transform: uppercase;
+.sd-cta-label { font-size: 0.7em; letter-spacing: 0; text-transform: none;
   color: var(--accent); font-weight: 700; margin: 0 0 8px; }
 .sd-cta p { margin: 0 0 8px; font-size: 0.95em; line-height: 1.55; color: var(--text); }
 .sd-cta p:last-child { margin-bottom: 0; }
@@ -470,7 +470,7 @@ body { background: #fff !important; }
 
 .sd-sources { max-width: 720px; margin: 22px auto 6px; padding: 16px 20px;
   border-top: 2px solid var(--ink); font-family: 'Inter', system-ui, sans-serif; }
-.sd-sources h2 { font-size: 0.74em; letter-spacing: 0.18em; text-transform: uppercase;
+.sd-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
   margin: 0 0 10px; color: var(--text-light); font-weight: 700;
   font-family: 'Inter', system-ui, sans-serif; }
 .sd-sources ul { font-size: 0.88em; margin: 0 0 10px; padding-left: 20px; line-height: 1.55;

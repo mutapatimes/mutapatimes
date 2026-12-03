@@ -339,7 +339,7 @@ body { background: #fff !important; }
 
 .vfex-section-header { padding: 24px 20px 4px; max-width: 1100px; margin: 0 auto; }
 .vfex-section-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   font-weight: 700; margin: 0 0 8px; }
 .vfex-section-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.8em, 4vw, 2.6em); line-height: 1.1; color: var(--ink);
@@ -355,7 +355,7 @@ body { background: #fff !important; }
 .vfex-stat:hover { border-color: var(--accent); box-shadow: 0 6px 22px rgba(0,0,0,0.06);
   transform: translateY(-1px); }
 .vfex-stat-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   margin: 0 0 4px; font-weight: 600; }
 .vfex-stat-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4em;
   line-height: 1.15; color: var(--ink); margin: 0; font-weight: 700; }
@@ -366,8 +366,8 @@ body { background: #fff !important; }
   font-size: 0.92em; background: #fff; border: 1px solid var(--rule); border-radius: 8px;
   overflow: hidden; }
 .vfex-table thead th { text-align: left; padding: 10px 14px; background: var(--paper);
-  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-light); white-space: nowrap; }
+  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0;
+  text-transform: none; color: var(--text-light); white-space: nowrap; }
 .vfex-table tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule);
   color: var(--text); }
 .vfex-table tbody tr:last-child td { border-bottom: 0; }
@@ -385,7 +385,7 @@ body { background: #fff !important; }
 /* Per-company detail */
 .vfex-detail-head { max-width: 820px; margin: 0 auto; padding: 28px 20px 12px; }
 .vfex-detail-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   margin: 0 0 10px; font-weight: 700; }
 .vfex-detail-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.9em, 4.4vw, 2.8em); line-height: 1.1; margin: 0 0 12px;
@@ -401,7 +401,7 @@ body { background: #fff !important; }
 .vfex-pricecell:hover { border-color: var(--accent); box-shadow: 0 6px 22px rgba(0,0,0,0.06);
   transform: translateY(-1px); }
 .vfex-pricecell-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   font-weight: 600; margin: 0 0 4px; }
 .vfex-pricecell-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35em;
   font-weight: 700; color: var(--ink); margin: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -436,7 +436,7 @@ body { background: #fff !important; }
   padding: 14px 18px; }
 .vfex-profile-row { display: contents; }
 .vfex-profile dt { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   font-weight: 700; padding-top: 3px; }
 .vfex-profile dd { margin: 0; font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.5; color: var(--ink); }
@@ -451,7 +451,7 @@ body { background: #fff !important; }
 
 .vfex-sources { max-width: 720px; margin: 22px auto 6px; padding: 16px 20px;
   border-top: 2px solid var(--ink); font-family: 'Inter', system-ui, sans-serif; }
-.vfex-sources h2 { font-size: 0.74em; letter-spacing: 0.18em; text-transform: uppercase;
+.vfex-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
   margin: 0 0 10px; color: var(--text-light); font-weight: 700; font-family: inherit; }
 .vfex-sources ul { font-size: 0.88em; margin: 0 0 10px; padding-left: 20px; line-height: 1.55;
   color: var(--text); }

@@ -47,8 +47,8 @@
 .sw-ticker { background: #1a1a1a; color: #fff; overflow: hidden; border-bottom: 2px solid var(--accent, #c41e1e); }
 .sw-ticker-inner { display: flex; align-items: stretch; }
 .sw-ticker-label { flex: 0 0 auto; display: flex; align-items: center; background: var(--accent, #c41e1e);
-  color: #fff; font: 700 0.68rem/1 'Inter', system-ui, sans-serif; letter-spacing: 0.14em;
-  text-transform: uppercase; padding: 0 13px; }
+  color: #fff; font: 700 0.68rem/1 'Inter', system-ui, sans-serif; letter-spacing: 0;
+  text-transform: none; padding: 0 13px; }
 .sw-ticker-vp { flex: 1; overflow: hidden; }
 .sw-ticker-track { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform;
   animation: sw-ticker-scroll 70s linear infinite; }
@@ -62,8 +62,8 @@
   .sw-ticker-vp { overflow-x: auto; }
 }
 .sw-morenews { max-width: 720px; margin: 8px auto 48px; padding: 0 20px; }
-.sw-morenews-label { font: 700 0.72rem/1 'Inter', system-ui, sans-serif; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--accent, #c41e1e); margin: 0 0 14px; padding-bottom: 10px;
+.sw-morenews-label { font: 700 0.72rem/1 'Inter', system-ui, sans-serif; letter-spacing: 0;
+  text-transform: none; color: var(--accent, #c41e1e); margin: 0 0 14px; padding-bottom: 10px;
   border-bottom: 1px solid #d8d6cd; }
 .sw-morenews-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .sw-news-card { display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -138,8 +138,8 @@ body.sw-page {
 }
 .sw-eyebrow {
   font-size: 0.65em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent, #c41e1e);
   font-weight: 700;
   margin: 0 0 4px;
@@ -190,7 +190,7 @@ body.sw-page {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   font-size: clamp(1.4em, 6vw, 2em);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--ink, #121212);
   aspect-ratio: 1 / 1;
   user-select: none;
@@ -274,7 +274,7 @@ body.sw-page {
   font-family: 'Inter', system-ui, sans-serif;
   font-weight: 700;
   font-size: 1em;
-  text-transform: uppercase;
+  text-transform: none;
   cursor: pointer;
   padding: 0;
   transition: background-color 0.15s, color 0.15s, transform 0.05s;
@@ -320,8 +320,8 @@ body.sw-page {
 .sw-modal h3 {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.66em;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-light, #8b8678);
   font-weight: 700;
   margin: 18px 0 8px;
@@ -363,8 +363,8 @@ body.sw-page {
 }
 .sw-stat-lbl {
   font-size: 0.66em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-light, #8b8678);
   font-weight: 600;
   line-height: 1.2;
@@ -482,8 +482,8 @@ body.sw-page {
 }
 .sw-vs-name {
   font-size: 0.66em;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--text-light, #8b8678);
   font-weight: 700;
   margin-top: 4px;

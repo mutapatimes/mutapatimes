@@ -426,13 +426,13 @@ body { background: #fff !important; }
   color: var(--text); transition: border-color 0.15s, transform 0.15s; }
 .zse-news-card:hover { border-color: var(--accent); transform: translateY(-1px);
   text-decoration: none; color: var(--text); }
-.zse-news-date { font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase;
+.zse-news-date { font-size: 0.72em; letter-spacing: 0; text-transform: none;
   color: var(--accent); font-weight: 700; margin: 0 0 6px; }
 .zse-news-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: 1em; line-height: 1.3; color: var(--ink); margin: 0; }
 .zse-section-header { padding: 24px 20px 4px; max-width: 1100px; margin: 0 auto; }
 .zse-section-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   font-weight: 700; margin: 0 0 8px; }
 .zse-section-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.8em, 4vw, 2.6em); line-height: 1.1; color: var(--ink);
@@ -448,7 +448,7 @@ body { background: #fff !important; }
 .zse-stat:hover { border-color: var(--accent); box-shadow: 0 6px 22px rgba(0,0,0,0.06);
   transform: translateY(-1px); }
 .zse-stat-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   margin: 0 0 4px; font-weight: 600; }
 .zse-stat-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4em;
   line-height: 1.15; color: var(--ink); margin: 0; font-weight: 700; }
@@ -479,8 +479,8 @@ body { background: #fff !important; }
   font-size: 0.92em; background: #fff; border: 1px solid var(--rule); border-radius: 8px;
   overflow: hidden; }
 .zse-table thead th { text-align: left; padding: 10px 14px; background: var(--paper);
-  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-light); cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--rule); font-size: 0.72em; letter-spacing: 0;
+  text-transform: none; color: var(--text-light); cursor: pointer; user-select: none;
   white-space: nowrap; }
 .zse-table thead th[aria-sort]::after { content: ' ⇅'; opacity: 0.4; font-size: 0.85em; }
 .zse-table thead th[aria-sort="ascending"]::after  { content: ' ↑'; opacity: 1; color: var(--accent); }
@@ -505,10 +505,10 @@ body { background: #fff !important; }
 /* Per-company detail */
 .zse-detail-head { max-width: 820px; margin: 0 auto; padding: 28px 20px 12px; }
 .zse-detail-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0; text-transform: none; color: var(--accent);
   margin: 0 0 10px; font-weight: 700; }
 .zse-detail-sect { font-family: 'Inter', system-ui, sans-serif; font-size: 0.78em;
-  letter-spacing: 0.08em; color: var(--text-light); text-transform: uppercase;
+  letter-spacing: 0; color: var(--text-light); text-transform: none;
   margin: 0 0 6px; font-weight: 600; }
 .zse-detail-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
   font-size: clamp(1.9em, 4.4vw, 2.8em); line-height: 1.1; margin: 0 0 12px;
@@ -524,7 +524,7 @@ body { background: #fff !important; }
 .zse-pricecell:hover { border-color: var(--accent); box-shadow: 0 6px 22px rgba(0,0,0,0.06);
   transform: translateY(-1px); }
 .zse-pricecell-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   font-weight: 600; margin: 0 0 4px; }
 .zse-pricecell-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35em;
   font-weight: 700; color: var(--ink); margin: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -555,7 +555,7 @@ body { background: #fff !important; }
   padding: 14px 18px; }
 .zse-profile-row { display: contents; }
 .zse-profile dt { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light);
+  letter-spacing: 0; text-transform: none; color: var(--text-light);
   font-weight: 700; padding-top: 3px; }
 .zse-profile dd { margin: 0; font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.5; color: var(--ink); }
@@ -569,7 +569,7 @@ body { background: #fff !important; }
 
 .zse-sources { max-width: 720px; margin: 22px auto 6px; padding: 16px 20px;
   border-top: 2px solid var(--ink); font-family: 'Inter', system-ui, sans-serif; }
-.zse-sources h2 { font-size: 0.74em; letter-spacing: 0.18em; text-transform: uppercase;
+.zse-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
   margin: 0 0 10px; color: var(--text-light); font-weight: 700; font-family: inherit; }
 .zse-sources ul { font-size: 0.88em; margin: 0 0 10px; padding-left: 20px; line-height: 1.55;
   color: var(--text); }

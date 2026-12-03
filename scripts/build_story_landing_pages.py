@@ -208,8 +208,8 @@ TEMPLATE = """<!doctype html>
     }}
     .story-kind {{
       font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       color: #C41E1E;
       font-weight: 700;
       margin: 24px 0 8px;
@@ -241,8 +241,8 @@ TEMPLATE = """<!doctype html>
     .story-brand {{
       margin-top: 32px;
       font-size: 0.74rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       color: rgba(255,255,255,0.5);
     }}
     .story-brand a {{ color: rgba(255,255,255,0.7); text-decoration: none; }}

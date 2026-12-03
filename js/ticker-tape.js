@@ -43,7 +43,7 @@
       // to 0 in a normal browser, so this is always safe to include.
       "  padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;}",
       "#mt-ticker .mt-tk-tag{flex:0 0 auto;z-index:2;background:#c41e1e;color:#fff;font-weight:800;",
-      "  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:0 12px;height:34px;",
+      "  font-size:.62rem;letter-spacing:0;text-transform:none;padding:0 12px;height:34px;",
       "  display:flex;align-items:center;text-decoration:none;}",
       "#mt-ticker .mt-tk-tag:after{content:'';position:absolute;}",
       "#mt-ticker .mt-tk-view{position:relative;flex:1 1 auto;overflow:hidden;height:34px;",
