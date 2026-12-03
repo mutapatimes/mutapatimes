@@ -1,0 +1,16 @@
+---
+title: "Former Orlando Pirates coach Roger de Sa on the Buccaneers ending Mamelodi Sundowns PSL dominance: 'For South African football, that was crucial'"
+date: 2026-12-02T13:31:24.000Z
+author: Goal.com
+category: Sport
+image: 
+summary: "Former Orlando Pirates coach Roger de Sa on the Buccaneers ending Mamelodi Sundowns PSL dominance: 'For South African football, that was crucial'"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMingJBVV95cUxPbHdOcGZwbm03VFRXMnBYYjJscDhPNkFSX2xrOUpmQjZZRlp4NmMtYlhjclpxeVJnN2FXOGFkeFdHcHpVZEJhdE1VU0stUFNYWUtFLUh3ZV9aeDgwSUFmck1Ea2E4REpiRkNyajlRWktCanMyeU1LYTgycmJITUZmSElPLTVxSFFid1c1V2Z0Z0dfX0pILXNwSVI1UzZBWmRHUW9JWTVrOUw5TmRYMG5rWTVqSHlrYWVSMW9jdnp2SlV6dFRFaVJRbktMN0h1SEptdkZuUEt6ZXVLV2VwV0preE1NRTRLXy14U092MGpFMFl2Y0xqQmhQMnpTOWR4UmJHSFVPSTl4NnlnMVAwaTRfMFhKZVMwVkRkUldmWk5R?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Goal.com.*
+[Read original article](https://news.google.com/rss/articles/CBMingJBVV95cUxPbHdOcGZwbm03VFRXMnBYYjJscDhPNkFSX2xrOUpmQjZZRlp4NmMtYlhjclpxeVJnN2FXOGFkeFdHcHpVZEJhdE1VU0stUFNYWUtFLUh3ZV9aeDgwSUFmck1Ea2E4REpiRkNyajlRWktCanMyeU1LYTgycmJITUZmSElPLTVxSFFid1c1V2Z0Z0dfX0pILXNwSVI1UzZBWmRHUW9JWTVrOUw5TmRYMG5rWTVqSHlrYWVSMW9jdnp2SlV6dFRFaVJRbktMN0h1SEptdkZuUEt6ZXVLV2VwV0preE1NRTRLXy14U092MGpFMFl2Y0xqQmhQMnpTOWR4UmJHSFVPSTl4NnlnMVAwaTRfMFhKZVMwVkRkUldmWk5R?oc=5)

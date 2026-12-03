@@ -1,0 +1,16 @@
+---
+title: "Priced out of paradise: Cape Town’s housing crisis"
+date: 2026-12-03T00:09:58.000Z
+author: Al Jazeera
+category: Business
+image: 
+summary: "Priced out of paradise: Cape Town’s housing crisis"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMFBwWGhvSkpiS0tOV0cyZGFrRHRMLVFDcWtodUdsWVhpMXVfZGQ3RXdrQ0JSU1VDcTB6dTVnSjJYcmk2WkQ2NzNvMWZDQm96Mzd5X0ZnV2RtcXB3Zk0tTzQtVnRnWGFBV1VqWTQzSXRGcm83aUNmV3dFZUFCMlhVQzlGa0pOclhCWHFLeldFaUZLYVHSAZgBQVVfeXFMT01CM3hVelBJcVlNeUU0RXliQ2dDeld0TWZjcjdLLTVQMVR5YzgwS2tPY1lqcHdaN1ZuMlBQWTRfaW5hcnI0dUdJRGZOaUlpdXFzWUxtTUgtWVlGaWRTaEdkZ0t4NXVBQ3BFSnRxMEJhY1V6QWU2T0t3RUdTNThTUnR4Z05mZmlSdzB3Xzh6eHl5V09uWUVQQTg?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Al Jazeera.*
+[Read original article](https://news.google.com/rss/articles/CBMikwFBVV95cUxQMFBwWGhvSkpiS0tOV0cyZGFrRHRMLVFDcWtodUdsWVhpMXVfZGQ3RXdrQ0JSU1VDcTB6dTVnSjJYcmk2WkQ2NzNvMWZDQm96Mzd5X0ZnV2RtcXB3Zk0tTzQtVnRnWGFBV1VqWTQzSXRGcm83aUNmV3dFZUFCMlhVQzlGa0pOclhCWHFLeldFaUZLYVHSAZgBQVVfeXFMT01CM3hVelBJcVlNeUU0RXliQ2dDeld0TWZjcjdLLTVQMVR5YzgwS2tPY1lqcHdaN1ZuMlBQWTRfaW5hcnI0dUdJRGZOaUlpdXFzWUxtTUgtWVlGaWRTaEdkZ0t4NXVBQ3BFSnRxMEJhY1V6QWU2T0t3RUdTNThTUnR4Z05mZmlSdzB3Xzh6eHl5V09uWUVQQTg?oc=5)
