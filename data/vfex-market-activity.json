@@ -1,21 +1,21 @@
 {
-  "fetched_at": "2026-12-02T13:08:01.164746+00:00",
-  "as_of": "2026-12-01",
+  "fetched_at": "2026-12-03T13:19:08.784946+00:00",
+  "as_of": "2026-12-03",
   "source": "Victoria Falls Stock Exchange (public market-data API)",
   "source_url": "https://www.vfex.exchange",
   "currency": "USD",
   "activity": {
-    "trades": 154,
-    "turnover": 238020.46,
-    "volume": 271320.0,
-    "market_cap": 8737836792.97
+    "trades": 173,
+    "turnover": 294543.38,
+    "volume": 517695.0,
+    "market_cap": 8639494812.28
   },
   "indices": [
     {
       "name": "VFEX ALLSHARE",
-      "value": 254.97,
-      "change_pct": -0.67,
-      "change_points": -1.73,
+      "value": 253.98,
+      "change_pct": -0.24,
+      "change_points": -0.62,
       "direction": "down"
     }
   ],
@@ -23,58 +23,52 @@
     {
       "name": "Kavango Resources Plc",
       "symbol": "KAV.VX",
-      "price": 1.9,
-      "change_pct": 3.83
+      "price": 1.99,
+      "change_pct": 1.53
     },
     {
       "name": "First Capital Bank Limited",
       "symbol": "FCA.VX",
-      "price": 16.01,
-      "change_pct": 1.52
+      "price": 16.31,
+      "change_pct": 0.99
     },
     {
-      "name": "Econet Infraco",
-      "symbol": "INFR.VX",
-      "price": 25.89,
-      "change_pct": 0.74
+      "name": "Old Mutual Limited",
+      "symbol": "OMU.VX",
+      "price": 87.95,
+      "change_pct": 0.89
     },
     {
       "name": "Simbisa Brands Limited",
       "symbol": "SIM.VX",
-      "price": 63.42,
-      "change_pct": 0.43
+      "price": 64.0,
+      "change_pct": 0.79
+    },
+    {
+      "name": "Caledonia Mining Corporation Plc",
+      "symbol": "CMCL.VX",
+      "price": 2639.05,
+      "change_pct": 0.74
     }
   ],
   "losers": [
     {
       "name": "Tsl Limited",
       "symbol": "TSL.VX",
-      "price": 25.0,
-      "change_pct": -9.55
+      "price": 23.0,
+      "change_pct": -8.55
     },
     {
-      "name": "Caledonia Mining Corporation Plc",
-      "symbol": "CMCL.VX",
-      "price": 3230.0,
-      "change_pct": -3.79
-    },
-    {
-      "name": "Invictus Energy Limited Depository Receipts",
-      "symbol": "",
-      "price": 11.63,
-      "change_pct": -2.92
-    },
-    {
-      "name": "Old Mutual Limited",
-      "symbol": "OMU.VX",
-      "price": 87.8,
-      "change_pct": -2.46
+      "name": "Tanganda Tea Company Limited",
+      "symbol": "TANG.VX",
+      "price": 14.02,
+      "change_pct": -2.23
     },
     {
       "name": "Zimplow Holdings Limited",
       "symbol": "ZIMW.VX",
-      "price": 10.05,
-      "change_pct": -1.57
+      "price": 10.0,
+      "change_pct": -0.5
     }
   ],
   "notices": [
