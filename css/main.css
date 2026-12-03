@@ -12319,3 +12319,12 @@ body.series-page .topbar-brand::after {
 .rl-pay b { font-weight: 600; margin-right: 4px; color: var(--text-mid); }
 .rl-pay span { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); background: #fff; }
 .rl-pay span.is-ask { border-style: dashed; border-color: #b5b3ad; color: var(--text-mid); background: transparent; }
+
+/* Anti-slop pass (Dec 2026): newsletter block carries headline, deck and form only.
+   No eyebrow, emoji feature pills or stat tiles. */
+.essential-eyebrow,
+.essential-features,
+.essential-numbers,
+.subscribe-label,
+.subscribe-pills { display: none !important; }
+.essential-subscribe-grid { grid-template-columns: 1fr !important; max-width: 640px; }

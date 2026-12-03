@@ -464,8 +464,8 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
     <div class="essential-subscribe-grid">
       <div class="essential-pitch">
         <p class="essential-eyebrow">The Mutapa Times newsletter</p>
-        <h2 class="essential-headline">Essential intelligence for the {demonym_adj} diaspora.</h2>
-        <p class="essential-deck">Curated foreign press coverage, economic data, and original analysis , delivered twice a week to readers in over 30 countries.</p>
+        <h2 class="essential-headline">The Mutapa Times newsletter</h2>
+        <p class="essential-deck">Foreign press coverage, market data and our own reporting. It goes out twice a week to readers in more than 30 countries.</p>
         <ul class="essential-features" aria-label="What you get">
           <li><span aria-hidden="true">🌍</span> Foreign press coverage</li>
           <li><span aria-hidden="true">📈</span> Live market data</li>
@@ -475,10 +475,10 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
         <form class="essential-form" method="POST" action="{nl_form}" target="brevo-footer-frame">
           <label for="essential-email" class="visually-hidden">Email address</label>
           <input id="essential-email" type="email" name="EMAIL" placeholder="Enter your email address" required autocomplete="email" aria-label="Email address">
-          <button type="submit">Subscribe , It&rsquo;s Free</button>
+          <button type="submit">Subscribe</button>
         </form>
         <iframe name="brevo-footer-frame" title="Newsletter signup confirmation" style="display:none" aria-hidden="true"></iframe>
-        <p class="essential-fine">Free forever &middot; No spam &middot; Unsubscribe anytime &middot; <a href="/terms">Terms</a></p>
+        <p class="essential-fine"><a href="/terms">Terms</a></p>
       </div>
       <aside class="essential-numbers" aria-label="The Mutapa Times in numbers">
         <p class="essential-numbers-label">The Mutapa Times in numbers</p>
@@ -488,7 +488,7 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
             <p class="essential-stat-label">Articles on site</p>
           </div>
           <div class="essential-stat">
-            <p class="essential-stat-figure" id="essential-next-briefing">,</p>
+            <p class="essential-stat-figure" id="essential-next-briefing">&nbsp;</p>
             <p class="essential-stat-label">Next briefing</p>
             <p class="essential-stat-foot" id="essential-next-day">Mondays &amp; Thursdays 07:00 UTC</p>
           </div>

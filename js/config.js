@@ -1585,8 +1585,8 @@ function renderMainStories(articles) {
     // Left column — copy + form
     var leftCol = $('<div class="subscribe-col-left">');
     leftCol.append($('<p class="subscribe-label">').text("The Mutapa Times Newsletter"));
-    leftCol.append($('<h2 class="subscribe-title">').text("Essential intelligence for the Zimbabwean diaspora."));
-    leftCol.append($('<p class="subscribe-text">').text("Curated foreign press coverage, economic data, and original analysis\u2014delivered twice a week to readers in over 30 countries."));
+    leftCol.append($('<h2 class="subscribe-title">').text("The Mutapa Times newsletter"));
+    leftCol.append($('<p class="subscribe-text">').text("Foreign press coverage, market data and our own reporting. It goes out twice a week to readers in more than 30 countries."));
 
     // Value prop pills
     var pills = $('<div class="subscribe-pills">');
@@ -1612,7 +1612,7 @@ function renderMainStories(articles) {
 
     var statusMsg = $('<p class="subscribe-status">').hide();
     leftCol.append(statusMsg);
-    leftCol.append($('<p class="subscribe-fine">').html('Free forever \u00b7 No spam \u00b7 Unsubscribe anytime \u00b7 <a href="terms">Terms</a>'));
+    leftCol.append($('<p class="subscribe-fine">').html('<a href="terms">Terms</a>'));
 
     // Right column — interactive infographic
     var rightCol = $('<div class="subscribe-col-right">');

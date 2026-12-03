@@ -84,7 +84,7 @@
       image: "/img/break-1.jpg",
       eyebrow: "The briefing",
       title: "Get the next story first.",
-      summary: "Curated foreign press, market data and original analysis. Twice a week. Free.",
+      summary: "Foreign press, market data and our own reporting. Twice a week.",
     },
     {
       image: "/img/break-2.jpg",
@@ -95,8 +95,8 @@
     {
       image: "/img/break-3.jpg",
       eyebrow: "Mondays & Thursdays",
-      title: "Essential intelligence for the diaspora.",
-      summary: "Two briefings a week, hand-edited from our newsroom. Free forever.",
+      title: "The Mutapa Times newsletter",
+      summary: "Two briefings a week from our newsroom.",
     },
   ];
 
