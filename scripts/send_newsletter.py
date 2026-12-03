@@ -523,7 +523,7 @@ def format_date(date_str):
         if "+" not in clean and clean.count("T") == 1:
             clean += "+00:00"
         dt = datetime.fromisoformat(clean)
-        return dt.strftime("%B %d, %Y")
+        return f"{dt.day} {dt:%B %Y}"
     except (ValueError, TypeError):
         return ""
 
@@ -752,11 +752,6 @@ def build_stories_rail_html():
         f'{cells}'
         '</tr>'
         '</table>'
-        '<p style="font-family:Helvetica,Arial,sans-serif;'
-        'font-size:10px;color:#8b8678;margin:10px 0 0;'
-        'text-align:center;letter-spacing:0.04em;">'
-        'Tap a story &middot; opens in your browser'
-        '</p>'
         '</td>'
         '</tr>'
     )
@@ -775,7 +770,7 @@ def build_tsumo_html(proverb):
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:9px;'
         'font-weight:600;color:rgba(255,255,255,0.25);margin:0 0 6px;'
         'text-transform:none;letter-spacing:0;">'
-        'Tsumo of the Day</p>'
+        'Tsumo of the day</p>'
         f'<p style="font-family:Georgia,\'Times New Roman\',serif;'
         f'font-style: normal;font-size:15px;color:rgba(255,255,255,0.75);'
         f'margin:0 0 4px;line-height:1.5;">'
@@ -961,24 +956,21 @@ def build_academy_ad_html():
         '<!-- House ad: Mutapa Times Academy -->'
         '<tr><td style="padding:8px 20px 20px;">'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
-        'style="background:#faf7ef;border:1px solid #e6d9b8;border-radius:10px;">'
+        'style="background:#fafaf7;border:1px solid #e8e6df;border-radius:10px;">'
         '<tr><td style="padding:20px 22px;">'
-        '<p style="font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;'
-        'letter-spacing:0;text-transform:none;color:#8a6a1c;margin:0 0 6px;">'
-        'Now open &middot; The Mutapa Times Academy</p>'
         '<h3 style="font-family:Georgia,\'Times New Roman\',serif;font-size:19px;'
         'font-weight:700;color:#121212;margin:0 0 8px;line-height:1.25;">'
-        'We have launched our journalism academy</h3>'
+        'The Mutapa Times Academy is open</h3>'
         '<p style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#4a4a44;'
         'line-height:1.55;margin:0 0 14px;">'
-        'Learn the craft of journalism at your own pace: 18 modules, real exercises, '
-        'a verifiable certificate and the chance to earn a byline. Open to everyone, '
-        'with a dedicated track for university and journalism students.</p>'
+        'Learn journalism at your own pace across 18 modules. '
+        'You finish with a certificate and a chance to earn a byline. '
+        'Students get their own track.</p>'
         '<a href="' + SITE_URL + '/academy/?utm_source=newsletter&utm_medium=email&utm_campaign=academy_launch" '
         'target="_blank" style="display:inline-block;padding:10px 24px;'
         'font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;'
-        'text-transform:none;letter-spacing:0;color:#ffffff;background:#b08023;'
-        'text-decoration:none;border-radius:4px;">Explore the Academy</a>'
+        'text-transform:none;letter-spacing:0;color:#ffffff;background:#c41e1e;'
+        'text-decoration:none;border-radius:4px;">Join the academy</a>'
         '</td></tr></table></td></tr>'
     )
 
@@ -1073,7 +1065,7 @@ def build_zse_html():
 def build_html(category_articles, wordle=None, tsumo=None, originals=None):
     """Build inline-CSS HTML email matching The Mutapa Times website style."""
     today = datetime.now(timezone.utc)
-    date_display = today.strftime("%A, %B %d, %Y")
+    date_display = f"{today:%A} {today.day} {today:%B %Y}"
     total_count = len(category_articles)
 
     # Preheader: today's Shona Wordle teaser. Falls back to a generic
@@ -1144,9 +1136,8 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
 
     # WhatsApp share URL for the general Mutapa Times share in footer
     general_wa_text = (
-        "\U0001f4f0 The Mutapa Times \u2014 Southern Africa outside-in.\n\n"
-        "Curated news from foreign press, delivered Mon/Wed/Sat.\n\n"
-        "\U0001f1ff\U0001f1fc Subscribe free: https://mutapatimes.com"
+        "The Mutapa Times: Zimbabwe news from foreign press.\n\n"
+        "Subscribe at https://mutapatimes.com"
     )
     general_wa_url = "https://wa.me/?text=" + urllib.parse.quote(general_wa_text, safe="")
 
@@ -1226,7 +1217,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
               <span style="font-family:Helvetica,Arial,sans-serif;
                            font-size:10px;color:#4a4a44;
                            text-transform:none;letter-spacing:0;">
-                {date_display} &nbsp;&middot;&nbsp; Published Mon &middot; Wed &middot; Sat
+                {date_display}
               </span>
             </td>
           </tr>
@@ -1237,8 +1228,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
               <p class="intro-text"
                  style="font-family:Helvetica,Arial,sans-serif;
                         font-size:14px;color:#4a4a44;line-height:1.5;margin:0;">
-                Your briefing of the most important Zimbabwe headlines
-                from foreign press. Curated for the diaspora, twice a week.
+                Zimbabwe headlines from foreign press for readers abroad.
               </p>
             </td>
           </tr>
@@ -1263,7 +1253,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                                font-size:16px;font-weight:700;color:#121212;
                                margin:0 0 2px;text-transform:none;
                                letter-spacing:0;">
-                      Top Headlines
+                      Top headlines
                     </h2>
                   </td>
                 </tr>
@@ -1284,7 +1274,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                         text-transform:none;letter-spacing:0;
                         color:#ffffff;background:#c41e1e;
                         text-decoration:none;">
-                Read More at mutapatimes.com
+                More at mutapatimes.com
               </a>
             </td>
           </tr>
@@ -1298,11 +1288,11 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
               <p style="font-family:Georgia,'Times New Roman',serif;
                         font-size:15px;font-weight:700;color:#121212;
                         margin:0 0 6px;">
-                Share the news
+                Share this briefing
               </p>
               <p style="font-family:Helvetica,Arial,sans-serif;
                         font-size:12px;color:#4a4a44;line-height:1.5;margin:0 0 12px;">
-                Know someone who should be reading this? Send them The Mutapa Times.
+                Send The Mutapa Times to a friend.
               </p>
               <a href="{general_wa_url}" target="_blank"
                  style="display:inline-block;padding:8px 20px;
@@ -1313,20 +1303,19 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                 Share on WhatsApp
               </a>
               &nbsp;&nbsp;
-              <a href="mailto:?subject=The%20Mutapa%20Times&amp;body=Check%20out%20The%20Mutapa%20Times%2C%20curated%20Zimbabwe%20news%20from%20foreign%20press%2C%20delivered%20Mondays%20%26%20Thursdays.%0A%0AIf%20a%20friend%20forwarded%20this%20to%20you%2C%20subscribe%20at%3A%0Ahttps%3A%2F%2Fmutapatimes.com%2Fsubscribe.html%3Fref%3Dnewsletter-share"
+              <a href="mailto:?subject=The%20Mutapa%20Times&amp;body=The%20Mutapa%20Times%3A%20Zimbabwe%20news%20from%20foreign%20press%20on%20Mondays%20and%20Thursdays.%0A%0AIf%20a%20friend%20forwarded%20this%20to%20you%2C%20subscribe%20at%3A%0Ahttps%3A%2F%2Fmutapatimes.com%2Fsubscribe.html%3Fref%3Dnewsletter-share"
                  target="_blank"
                  style="display:inline-block;padding:8px 20px;
                         font-family:Helvetica,Arial,sans-serif;
                         font-size:12px;font-weight:700;
                         color:#ffffff;background:#121212;
                         text-decoration:none;letter-spacing:0.02em;">
-                Share via Email
+                Share by email
               </a>
               <p style="font-family:Helvetica,Arial,sans-serif;
                         font-size:11px;color:#4a4a44;margin:14px 0 0;">
-                Forward to a friend. It is how we grow. If this was
-                forwarded to you, <a href="https://mutapatimes.com/subscribe.html?ref=newsletter-forward"
-                style="color:#c41e1e;font-weight:700;">subscribe free</a>.
+                If this was forwarded to you, <a href="https://mutapatimes.com/subscribe.html?ref=newsletter-forward"
+                style="color:#c41e1e;font-weight:700;">subscribe here</a>.
               </p>
             </td>
           </tr>
@@ -1336,7 +1325,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
             <td class="follow-cell" style="padding:6px 20px 16px;text-align:center;">
               <p style="font-family:Helvetica,Arial,sans-serif;
                         font-size:12px;color:#4a4a44;line-height:1.5;margin:0 0 10px;">
-                Between briefings, follow us on X for breaking stories.
+                Breaking stories go out on X between briefings.
               </p>
               <a href="https://twitter.com/intent/follow?screen_name=mutapatimes"
                  target="_blank"
@@ -1346,7 +1335,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
                         color:#ffffff;background:#121212;
                         text-decoration:none;letter-spacing:0.02em;
                         border-radius:999px;">
-                𝕏  Follow @mutapatimes
+                Follow @mutapatimes
               </a>
             </td>
           </tr>
@@ -1363,8 +1352,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
             <td class="footer-cell" style="padding:16px 20px 24px;text-align:center;background:#fafaf7;">
               <p style="font-family:Helvetica,Arial,sans-serif;
                         font-size:11px;color:#4a4a44;line-height:1.5;margin:0 0 6px;">
-                The Mutapa Times delivers curated Zimbabwean news from foreign press
-                for the diaspora, every Monday and Thursday.
+                Zimbabwe news from foreign press, every Monday and Thursday.
               </p>
               <p style="font-family:Helvetica,Arial,sans-serif;
                         font-size:10px;color:#8b8678;margin:0 0 6px;">
@@ -1448,12 +1436,8 @@ def main():
     is_zw = REGION == _DEFAULT_REGION
     print(f"Region: {REGION} ({REGION_NAME}) -> Brevo list {BREVO_LIST_ID}")
 
-    # Shona Wordle is a Zimbabwe-only culture block.
-    wordle = load_wordle_today() if is_zw else None
-    if wordle:
-        print(f"  Word #{wordle['day_n']}, {wordle['date_str']}")
-    elif is_zw:
-        print("  No wordle data found; sending without the wordle block")
+    # Wordle and the "From our newsroom" originals block were dropped from
+    # the email in Dec 2026. The Wordle game stays on the site.
 
     print("Loading category articles...")
     articles = load_articles()
@@ -1482,12 +1466,8 @@ def main():
     if tsumo:
         print(f"  Tsumo: \u201c{tsumo['shona']}\u201d")
 
-    # Prioritise our own newest reporting at the top of the email.
-    originals = load_recent_originals(3)
-    print(f"  Featuring {len(originals)} newsroom originals at the top")
-
     print("Building email HTML...")
-    html, total_count = build_html(top, wordle=wordle, tsumo=tsumo, originals=originals)
+    html, total_count = build_html(top, tsumo=tsumo)
 
     # Dynamic subject line: "Monday morning briefing: 15 new headlines from Zimbabwe"
     today = datetime.now(timezone.utc)
