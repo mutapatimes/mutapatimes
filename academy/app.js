@@ -261,7 +261,7 @@
   }
   function confetti() {
     if (REDUCE) return;
-    var colors = ["#c41e1e", "#1a7f44", "#121212", "#e6b800", "#2b6cb0"];
+    var colors = ["#c41e1e", "#1a7f44", "#121212", "#5a6e8a", "#2b6cb0"];
     var box = el("div", "ac-confetti");
     for (var i = 0; i < 44; i++) {
       var p = el("i");
@@ -1076,8 +1076,8 @@
       for (var j = 0; j < 36; j++) { ring += '<line x1="400" y1="190" x2="400" y2="210" transform="rotate(' + (j * 10) + ' 400 540)"/>'; }
       return '<svg viewBox="0 0 800 1120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<rect width="800" height="1120" fill="#fbf8ec"/>' +
-        '<g fill="none" stroke="#b08023" stroke-width="0.7" opacity="0.06">' + rose + '</g>' +
-        '<g fill="none" stroke="#b08023" stroke-width="0.6" opacity="0.05">' + ring + '</g>' +
+        '<g fill="none" stroke="#c41e1e" stroke-width="0.7" opacity="0.06">' + rose + '</g>' +
+        '<g fill="none" stroke="#c41e1e" stroke-width="0.6" opacity="0.05">' + ring + '</g>' +
         '<text x="400" y="660" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="340" fill="#c41e1e" opacity="0.045">M·T</text>' +
         '</svg>';
     }
@@ -1085,21 +1085,21 @@
     // Ornamental corner filigree (drawn for the top-left; the others are
     // rotated in CSS). Vector, so it stays crisp and prints reliably.
     var CORNER_SVG = '<svg viewBox="0 0 100 100" width="66" height="66" aria-hidden="true">' +
-      '<g fill="none" stroke="#b08023" stroke-width="1.3" stroke-linecap="round">' +
+      '<g fill="none" stroke="#c41e1e" stroke-width="1.3" stroke-linecap="round">' +
       '<path d="M6 52 L6 22 Q6 6 22 6 L52 6"/>' +
       '<path d="M14 52 L14 24 Q14 14 24 14 L52 14"/>' +
       '<path d="M6 22 C 26 22 22 6 22 6"/>' +
-      '<path d="M22 22 q 13 -3 19 -12 q -3 13 -12 19 q -4 -4 -7 -7 Z" fill="#b08023" stroke="none" opacity="0.55"/>' +
-      '<circle cx="22" cy="22" r="1.7" fill="#b08023" stroke="none"/>' +
+      '<path d="M22 22 q 13 -3 19 -12 q -3 13 -12 19 q -4 -4 -7 -7 Z" fill="#c41e1e" stroke="none" opacity="0.55"/>' +
+      '<circle cx="22" cy="22" r="1.7" fill="#c41e1e" stroke="none"/>' +
       '</g></svg>';
 
     var SEAL_SVG = '<svg viewBox="0 0 120 120" width="88" height="88" role="img" aria-label="The Mutapa Times Academy seal">' +
-      '<circle cx="60" cy="60" r="55" fill="none" stroke="#b08023" stroke-width="1.5"/>' +
-      '<circle cx="60" cy="60" r="47" fill="none" stroke="#b08023" stroke-width="0.8"/>' +
+      '<circle cx="60" cy="60" r="55" fill="none" stroke="#c41e1e" stroke-width="1.5"/>' +
+      '<circle cx="60" cy="60" r="47" fill="none" stroke="#c41e1e" stroke-width="0.8"/>' +
       '<defs><path id="mtCertRing" d="M60,60 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs>' +
-      '<text font-family="Inter, sans-serif" font-size="7" letter-spacing="1.5" font-weight="700" fill="#8a6a2a"><textPath href="#mtCertRing" startOffset="0">THE MUTAPA TIMES ACADEMY · VERITAS IN CIVITATE · </textPath></text>' +
+      '<text font-family="Inter, sans-serif" font-size="7" letter-spacing="1.5" font-weight="700" fill="#555555"><textPath href="#mtCertRing" startOffset="0">THE MUTAPA TIMES ACADEMY · VERITAS IN CIVITATE · </textPath></text>' +
       '<text x="60" y="68" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="25" fill="#c41e1e">M·T</text>' +
-      '<text x="60" y="87" text-anchor="middle" font-size="11" fill="#b08023">★</text>' +
+      '<text x="60" y="87" text-anchor="middle" font-size="11" fill="#c41e1e">★</text>' +
       '</svg>';
 
     function paint() {

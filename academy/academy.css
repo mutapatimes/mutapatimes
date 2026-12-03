@@ -259,7 +259,7 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-token { font: inherit; cursor: pointer; border: 1.5px solid transparent; background: var(--bg);
   color: var(--ink); border-radius: 7px; padding: .1rem .4rem; transition: all .12s; }
 .ac-token:hover { border-color: var(--rule); }
-.ac-token.is-sel { background: #fde8c9; border-color: #e6b800; }
+.ac-token.is-sel { background: #f0efeb; border-color: #121212; }
 .ac-token.is-correct { background: #eaf6ee; border-color: #1a7f44; }
 .ac-token.is-wrong { background: #fbeaea; border-color: var(--accent); text-decoration: line-through; }
 
@@ -338,7 +338,7 @@ textarea.ac-input:focus { outline: none; border-color: var(--ink); }
 .ac-cert-body { padding: 1.4rem 0; }
 .ac-cert::before { z-index: 2; }
 .ac-cert-secnote { font-size: .6rem; letter-spacing: .03em; color: #9a8a6a; margin: .8rem 0 0; }
-.ac-cert-micro { font-size: 4.6px; line-height: 1; letter-spacing: 0; color: #b08023; opacity: .85;
+.ac-cert-micro { font-size: 4.6px; line-height: 1; letter-spacing: 0; color: #c41e1e; opacity: .85;
   margin: .5rem 0 0; white-space: nowrap; overflow: hidden; text-transform: none; }
 
 .ac-cert-email { margin: 1.6rem 0 0; border-top: 1px dashed var(--rule); padding-top: 1.2rem; }
