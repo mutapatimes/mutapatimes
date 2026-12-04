@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-04T07:54:23.624460+00:00",
+  "fetched_at": "2026-12-04T20:47:43.380076+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -87,7 +87,7 @@
     {
       "title": "Investment Opportunity in Madokero",
       "url": "https://www.property.co.zw/for-sale/houses-rws258876",
-      "price": "USD 150,000",
+      "price": "USD 145,000",
       "location": "Madokero, Harare West",
       "image": "https://www.property.co.zw/uploadedfiles/2b/7f/6b/2b7f6bd9-8d4c-4c6d-8ec0-ee9912f41c50_thumbnail591.webp",
       "beds": "4",
@@ -110,6 +110,15 @@
       "image": "https://www.property.co.zw/uploadedfiles/17/2c/44/172c44f6-f39c-483b-b49a-c28193bcde23_thumbnail591.webp",
       "beds": "7",
       "baths": "4"
+    },
+    {
+      "title": "3-Bed Home with Flatlet & Garden — Barham Green, Bulawayo",
+      "url": "https://www.property.co.zw/for-sale/houses-brep260934",
+      "price": "USD 130,000",
+      "location": "Barham Green, Bulawayo South",
+      "image": "https://www.property.co.zw/uploadedfiles/ce/4b/b3/ce4bb384-2ee3-4ec6-a42c-aa4ee2c4512c_thumbnail591.webp",
+      "beds": "3",
+      "baths": "1"
     },
     {
       "title": "Waterfalls cottage for sale",
@@ -191,15 +200,6 @@
       "image": "https://www.property.co.zw/uploadedfiles/42/33/da/4233daec-b67f-4795-b8c1-4e898dd9cf54_thumbnail591.webp",
       "beds": "3",
       "baths": "2"
-    },
-    {
-      "title": "Spacious 4-Bedroom Home with 3-Bedroom Cottage – Mount Pleasant Heights",
-      "url": "https://www.property.co.zw/for-sale/houses-oas253648",
-      "price": "USD 365,000",
-      "location": "Mt Pleasant Heights, Harare West",
-      "image": "https://www.property.co.zw/uploadedfiles/d0/7a/de/d07ade79-48bd-4214-87d0-23b7bc6ef28e_thumbnail591.webp",
-      "beds": "4",
-      "baths": "6"
     }
   ]
 }

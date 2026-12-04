@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Live Zimbabwe property listings with branded hybrid cards — photo on top, price and specs on the brand strip. One item per active listing for the Mutapa Times properties autolist.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 17:22:19 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 20:47:49 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/properties-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -127,9 +127,9 @@
       <enclosure url="https://mutapatimes.com/img/cards/properties/e035d0a687c2.png" type="image/png" length="200000"/>
     </item>
     <item>
-      <title>USD 150,000 — Investment Opportunity in Madokero (Madokero, Harare West)</title>
+      <title>USD 145,000 — Investment Opportunity in Madokero (Madokero, Harare West)</title>
       <link>https://mutapatimes.com/property-landing/c7a8288aa8af.html</link>
-      <description>USD 150,000 — Madokero, Harare West. 4 beds, 3 baths. Investment Opportunity in Madokero. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
+      <description>USD 145,000 — Madokero, Harare West. 4 beds, 3 baths. Investment Opportunity in Madokero. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
       <pubDate>Thu, 03 Dec 2026 22:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://mutapatimes.com/property-landing/c7a8288aa8af.html</guid>
       <category>Property</category>
@@ -161,6 +161,18 @@
       <media:content url="https://mutapatimes.com/img/cards/properties/17594294aa27.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/properties/17594294aa27.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/properties/17594294aa27.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>USD 130,000 — 3-Bed Home with Flatlet &amp; Garden — Barham Green, Bulawayo (Barham Green, Bulawayo South)</title>
+      <link>https://mutapatimes.com/property-landing/b64575ac54bb.html</link>
+      <description>USD 130,000 — Barham Green, Bulawayo South. 3 beds, 1 bath. 3-Bed Home with Flatlet &amp; Garden — Barham Green, Bulawayo. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
+      <pubDate>Thu, 03 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/property-landing/b64575ac54bb.html</guid>
+      <category>Property</category>
+      <dc:creator>Property.co.zw</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/properties/b64575ac54bb.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/b64575ac54bb.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/properties/b64575ac54bb.png" type="image/png" length="200000"/>
     </item>
     <item>
       <title>USD 90,000 — Waterfalls cottage for sale (Waterfalls, Harare South)</title>
@@ -269,18 +281,6 @@
       <media:content url="https://mutapatimes.com/img/cards/properties/ba2e745b918a.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/properties/ba2e745b918a.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/properties/ba2e745b918a.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>USD 365,000 — Spacious 4-Bedroom Home with 3-Bedroom Cottage – Mount Pleasant Heights (Mt Pleasant Heights, Harare West)</title>
-      <link>https://mutapatimes.com/property-landing/28adf0b6d3f2.html</link>
-      <description>USD 365,000 — Mt Pleasant Heights, Harare West. 4 beds, 6 baths. Spacious 4-Bedroom Home with 3-Bedroom Cottage – Mount Pleasant Heights. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
-      <pubDate>Thu, 03 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/property-landing/28adf0b6d3f2.html</guid>
-      <category>Property</category>
-      <dc:creator>Property.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/properties/28adf0b6d3f2.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/28adf0b6d3f2.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/properties/28adf0b6d3f2.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>
