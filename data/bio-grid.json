@@ -1,149 +1,77 @@
 {
-  "fetched_at": "2026-12-03T16:08:46+00:00",
+  "fetched_at": "2026-12-04T03:51:16+00:00",
   "count": 60,
   "tiles": [
     {
       "kind": "news",
-      "title": "Zimbabwe: First Lady Auxillia Mnangagwa Champions Cultural Revival to Drive Tourism and Development",
-      "link": "https://mutapatimes.com/news/2026-12-03-zimbabwe-first-lady-auxillia-mnangagwa-champions-cultural-revival-to-drive-0a5635",
-      "image": "https://mutapatimes.com/img/cards/news/256b7bc4934c.png",
-      "pubDate": "2026-12-03T14:43:24+00:00",
+      "title": "ZRU appoints Chirengede as new Junior Sables head coach",
+      "link": "https://mutapatimes.com/articles/2026-12-04-zru-appoints-chirengede-as-new-junior-sables-head-coach",
+      "image": "https://mutapatimes.com/img/cards/news/be7fbaf92533.png",
+      "pubDate": "2026-12-04T03:05:29+00:00",
+      "category": "Sport"
+    },
+    {
+      "kind": "news",
+      "title": "ZRU appoints Chirengede as new Junior Sables head coach",
+      "link": "https://mutapatimes.com/news/2026-12-04-zru-appoints-chirengede-as-new-junior-sables-head-coach-d7fc83",
+      "image": "https://mutapatimes.com/img/cards/news/aac0ca27b63f.png",
+      "pubDate": "2026-12-04T03:05:29+00:00",
+      "category": "Sports"
+    },
+    {
+      "kind": "news",
+      "title": "Moyo reflects on landmark CIMAM conference and African museum partnerships",
+      "link": "https://mutapatimes.com/articles/2026-12-03-moyo-reflects-on-landmark-cimam-conference-and-african-museu",
+      "image": "https://mutapatimes.com/img/cards/news/00e83ea1f0ea.png",
+      "pubDate": "2026-12-03T22:04:50+00:00",
+      "category": "Culture"
+    },
+    {
+      "kind": "news",
+      "title": "Moyo reflects on landmark CIMAM conference and African museum partnerships",
+      "link": "https://mutapatimes.com/news/2026-12-04-moyo-reflects-on-landmark-cimam-conference-and-african-museum-partnerships-82a3a9",
+      "image": "https://mutapatimes.com/img/cards/news/3d018c198fb3.png",
+      "pubDate": "2026-12-03T22:04:50+00:00",
       "category": "Entertainment"
     },
     {
-      "kind": "zse",
-      "title": "ZSE close 3 Dec 2026: All Share 536.53 (-0.67%)",
-      "link": "https://mutapatimes.com/zse?d=2026-12-03",
-      "image": "https://mutapatimes.com/img/cards/zse/eod-latest.png?v=2026-12-03",
-      "pubDate": "2026-12-03T13:30:00+00:00",
-      "category": "Markets"
+      "kind": "news",
+      "title": "Busy 2027 for the Zimbabwe Cheetahs",
+      "link": "https://mutapatimes.com/articles/2026-12-03-busy-2027-for-the-zimbabwe-cheetahs",
+      "image": "https://mutapatimes.com/img/cards/news/08ffb1c29ca3.png",
+      "pubDate": "2026-12-03T22:04:01+00:00",
+      "category": "Sport"
     },
     {
       "kind": "news",
-      "title": "SADC starts regional data protection working group to harmonise laws",
-      "link": "https://mutapatimes.com/articles/2026-12-03-sadc-starts-regional-data-protection-working-group-to-harmon",
-      "image": "https://mutapatimes.com/img/cards/news/01c8f2bdbc82.png",
-      "pubDate": "2026-12-03T10:07:00+00:00",
-      "category": "Policy"
-    },
-    {
-      "kind": "news",
-      "title": "How a Zimbabwean designer is bringing the forest into fashion",
-      "link": "https://mutapatimes.com/news/2026-12-03-how-a-zimbabwean-designer-is-bringing-the-forest-into-fashion-abd599",
-      "image": "https://mutapatimes.com/img/cards/news/f01850d52184.png",
-      "pubDate": "2026-12-03T09:57:32+00:00",
-      "category": "Entertainment"
-    },
-    {
-      "kind": "news",
-      "title": "Domboshava records 72mm",
-      "link": "https://mutapatimes.com/articles/2026-12-03-domboshava-records-72mm",
-      "image": "https://mutapatimes.com/img/cards/news/dcca1b968eba.png",
-      "pubDate": "2026-12-03T03:41:21+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "The boarding school shielding girls from possible abuse",
-      "link": "https://mutapatimes.com/articles/2026-12-03-the-boarding-school-shielding-girls-from-possible-abuse",
-      "image": "https://mutapatimes.com/img/cards/news/253225ea31a5.png",
-      "pubDate": "2026-12-03T03:39:59+00:00",
-      "category": "Education"
-    },
-    {
-      "kind": "news",
-      "title": "Zinwa solarises 122 diesel-powered water stations",
-      "link": "https://mutapatimes.com/articles/2026-12-03-zinwa-solarises-122-diesel-powered-water-stations",
-      "image": "https://mutapatimes.com/img/cards/news/a7448356b448.png",
-      "pubDate": "2026-12-03T03:34:51+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe working on lion surveillance",
-      "link": "https://mutapatimes.com/articles/2026-12-02-zimbabwe-working-on-lion-surveillance",
-      "image": "https://mutapatimes.com/img/cards/news/36227d1b8543.png",
-      "pubDate": "2026-12-02T22:38:23+00:00",
-      "category": "Tech"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe working on lion surveillance",
-      "link": "https://mutapatimes.com/news/2026-12-03-zimbabwe-working-on-lion-surveillance-244cc7",
-      "image": "https://mutapatimes.com/img/cards/news/e0e1e36841af.png",
-      "pubDate": "2026-12-02T22:38:23+00:00",
-      "category": "Science"
-    },
-    {
-      "kind": "news",
-      "title": "Bulawayo looks to Chinese investors for re-industrialisation",
-      "link": "https://mutapatimes.com/news/2026-12-03-bulawayo-looks-to-chinese-investors-for-re-industrialisation-693d09",
-      "image": "https://mutapatimes.com/img/cards/news/9f564c944bab.png",
-      "pubDate": "2026-12-02T22:05:53+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe National Chamber of Commerce Trade and Investment Conference 2026 kicks off",
-      "link": "https://mutapatimes.com/articles/2026-12-02-zimbabwe-national-chamber-of-commerce-trade-and-investment-c",
-      "image": "https://mutapatimes.com/img/cards/news/400d0413848f.png",
-      "pubDate": "2026-12-02T22:04:06+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe National Chamber of Commerce Trade and Investment Conference 2026 kicks off",
-      "link": "https://mutapatimes.com/news/2026-12-03-zimbabwe-national-chamber-of-commerce-trade-and-investment-conference-2026-072d59",
-      "image": "https://mutapatimes.com/img/cards/news/240ed3455523.png",
-      "pubDate": "2026-12-02T22:04:06+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Economic resurgence: From recovery to industrial strides",
-      "link": "https://mutapatimes.com/news/2026-12-03-economic-resurgence-from-recovery-to-industrial-strides-71d445",
-      "image": "https://mutapatimes.com/img/cards/news/8bb9cc1b2e8c.png",
-      "pubDate": "2026-12-02T22:04:00+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "National Railways of Zimbabwe to reintroduce Road Motor Service from 2027 in multi-modal freight push",
-      "link": "https://mutapatimes.com/articles/2026-12-02-national-railways-of-zimbabwe-to-reintroduce-road-motor-serv",
-      "image": "https://mutapatimes.com/img/cards/news/30f1f2994513.png",
-      "pubDate": "2026-12-02T22:01:54+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "National Railways of Zimbabwe to reintroduce Road Motor Service from 2027 in multi-modal freight push",
-      "link": "https://mutapatimes.com/news/2026-12-03-national-railways-of-zimbabwe-to-reintroduce-road-motor-service-from-2027-in-a4662d",
-      "image": "https://mutapatimes.com/img/cards/news/eb7533257dcc.png",
-      "pubDate": "2026-12-02T22:01:54+00:00",
-      "category": "Business"
+      "title": "Busy 2027 for the Zimbabwe Cheetahs",
+      "link": "https://mutapatimes.com/news/2026-12-04-busy-2027-for-the-zimbabwe-cheetahs-6160f0",
+      "image": "https://mutapatimes.com/img/cards/news/1041c0a561de.png",
+      "pubDate": "2026-12-03T22:04:01+00:00",
+      "category": "Sports"
     },
     {
       "kind": "economy",
-      "title": "Zim education sector: $768M in 2025 Q4, 4.0% of GDP.",
-      "link": "https://mutapatimes.com/economy?d=2026-12-03",
-      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-03",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "title": "Zim import dependency 2025 Q4: trailing-4Q goods imports are 13.0% of GDP.",
+      "link": "https://mutapatimes.com/economy?d=2026-12-04",
+      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-04",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Economy"
     },
     {
       "kind": "fx",
-      "title": "Zim FX snapshot 3 Dec 2026: 1 USD = 2.00 ZWG · best from UK £100 → $127.10 via Wise",
-      "link": "https://mutapatimes.com/fx?d=2026-12-03",
-      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-03",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "title": "Zim FX snapshot 4 Dec 2026: 1 USD = 2.00 ZWG · best from UK £100 → $127.10 via Wise",
+      "link": "https://mutapatimes.com/fx?d=2026-12-04",
+      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-04",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "FX"
     },
     {
       "kind": "weather",
-      "title": "Zim weather 3 Dec: Harare overcast · high 31° / low 17°",
-      "link": "https://mutapatimes.com/weather?d=2026-12-03",
-      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-03",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "title": "Zim weather 4 Dec: Harare overcast · high 31° / low 17°",
+      "link": "https://mutapatimes.com/weather?d=2026-12-04",
+      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-04",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Weather"
     },
     {
@@ -151,7 +79,7 @@
       "title": "Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-social-media-assistant",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-social-media-assistant.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -159,7 +87,7 @@
       "title": "Junior Editorial Coordinator — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-editorial-coordinator",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-editorial-coordinator.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -167,7 +95,7 @@
       "title": "Junior Data Analyst — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-data-analyst",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-data-analyst.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -175,7 +103,7 @@
       "title": "Business Development Associate — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#business-development-associate",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -183,7 +111,7 @@
       "title": "Local NGO — Administrative Officer – Women Economic Empowerment in Zimbabwe (H/F",
       "link": "https://vacancymail.co.zw/jobs/administrative-officer-women-economic-empowerment-in-zimbabwe-hf-70488/",
       "image": "https://mutapatimes.com/img/cards/jobs/8071a5ced3c6.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -191,7 +119,7 @@
       "title": "Head of Risk, Strategy, Monitoring and Evaluation",
       "link": "https://vacancymail.co.zw/jobs/head-of-risk-strategy-monitoring-and-evaluation-70487/",
       "image": "https://mutapatimes.com/img/cards/jobs/1f87a4f54b06.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -199,7 +127,7 @@
       "title": "Spares Inn (Pvt) Ltd — Parts Counter Salesperson",
       "link": "https://vacancymail.co.zw/jobs/parts-counter-salesperson-70486/",
       "image": "https://mutapatimes.com/img/cards/jobs/b410249939b8.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -207,7 +135,7 @@
       "title": "Site Production Manager - Chrome Mining",
       "link": "https://vacancymail.co.zw/jobs/site-production-manager-chrome-mining-70485/",
       "image": "https://mutapatimes.com/img/cards/jobs/a5c82efc013d.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -215,7 +143,7 @@
       "title": "SOS Children's Villages Zimbabwe — Concept Note A National Assessment of the Situation of Children Living and Working on the Streets in Zimbabwe",
       "link": "https://vacancymail.co.zw/jobs/concept-note-a-national-assessment-of-the-situation-of-children-living-and-working-on-the-streets-in-zimbabwe-70484/",
       "image": "https://mutapatimes.com/img/cards/jobs/8f1cae439658.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -223,7 +151,7 @@
       "title": "CARE International in Zimbabwe — Agribusiness Officer",
       "link": "https://vacancymail.co.zw/jobs/agribusiness-officer-70483/",
       "image": "https://mutapatimes.com/img/cards/jobs/a8d015f37945.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -231,7 +159,7 @@
       "title": "Sales & Marketing Attachee",
       "link": "https://vacancymail.co.zw/jobs/sales-marketing-attachee-70482/",
       "image": "https://mutapatimes.com/img/cards/jobs/6b04a16093fd.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -239,7 +167,7 @@
       "title": "Sales & Marketing Attachee",
       "link": "https://vacancymail.co.zw/jobs/sales-marketing-attachee-70481/",
       "image": "https://mutapatimes.com/img/cards/jobs/9833acac3e15.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -247,7 +175,7 @@
       "title": "Claremont Business School — Personal Assistant to the Director of Learning",
       "link": "https://vacancymail.co.zw/jobs/personal-assistant-to-the-director-of-learning-70480/",
       "image": "https://mutapatimes.com/img/cards/jobs/daf75df46093.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -255,7 +183,7 @@
       "title": "TechVista Academy — Part-Time Lecturers – CFA",
       "link": "https://vacancymail.co.zw/jobs/part-time-lecturers-cfa-70479/",
       "image": "https://mutapatimes.com/img/cards/jobs/3d6717a9404f.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -263,7 +191,7 @@
       "title": "West End Clinic — Accounts Intern x 1",
       "link": "https://vacancymail.co.zw/jobs/accounts-intern-x-1-70476/",
       "image": "https://mutapatimes.com/img/cards/jobs/a27fd9337245.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -271,7 +199,7 @@
       "title": "Green Fuel — Machinist x2",
       "link": "https://vacancymail.co.zw/jobs/machinist-x2-70475/",
       "image": "https://mutapatimes.com/img/cards/jobs/085e77c80dae.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -279,7 +207,7 @@
       "title": "Green Fuel — Class 1 Boilermaker",
       "link": "https://vacancymail.co.zw/jobs/class-1-boilermaker-70474/",
       "image": "https://mutapatimes.com/img/cards/jobs/e8c9cc94cc32.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -287,7 +215,7 @@
       "title": "Green Fuel — Class 1 Welder",
       "link": "https://vacancymail.co.zw/jobs/class-1-welder-70473/",
       "image": "https://mutapatimes.com/img/cards/jobs/992cac6dc613.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -295,7 +223,7 @@
       "title": "Defcorp (Pvt) Ltd — Import & Export Administrator",
       "link": "https://vacancymail.co.zw/jobs/import-export-administrator-70472/",
       "image": "https://mutapatimes.com/img/cards/jobs/b647ee19ee22.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -303,7 +231,7 @@
       "title": "MEGA MARKET (PVT) LTD — Order To Dispatch Controller",
       "link": "https://vacancymail.co.zw/jobs/order-to-dispatch-controller-70471/",
       "image": "https://mutapatimes.com/img/cards/jobs/5c582fd0266c.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -311,7 +239,7 @@
       "title": "MEGA MARKET (PVT) LTD — Stores Clerk",
       "link": "https://vacancymail.co.zw/jobs/stores-clerk-70470/",
       "image": "https://mutapatimes.com/img/cards/jobs/8a139eabddbe.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -319,7 +247,7 @@
       "title": "Motorcycle Delivery Rider /Operations Support Assistant",
       "link": "https://vacancymail.co.zw/jobs/motorcycle-delivery-rider-operations-support-assistant-70469/",
       "image": "https://mutapatimes.com/img/cards/jobs/619e2020363a.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -327,7 +255,7 @@
       "title": "Nzeve Deaf Centre — Volunteer Finance Graduate Training",
       "link": "https://vacancymail.co.zw/jobs/volunteer-finance-graduate-training-70468/",
       "image": "https://mutapatimes.com/img/cards/jobs/b74b3cd31b3a.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -335,7 +263,7 @@
       "title": "Agronomy Attachees",
       "link": "https://vacancymail.co.zw/jobs/agronomy-attachees-70467/",
       "image": "https://mutapatimes.com/img/cards/jobs/0264c6774f3b.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -343,7 +271,7 @@
       "title": "Zvitambo Institute for Maternal and Child Health Research — Communications Manager",
       "link": "https://vacancymail.co.zw/jobs/communications-manager-70456/",
       "image": "https://mutapatimes.com/img/cards/jobs/89d47bd8897f.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -351,7 +279,7 @@
       "title": "Secondary Book Press — Delivery Officer",
       "link": "https://vacancymail.co.zw/jobs/delivery-officer-70455/",
       "image": "https://mutapatimes.com/img/cards/jobs/906718b68b8e.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -359,7 +287,7 @@
       "title": "Cake Fairy ~~ 0 — CASHIER (FAIRY CAFE HARARE)",
       "link": "https://vacancymail.co.zw/jobs/cashier-fairy-cafe-harare-70454/",
       "image": "https://mutapatimes.com/img/cards/jobs/04a607c84b56.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -367,7 +295,7 @@
       "title": "Cake Fairy ~~ 0 — Waiter/Waitress for Harare Fairy Cafe",
       "link": "https://vacancymail.co.zw/jobs/waiterwaitress-for-harare-fairy-cafe-70453/",
       "image": "https://mutapatimes.com/img/cards/jobs/4c9c0bd3173a.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -375,7 +303,7 @@
       "title": "CMED Private Limited — Monitoring and Evaluation Officer",
       "link": "https://vacancymail.co.zw/jobs/monitoring-and-evaluation-officer-70452/",
       "image": "https://mutapatimes.com/img/cards/jobs/5c672d1a3240.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -383,7 +311,7 @@
       "title": "National Gallery of Zimbabwe — Technical Officer",
       "link": "https://vacancymail.co.zw/jobs/technical-officer-70451/",
       "image": "https://mutapatimes.com/img/cards/jobs/3596a74fdc0e.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -391,7 +319,7 @@
       "title": "National Gallery of Zimbabwe — Art Instructor",
       "link": "https://vacancymail.co.zw/jobs/art-instructor-70450/",
       "image": "https://mutapatimes.com/img/cards/jobs/4306e6f7f790.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -399,7 +327,7 @@
       "title": "Bata Shoe Company — HR Officer (Reporting, Analytics and Administration)",
       "link": "https://vacancymail.co.zw/jobs/hr-officer-reporting-analytics-and-administration-70449/",
       "image": "https://mutapatimes.com/img/cards/jobs/0128362f22ad.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -407,7 +335,7 @@
       "title": "Shurugwi Town Council — Senior Committees Clerk X1",
       "link": "https://vacancymail.co.zw/jobs/senior-committees-clerk-x1-70448/",
       "image": "https://mutapatimes.com/img/cards/jobs/4d730ed333ea.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -415,7 +343,7 @@
       "title": "Shurugwi Town Council — Cemetery General Hand X1",
       "link": "https://vacancymail.co.zw/jobs/cemetery-general-hand-x1-70447/",
       "image": "https://mutapatimes.com/img/cards/jobs/6ba37998bf3e.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -423,7 +351,7 @@
       "title": "Speed Bulk Logistics — Welder",
       "link": "https://vacancymail.co.zw/jobs/welder-70439/",
       "image": "https://mutapatimes.com/img/cards/jobs/233c87b45c2c.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -431,7 +359,7 @@
       "title": "APPLE VALLEY SCHOOL — Accounts Officers",
       "link": "https://vacancymail.co.zw/jobs/accounts-officers-70438/",
       "image": "https://mutapatimes.com/img/cards/jobs/5cb6eb032e45.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -439,7 +367,7 @@
       "title": "FLIKNIK ENTERPRISES — Mechanic (Class 1)",
       "link": "https://vacancymail.co.zw/jobs/mechanic-class-1-70437/",
       "image": "https://mutapatimes.com/img/cards/jobs/e02c131d7267.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -447,7 +375,7 @@
       "title": "Zvimba Rural District Council — Civil Engineering Technician",
       "link": "https://vacancymail.co.zw/jobs/civil-engineering-technician-70436/",
       "image": "https://mutapatimes.com/img/cards/jobs/f7a765e7d462.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -455,7 +383,7 @@
       "title": "Zvimba Rural District Council — Accountant",
       "link": "https://vacancymail.co.zw/jobs/accountant-70435/",
       "image": "https://mutapatimes.com/img/cards/jobs/ad77d76c5826.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -463,7 +391,7 @@
       "title": "Senior Borehole Pump Installers and Team Leaders",
       "link": "https://vacancymail.co.zw/jobs/senior-borehole-pump-installers-and-team-leaders-70434/",
       "image": "https://mutapatimes.com/img/cards/jobs/bc2a0b088be6.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -471,7 +399,7 @@
       "title": "Business Development Manager – Projects & Investments",
       "link": "https://vacancymail.co.zw/jobs/business-development-manager-projects-investments-70433/",
       "image": "https://mutapatimes.com/img/cards/jobs/cf4ae11b9ea2.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -479,7 +407,79 @@
       "title": "Chipinge Town Council — Public Relations Officer",
       "link": "https://vacancymail.co.zw/jobs/public-relations-officer-70432/",
       "image": "https://mutapatimes.com/img/cards/jobs/6260c0164f12.png",
-      "pubDate": "2026-12-02T22:00:00+00:00",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Zimbabwe Mining Development Corporation — Fitter",
+      "link": "https://vacancymail.co.zw/jobs/fitter-70431/",
+      "image": "https://mutapatimes.com/img/cards/jobs/3ed914d08726.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Zimbabwe Mining Development Corporation — ICT Attachee",
+      "link": "https://vacancymail.co.zw/jobs/ict-attachee-70430/",
+      "image": "https://mutapatimes.com/img/cards/jobs/d4d8ba3b3a45.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Zimbabwe Mining Development Corporation — Finance Attachee",
+      "link": "https://vacancymail.co.zw/jobs/finance-attachee-70429/",
+      "image": "https://mutapatimes.com/img/cards/jobs/8e40a07c3fdb.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Zimbabwe Mining Development Corporation — Graduate Trainee - Legal",
+      "link": "https://vacancymail.co.zw/jobs/graduate-trainee-legal-70428/",
+      "image": "https://mutapatimes.com/img/cards/jobs/d1466ef14f6d.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Zimbabwe Mining Development Corporation — Graduate Trainee - Procurement",
+      "link": "https://vacancymail.co.zw/jobs/graduate-trainee-procurement-70427/",
+      "image": "https://mutapatimes.com/img/cards/jobs/afad92275a37.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "SPECIAL REACTION TEAM OFFICERS WANTED : INFINITE SECURITY",
+      "link": "https://vacancymail.co.zw/jobs/special-reaction-team-officers-wanted-infinite-security-70420/",
+      "image": "https://mutapatimes.com/img/cards/jobs/cafbdc0b5525.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "African Wildlife Foundation ( AWF) — Senior Officer - Monitoring, Evaluation and Learning (MEL)",
+      "link": "https://vacancymail.co.zw/jobs/senior-officer-monitoring-evaluation-and-learning-mel-70419/",
+      "image": "https://mutapatimes.com/img/cards/jobs/498da3cda757.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Secondary Book Press — Receptionist",
+      "link": "https://vacancymail.co.zw/jobs/receptionist-70418/",
+      "image": "https://mutapatimes.com/img/cards/jobs/29787b1dc60a.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "General Manager",
+      "link": "https://vacancymail.co.zw/jobs/general-manager-70417/",
+      "image": "https://mutapatimes.com/img/cards/jobs/2d60dbec2054.png",
+      "pubDate": "2026-12-03T22:00:00+00:00",
       "category": "Jobs"
     }
   ]
