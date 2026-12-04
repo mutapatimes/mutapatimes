@@ -1,74 +1,80 @@
 {
-  "fetched_at": "2026-12-04T08:35:28.187936+00:00",
-  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-04T19:42:27.903510+00:00",
+  "as_of": "2026-12-04",
   "source": "Victoria Falls Stock Exchange (public market-data API)",
   "source_url": "https://www.vfex.exchange",
   "currency": "USD",
   "activity": {
-    "trades": 173,
-    "turnover": 294543.38,
-    "volume": 517695.0,
-    "market_cap": 8639494812.28
+    "trades": 149,
+    "turnover": 349443.97,
+    "volume": 354227.0,
+    "market_cap": 8583316336.8
   },
   "indices": [
     {
       "name": "VFEX ALLSHARE",
-      "value": 253.98,
-      "change_pct": -0.24,
-      "change_points": -0.62,
+      "value": 249.61,
+      "change_pct": -1.72,
+      "change_points": -4.37,
       "direction": "down"
     }
   ],
   "gainers": [
     {
-      "name": "Kavango Resources Plc",
-      "symbol": "KAV.VX",
-      "price": 1.99,
-      "change_pct": 1.53
-    },
-    {
       "name": "First Capital Bank Limited",
       "symbol": "FCA.VX",
-      "price": 16.31,
-      "change_pct": 0.99
-    },
-    {
-      "name": "Old Mutual Limited",
-      "symbol": "OMU.VX",
-      "price": 87.95,
-      "change_pct": 0.89
-    },
-    {
-      "name": "Simbisa Brands Limited",
-      "symbol": "SIM.VX",
-      "price": 64.0,
-      "change_pct": 0.79
-    },
-    {
-      "name": "Caledonia Mining Corporation Plc",
-      "symbol": "CMCL.VX",
-      "price": 2639.05,
-      "change_pct": 0.74
-    }
-  ],
-  "losers": [
-    {
-      "name": "Tsl Limited",
-      "symbol": "TSL.VX",
-      "price": 23.0,
-      "change_pct": -8.55
+      "price": 16.94,
+      "change_pct": 3.86
     },
     {
       "name": "Tanganda Tea Company Limited",
       "symbol": "TANG.VX",
-      "price": 14.02,
-      "change_pct": -2.23
+      "price": 14.36,
+      "change_pct": 2.43
     },
     {
-      "name": "Zimplow Holdings Limited",
-      "symbol": "ZIMW.VX",
-      "price": 10.0,
-      "change_pct": -0.5
+      "name": "Simbisa Brands Limited",
+      "symbol": "SIM.VX",
+      "price": 64.8,
+      "change_pct": 1.25
+    },
+    {
+      "name": "Old Mutual Limited",
+      "symbol": "OMU.VX",
+      "price": 88.74,
+      "change_pct": 0.9
+    },
+    {
+      "name": "Innscor Africa Limited",
+      "symbol": "INN.VX",
+      "price": 142.26,
+      "change_pct": 0.77
+    }
+  ],
+  "losers": [
+    {
+      "name": "Padenga Holdings Ltd",
+      "symbol": "PHL.VX",
+      "price": 123.3,
+      "change_pct": -8.67
+    },
+    {
+      "name": "Seed Co International",
+      "symbol": "",
+      "price": 37.77,
+      "change_pct": -5.58
+    },
+    {
+      "name": "Caledonia Mining Corporation Plc",
+      "symbol": "CMCL.VX",
+      "price": 2560.97,
+      "change_pct": -2.96
+    },
+    {
+      "name": "Axia Corporation Limited",
+      "symbol": "AXIA.VX",
+      "price": 16.72,
+      "change_pct": -1.65
     }
   ],
   "notices": [
