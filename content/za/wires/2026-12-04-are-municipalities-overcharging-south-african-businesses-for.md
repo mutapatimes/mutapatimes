@@ -1,0 +1,16 @@
+---
+title: "Are municipalities overcharging South African businesses for electricity?"
+date: 2026-12-04T13:15:54.000Z
+author: Moneyweb
+category: Business
+image: 
+summary: "Are municipalities overcharging South African businesses for electricity?"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMizwFBVV95cUxNaHlScW1UaGl6OW5kelQ5SWEtb3l1clZtbmQ4cWJtMnBqWENPM1RvYy1sY3ZUdmhSaS1XWUpZTGxSYVB1WUM3S3V2ZjdobjNYcGhFV0NZeHFsWFRoUEktOXJ5WDgzcXFQcWtueGlKbHFxdTV5dk1hSDFhRmdwbV96RFJvY0pUUDF6UThDbXRjUlZuUVBqekNRWU13U2k0cEdyV09YRnF2cjRnd3oxWU40T09ldF9PM0lOQmJzTmJjcmlCTE40b0lkekd5ZTRUM1E?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Moneyweb.*
+[Read original article](https://news.google.com/rss/articles/CBMizwFBVV95cUxNaHlScW1UaGl6OW5kelQ5SWEtb3l1clZtbmQ4cWJtMnBqWENPM1RvYy1sY3ZUdmhSaS1XWUpZTGxSYVB1WUM3S3V2ZjdobjNYcGhFV0NZeHFsWFRoUEktOXJ5WDgzcXFQcWtueGlKbHFxdTV5dk1hSDFhRmdwbV96RFJvY0pUUDF6UThDbXRjUlZuUVBqekNRWU13U2k0cEdyV09YRnF2cjRnd3oxWU40T09ldF9PM0lOQmJzTmJjcmlCTE40b0lkekd5ZTRUM1E?oc=5)
