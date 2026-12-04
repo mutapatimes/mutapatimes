@@ -1,0 +1,16 @@
+---
+title: "Vodacom South Africa and Absa to co-develop mobile financial services"
+date: 2026-11-24T08:00:00.000Z
+author: Developing Telecoms
+category: Tech
+image: 
+summary: "Vodacom South Africa and Absa to co-develop mobile financial services"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNS0xaVUNxeGVfa25TMVJqRVBlRWFwX3NFbjBBckxEUGE0R1A3MFJqRWFmZUVQNGRYOFNFSkVDbWhPY00xX29aZmd6N2NuR1luSDg2cWdEQVJfZ192ejloeXNnYlNIY0VMV0FXTEh0b0gtcG9sTEtncjR1Ty1sOGtJOUtqNUQ3YVBRdHl1VHVkWVljNk5UOS1ZNDJuR2R5SHRaOG04LUV6aXVSd1BNb3hBUzFTMVdWQXBnTTdXNVM1RWdQX3NVb1h0ZEhPUVp2Sm5WSktNLTh4Nmh1UGN0NzFnOHV6WQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Developing Telecoms.*
+[Read original article](https://news.google.com/rss/articles/CBMi4wFBVV95cUxNS0xaVUNxeGVfa25TMVJqRVBlRWFwX3NFbjBBckxEUGE0R1A3MFJqRWFmZUVQNGRYOFNFSkVDbWhPY00xX29aZmd6N2NuR1luSDg2cWdEQVJfZ192ejloeXNnYlNIY0VMV0FXTEh0b0gtcG9sTEtncjR1Ty1sOGtJOUtqNUQ3YVBRdHl1VHVkWVljNk5UOS1ZNDJuR2R5SHRaOG04LUV6aXVSd1BNb3hBUzFTMVdWQXBnTTdXNVM1RWdQX3NVb1h0ZEhPUVp2Sm5WSktNLTh4Nmh1UGN0NzFnOHV6WQ?oc=5)
