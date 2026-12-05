@@ -261,7 +261,7 @@
           "currency": ""
         },
         {
-          "price": 7615,
+          "price": 7611,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -270,16 +270,16 @@
           "currency": ""
         },
         {
-          "price": 8492,
+          "price": 7645,
           "airline": "Gotogate",
           "departure_at": "",
           "return_at": "",
           "stops": 1,
-          "duration": 2545,
+          "duration": 860,
           "currency": ""
         },
         {
-          "price": 8611,
+          "price": 8607,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -298,7 +298,7 @@
         {
           "endpoint": "monthly",
           "origin": "CPT",
-          "n": 1,
+          "n": 2,
           "error": null
         },
         {
@@ -310,11 +310,11 @@
         {
           "endpoint": "v2",
           "origin": "CPT",
-          "n": 4,
+          "n": 6,
           "error": null
         }
       ],
-      "observations": 8
+      "observations": 11
     },
     "johannesburg-to-harare": {
       "origin": "JNB",
@@ -322,31 +322,31 @@
       "currency": "ZAR",
       "currency_sym": "R",
       "cheapest_overall": {
-        "price": 1547,
+        "price": 1555,
         "airline": "FA",
-        "departure_at": "2026-12-11",
+        "departure_at": "2026-12-31",
         "return_at": "",
         "stops": 0,
-        "duration": 120,
+        "duration": 110,
         "currency": ""
       },
       "cheapest_direct": {
-        "price": 1547,
+        "price": 1555,
         "airline": "FA",
-        "departure_at": "2026-12-11",
+        "departure_at": "2026-12-31",
         "return_at": "",
         "stops": 0,
-        "duration": 120,
+        "duration": 110,
         "currency": ""
       },
       "monthly": [
         {
-          "price": 1547,
+          "price": 1555,
           "airline": "FA",
-          "departure_at": "2026-12-11",
+          "departure_at": "2026-12-31",
           "return_at": "",
           "stops": 0,
-          "duration": 120,
+          "duration": 110,
           "currency": ""
         },
         {
@@ -357,29 +357,20 @@
           "stops": 0,
           "duration": 110,
           "currency": ""
-        },
-        {
-          "price": 3719,
-          "airline": "FN",
-          "departure_at": "2027-05-18",
-          "return_at": "2027-05-22",
-          "stops": 0,
-          "duration": null,
-          "currency": ""
         }
       ],
       "by_airline": [
         {
-          "price": 1547,
+          "price": 1555,
           "airline": "FA",
-          "departure_at": "2026-12-11",
+          "departure_at": "2026-12-31",
           "return_at": "",
           "stops": 0,
-          "duration": 120,
+          "duration": 110,
           "currency": ""
         },
         {
-          "price": 1688,
+          "price": 1712,
           "airline": "FN",
           "departure_at": "2026-12-25",
           "return_at": "",
@@ -388,7 +379,7 @@
           "currency": ""
         },
         {
-          "price": 3389,
+          "price": 3340,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -397,21 +388,21 @@
           "currency": ""
         },
         {
-          "price": 3733,
+          "price": 3449,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
           "stops": 0,
-          "duration": 215,
+          "duration": 220,
           "currency": ""
         },
         {
-          "price": 4153,
+          "price": 3802,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
           "stops": 0,
-          "duration": 215,
+          "duration": 220,
           "currency": ""
         }
       ],
@@ -419,7 +410,7 @@
         {
           "endpoint": "v3",
           "origin": "JNB",
-          "n": 9,
+          "n": 8,
           "error": null
         },
         {
@@ -437,7 +428,7 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 22,
+          "n": 24,
           "error": null
         }
       ],
@@ -506,12 +497,12 @@
       "currency": "AED",
       "currency_sym": "AED",
       "cheapest_overall": {
-        "price": 1207,
+        "price": 1113,
         "airline": "KQ",
-        "departure_at": "2027-03-12",
+        "departure_at": "2027-02-21",
         "return_at": "",
-        "stops": 1,
-        "duration": 635,
+        "stops": 2,
+        "duration": 645,
         "currency": ""
       },
       "cheapest_direct": null,
@@ -526,12 +517,21 @@
           "currency": ""
         },
         {
-          "price": 1207,
+          "price": 1113,
           "airline": "KQ",
-          "departure_at": "2027-03-12",
+          "departure_at": "2027-02-21",
           "return_at": "",
-          "stops": 1,
-          "duration": 635,
+          "stops": 2,
+          "duration": 645,
+          "currency": ""
+        },
+        {
+          "price": 1201,
+          "airline": "KQ",
+          "departure_at": "2027-03-10",
+          "return_at": "",
+          "stops": 2,
+          "duration": 645,
           "currency": ""
         },
         {
@@ -555,12 +555,12 @@
       ],
       "by_airline": [
         {
-          "price": 1207,
+          "price": 1113,
           "airline": "KQ",
-          "departure_at": "2027-03-12",
+          "departure_at": "2027-02-21",
           "return_at": "",
-          "stops": 1,
-          "duration": 635,
+          "stops": 2,
+          "duration": 645,
           "currency": ""
         },
         {
@@ -582,21 +582,21 @@
           "currency": ""
         },
         {
-          "price": 1947,
-          "airline": "ET",
-          "departure_at": "2026-12-20",
-          "return_at": "",
-          "stops": 3,
-          "duration": 1235,
-          "currency": ""
-        },
-        {
-          "price": 2047,
+          "price": 2046,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
           "stops": 1,
           "duration": 2535,
+          "currency": ""
+        },
+        {
+          "price": 2440,
+          "airline": "ET",
+          "departure_at": "2026-12-27",
+          "return_at": "2027-01-26",
+          "stops": 1,
+          "duration": null,
           "currency": ""
         }
       ],
