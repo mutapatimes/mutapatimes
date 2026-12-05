@@ -1,0 +1,16 @@
+---
+title: "One South African province contributes more to the economy than the Northern Cape, Free State, North West, Mpumalanga, and Eastern Cape combined"
+date: 2026-11-18T08:00:00.000Z
+author: Daily Investor
+category: Business
+image: 
+summary: "One South African province contributes more to the economy than the Northern Cape, Free State, North West, Mpumalanga, and Eastern Cape combined"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMilgJBVV95cUxNcHc2dGJwQUJsaVdiR3pWZjhtb1B4TGhycG5QdkpzWXJFMXZMZTIxMGJpMDlrTzg1RGNoN3I2elphU3gyb1JJUkt3bVZtekh5TUF1b3k4VWpvNmlndUVUSU9LVElOQVhyU1A0NDJjcFVxOUltX0RCOHFoZnpSUDRsNjhQdmdmcnlQT0wzckh3dXRnaVFGdGRJaG9zVWpsQkxlQjMtT2pVaG1TY3drZlA3Z1cwUDlFaUpZYU51a0hUVzJRdjUweGVhWXVfYmozZUpZd2QtSzZtZ0s2QUxlRWh4NEQ3RVBwMDFYYXFuZUtXZU1EUWtJeU5wUV9fZmZSWmFjc1gwQ0M2cmYzMDhsdkNrMHhEQzk4QQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Investor.*
+[Read original article](https://news.google.com/rss/articles/CBMilgJBVV95cUxNcHc2dGJwQUJsaVdiR3pWZjhtb1B4TGhycG5QdkpzWXJFMXZMZTIxMGJpMDlrTzg1RGNoN3I2elphU3gyb1JJUkt3bVZtekh5TUF1b3k4VWpvNmlndUVUSU9LVElOQVhyU1A0NDJjcFVxOUltX0RCOHFoZnpSUDRsNjhQdmdmcnlQT0wzckh3dXRnaVFGdGRJaG9zVWpsQkxlQjMtT2pVaG1TY3drZlA3Z1cwUDlFaUpZYU51a0hUVzJRdjUweGVhWXVfYmozZUpZd2QtSzZtZ0s2QUxlRWh4NEQ3RVBwMDFYYXFuZUtXZU1EUWtJeU5wUV9fZmZSWmFjc1gwQ0M2cmYzMDhsdkNrMHhEQzk4QQ?oc=5)
