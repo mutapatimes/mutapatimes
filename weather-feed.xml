@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Daily weather forecast for Zimbabwe's main cities plus the Tsumo yezuva (proverb of the day). One item per day, dedicated for the Mutapa Times weather autolist.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 20:41:53 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 23:46:06 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/weather-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -19,16 +19,16 @@
     <managingEditor>news@mutapatimes.com (The Mutapa Times)</managingEditor>
     <webMaster>news@mutapatimes.com (The Mutapa Times)</webMaster>
     <item>
-      <title>Zim weather 5 Dec: Harare thunderstorm · high 30° / low 19°</title>
-      <link>https://mutapatimes.com/weather?d=2026-12-05</link>
+      <title>Zim weather 6 Dec: Harare thunderstorm · high 30° / low 19°</title>
+      <link>https://mutapatimes.com/weather?d=2026-12-06</link>
       <description>Harare: high 30°, low 19° (thunderstorm) · Bulawayo: high 28°, low 19° (showers) · Mutare: high 29°, low 20° (drizzle) · Gweru: high 29°, low 18° (thunderstorm) · Masvingo: high 28°, low 19° (light showers) · Victoria Falls: high 30°, low 22° (light showers) Tsumo yezuva: Chitsva chiri murutsoka. (What is new is underfoot.) #Zimbabwe #Weather #ZimbabweWeather #ZimbabweNews</description>
-      <pubDate>Fri, 04 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/weather?d=2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/weather?d=2026-12-06</guid>
       <category>Weather</category>
       <dc:creator>The Mutapa Times</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-05" medium="image" type="image/jpeg"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-05"/>
-      <enclosure url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-05" type="image/jpeg" length="200000"/>
+      <media:content url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-06" medium="image" type="image/jpeg"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-06"/>
+      <enclosure url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-06" type="image/jpeg" length="200000"/>
     </item>
   </channel>
 </rss>
