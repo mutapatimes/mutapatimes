@@ -1,0 +1,16 @@
+---
+title: "As freight reform accelerates, South Africa’s risk equation is changing"
+date: 2026-11-17T00:00:00.000Z
+author: FAnews
+category: Policy
+image: 
+summary: "As freight reform accelerates, South Africa’s risk equation is changing"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQWXl0SG9IS0tES1RtUWdyOXMtYURlY2plRFBYWk5rVjNMVzZzSHVkSjNHRkdyek9CTnZqUjI4TTZ1YWdudmkyWVAxTXdmX09NU0x5M25CakZicUxaZGwtUlJIeGdzd1BUTXZFemgtQWxIQVVGYUpWZnRzV2p0eHBWeEZIOW5rNm12UDVMNVhReWt1ak1NcExfT1ZLbE44QUZIeE5iV3BqVE1aUUJlcktoNUlvLTRsZEw1UUVvTEdiWUdIY1ZTM3lobVBQT3NHS2FYTXU4SV9jc1hmNFFNazJUcmR6cHduY1lwY0o4?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by FAnews.*
+[Read original article](https://news.google.com/rss/articles/CBMi6wFBVV95cUxQWXl0SG9IS0tES1RtUWdyOXMtYURlY2plRFBYWk5rVjNMVzZzSHVkSjNHRkdyek9CTnZqUjI4TTZ1YWdudmkyWVAxTXdmX09NU0x5M25CakZicUxaZGwtUlJIeGdzd1BUTXZFemgtQWxIQVVGYUpWZnRzV2p0eHBWeEZIOW5rNm12UDVMNVhReWt1ak1NcExfT1ZLbE44QUZIeE5iV3BqVE1aUUJlcktoNUlvLTRsZEw1UUVvTEdiWUdIY1ZTM3lobVBQT3NHS2FYTXU4SV9jc1hmNFFNazJUcmR6cHduY1lwY0o4?oc=5)
