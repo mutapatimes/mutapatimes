@@ -12,14 +12,14 @@
    "rank": 1,
    "team": "Mamelodi Sundowns",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/u3md311784744590.png/tiny",
-   "played": 11,
-   "win": 9,
+   "played": 12,
+   "win": 10,
    "draw": 2,
    "loss": 0,
-   "gf": 32,
+   "gf": 35,
    "ga": 10,
-   "gd": 22,
-   "points": 29
+   "gd": 25,
+   "points": 32
   },
   {
    "rank": 2,
@@ -38,58 +38,58 @@
    "rank": 3,
    "team": "Amazulu",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
-   "played": 9,
+   "played": 10,
    "win": 7,
-   "draw": 1,
+   "draw": 2,
    "loss": 1,
-   "gf": 13,
-   "ga": 8,
+   "gf": 14,
+   "ga": 9,
    "gd": 5,
-   "points": 22
+   "points": 23
   },
   {
    "rank": 4,
    "team": "Milford",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/mhng2d1784744401.png/tiny",
-   "played": 10,
+   "played": 11,
    "win": 5,
    "draw": 3,
-   "loss": 2,
-   "gf": 11,
-   "ga": 7,
-   "gd": 4,
+   "loss": 3,
+   "gf": 12,
+   "ga": 9,
+   "gd": 3,
    "points": 18
   },
   {
    "rank": 5,
-   "team": "Sekhukhune United",
-   "badge": "https://r2.thesportsdb.com/images/media/team/badge/5yxcni1705638809.png/tiny",
-   "played": 10,
+   "team": "Kaizer Chiefs",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/akwtlr1583614121.png/tiny",
+   "played": 11,
    "win": 4,
-   "draw": 3,
-   "loss": 3,
-   "gf": 9,
-   "ga": 9,
-   "gd": 0,
-   "points": 15
+   "draw": 5,
+   "loss": 2,
+   "gf": 16,
+   "ga": 12,
+   "gd": 4,
+   "points": 17
   }
  ],
  "results": [
   {
-   "date": "2026-12-04",
-   "home": "Marumo Gallants",
-   "away": "Chippa United",
+   "date": "2026-12-05",
+   "home": "Sekhukhune United",
+   "away": "Amazulu",
    "hs": 1,
-   "as": 0
+   "as": 1
   }
  ],
  "fixtures": [
   {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "time": "13:30",
-   "home": "Golden Arrows",
-   "away": "Kruger United"
+   "home": "TS Galaxy",
+   "away": "Richards Bay"
   }
  ],
- "updated": "2026-12-05T13:24:28+00:00"
+ "updated": "2026-12-05T21:55:52+00:00"
 }
