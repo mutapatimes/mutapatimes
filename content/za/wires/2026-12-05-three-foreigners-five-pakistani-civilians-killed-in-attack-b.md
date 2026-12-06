@@ -1,0 +1,16 @@
+---
+title: "Three foreigners, five Pakistani civilians killed in attack by militants on Barrick gold mine"
+date: 2026-12-05T18:01:34.000Z
+author: TimesLIVE
+category: Business
+image: 
+summary: "Three foreigners, five Pakistani civilians killed in attack by militants on Barrick gold mine"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNT2xDcFpOT0hSQ1dJcFc0SXQ0bFM2THN0ZG5mMjRyTVhGejJQQndYb0E2WVBlVVN1aFpFTy1BaE5ORlZYOW83NnhoaVZxWmc4OTF6amdybjBDdkRKUzVObU8wMDljU0pTc0U3YXBCZE5YQTRGNG5nSFR1SWNobzJuLWJRTGZReUdKODg5bHZ0UVBkQUU5eVhjUy1BNUNhUnQwT1IydHRJZkp6b3Z3cDBUZnNkcFdZWFVmOFNMREdWcmRfVEdlQ3ZtNExzT01JVFBGN1Rub0tOdDF6bkh6eGJuN1lxYTA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by TimesLIVE.*
+[Read original article](https://news.google.com/rss/articles/CBMi5AFBVV95cUxNT2xDcFpOT0hSQ1dJcFc0SXQ0bFM2THN0ZG5mMjRyTVhGejJQQndYb0E2WVBlVVN1aFpFTy1BaE5ORlZYOW83NnhoaVZxWmc4OTF6amdybjBDdkRKUzVObU8wMDljU0pTc0U3YXBCZE5YQTRGNG5nSFR1SWNobzJuLWJRTGZReUdKODg5bHZ0UVBkQUU5eVhjUy1BNUNhUnQwT1IydHRJZkp6b3Z3cDBUZnNkcFdZWFVmOFNMREdWcmRfVEdlQ3ZtNExzT01JVFBGN1Rub0tOdDF6bkh6eGJuN1lxYTA?oc=5)

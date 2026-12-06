@@ -1,0 +1,16 @@
+---
+title: "South Africa’s mining sector needs more than power"
+date: 2026-12-02T06:33:35.000Z
+author: Mining Review Africa
+category: Business
+image: 
+summary: "South Africa’s mining sector needs more than power"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTzd0MlpuZzU1elczbG5GN1JIOHd3U0FvUmJHc3cteEpqOU5aVkh3czBMd3FubV9HZHl4RkVLXzBWbDFUTU5DcmZxa1JqaWZJYTQ1X3hfOENRNUZLMmZpSEhZRXRsQW9pSmVBSFVDMmFGUmdwZjdYdHJ2b0tSeGFOaHM4MzdHenUwTE5HaNIBlAFBVV95cUxOWlQ5OGRHRXUtNm5ES05nQV9DdW9HNllGQVlZWERLZU05OXFmYVVQWlV6eENIRVlJeGdaTVQwU2NFWGgta3V0UkNWdG4tUUpxWlFvc1FwaXJnNEF2UTlPYU1ja2l2SkpPQjZLalk5UmVLV0dibGxBUGRUVU85X1pHaDg3MVFaMUVlUnZiR3lsM1pwU2tn?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mining Review Africa.*
+[Read original article](https://news.google.com/rss/articles/CBMijAFBVV95cUxPTzd0MlpuZzU1elczbG5GN1JIOHd3U0FvUmJHc3cteEpqOU5aVkh3czBMd3FubV9HZHl4RkVLXzBWbDFUTU5DcmZxa1JqaWZJYTQ1X3hfOENRNUZLMmZpSEhZRXRsQW9pSmVBSFVDMmFGUmdwZjdYdHJ2b0tSeGFOaHM4MzdHenUwTE5HaNIBlAFBVV95cUxOWlQ5OGRHRXUtNm5ES05nQV9DdW9HNllGQVlZWERLZU05OXFmYVVQWlV6eENIRVlJeGdaTVQwU2NFWGgta3V0UkNWdG4tUUpxWlFvc1FwaXJnNEF2UTlPYU1ja2l2SkpPQjZLalk5UmVLV0dibGxBUGRUVU85X1pHaDg3MVFaMUVlUnZiR3lsM1pwU2tn?oc=5)
