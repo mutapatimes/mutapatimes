@@ -1,0 +1,16 @@
+---
+title: "Platinum roundtable calls for acceleration of South Africa's hydrogen opportunity"
+date: 2026-11-17T08:00:00.000Z
+author: Mining Weekly
+category: Business
+image: 
+summary: "Platinum roundtable calls for acceleration of South Africa's hydrogen opportunity"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQXzJaX3UzRmNsUWxJZFc0WWcxVXI0QW15ZHN3SXQ2YmZNYXNjMkZ2MnFlNXlOMlpWVGR6QTMxLTVSRHFJQW5PSmo2OHNsMkJOSUU2bG9RMEMtUkYxX09GNTZmT3NPNmdyRDY5Z1JpMmNrWmVvb0FCSFA2VW1HX184OHdTWWtZTjJ0bEFLQWRzQmdqNjI0bENmYmFyMHJSczZndzhVanFuUmlISGNNZVdrNEk3NG5UdkRJd1R2NERfRENLV3VEOTMtRkdxbFBxZE9YUE9abg?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mining Weekly.*
+[Read original article](https://news.google.com/rss/articles/CBMi1AFBVV95cUxQXzJaX3UzRmNsUWxJZFc0WWcxVXI0QW15ZHN3SXQ2YmZNYXNjMkZ2MnFlNXlOMlpWVGR6QTMxLTVSRHFJQW5PSmo2OHNsMkJOSUU2bG9RMEMtUkYxX09GNTZmT3NPNmdyRDY5Z1JpMmNrWmVvb0FCSFA2VW1HX184OHdTWWtZTjJ0bEFLQWRzQmdqNjI0bENmYmFyMHJSczZndzhVanFuUmlISGNNZVdrNEk3NG5UdkRJd1R2NERfRENLV3VEOTMtRkdxbFBxZE9YUE9abg?oc=5)

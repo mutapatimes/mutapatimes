@@ -1,0 +1,16 @@
+---
+title: "Private school inside top estate outperforming those that have been around for centuries in South Africa"
+date: 2026-12-03T15:30:55.000Z
+author: BusinessTech
+category: Culture
+image: 
+summary: "Private school inside top estate outperforming those that have been around for centuries in South Africa"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONFJlWDhoQk0wWjVFZGpCR0puZW53VkxIeTFKMDYxam1FcTYzSTJJOVJGNHgwbzZkbFpySThHc0lMd0Y2TDVudlBPWHR3QmdqenVJWFJnamE2RVRMVXo2cEdDS0ZRcGIzcGEtZ1lLeTNwY29tT1pGTmZQSExrMmxDeG9sTWpVRU1KWUIzM1lOTDROa2QwZF9KMzlrdjR3cEllNzRPX1E3ZnY2S1g4S2xiQ2VsQnBCZk9yU2lGRjVYbF9tQVhiclVZbWYybGtLN3BtSXJ4OTUtNW9hV3RfTXdCRlQtRE9JQW9aNmc?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by BusinessTech.*
+[Read original article](https://news.google.com/rss/articles/CBMi6gFBVV95cUxONFJlWDhoQk0wWjVFZGpCR0puZW53VkxIeTFKMDYxam1FcTYzSTJJOVJGNHgwbzZkbFpySThHc0lMd0Y2TDVudlBPWHR3QmdqenVJWFJnamE2RVRMVXo2cEdDS0ZRcGIzcGEtZ1lLeTNwY29tT1pGTmZQSExrMmxDeG9sTWpVRU1KWUIzM1lOTDROa2QwZF9KMzlrdjR3cEllNzRPX1E3ZnY2S1g4S2xiQ2VsQnBCZk9yU2lGRjVYbF9tQVhiclVZbWYybGtLN3BtSXJ4OTUtNW9hV3RfTXdCRlQtRE9JQW9aNmc?oc=5)

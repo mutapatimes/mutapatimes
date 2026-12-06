@@ -1,0 +1,16 @@
+---
+title: "When the state fails women, institutional culture, accountability, and South Africa’s gender-based violence crisis"
+date: 2026-12-03T07:18:45.000Z
+author: Cliffe Dekker Hofmeyr
+category: Culture
+image: 
+summary: "When the state fails women, institutional culture, accountability, and South Africa’s gender-based violence crisis"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMirAJBVV95cUxONnRadkIzcGEyeUtvZW1Yd0FoZG1SZ3NsUWZ6aDVLdkZhd2YxREIyY2UwY2ZjbVZQMWItQVFaN3VZTk1RWWVsREZMT0U3U2lyeVpkM2JHZmVWOFpwdFhXZXJfOUZQWHRpbHhiZE1yRXpidDRURDAwZDNlc3NDTHJBbGVjWE11NERpOUNjaFlWQW9WSmVHYTRsVUE4SWZyS0FYdC05cnl6MlB5c2ZnZmZ2NUozc3FSSkVaNWxjWjVMVzdxVmJLMnV5Q0VicWtCem9KaUxmQ2pEYU5tVDE1VndJdS05dm16WU5ldkh5cnNyMUFzQndDYmVzXzJOYzNZMDFtMVo4ZHZibkJYckhlT2M4b1M3YnpNQlhxcmJJTEdpY080TnhuN3V6SW9hNW4?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Cliffe Dekker Hofmeyr.*
+[Read original article](https://news.google.com/rss/articles/CBMirAJBVV95cUxONnRadkIzcGEyeUtvZW1Yd0FoZG1SZ3NsUWZ6aDVLdkZhd2YxREIyY2UwY2ZjbVZQMWItQVFaN3VZTk1RWWVsREZMT0U3U2lyeVpkM2JHZmVWOFpwdFhXZXJfOUZQWHRpbHhiZE1yRXpidDRURDAwZDNlc3NDTHJBbGVjWE11NERpOUNjaFlWQW9WSmVHYTRsVUE4SWZyS0FYdC05cnl6MlB5c2ZnZmZ2NUozc3FSSkVaNWxjWjVMVzdxVmJLMnV5Q0VicWtCem9KaUxmQ2pEYU5tVDE1VndJdS05dm16WU5ldkh5cnNyMUFzQndDYmVzXzJOYzNZMDFtMVo4ZHZibkJYckhlT2M4b1M3YnpNQlhxcmJJTEdpY080TnhuN3V6SW9hNW4?oc=5)
