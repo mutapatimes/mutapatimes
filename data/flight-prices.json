@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-05",
+  "fetched_at": "2026-12-06",
   "source": "Travelpayouts Data API (v3 prices_for_dates, v2 latest, v1 monthly, v1 calendar)",
   "status": "ok",
   "corridors": {
@@ -112,12 +112,12 @@
           "currency": ""
         },
         {
-          "price": 542,
-          "airline": "EY",
-          "departure_at": "2027-06-17",
-          "return_at": "2027-06-30",
+          "price": 538,
+          "airline": "Wingie",
+          "departure_at": "",
+          "return_at": "",
           "stops": 2,
-          "duration": null,
+          "duration": 2995,
           "currency": ""
         }
       ],
@@ -261,7 +261,7 @@
           "currency": ""
         },
         {
-          "price": 7645,
+          "price": 7597,
           "airline": "Gotogate",
           "departure_at": "",
           "return_at": "",
@@ -270,7 +270,7 @@
           "currency": ""
         },
         {
-          "price": 7655,
+          "price": 7607,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -379,7 +379,7 @@
           "currency": ""
         },
         {
-          "price": 3340,
+          "price": 3319,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -388,7 +388,7 @@
           "currency": ""
         },
         {
-          "price": 3449,
+          "price": 3428,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -397,7 +397,7 @@
           "currency": ""
         },
         {
-          "price": 3802,
+          "price": 3778,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -410,7 +410,7 @@
         {
           "endpoint": "v3",
           "origin": "JNB",
-          "n": 7,
+          "n": 8,
           "error": null
         },
         {
@@ -432,7 +432,7 @@
           "error": null
         }
       ],
-      "observations": 30
+      "observations": 31
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -582,7 +582,7 @@
           "currency": ""
         },
         {
-          "price": 2046,
+          "price": 2022,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -591,12 +591,12 @@
           "currency": ""
         },
         {
-          "price": 2440,
-          "airline": "ET",
-          "departure_at": "2026-12-27",
-          "return_at": "2027-01-26",
+          "price": 2428,
+          "airline": "Wowtickets",
+          "departure_at": "",
+          "return_at": "",
           "stops": 1,
-          "duration": null,
+          "duration": 1235,
           "currency": ""
         }
       ],
