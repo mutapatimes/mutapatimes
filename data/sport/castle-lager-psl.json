@@ -4,11 +4,85 @@
  "short": "PSL · Zim",
  "country": "Zimbabwe",
  "flag": "🇿🇼",
- "season": "",
+ "season": "2026",
  "provider": "thesportsdb",
  "capped": true,
- "table": [],
- "results": [],
+ "table": [
+  {
+   "rank": 1,
+   "team": "Hardrock",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/pcxw361792294441.png/tiny",
+   "played": 34,
+   "win": 22,
+   "draw": 7,
+   "loss": 5,
+   "gf": 58,
+   "ga": 21,
+   "gd": 37,
+   "points": 73
+  },
+  {
+   "rank": 2,
+   "team": "Scottland",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/kez5cn1788670202.png/tiny",
+   "played": 34,
+   "win": 20,
+   "draw": 11,
+   "loss": 3,
+   "gf": 52,
+   "ga": 12,
+   "gd": 40,
+   "points": 71
+  },
+  {
+   "rank": 3,
+   "team": "Ngezi Platinum",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/pi3qwe1792292598.png/tiny",
+   "played": 34,
+   "win": 15,
+   "draw": 15,
+   "loss": 4,
+   "gf": 41,
+   "ga": 27,
+   "gd": 14,
+   "points": 60
+  },
+  {
+   "rank": 4,
+   "team": "CAPS United",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/h2k7dd1792294409.png/tiny",
+   "played": 34,
+   "win": 15,
+   "draw": 12,
+   "loss": 7,
+   "gf": 38,
+   "ga": 26,
+   "gd": 12,
+   "points": 57
+  },
+  {
+   "rank": 5,
+   "team": "Dynamos",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/piw9ub1792292258.png/tiny",
+   "played": 34,
+   "win": 13,
+   "draw": 17,
+   "loss": 4,
+   "gf": 43,
+   "ga": 25,
+   "gd": 18,
+   "points": 56
+  }
+ ],
+ "results": [
+  {
+   "date": "2026-11-25",
+   "home": "Agama",
+   "away": "Highlanders",
+   "hs": 2,
+   "as": 1
+  }
+ ],
  "fixtures": [],
- "updated": "2026-12-06T21:54:58+00:00"
+ "updated": "2026-12-07T03:32:58+00:00"
 }

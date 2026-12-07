@@ -4,11 +4,92 @@
  "short": "PSL · SA",
  "country": "South Africa",
  "flag": "🇿🇦",
- "season": "",
+ "season": "2026-2027",
  "provider": "thesportsdb",
  "capped": true,
- "table": [],
- "results": [],
- "fixtures": [],
- "updated": "2026-12-06T21:54:58+00:00"
+ "table": [
+  {
+   "rank": 1,
+   "team": "Mamelodi Sundowns",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/u3md311784744590.png/tiny",
+   "played": 12,
+   "win": 10,
+   "draw": 2,
+   "loss": 0,
+   "gf": 35,
+   "ga": 10,
+   "gd": 25,
+   "points": 32
+  },
+  {
+   "rank": 2,
+   "team": "Orlando Pirates",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/y6dbv61583616330.png/tiny",
+   "played": 10,
+   "win": 9,
+   "draw": 1,
+   "loss": 0,
+   "gf": 23,
+   "ga": 2,
+   "gd": 21,
+   "points": 28
+  },
+  {
+   "rank": 3,
+   "team": "Amazulu",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
+   "played": 10,
+   "win": 7,
+   "draw": 2,
+   "loss": 1,
+   "gf": 14,
+   "ga": 9,
+   "gd": 5,
+   "points": 23
+  },
+  {
+   "rank": 4,
+   "team": "Milford",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/mhng2d1784744401.png/tiny",
+   "played": 11,
+   "win": 5,
+   "draw": 3,
+   "loss": 3,
+   "gf": 12,
+   "ga": 9,
+   "gd": 3,
+   "points": 18
+  },
+  {
+   "rank": 5,
+   "team": "Kaizer Chiefs",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/akwtlr1583614121.png/tiny",
+   "played": 11,
+   "win": 4,
+   "draw": 5,
+   "loss": 2,
+   "gf": 16,
+   "ga": 12,
+   "gd": 4,
+   "points": 17
+  }
+ ],
+ "results": [
+  {
+   "date": "2026-12-06",
+   "home": "TS Galaxy",
+   "away": "Richards Bay",
+   "hs": 1,
+   "as": 1
+  }
+ ],
+ "fixtures": [
+  {
+   "date": "2026-12-08",
+   "time": "17:30",
+   "home": "Orlando Pirates",
+   "away": "Stellenbosch"
+  }
+ ],
+ "updated": "2026-12-07T03:32:58+00:00"
 }
