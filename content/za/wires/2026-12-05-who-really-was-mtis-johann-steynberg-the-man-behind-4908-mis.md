@@ -1,0 +1,16 @@
+---
+title: "Who really was MTI’s Johann Steynberg, the man behind 4,908 missing bitcoin?"
+date: 2026-12-05T08:00:00.000Z
+author: Daily Maverick
+category: Health
+image: 
+summary: "Who really was MTI’s Johann Steynberg, the man behind 4,908 missing bitcoin?"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiogJBVV95cUxNdzhCVmhMN0htRUdjc09MSm92X3FsdkxtWXZ1UHFvY00tb2FUYTRNVGZMQTItYlVwRjI2dTJLMDVPT2NkZnllNXVQck4wU29hSUFTbmlId0NIcG5abUY5eVR5MUhFal9VMXBWWVRWemtuV2ZpVUdwZldLSHBNYy1vN2pvMHhkMEMxYW9LNS0yaGxPcHNpRFJTazJ5b2k5dlVLdnVORnhSdVVNbkVNZHN0N09PR0pHdENTQnBZZ3QwVFE3TmFIR2tMWFJKdVNSdnV6Vzk3YTRFX0VHS1lMV3ktdjVITlVvSS1LTW00X0gzVjA2WDhCN2IzXzNvZTY5UXFVY3Q2YVF2QVBNWENMNUNYQVRLaktFS2l2MXgyUFJldS0yQQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMiogJBVV95cUxNdzhCVmhMN0htRUdjc09MSm92X3FsdkxtWXZ1UHFvY00tb2FUYTRNVGZMQTItYlVwRjI2dTJLMDVPT2NkZnllNXVQck4wU29hSUFTbmlId0NIcG5abUY5eVR5MUhFal9VMXBWWVRWemtuV2ZpVUdwZldLSHBNYy1vN2pvMHhkMEMxYW9LNS0yaGxPcHNpRFJTazJ5b2k5dlVLdnVORnhSdVVNbkVNZHN0N09PR0pHdENTQnBZZ3QwVFE3TmFIR2tMWFJKdVNSdnV6Vzk3YTRFX0VHS1lMV3ktdjVITlVvSS1LTW00X0gzVjA2WDhCN2IzXzNvZTY5UXFVY3Q2YVF2QVBNWENMNUNYQVRLaktFS2l2MXgyUFJldS0yQQ?oc=5)

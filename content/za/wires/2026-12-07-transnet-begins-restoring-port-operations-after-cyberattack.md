@@ -1,0 +1,16 @@
+---
+title: "Transnet begins restoring port operations after cyberattack disruption"
+date: 2026-12-07T09:41:33.000Z
+author: TimesLIVE
+category: Tech
+image: 
+summary: "Transnet begins restoring port operations after cyberattack disruption"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLXFEME43M1FxYnhseDIwTWdDa2c5dVRwMWlXeDFEMl9lNnJsNm14RTBXUlYxZE1JZE5WV1BjT09fekJzMnVOZlZEUTBzaXkyYUY4THhmWG5Ebzk1SXNybkh6a1J3MkNHOG8wVVY3ZThkVWZOeERibTNMYjBFMUR1TGtUd3J4ZUUwTTVLSWhzXzd5OUxjUXJxZ2xTbkdFS1QxdENwR3l2SG9HMlRHVW5nY000VUFCNXZuanRWVld0aEtuRGprMXo0?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by TimesLIVE.*
+[Read original article](https://news.google.com/rss/articles/CBMixwFBVV95cUxNLXFEME43M1FxYnhseDIwTWdDa2c5dVRwMWlXeDFEMl9lNnJsNm14RTBXUlYxZE1JZE5WV1BjT09fekJzMnVOZlZEUTBzaXkyYUY4THhmWG5Ebzk1SXNybkh6a1J3MkNHOG8wVVY3ZThkVWZOeERibTNMYjBFMUR1TGtUd3J4ZUUwTTVLSWhzXzd5OUxjUXJxZ2xTbkdFS1QxdENwR3l2SG9HMlRHVW5nY000VUFCNXZuanRWVld0aEtuRGprMXo0?oc=5)
