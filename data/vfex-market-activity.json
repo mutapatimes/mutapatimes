@@ -1,80 +1,80 @@
 {
-  "fetched_at": "2026-12-04T22:33:21.408369+00:00",
-  "as_of": "2026-12-04",
+  "fetched_at": "2026-12-08T00:29:51.745475+00:00",
+  "as_of": "2026-12-07",
   "source": "Victoria Falls Stock Exchange (public market-data API)",
   "source_url": "https://www.vfex.exchange",
   "currency": "USD",
   "activity": {
-    "trades": 149,
-    "turnover": 349443.97,
-    "volume": 354227.0,
-    "market_cap": 8583316336.8
+    "trades": 173,
+    "turnover": 154553.73,
+    "volume": 197663.0,
+    "market_cap": 8596439450.86
   },
   "indices": [
     {
       "name": "VFEX ALLSHARE",
-      "value": 249.61,
-      "change_pct": -1.72,
-      "change_points": -4.37,
-      "direction": "down"
+      "value": 250.14,
+      "change_pct": 0.21,
+      "change_points": 0.53,
+      "direction": "up"
     }
   ],
   "gainers": [
     {
-      "name": "First Capital Bank Limited",
-      "symbol": "FCA.VX",
-      "price": 16.94,
-      "change_pct": 3.86
+      "name": "Axia Corporation Limited",
+      "symbol": "AXIA.VX",
+      "price": 17.0,
+      "change_pct": 1.67
     },
     {
-      "name": "Tanganda Tea Company Limited",
-      "symbol": "TANG.VX",
-      "price": 14.36,
-      "change_pct": 2.43
-    },
-    {
-      "name": "Simbisa Brands Limited",
-      "symbol": "SIM.VX",
-      "price": 64.8,
-      "change_pct": 1.25
-    },
-    {
-      "name": "Old Mutual Limited",
-      "symbol": "OMU.VX",
-      "price": 88.74,
-      "change_pct": 0.9
+      "name": "Padenga Holdings Ltd",
+      "symbol": "PHL.VX",
+      "price": 124.83,
+      "change_pct": 1.24
     },
     {
       "name": "Innscor Africa Limited",
       "symbol": "INN.VX",
-      "price": 142.26,
-      "change_pct": 0.77
-    }
-  ],
-  "losers": [
-    {
-      "name": "Padenga Holdings Ltd",
-      "symbol": "PHL.VX",
-      "price": 123.3,
-      "change_pct": -8.67
+      "price": 143.32,
+      "change_pct": 0.75
     },
     {
-      "name": "Seed Co International",
-      "symbol": "",
-      "price": 37.77,
-      "change_pct": -5.58
+      "name": "Simbisa Brands Limited",
+      "symbol": "SIM.VX",
+      "price": 65.07,
+      "change_pct": 0.42
     },
     {
       "name": "Caledonia Mining Corporation Plc",
       "symbol": "CMCL.VX",
-      "price": 2560.97,
-      "change_pct": -2.96
+      "price": 2570.0,
+      "change_pct": 0.35
+    }
+  ],
+  "losers": [
+    {
+      "name": "Nedbank Group Limited Depository Receipts",
+      "symbol": "",
+      "price": 1200.0,
+      "change_pct": -14.59
     },
     {
-      "name": "Axia Corporation Limited",
-      "symbol": "AXIA.VX",
-      "price": 16.72,
-      "change_pct": -1.65
+      "name": "Zimplow Holdings Limited",
+      "symbol": "ZIMW.VX",
+      "price": 8.58,
+      "change_pct": -14.2
+    },
+    {
+      "name": "First Capital Bank Limited",
+      "symbol": "FCA.VX",
+      "price": 16.68,
+      "change_pct": -1.53
+    },
+    {
+      "name": "Tanganda Tea Company Limited",
+      "symbol": "TANG.VX",
+      "price": 14.35,
+      "change_pct": -0.07
     }
   ],
   "notices": [
