@@ -1,0 +1,16 @@
+---
+title: "Decaying 156-year-old town in South Africa with solar-powered vehicles boosting people’s Internet connections"
+date: 2026-12-08T07:32:51.000Z
+author: MyBroadband
+category: Business
+image: 
+summary: "Decaying 156-year-old town in South Africa with solar-powered vehicles boosting people’s Internet connections"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQXZkeHBkcFB6VTB3NlhDcVRaa1lFM1NYTy05c2ZKSFlYSm42RVhCTkpBdmtHNVI1SnZ0OUFQRHRBaFlJYmUtS004OHF0WVFPRzBZMllPbHhYQlc4aXcyN2FlSmxWWWlkaG9zczQ5bFExNEh6SUZLNXJUUTlpWXBucVdmMTU4SzRsWk9oMTBkRUpZS1dDVlJxVldDUE9EVFZ5VlZfNGhDR21tZTk4bEQ3cUgzRnRCbWRhNWUtOVNmSURCRTVCY05PN21GRnZMeUUzYnpCT040a0RqS3FyRV9jSnFjRE5MaW52UVNQUkRPUQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by MyBroadband.*
+[Read original article](https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQXZkeHBkcFB6VTB3NlhDcVRaa1lFM1NYTy05c2ZKSFlYSm42RVhCTkpBdmtHNVI1SnZ0OUFQRHRBaFlJYmUtS004OHF0WVFPRzBZMllPbHhYQlc4aXcyN2FlSmxWWWlkaG9zczQ5bFExNEh6SUZLNXJUUTlpWXBucVdmMTU4SzRsWk9oMTBkRUpZS1dDVlJxVldDUE9EVFZ5VlZfNGhDR21tZTk4bEQ3cUgzRnRCbWRhNWUtOVNmSURCRTVCY05PN21GRnZMeUUzYnpCT040a0RqS3FyRV9jSnFjRE5MaW52UVNQUkRPUQ?oc=5)

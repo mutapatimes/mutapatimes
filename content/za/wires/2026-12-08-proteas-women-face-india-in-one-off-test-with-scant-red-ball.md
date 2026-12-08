@@ -1,0 +1,16 @@
+---
+title: "Proteas women face India in one-off Test with scant red-ball preparation"
+date: 2026-12-08T09:53:27.000Z
+author: Daily Maverick
+category: Sport
+image: 
+summary: "Proteas women face India in one-off Test with scant red-ball preparation"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOY1p4a2c5cHQ0X29rOGdUbXZqb1JycVpVVWM1dmxHQ1QwSmpZWDRXVVVfVnhqVjN2R2NueWR3SHZuUGZFT3Y1TjRETVJaWll6MDYtMUhnamZjbzFqWUQ5RDBSRnV0M3dnbkx6ZTJzY1hrc0N4ajdWaUZ3eG1SUDM5WHN5QlV1cVNZRklKWjQ1anZBYThBdVRtUktFM0JIUjItLU5JU1R3aXUwMzVvWDJORVlIQjgtVnVyb3FoU1VUVGJtanlLZUZPc2dLUko5VGlLX0ppSE5xRk10NmFCclptUzYwMGNiVWJBY0FldkJsV0d4SFJQWnNjY0FwV0xnU1owY19YdEEzUXFIaVNTVU1peFZROU5UaHBJLXFhOGdBUm5DNDNoYTdoT1hiTQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMiqwJBVV95cUxOY1p4a2c5cHQ0X29rOGdUbXZqb1JycVpVVWM1dmxHQ1QwSmpZWDRXVVVfVnhqVjN2R2NueWR3SHZuUGZFT3Y1TjRETVJaWll6MDYtMUhnamZjbzFqWUQ5RDBSRnV0M3dnbkx6ZTJzY1hrc0N4ajdWaUZ3eG1SUDM5WHN5QlV1cVNZRklKWjQ1anZBYThBdVRtUktFM0JIUjItLU5JU1R3aXUwMzVvWDJORVlIQjgtVnVyb3FoU1VUVGJtanlLZUZPc2dLUko5VGlLX0ppSE5xRk10NmFCclptUzYwMGNiVWJBY0FldkJsV0d4SFJQWnNjY0FwV0xnU1owY19YdEEzUXFIaVNTVU1peFZROU5UaHBJLXFhOGdBUm5DNDNoYTdoT1hiTQ?oc=5)

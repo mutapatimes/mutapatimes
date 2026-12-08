@@ -1,0 +1,16 @@
+---
+title: "Chicago Boss Singles Out Bafana Duo: 'Standout Performances'"
+date: 2026-12-08T10:14:36.000Z
+author: Soccer Laduma
+category: Sport
+image: 
+summary: "Chicago Boss Singles Out Bafana Duo: 'Standout Performances'"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPbnJjb21YR09Wb0ZhbkxwcmhBSFNDTWhjR3dxNkU3WEFKbGl4MnFIUG9TWlBydnJMLUFTZlZoRjVvaFF6ajgzY2E4TWM0ZnNsby1aN0t1clVyRlZ6dER6aEl3UTU0RGFqckJ1MENLUUE3V0JpT2NjRGhPMDM2TVJUWnY2ejlnaVNMdVdqNWNZU3hZRndUUHl2VWI1MEdtYi1SUVlwNXA3WlBfRDRVMktnUHZ3Sl90R21nZXJLWmZTeE1td3hyMFhuc01zcjBSN1ByVm84aEgxRlMxd3Jnbkg2dE83eFdLdkYx?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Soccer Laduma.*
+[Read original article](https://news.google.com/rss/articles/CBMi6AFBVV95cUxPbnJjb21YR09Wb0ZhbkxwcmhBSFNDTWhjR3dxNkU3WEFKbGl4MnFIUG9TWlBydnJMLUFTZlZoRjVvaFF6ajgzY2E4TWM0ZnNsby1aN0t1clVyRlZ6dER6aEl3UTU0RGFqckJ1MENLUUE3V0JpT2NjRGhPMDM2TVJUWnY2ejlnaVNMdVdqNWNZU3hZRndUUHl2VWI1MEdtYi1SUVlwNXA3WlBfRDRVMktnUHZ3Sl90R21nZXJLWmZTeE1td3hyMFhuc01zcjBSN1ByVm84aEgxRlMxd3Jnbkg2dE83eFdLdkYx?oc=5)

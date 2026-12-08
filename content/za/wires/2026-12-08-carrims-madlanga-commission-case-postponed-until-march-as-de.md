@@ -1,0 +1,16 @@
+---
+title: "Carrim's Madlanga commission case postponed until March as defence considers constitutional challenge"
+date: 2026-12-08T09:57:49.000Z
+author: Mail & Guardian
+category: Business
+image: 
+summary: "Carrim's Madlanga commission case postponed until March as defence considers constitutional challenge"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTUpnUVhTS3hVQTJBcGp2Z0hPMUNiNUhNdHlPM1B5N1poWFhaZGIzeFlzT2tZSGk3Ukt2aFk5QWlVdlU0cUZKQ2hFc3FyWEJjelQxUkFIeFBKbWg5WHBxTVdQUGNUdlk2S1VhdGJ5ZUpwVnBfZzdNSW5jVnZ1WG5lamU4c0dySTdhV21UM0xrblpnUVNFMXlUSTFjWTNmZGJSOXg2N1h6OGkwWjFzcHNuNURXNzR2N0h3a013ZmYxSlZFYlNkb1A3djJCYTNtbWhTY2prcXA4eVJUak9DZ2ViczlR?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mail & Guardian.*
+[Read original article](https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTUpnUVhTS3hVQTJBcGp2Z0hPMUNiNUhNdHlPM1B5N1poWFhaZGIzeFlzT2tZSGk3Ukt2aFk5QWlVdlU0cUZKQ2hFc3FyWEJjelQxUkFIeFBKbWg5WHBxTVdQUGNUdlk2S1VhdGJ5ZUpwVnBfZzdNSW5jVnZ1WG5lamU4c0dySTdhV21UM0xrblpnUVNFMXlUSTFjWTNmZGJSOXg2N1h6OGkwWjFzcHNuNURXNzR2N0h3a013ZmYxSlZFYlNkb1A3djJCYTNtbWhTY2prcXA4eVJUak9DZ2ViczlR?oc=5)
