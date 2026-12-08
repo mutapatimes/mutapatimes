@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Packed Instagram-Story autolist — business, property, jobs and internships in one feed. Each item ships with a 1080×1920 story card and a 'Read more on Mutapa Times' CTA.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 02:18:07 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:58:49 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/stories-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -18,6 +18,30 @@
     <copyright>Copyright 2020-2026 The Mutapa Times</copyright>
     <managingEditor>news@mutapatimes.com (The Mutapa Times)</managingEditor>
     <webMaster>news@mutapatimes.com (The Mutapa Times)</webMaster>
+    <item>
+      <title>Zimbabwe repatriates 12 ancestral human remains from UK</title>
+      <link>https://mutapatimes.com/stories/018ca5d4c214.html</link>
+      <description>via A News #Zimbabwe #Culture #ZimbabweCulture #ZimbabweNews</description>
+      <pubDate>Tue, 08 Dec 2026 06:28:18 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/018ca5d4c214.html</guid>
+      <category>Culture</category>
+      <dc:creator>A News</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/018ca5d4c214.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/018ca5d4c214.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/018ca5d4c214.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>Tharisa’s Karo Mine to Boost Zimbabwe PGM Output 20%</title>
+      <link>https://mutapatimes.com/stories/2c8b51673c10.html</link>
+      <description>via Briefs Finance #Zimbabwe #Business #ZimbabweEconomy #ZimbabweNews</description>
+      <pubDate>Tue, 08 Dec 2026 04:04:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/2c8b51673c10.html</guid>
+      <category>Business</category>
+      <dc:creator>Briefs Finance</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/2c8b51673c10.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/2c8b51673c10.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/2c8b51673c10.png" type="image/png" length="200000"/>
+    </item>
     <item>
       <title>Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)</title>
       <link>https://mutapatimes.com/stories/75a4437378b0.html</link>
@@ -713,30 +737,6 @@
       <media:content url="https://mutapatimes.com/img/cards/stories/0128362f22ad.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/stories/0128362f22ad.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/stories/0128362f22ad.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Shurugwi Town Council — Senior Committees Clerk X1</title>
-      <link>https://mutapatimes.com/stories/4d730ed333ea.html</link>
-      <description>Shurugwi Town Council is a progressive local authority that offers equal employment opportunities. We invite applications from suitably qualified, experienced, honest, self-motivated, and result-orie… Shurugwi · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Mon, 07 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/4d730ed333ea.html</guid>
-      <category>Jobs</category>
-      <dc:creator>Shurugwi Town Council</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/4d730ed333ea.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/4d730ed333ea.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/4d730ed333ea.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Shurugwi Town Council — Cemetery General Hand X1</title>
-      <link>https://mutapatimes.com/stories/6ba37998bf3e.html</link>
-      <description>Shurugwi Town Council is a progressive local authority that offers equal employment opportunities. We invite applications from suitably qualified, experienced, honest, self-motivated, and result-orie… Shurugwi · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Mon, 07 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/6ba37998bf3e.html</guid>
-      <category>Jobs</category>
-      <dc:creator>Shurugwi Town Council</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/6ba37998bf3e.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/6ba37998bf3e.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/6ba37998bf3e.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>
