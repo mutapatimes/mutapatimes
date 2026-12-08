@@ -1,0 +1,16 @@
+---
+title: "South Africa, Ukraine, UN: Who’s not on Trump’s G20 invite list?"
+date: 2026-12-08T11:16:27.000Z
+author: Al Jazeera
+category: Health
+image: 
+summary: "South Africa, Ukraine, UN: Who’s not on Trump’s G20 invite list?"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRWNLeTV5bDF4QUhSYmNQS0I1ZUFObWNIT25VeU9EYnhLS1k2U0Y4QzhoaVdJUEUxYjVUa0RSWDg2TWRhS2FEN1ZXX3kxYllzNFNIZEN3TVRKc2tkZWhCY0FYc2QwMWdOSUM5MWZabmJsUzJBdnppRDFOdlMtMzNiLVhST0pxRGFILUhFMnIyS1hJVE50QlU0c0diZUF4WUxx0gGmAUFVX3lxTE5wUVY4SERXdGxSVURrSWlKQ2d1OUxaY2RiZ29fVHlKNmcwdXBXUWR3WkVpS2RuSUNKdGt4bW1fdkFrSkwwZFdnbHRzNURYUGZYWnNrRldicmdvSElwbGpuajBna2RXTHl4WVpxdG1YRWdFYUdDanlTekpSb2E5WTNOSEJSTUZXbGxaTjZKUXNnbWRLQTNPUjd5UjFwaU9ZTTUxX2txZFE?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Al Jazeera.*
+[Read original article](https://news.google.com/rss/articles/CBMioAFBVV95cUxNRWNLeTV5bDF4QUhSYmNQS0I1ZUFObWNIT25VeU9EYnhLS1k2U0Y4QzhoaVdJUEUxYjVUa0RSWDg2TWRhS2FEN1ZXX3kxYllzNFNIZEN3TVRKc2tkZWhCY0FYc2QwMWdOSUM5MWZabmJsUzJBdnppRDFOdlMtMzNiLVhST0pxRGFILUhFMnIyS1hJVE50QlU0c0diZUF4WUxx0gGmAUFVX3lxTE5wUVY4SERXdGxSVURrSWlKQ2d1OUxaY2RiZ29fVHlKNmcwdXBXUWR3WkVpS2RuSUNKdGt4bW1fdkFrSkwwZFdnbHRzNURYUGZYWnNrRldicmdvSElwbGpuajBna2RXTHl4WVpxdG1YRWdFYUdDanlTekpSb2E5WTNOSEJSTUZXbGxaTjZKUXNnbWRLQTNPUjd5UjFwaU9ZTTUxX2txZFE?oc=5)

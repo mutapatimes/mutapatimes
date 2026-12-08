@@ -1,0 +1,16 @@
+---
+title: "Global ‘cocaine planes’ in focus as R94m stash from Brazil seized at OR Tambo"
+date: 2026-12-08T20:08:44.000Z
+author: Daily Maverick
+category: Business
+image: 
+summary: "Global ‘cocaine planes’ in focus as R94m stash from Brazil seized at OR Tambo"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMirwJBVV95cUxPOW96WGd4Y0JDa2R6ZVdpSDlzdmlKbGpGbFhEbEtMMnpWTTMxS3pfdlVVdVZ6cVBja0pwaFRuR2ZMT25MYy1uRFZyQXpjcGNBYl9iOE03QmRGVzdYRWxKSWh0OXJtTDdHcVJEWVBVWW1PTVVwc2dFOGxjUFQ0b3Rsby1scXZ0TTlqZk0xeUNzVXVlMFYzQ19jbl8zcW9UR2NZTnlGd2VRV0lZc1Fxa3AzRDFkV0JoUlVmWnA0WFpVUTJwZVlGSnJ1ZnJBOWRuLUNlNkN6UHhvVGRoTWdHNXU2N2FWZWFKVzRlaXRXX3V3UGU4eDR6a1Z5Sm1aZ3ZPbU1sdVRsUGg4WVlOdUZCMERva2NYR1NuWWtHVFJXWll2X1JqT3J3U25oY29KcFVMd0U?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMirwJBVV95cUxPOW96WGd4Y0JDa2R6ZVdpSDlzdmlKbGpGbFhEbEtMMnpWTTMxS3pfdlVVdVZ6cVBja0pwaFRuR2ZMT25MYy1uRFZyQXpjcGNBYl9iOE03QmRGVzdYRWxKSWh0OXJtTDdHcVJEWVBVWW1PTVVwc2dFOGxjUFQ0b3Rsby1scXZ0TTlqZk0xeUNzVXVlMFYzQ19jbl8zcW9UR2NZTnlGd2VRV0lZc1Fxa3AzRDFkV0JoUlVmWnA0WFpVUTJwZVlGSnJ1ZnJBOWRuLUNlNkN6UHhvVGRoTWdHNXU2N2FWZWFKVzRlaXRXX3V3UGU4eDR6a1Z5Sm1aZ3ZPbU1sdVRsUGg4WVlOdUZCMERva2NYR1NuWWtHVFJXWll2X1JqT3J3U25oY29KcFVMd0U?oc=5)

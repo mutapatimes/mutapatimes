@@ -1,0 +1,16 @@
+---
+title: "Amanzimtoti professor wins international healthcare award for diabetes research"
+date: 2026-12-08T16:00:00.000Z
+author: IOL
+category: Health
+image: 
+summary: "Amanzimtoti professor wins international healthcare award for diabetes research"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMnRhMXR6UnpsTzVYTlM2Z1pFOFM2R2dsNzVJVjdmVWVPM2pnX09aN3lsVGw2NUdFcVZxX2M4bDJKQl95REVjUzBycjR1cXF3MXlnRXYxVV9sRlJ6MDNPdVdyWG9JUll5dl9CREVzUDZwWGwyejdMeEdfYU8yOFJTWl9lQ0FvZU1zUmkzeW1yZElLR2lOUy1iaEtUOW04anppRWxjNGItSnM2Z2k3Y1NNYzg4c3pfSXJWUWR0ZlFNZW5vSm9nbG5NVg?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by IOL.*
+[Read original article](https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMnRhMXR6UnpsTzVYTlM2Z1pFOFM2R2dsNzVJVjdmVWVPM2pnX09aN3lsVGw2NUdFcVZxX2M4bDJKQl95REVjUzBycjR1cXF3MXlnRXYxVV9sRlJ6MDNPdVdyWG9JUll5dl9CREVzUDZwWGwyejdMeEdfYU8yOFJTWl9lQ0FvZU1zUmkzeW1yZElLR2lOUy1iaEtUOW04anppRWxjNGItSnM2Z2k3Y1NNYzg4c3pfSXJWUWR0ZlFNZW5vSm9nbG5NVg?oc=5)

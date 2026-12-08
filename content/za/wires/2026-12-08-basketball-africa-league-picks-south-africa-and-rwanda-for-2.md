@@ -1,0 +1,16 @@
+---
+title: "Basketball Africa League picks South Africa and Rwanda for 2027 group phase, playoff host still unnamed"
+date: 2026-12-08T20:25:36.000Z
+author: www.businessofsportsafrica.com
+category: Culture
+image: 
+summary: "Basketball Africa League picks South Africa and Rwanda for 2027 group phase, playoff host still unnamed"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZDh1bC1CVnBlR05CSXhYakJkVmJWOUc5QUc2anFTQnJKZ0JRSlVFTkVDcUQxODFVQnNJbXFYcDdXVS1OczQxZkhTSDBGWEVMRjg5R0ZsUktkSmdyaTZKVEIxVFZ6aEc3UzFKVTFEY2lzM1ZKWWVUTEFueGkxQ0dmSUtaamNlNjhhM2pBWmw1ZzBPQVJaUDhMaEIzZmU4WENIOUM5YnNyYW1xWGZqeGtpNTBYRFUyVWVEU0c3d2pybGtIckwxa002VDdjQTZUZ3doeXl5VEVyNkl2aThORmt6bF81ZERma3VIdnF1cVFB?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by www.businessofsportsafrica.com.*
+[Read original article](https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZDh1bC1CVnBlR05CSXhYakJkVmJWOUc5QUc2anFTQnJKZ0JRSlVFTkVDcUQxODFVQnNJbXFYcDdXVS1OczQxZkhTSDBGWEVMRjg5R0ZsUktkSmdyaTZKVEIxVFZ6aEc3UzFKVTFEY2lzM1ZKWWVUTEFueGkxQ0dmSUtaamNlNjhhM2pBWmw1ZzBPQVJaUDhMaEIzZmU4WENIOUM5YnNyYW1xWGZqeGtpNTBYRFUyVWVEU0c3d2pybGtIckwxa002VDdjQTZUZ3doeXl5VEVyNkl2aThORmt6bF81ZERma3VIdnF1cVFB?oc=5)
