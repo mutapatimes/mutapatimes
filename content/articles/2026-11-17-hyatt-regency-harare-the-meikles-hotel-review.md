@@ -100,7 +100,6 @@ I should admit early on that I have a soft spot for things that carry two names.
   <h2>Staying for business</h2>
   <p>If you are in Harare for business, I honestly do not know of a better place to stay. The banks and head offices are a short walk away, and the airport is 13 km out, which in Harare traffic means about half an hour. Our <a href="/flights/from-harare/">flight pages</a> list the routes in and out.</p>
   <p>The Meikles is also, still, the place where the city comes together, and my stay proved the point. The Zimbabwe CEO's Network was holding its awards night there, and I ran into a friend of mine, an artist, who had come to support her mother. Later on I bumped into George Shire, the London-based Zimbabwean academic and cultural theorist, who only a few weeks earlier had been one of the very first supporters of my book, Postcard for the 61st Venice Biennale. (A shameless plug, I know, but you can buy it at <a href="https://glennorah.co.uk">glennorah.co.uk</a>.) It is that kind of hotel: stay a few days and you will run into someone you know.</p>
-  <p>Families on holiday may prefer the quieter lodges of the northern suburbs, and our guide to <a href="/articles/2026-06-02-where-to-stay-in-harare.html">where to stay in Harare</a> compares them. If the capital is only your first stop, our guide to <a href="/articles/2026-06-02-best-places-to-stay-in-zimbabwe.html">where to stay in Zimbabwe</a> covers the rest of the country.</p>
 </section>
 
 <section class="hr-wrap" data-stay-section data-stay-label="Verdict" id="hr-verdict">
