@@ -33,11 +33,11 @@ review_item_street: "Jason Moyo Avenue, corner Third Street"
 review_item_locality: Harare
 review_item_country: ZW
 ---
-Harare is in a new era of development. Through all of it one hotel has kept its corner of Africa Unity Square since 1915. Three brothers built the Meikles: John, Thomas and Stewart Meikle. It opened when the city was still Salisbury and it was there when the city became Harare in 1982. In 111 years it has never closed for a night.
+Harare is in a new era of development, and through all of it one hotel has held the same corner of Africa Unity Square since 1915. The three Meikle brothers opened it when the city was still called Salisbury, and it was still taking guests in 1982 when Salisbury became Harare. In the 111 years since it opened it has not closed for a single night.
 
-In May 2024 it reopened as Hyatt Regency Harare The Meikles after a US$30 million refurbishment. It was the first Hyatt in Zimbabwe.
+In May 2024 it reopened after a US$30 million refurbishment as Hyatt Regency Harare The Meikles, the first Hyatt in Zimbabwe.
 
-I know something about carrying two names at once. Like many of our readers I live with a hyphenated identity. The hotel now carries its own hyphen. Hyatt is the global name on the canopy and the Meikles is the name Harare has used for 111 years. The old name sits inside the new one. In its building and its name and its spirit the Meikles holds on to old Harare while it looks to the new one.
+I know something about carrying two names at once, because like many of our readers I live with a hyphenated identity. The hotel now has a hyphen of its own. Hyatt is the global name on the canopy while the Meikles is the name Harare has used for more than a century, and the old name sits comfortably inside the new one. In its building as much as in its name and its spirit, the Meikles holds on to old Harare while looking ahead to the new one.
 
 <section class="hr-wrap" data-stay-section data-stay-label="At a glance" id="hr-glance">
   <aside class="hr-glance" aria-label="At a glance">
@@ -55,14 +55,14 @@ I know something about carrying two names at once. Like many of our readers I li
 
 <section class="stay-section" data-stay-section data-stay-label="Two towers" id="hr-towers">
   <h2>The two towers</h2>
-  <p>The hotel stands in two towers. The north tower keeps the older style. Its rooms have warm walls and a mahogany desk with a leather top. Their windows look over the rooftops of the old city.</p>
-  <p>The south tower is the newer one. Its rooms are brighter and their tall windows look across the square to the city beyond. One tower looks back at the Harare that was. The other looks out at the Harare that is coming. I could not have asked for a better picture of the city today.</p>
+  <p>The hotel is split between two towers, and I found it hard not to read them as a portrait of the city. The north tower keeps the older style of warm walls and leather-topped mahogany desks, and its windows look out over the rooftops of the old city.</p>
+  <p>The south tower is newer and brighter, with tall windows that look across the square to the city beyond. One looks back at the Harare that was and the other out at the Harare that is coming, which is as good a picture of the city today as I could have asked for.</p>
 </section>
 
 <section class="stay-section" data-stay-section data-stay-label="The refurbishment" id="hr-refurb">
   <h2>The refurbishment</h2>
-  <p>The work has come in phases and is still going. Offices were cleared out of the reception foyer to let daylight back in. The old Mirabel conference room on Jason Moyo Avenue is now The Kitchen, the all-day restaurant. Its wall along the avenue has been replaced with glass. The hotel now has ten venues. La Fontaine looks straight over the square.</p>
-  <p>The south tower is reopening floor by floor. Floors nine to twelve are back and the lower floors follow next. The finished hotel will have 286 rooms, down from 313. Two floors have become apartments from studios to three bedrooms.</p>
+  <p>The refurbishment has come in phases and is still going on. The reception foyer was cleared of the offices that had crept into it so that daylight could come back in. The old Mirabel conference room on Jason Moyo Avenue is now The Kitchen, an all-day restaurant with a glass wall onto the avenue. There are ten venues for meetings and events, and La Fontaine looks straight out over the square.</p>
+  <p>The south tower is coming back floor by floor. Floors nine to twelve have already reopened and the lower ones follow next, which will leave the hotel with 286 rooms once two floors have been turned into apartments of up to three bedrooms.</p>
 </section>
 
 <section class="hr-wrap" data-stay-section data-stay-label="Rooms" id="hr-rooms">
@@ -74,19 +74,19 @@ I know something about carrying two names at once. Like many of our readers I li
 
 <section class="stay-section" data-stay-section data-stay-label="The view" id="hr-view">
   <h2>The view from the twelfth floor</h2>
-  <p>My room was on the twelfth floor of the south tower. From the window I looked down on the Eastgate Centre. The architect Mick Pearce designed it with the engineers Arup and it opened in 1996. It keeps cool without conventional air conditioning by using a design modelled on termite mounds. To me it is one of the most outstanding buildings on the continent and a true piece of African innovation. Few people ever see it from above. The Meikles gives you that view from your window.</p>
+  <p>My room was on the twelfth floor of the south tower, and from the window I looked straight down onto the Eastgate Centre. Mick Pearce designed it with the engineers Arup, and since it opened in 1996 it has kept itself cool without conventional air conditioning by borrowing the way termite mounds breathe. I think it is one of the most outstanding buildings on the continent and a true piece of African innovation, yet very few people ever get to see it from above.</p>
 </section>
 
 <section class="stay-section" id="hr-rooms-text">
   <h2>Rooms</h2>
-  <p>In the south tower the walls pay tribute to Harare. The wallpaper is printed with jacaranda. Every October the jacaranda trees turn the city's streets purple. The wallpaper brings that outside world into the room all year.</p>
-  <p>The king bed has a dark leather headboard and the desk is long enough to work at. The television has every channel you need. Drinking water comes in glass bottles filled in the hotel's own bottling room.</p>
+  <p>The south tower rooms pay their own tribute to Harare. The walls are papered in jacaranda, the tree that turns the city's streets purple every October, so the outside comes in all year round.</p>
+  <p>There is a king bed with a dark leather headboard and a desk long enough to work at properly. The television has every channel you could want, and the drinking water comes in glass bottles filled in the hotel's own bottling room.</p>
 </section>
 
 <section class="stay-section" data-stay-section data-stay-label="Pool, spa and gym" id="hr-pool">
   <h2>Pool, spa and gym</h2>
-  <p>For decades the pool sat on the thirteenth floor. The refurbishment moved it to the first floor beside the gym and spa. It is heated and open all year. Guests swim free and visitors can buy one of a few day passes.</p>
-  <p>The spa offers massages and facials. It also does body wraps and aromatherapy and has a sauna. The gym uses Technogym equipment. The Pool Bar Restaurant used to be the Can Can and now has glass walls onto the deck.</p>
+  <p>For decades the pool sat up on the thirteenth floor. The refurbishment brought it down to the first floor alongside the gym and the spa, where it is heated and open all year. Guests swim for free and the hotel sells a handful of day passes to visitors.</p>
+  <p>The spa does massages and facials as well as body wraps and aromatherapy, and there is a sauna too. The gym is fitted out with Technogym equipment. Older Harare will remember the Pool Bar Restaurant as the Can Can, though these days it has glass walls that open onto the deck.</p>
 </section>
 
 <section class="hr-wrap" id="hr-pool-photo">
@@ -97,14 +97,14 @@ I know something about carrying two names at once. Like many of our readers I li
 
 <section class="stay-section" data-stay-section data-stay-label="The staff" id="hr-staff">
   <h2>The staff</h2>
-  <p>The staff made my stay. Everyone I met was warm and quick to help. One of them was Malvin on the security team. He is one of the most joyful people I met in Harare. In his spare time he makes art and music.</p>
+  <p>What made the stay for me was the staff, who were warm and quick to help whenever I needed them. I got to know Malvin on the security team, who is one of the most joyful people I met in Harare and spends his spare time making art and music.</p>
 </section>
 
 <section class="stay-section" data-stay-section data-stay-label="Staying for business" id="hr-who">
   <h2>Staying for business</h2>
-  <p>If you are in Harare for business I know of no better place to stay. Banks and company head offices are a short walk away. The airport is 13 km out, about half an hour in Harare traffic. Our <a href="/flights/from-harare/">flight pages</a> list routes in and out of Harare.</p>
-  <p>The Meikles is also where the city meets. During my stay the Zimbabwe CEO's Network held its awards night there. I ran into a friend of mine, an artist who was there to support her mother. Later I bumped into George Shire, the London-based Zimbabwean academic and cultural theorist. A few weeks earlier he had been one of the very first supporters of my book Postcard for the 61st Venice Biennale. A plug of my own: you can buy it at <a href="https://glennorah.co.uk">glennorah.co.uk</a>.</p>
-  <p>Families on holiday may prefer the quieter lodges in the northern suburbs. Our guide to <a href="/articles/2026-06-02-where-to-stay-in-harare.html">where to stay in Harare</a> compares them. If Harare is your first stop, read <a href="/articles/2026-06-02-best-places-to-stay-in-zimbabwe.html">where to stay in Zimbabwe</a>.</p>
+  <p>If you are in Harare for business I don't know of a better place to stay. The banks and company head offices are a short walk away and the airport is 13 km out, about half an hour in Harare traffic. Our <a href="/flights/from-harare/">flight pages</a> list the routes in and out.</p>
+  <p>The Meikles is also where the city comes together. The Zimbabwe CEO's Network held its awards night there while I was staying, and I ran into a friend of mine who is an artist and had come to support her mother. Later I bumped into the London-based Zimbabwean academic George Shire. Only a few weeks earlier he had been one of the very first people to support my book Postcard for the 61st Venice Biennale, which you can buy at <a href="https://glennorah.co.uk">glennorah.co.uk</a> if you will forgive the plug.</p>
+  <p>Families on holiday may prefer the quieter lodges in the northern suburbs, and our guide to <a href="/articles/2026-06-02-where-to-stay-in-harare.html">where to stay in Harare</a> compares them. If Harare is only your first stop, our guide to <a href="/articles/2026-06-02-best-places-to-stay-in-zimbabwe.html">where to stay in Zimbabwe</a> covers the rest of the country.</p>
 </section>
 
 <section class="hr-wrap" data-stay-section data-stay-label="Verdict" id="hr-verdict">
@@ -134,7 +134,7 @@ I know something about carrying two names at once. Like many of our readers I li
 
 <section class="stay-section" id="hr-verdict-text">
   <h2>Verdict</h2>
-  <p>Harare is changing fast. The Meikles has found a balance between honouring its history and looking forward. It kept its name and its character and gave its rooms and pool a new life. For business in central Harare it is where I would stay.</p>
+  <p>Harare is changing fast, and the Meikles has found a rare balance between honouring its history and looking forward. It has kept its name and its character while giving its rooms and its pool a new life. Whenever I am in Harare on business, this is where I will stay.</p>
 
   <table class="hr-check" aria-label="Checklist">
     <tbody>
