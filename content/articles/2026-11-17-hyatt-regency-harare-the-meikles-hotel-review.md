@@ -37,7 +37,7 @@ Harare is in a new era of development. Through all of it one hotel has kept its 
 
 In May 2024 it reopened as Hyatt Regency Harare The Meikles after a US$30 million refurbishment. It was the first Hyatt in Zimbabwe.
 
-I know something about carrying two names at once. Like many of our readers I live with a hyphenated identity. One part of me belongs to where my family comes from and the other to where I live now. I carry both. The hotel now carries its own hyphen. Hyatt is the global name on the canopy and the Meikles is the name Harare has used for 111 years. The old name sits inside the new one. In its building and its name and its spirit the Meikles holds on to old Harare while it looks to the new one.
+I know something about carrying two names at once. Like many of our readers I live with a hyphenated identity. The hotel now carries its own hyphen. Hyatt is the global name on the canopy and the Meikles is the name Harare has used for 111 years. The old name sits inside the new one. In its building and its name and its spirit the Meikles holds on to old Harare while it looks to the new one.
 
 <section class="hr-wrap" data-stay-section data-stay-label="At a glance" id="hr-glance">
   <aside class="hr-glance" aria-label="At a glance">
