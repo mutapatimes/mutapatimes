@@ -13,7 +13,7 @@ featured: false
 headline_position: 1
 source_type: original
 spotlight: false
-feature_story: false
+feature_story: true
 draft: false
 longform: true
 hero_image_credit: "Hyatt Regency Harare The Meikles"
