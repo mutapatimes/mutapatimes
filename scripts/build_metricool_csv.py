@@ -224,28 +224,9 @@ NEWSLETTER_ANGLES = [
 # DIFFERENT angle + its own card, all linking to the same article. The
 # article also lives in the RSS (as a normal exclusive). Set to None when
 # there is no active campaign.
-FEATURED_CAMPAIGN = {
-    "slug": "2026-06-07-air-zimbabwe-returns-to-london-plus-ultra-acmi",
-    "url": "https://mutapatimes.com/articles/2026-06-07-air-zimbabwe-returns-to-london-plus-ultra-acmi.html",
-    "time_cat": "11:00",
-    "tag": "#AirZimbabwe #Harare #London #Zimbabwe",
-    "angles": [
-        {"key": "return", "card": "Air Zimbabwe is going back to London",
-         "hook": "It is official: Air Zimbabwe is returning to London. From 1 July the national flag flies the Harare to London route again, for the first time in over a decade."},
-        {"key": "date", "card": "Mark the date: Harare to London, 1 July",
-         "hook": "Circle 1 July. That is the day a wide-body lifts off from Harare for London under the Air Zimbabwe code, several times a week."},
-        {"key": "how", "card": "How Air Zimbabwe got back to London",
-         "hook": "Still on the UK safety list, yet flying to London? Here is the clever, fully legal wet-lease that makes the return possible."},
-        {"key": "aircraft", "card": "An Airbus A330 on the London run again",
-         "hook": "A modern Airbus A330 will fly the ten-and-a-half-hour Harare to London corridor. Quiet cabin, proven economics, serious comfort."},
-        {"key": "diaspora", "card": "A direct line home for the UK diaspora",
-         "hook": "For one of the world's largest Zimbabwean diaspora communities, this is a family route restored. Home just got a little closer."},
-        {"key": "plusultra", "card": "Meet Plus Ultra, the partner behind it",
-         "hook": "The Spanish operator flying the route has done this for more than 100 airlines and three flag carriers in a year. Why that makes the return credible."},
-        {"key": "future", "card": "What the London return signals next",
-         "hook": "Rent reliability, sell seats, rebuild the route: why this deal could be the runway to Air Zimbabwe's wider revival."},
-    ],
-}
+# The June Air Zimbabwe campaign ran here. The Meikles campaign (10 to 17 Dec
+# 2026) was written straight into metricool-queue.csv with its own slides.
+FEATURED_CAMPAIGN = None
 
 # Off-peak slot for newsletter posts so they don't collide with article slots.
 NEWSLETTER_SLOT_CAT = "16:30"
