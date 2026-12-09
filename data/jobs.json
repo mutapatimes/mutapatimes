@@ -1,11 +1,116 @@
 {
-  "fetched_at": "2026-12-08T18:46:06.279924+00:00",
+  "fetched_at": "2026-12-09T11:41:08.786859+00:00",
   "sources": [
     "vacancymail.co.zw"
   ],
   "retention_days": 30,
-  "count": 285,
+  "count": 289,
   "jobs": [
+    {
+      "title": "HR Manager",
+      "url": "https://vacancymail.co.zw/jobs/hr-manager-70555/",
+      "company": "",
+      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
+      "summary": "Permanent ABOUT THE ROLE",
+      "location": "Harare",
+      "expires": "15 Dec 2026",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "23 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "Assistant Data Analyst",
+      "url": "https://vacancymail.co.zw/jobs/assistant-data-analyst-70554/",
+      "company": "The Buffalo Brewing Company",
+      "logo": "https://vacancymail.co.zw/media/logo/logo_the-buffalo-brewing-company_K.png",
+      "summary": "ASSISTANT DATA ANALYST A dynamic and growing beverage manufacturing company, is inviting applications from suitably qualified, enthusiastic and self-motivated individuals to fill the position of Assi…",
+      "location": "Harare",
+      "expires": "15 Dec 2027",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "30 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "SALES REPRESENTATIVE",
+      "url": "https://vacancymail.co.zw/jobs/sales-representative-70553/",
+      "company": "FLIKNIK ENTERPRISES",
+      "logo": "https://vacancymail.co.zw/media/logo/logo_fliknik-en4.png",
+      "summary": "Fliknik Enterprises (Pvt) Ltd is looking for a driven, results-focused Sales Representative to take our brand to the next level. You will grow our sales volumes, win new customers and keep our produc…",
+      "location": "Harare",
+      "expires": "16 Dec 2026",
+      "type": "Full Time",
+      "salary": "TBC",
+      "posted": "1 hour, 15 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "Marketing Student on Attachment Wanted: SmartZim Technologies",
+      "url": "https://vacancymail.co.zw/jobs/marketing-student-on-attachment-wanted-smartzim-technologies-70552/",
+      "company": "",
+      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
+      "summary": "Marketing Student on Attachment Wanted SmartZim Technologies is looking for a Marketing Student on Attachment. Location: Harare.",
+      "location": "Harare",
+      "expires": "18 Dec 2026",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "2 hours, 53 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "Operations Officer",
+      "url": "https://vacancymail.co.zw/jobs/operations-officer-70551/",
+      "company": "",
+      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
+      "summary": "VACANCY: operations officer Location: Marondera Industry:private security Security",
+      "location": "Harare",
+      "expires": "20 Dec 2026",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "5 hours, 23 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "Contact Centre Agent",
+      "url": "https://vacancymail.co.zw/jobs/contact-centre-agent-70550/",
+      "company": "",
+      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
+      "summary": "SAVANNAHPRO SOLUTIONS – NOW HIRING Harare, Zimbabwe | Serving US-based clients CONTACT CENTRE AGENT Full-time | Office-based, Harare | US Mountain Time hours Work Hours (ZIM): 17:00 – 02:00 US Time Z…",
+      "location": "Harare",
+      "expires": "20 Dec 2026",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "5 hours, 26 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
+    {
+      "title": "SUPPLIER REGISTRATION INVITATION – 2027",
+      "url": "https://vacancymail.co.zw/jobs/supplier-registration-invitation-2027-70549/",
+      "company": "",
+      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
+      "summary": "The Zimbabwe Environmental Law Organisation (ZELO) invites eligible suppliers and service providers to apply for registration for the year 2027. Successful applicants will be included in ZELO’s suppl…",
+      "location": "Harare",
+      "expires": "05 Jan 2027",
+      "type": "Full Time",
+      "salary": "",
+      "posted": "15 hours, 49 minutes",
+      "source": "vacancymail.co.zw",
+      "first_seen": "2026-12-09T11:41:08.786859+00:00",
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
+    },
     {
       "title": "Loans Officer Attaché",
       "url": "https://vacancymail.co.zw/jobs/loans-officer-attache-70548/",
@@ -16,10 +121,10 @@
       "expires": "23 Dec 2026",
       "type": "Full Time",
       "salary": "",
-      "posted": "3 hours, 38 minutes",
+      "posted": "20 hours, 33 minutes",
       "source": "vacancymail.co.zw",
       "first_seen": "2026-12-08T18:46:06.279924+00:00",
-      "last_seen": "2026-12-08T18:46:06.279924+00:00"
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
     },
     {
       "title": "Business Analyst / Business Process and Solutions Architect",
@@ -31,10 +136,10 @@
       "expires": "20 Dec 2026",
       "type": "Full Time",
       "salary": "",
-      "posted": "6 hours, 22 minutes",
+      "posted": "23 hours, 17 minutes",
       "source": "vacancymail.co.zw",
       "first_seen": "2026-12-08T18:46:06.279924+00:00",
-      "last_seen": "2026-12-08T18:46:06.279924+00:00"
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
     },
     {
       "title": "SERGEANT (RIDER)",
@@ -46,10 +151,10 @@
       "expires": "15 Dec 2026",
       "type": "Full Time",
       "salary": "",
-      "posted": "6 hours, 49 minutes",
+      "posted": "23 hours, 44 minutes",
       "source": "vacancymail.co.zw",
       "first_seen": "2026-12-08T18:46:06.279924+00:00",
-      "last_seen": "2026-12-08T18:46:06.279924+00:00"
+      "last_seen": "2026-12-09T11:41:08.786859+00:00"
     },
     {
       "title": "Marketing Officer",
@@ -4235,51 +4340,6 @@
       "source": "vacancymail.co.zw",
       "first_seen": "2026-11-09T22:30:19.226058+00:00",
       "last_seen": "2026-11-09T22:30:19.226058+00:00"
-    },
-    {
-      "title": "Sales Officer",
-      "url": "https://vacancymail.co.zw/jobs/sales-officer-70192/",
-      "company": "Tinkat Web and Print Solutions",
-      "logo": "https://vacancymail.co.zw/media/logo_tinkat-web-and-print-solutions_85352.jpg",
-      "summary": "Tinkat Web and Print Solutions is inviting applications from suitably qualified and motivated candidates to fill the following positions:",
-      "location": "Harare",
-      "expires": "20 Nov 2026",
-      "type": "Full Time",
-      "salary": "",
-      "posted": "16 hours, 12 minutes",
-      "source": "vacancymail.co.zw",
-      "first_seen": "2026-11-09T06:50:02.991586+00:00",
-      "last_seen": "2026-11-09T22:30:19.226058+00:00"
-    },
-    {
-      "title": "Graphic Designer (Internship)",
-      "url": "https://vacancymail.co.zw/jobs/graphic-designer-internship-70191/",
-      "company": "Tinkat Web and Print Solutions",
-      "logo": "https://vacancymail.co.zw/media/logo_tinkat-web-and-print-solutions_85352.jpg",
-      "summary": "Company: Tinkat Web and Print Solutions Location: Harare CBD Tinkat Web and Print Solutions is inviting applications from suitably qualified and motivated candidates to fill the following positions:…",
-      "location": "Harare",
-      "expires": "20 Nov 2026",
-      "type": "Full Time",
-      "salary": "",
-      "posted": "34 minutes",
-      "source": "vacancymail.co.zw",
-      "first_seen": "2026-11-09T06:50:02.991586+00:00",
-      "last_seen": "2026-11-09T06:50:02.991586+00:00"
-    },
-    {
-      "title": "School Administrator/ Project Coordinator",
-      "url": "https://vacancymail.co.zw/jobs/school-administrator-project-coordinator-70190/",
-      "company": "",
-      "logo": "https://vacancymail.co.zw/static/vacancymail.co.za.png",
-      "summary": "# VACANCY: SCHOOL ADMINISTRATOR / PROJECT COORDINATOR **Location: Harare, Zimbabwe** We are looking for a **dynamic, experienced and self-driven Administrator** to spearhead the establishment and man…",
-      "location": "Harare",
-      "expires": "20 Nov 2026",
-      "type": "Full Time",
-      "salary": "",
-      "posted": "10 hours, 59 minutes",
-      "source": "vacancymail.co.zw",
-      "first_seen": "2026-11-08T22:15:56.658556+00:00",
-      "last_seen": "2026-11-09T06:50:02.991586+00:00"
     }
   ]
 }
