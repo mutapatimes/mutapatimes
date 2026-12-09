@@ -1,0 +1,16 @@
+---
+title: "Derbyshire sign South Africa batsman Connor Esterhuizen for 2027"
+date: 2026-12-09T10:54:57.000Z
+author: BBC
+category: Business
+image: 
+summary: "Derbyshire sign South Africa batsman Connor Esterhuizen for 2027"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdUFNa0laM3pMRUdWZW1tSHloTFJibEEtUlExTWJ0d0hYd1l6aEhYRVQ0dDJzUExybEVham45S2l1YnRRcjJONFdEQnJyMFgtbFFBUmpQeEdCMkxRQ3JJSkNmOUQ1aGs4ejNnN1NFV0Jja1lhTFAzWU5MZ0x3X1lrRHJYSGV1XzFxNnNlUUlCcFYtT3loT2l1WnZOZmVmNlp3amlhekZfQVRqbnAtSjM2eWdKYmlKQmd2R1lQWEJMNDlHTi1FQ04wY25YVXFCQTNVSndWOU5PZnhhempFbW5qTjNSeF85cWNvOFlSRjdSaUg?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by BBC.*
+[Read original article](https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdUFNa0laM3pMRUdWZW1tSHloTFJibEEtUlExTWJ0d0hYd1l6aEhYRVQ0dDJzUExybEVham45S2l1YnRRcjJONFdEQnJyMFgtbFFBUmpQeEdCMkxRQ3JJSkNmOUQ1aGs4ejNnN1NFV0Jja1lhTFAzWU5MZ0x3X1lrRHJYSGV1XzFxNnNlUUlCcFYtT3loT2l1WnZOZmVmNlp3amlhekZfQVRqbnAtSjM2eWdKYmlKQmd2R1lQWEJMNDlHTi1FQ04wY25YVXFCQTNVSndWOU5PZnhhempFbW5qTjNSeF85cWNvOFlSRjdSaUg?oc=5)

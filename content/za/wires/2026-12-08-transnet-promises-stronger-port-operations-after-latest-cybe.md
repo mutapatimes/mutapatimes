@@ -1,0 +1,16 @@
+---
+title: "Transnet promises stronger port operations after latest cyberattack"
+date: 2026-12-08T13:46:32.000Z
+author: Moneyweb
+category: Tech
+image: 
+summary: "Transnet promises stronger port operations after latest cyberattack"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOUxUNWJyRjAtRDFwX2pjbmJYdEswUEFKQU9kVGxkUjBZZ2xyLXI5R0pUMVNyb1kwbkpBTG00dUJNZnRvcmxwLW9ld1FCVzlxNmRwcEliVUpGdHlWclJ1cHd1ZE1rX2owbklwVjVaLUxWNmxEekoycHVocE1jMmF4amVqWkNwcUNhYTdLMFJYcjd0UHB0bnFmWXlxenVCZ1Yxa3ZEU2hQcXktenJ3SnVzbkZwcWxCRl9yQWFlYUlpZUVEZEhmdGVTaA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Moneyweb.*
+[Read original article](https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOUxUNWJyRjAtRDFwX2pjbmJYdEswUEFKQU9kVGxkUjBZZ2xyLXI5R0pUMVNyb1kwbkpBTG00dUJNZnRvcmxwLW9ld1FCVzlxNmRwcEliVUpGdHlWclJ1cHd1ZE1rX2owbklwVjVaLUxWNmxEekoycHVocE1jMmF4amVqWkNwcUNhYTdLMFJYcjd0UHB0bnFmWXlxenVCZ1Yxa3ZEU2hQcXktenJ3SnVzbkZwcWxCRl9yQWFlYUlpZUVEZEhmdGVTaA?oc=5)

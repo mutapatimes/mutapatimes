@@ -1,0 +1,16 @@
+---
+title: "Longyuan South Africa's 2025 Sustainability Report highlights growing contribution to South Africa's green energy transition"
+date: 2026-12-09T09:36:19.000Z
+author: IOL
+category: Culture
+image: 
+summary: "Longyuan South Africa's 2025 Sustainability Report highlights growing contribution to South Africa's green energy transition"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQTDR4Nksyb195NDg0Z1ZJemhFRUVILVdNeThyalg1Z0FlVFZQS0twUEprZkk1VDlrcWttT212WTRMY2dIZUlaLXFFd1BDZmpLc1REOWhNaDF6ZjNPOG1jTVgtLU9CVnRsVTI1WG8xSUk3bGN2QVRqYThEVzNUaHJLbmhNVEQzejE3eWJzMkNJVVg4WEExaC1NZXBlSDJ6RERaMWoyR3ZCTThlYjRCb040UEJtS1ZGcU54ZlVONlItY2VWV1NLeGJWcVFEdmU0ejZaUXZZMk9nWGZDYjRnNlVxd0hFM281WDA4eFVGVEdfTlpld1o1SGtWeE9PVQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by IOL.*
+[Read original article](https://news.google.com/rss/articles/CBMi-wFBVV95cUxQTDR4Nksyb195NDg0Z1ZJemhFRUVILVdNeThyalg1Z0FlVFZQS0twUEprZkk1VDlrcWttT212WTRMY2dIZUlaLXFFd1BDZmpLc1REOWhNaDF6ZjNPOG1jTVgtLU9CVnRsVTI1WG8xSUk3bGN2QVRqYThEVzNUaHJLbmhNVEQzejE3eWJzMkNJVVg4WEExaC1NZXBlSDJ6RERaMWoyR3ZCTThlYjRCb040UEJtS1ZGcU54ZlVONlItY2VWV1NLeGJWcVFEdmU0ejZaUXZZMk9nWGZDYjRnNlVxd0hFM281WDA4eFVGVEdfTlpld1o1SGtWeE9PVQ?oc=5)

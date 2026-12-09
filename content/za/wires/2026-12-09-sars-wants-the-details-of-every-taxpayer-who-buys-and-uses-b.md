@@ -1,0 +1,16 @@
+---
+title: "SARS wants the details of every taxpayer who buys and uses Bitcoin and other cryptocurrencies in South Africa"
+date: 2026-12-09T10:51:05.000Z
+author: MyBroadband
+category: Policy
+image: 
+summary: "SARS wants the details of every taxpayer who buys and uses Bitcoin and other cryptocurrencies in South Africa"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNNXZzR29LYUVjRXE4dlFoOFo4ZXR2aHhNS0xaVGcwWHdnckdTVURFZ2dHUE5fVXNxal9CV0pUQk1iVUNHLUxpbm4yT09LTGx2UTNicnpWZEJCUkRZaVhzX3BlbVp5OFNfaFc2UEpDSXJmQ29vdjdwOEFpSmw0R2pMemRqVzg5enZLX05OWkw4bUY1U1AteldHdTFIejNRdS1XcHN5emdqQklBWTJSZTI3UWp0M2pVTlFjZXNveUhsbkNoNG5qYjFVVTRYQWxzV3BQcUsycU5ZdHZSSzFudUE3VEFMRDR5ZnRCYXYtNzVjTkRRVENLWks5M3FkNA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by MyBroadband.*
+[Read original article](https://news.google.com/rss/articles/CBMi-wFBVV95cUxNNXZzR29LYUVjRXE4dlFoOFo4ZXR2aHhNS0xaVGcwWHdnckdTVURFZ2dHUE5fVXNxal9CV0pUQk1iVUNHLUxpbm4yT09LTGx2UTNicnpWZEJCUkRZaVhzX3BlbVp5OFNfaFc2UEpDSXJmQ29vdjdwOEFpSmw0R2pMemRqVzg5enZLX05OWkw4bUY1U1AteldHdTFIejNRdS1XcHN5emdqQklBWTJSZTI3UWp0M2pVTlFjZXNveUhsbkNoNG5qYjFVVTRYQWxzV3BQcUsycU5ZdHZSSzFudUE3VEFMRDR5ZnRCYXYtNzVjTkRRVENLWks5M3FkNA?oc=5)
