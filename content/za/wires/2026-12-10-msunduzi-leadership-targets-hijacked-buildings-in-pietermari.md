@@ -1,0 +1,16 @@
+---
+title: "Msunduzi leadership targets hijacked buildings in Pietermaritzburg inner city crackdown"
+date: 2026-12-10T13:19:03.000Z
+author: Mail & Guardian
+category: Business
+image: 
+summary: "Msunduzi leadership targets hijacked buildings in Pietermaritzburg inner city crackdown"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSzJqYmJ6dkw4TXo0TFdEeEJENkZXbzI4WnpSY3VLYXgzLXpxVzZJMUtJTHduWW1Od2tRdGZ6aElwS2wydDhiaDE1YzZBUGE4UTZTYVZqWjc3aGc2MTBrS28tZVJBSXdRR3pySnE3aU4wNmVXd3pwMHdpLTd4T0R3LWUwNDZkSkhxTjJkMmlzLTZ6bEs0UUlwT3JDalJWa1BJOWVPSjN2UnFfcTIxbXdnZG84UlZILWhJQ2ZGcjNaWUlpamRibG85OWFEVjFhOFU2aE1nbTh1Z2ZFSl92V0JwYlUxOA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mail & Guardian.*
+[Read original article](https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSzJqYmJ6dkw4TXo0TFdEeEJENkZXbzI4WnpSY3VLYXgzLXpxVzZJMUtJTHduWW1Od2tRdGZ6aElwS2wydDhiaDE1YzZBUGE4UTZTYVZqWjc3aGc2MTBrS28tZVJBSXdRR3pySnE3aU4wNmVXd3pwMHdpLTd4T0R3LWUwNDZkSkhxTjJkMmlzLTZ6bEs0UUlwT3JDalJWa1BJOWVPSjN2UnFfcTIxbXdnZG84UlZILWhJQ2ZGcjNaWUlpamRibG85OWFEVjFhOFU2aE1nbTh1Z2ZFSl92V0JwYlUxOA?oc=5)
