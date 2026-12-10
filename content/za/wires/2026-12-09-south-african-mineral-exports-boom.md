@@ -1,0 +1,16 @@
+---
+title: "South African mineral exports boom"
+date: 2026-12-09T14:23:00.000Z
+author: Semafor
+category: Health
+image: 
+summary: "South African mineral exports boom"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeW1jdVUwYmdITmhwTjRvNWFObHpoaEI1bWpsbGYzZEtWcU9ZQkRiX1ZHdVdFWUI2VDlwWGNwMDdaNTlnU1dHSk4ydjBoUFhiblh6UW9iel9YNHlTTVk3cUlwazM3SmhyVnVCTHdBeFFYR3JQZlJBM09KMURvdlRxZk9Yc19HTzNfbmUtNWliZGdvMnRINVB6czFOZWg1NjVKM240RU9JVVlZckZ4SHJFY0U0NmpnWWVkUloteXBILTVyNWZ6Q1ZVdzczV2ZHd1JqNTM3SWo4WQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Semafor.*
+[Read original article](https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeW1jdVUwYmdITmhwTjRvNWFObHpoaEI1bWpsbGYzZEtWcU9ZQkRiX1ZHdVdFWUI2VDlwWGNwMDdaNTlnU1dHSk4ydjBoUFhiblh6UW9iel9YNHlTTVk3cUlwazM3SmhyVnVCTHdBeFFYR3JQZlJBM09KMURvdlRxZk9Yc19HTzNfbmUtNWliZGdvMnRINVB6czFOZWg1NjVKM240RU9JVVlZckZ4SHJFY0U0NmpnWWVkUloteXBILTVyNWZ6Q1ZVdzczV2ZHd1JqNTM3SWo4WQ?oc=5)

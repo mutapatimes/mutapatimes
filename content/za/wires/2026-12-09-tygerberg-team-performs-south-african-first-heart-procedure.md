@@ -1,0 +1,16 @@
+---
+title: "Tygerberg team performs South African-first heart procedure with real-time international guidance"
+date: 2026-12-09T13:09:06.000Z
+author: Stellenbosch University
+category: Health
+image: 
+summary: "Tygerberg team performs South African-first heart procedure with real-time international guidance"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNc0NFM09IenZGOFV0VkFGNW5QRjMwOFBEOVBvOVBLSm1fejFhZV96NXdIYXBHajF5eVMybm1hUkxvZnNEdm5aeTgwdUVhRVM5QUJlY0hpSkVXdFVIQjAySU1LVm9Wc1ZkN1JPdTdNMHc1WVl0dHhTRW9ZVFhzOUMtVlJlT2twcERqRDN1T3c4ZEVHZVE3dFktNUF1eGVPNnVvZjlvTDFwQmI4RlE2Z0ROeFZGRGV5VkJvR2Z2SXkxb0FvVU9Gb1BtdjNlQ2FYWFJuNFl1alFXOA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Stellenbosch University.*
+[Read original article](https://news.google.com/rss/articles/CBMi1wFBVV95cUxNc0NFM09IenZGOFV0VkFGNW5QRjMwOFBEOVBvOVBLSm1fejFhZV96NXdIYXBHajF5eVMybm1hUkxvZnNEdm5aeTgwdUVhRVM5QUJlY0hpSkVXdFVIQjAySU1LVm9Wc1ZkN1JPdTdNMHc1WVl0dHhTRW9ZVFhzOUMtVlJlT2twcERqRDN1T3c4ZEVHZVE3dFktNUF1eGVPNnVvZjlvTDFwQmI4RlE2Z0ROeFZGRGV5VkJvR2Z2SXkxb0FvVU9Gb1BtdjNlQ2FYWFJuNFl1alFXOA?oc=5)

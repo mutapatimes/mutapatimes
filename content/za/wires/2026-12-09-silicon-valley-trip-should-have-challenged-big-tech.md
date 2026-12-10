@@ -1,0 +1,16 @@
+---
+title: "Silicon Valley Trip Should Have Challenged Big Tech"
+date: 2026-12-09T19:27:34.000Z
+author: Daily Maverick
+category: Business
+image: 
+summary: "Silicon Valley Trip Should Have Challenged Big Tech"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMilAJBVV95cUxOZDZRck5CZDJXTVFRbE1vQkVGLWtnWEh3RktSeDhwUGJGUXNBeTd1aGpRVFZkc19wQlF2QTMxTEpILVplLURFc2tmWWpjTDVuUWlWYlVjeGpBUWFSOC1Ydm9XUjJmOTlTSV9HVFBjNEVpelVLWVZmNndTVTY5ZGVwdGd5SEJMdnl6dUNWVjhLZ3o4LUtIQ0c1ZXdoWWVIUDJiamxrWGw4U3lPQVBhRTlvYkJlSlZhZ3ZHVk9yOWVfclJpaTRYOUdsTHQtVHBHVW5aZ09MaGtybDNvMk9hOWJYaERJOUVVdFhWcndLZlI2dGZFN1FEQ21TdXM2d1hvWVdBV0xQcTB4aUNzZUtqZmwtQlpuM24?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMilAJBVV95cUxOZDZRck5CZDJXTVFRbE1vQkVGLWtnWEh3RktSeDhwUGJGUXNBeTd1aGpRVFZkc19wQlF2QTMxTEpILVplLURFc2tmWWpjTDVuUWlWYlVjeGpBUWFSOC1Ydm9XUjJmOTlTSV9HVFBjNEVpelVLWVZmNndTVTY5ZGVwdGd5SEJMdnl6dUNWVjhLZ3o4LUtIQ0c1ZXdoWWVIUDJiamxrWGw4U3lPQVBhRTlvYkJlSlZhZ3ZHVk9yOWVfclJpaTRYOUdsTHQtVHBHVW5aZ09MaGtybDNvMk9hOWJYaERJOUVVdFhWcndLZlI2dGZFN1FEQ21TdXM2d1hvWVdBV0xQcTB4aUNzZUtqZmwtQlpuM24?oc=5)
