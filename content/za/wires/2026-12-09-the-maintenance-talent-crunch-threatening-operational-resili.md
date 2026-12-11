@@ -1,0 +1,16 @@
+---
+title: "The maintenance talent crunch threatening operational resilience in South Africa"
+date: 2026-12-09T07:59:00.000Z
+author: Engineering News
+category: Business
+image: 
+summary: "The maintenance talent crunch threatening operational resilience in South Africa"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMizgFBVV95cUxNV1E4V0tfOUhSNjcwZG40MTR1c2RCQ3hkMFFES0JzSkhBS0pzckZBd0piR29jU2pWU05jbE9LRTBKUDY4T1VidDlrVFg3MF9ZQi1rRDJtMUpxLXZMa0N5LUw1NlVDcnEydjBWRHlmcGtLcXFJdGhlTGo1NW1ld3lSQVMyOEU5Z2lES0R3cHZPUUdFNzRkT1dVbnVXZkFVb2xDU1FvVjkzY3IzaW9HU0pDUDVSYlpfMlZ2RzJBcFQ1eURaQnZCUkllSXdKdm1xUQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Engineering News.*
+[Read original article](https://news.google.com/rss/articles/CBMizgFBVV95cUxNV1E4V0tfOUhSNjcwZG40MTR1c2RCQ3hkMFFES0JzSkhBS0pzckZBd0piR29jU2pWU05jbE9LRTBKUDY4T1VidDlrVFg3MF9ZQi1rRDJtMUpxLXZMa0N5LUw1NlVDcnEydjBWRHlmcGtLcXFJdGhlTGo1NW1ld3lSQVMyOEU5Z2lES0R3cHZPUUdFNzRkT1dVbnVXZkFVb2xDU1FvVjkzY3IzaW9HU0pDUDVSYlpfMlZ2RzJBcFQ1eURaQnZCUkllSXdKdm1xUQ?oc=5)
