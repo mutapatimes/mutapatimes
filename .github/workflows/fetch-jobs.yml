@@ -43,7 +43,7 @@ jobs:
           git add data/jobs.json img/cards/jobs/ img/cards/stories/ stories/ jobs-landing/ \
                   jobs-feed.xml stories-feed.xml feed.xml \
                   fx-feed.xml weather-feed.xml economy-feed.xml \
-                  business-feed.xml properties-feed.xml
+                  business-feed.xml properties-feed.xml *.rss
           if ! git diff --cached --quiet; then
             git commit -m "Update job listings + cards + feeds [automated]"
             for i in 1 2 3 4 5; do
