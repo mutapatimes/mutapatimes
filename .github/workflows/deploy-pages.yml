@@ -1,10 +1,9 @@
 name: Deploy site to GitHub Pages
 
 # Publishes a trimmed copy of the repo. The branch-based Pages build uploaded
-# every tracked file (~91k) and kept timing out. This leaves out what the site
-# never serves: Markdown sources under content/, app and build folders, and
-# wire news pages older than NEWS_KEEP_DAYS that no sitemap lists. Nothing is
-# deleted from the repo.
+# every tracked file (~91k) and kept timing out. scripts/trim_pages_artifact.py
+# leaves out what the site never serves or no longer needs; see its docstring.
+# Nothing is deleted from the repo.
 #
 # Cron jobs push with GITHUB_TOKEN, which does not fire `push` workflows, so
 # this also runs when those jobs finish, plus a half-hourly fallback.
@@ -49,7 +48,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -60,44 +59,7 @@ jobs:
           fetch-depth: 1
 
       - name: Trim to what the site serves
-        run: |
-          python3 - <<'EOF'
-          import os, re, glob, shutil
-          from datetime import date, timedelta
-
-          keep_days = int(os.environ["NEWS_KEEP_DAYS"])
-          cutoff = (date.today() - timedelta(days=keep_days)).isoformat()
-
-          # Folders the site never serves.
-          for d in [".git", ".github", "android", "ios", "ci_scripts", "scripts",
-                    "templates", "node_modules"]:
-              shutil.rmtree(d, ignore_errors=True)
-
-          # Markdown sources: lists read content/**/index.json and single
-          # articles load Markdown from raw.githubusercontent.com first.
-          md = glob.glob("content/**/*.md", recursive=True)
-          for f in md:
-              os.remove(f)
-
-          # Keep any news page a sitemap still lists.
-          listed = set()
-          for sm in glob.glob("*sitemap*.xml") + glob.glob("za/*sitemap*.xml"):
-              listed.update(re.findall(r"mutapatimes\.com/((?:za/)?news/[^<\s]+)", open(sm, encoding="utf-8").read()))
-          listed = {u if u.endswith(".html") else u + ".html" for u in listed}
-
-          dropped = 0
-          for folder in ["news", "za/news"]:
-              for f in glob.glob(f"{folder}/*.html"):
-                  name = os.path.basename(f)
-                  m = re.match(r"(\d{4}-\d{2}-\d{2})-", name)
-                  if m and m.group(1) < cutoff and f not in listed:
-                      os.remove(f)
-                      dropped += 1
-
-          total = sum(len(fs) for _, _, fs in os.walk("."))
-          print(f"Removed {len(md)} Markdown sources and {dropped} news pages older than {cutoff}")
-          print(f"Publishing {total} files")
-          EOF
+        run: python3 scripts/trim_pages_artifact.py
 
       - uses: actions/configure-pages@v5
 
@@ -105,7 +67,20 @@ jobs:
         with:
           path: .
 
-      - id: deployment
+      # GitHub caps each deploy attempt at 10 minutes and its sync speed
+      # varies, so retry the same artifact up to twice more.
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
-        with:
-          timeout: 1800000
+
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - id: deployment
+        run: echo "page_url=https://mutapatimes.com/" >> "$GITHUB_OUTPUT"
