@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T04:58:13.563215+00:00",
+  "fetched_at": "2026-12-11T07:39:12.754423+00:00",
   "as_of": "2026-12-10",
   "source": "Zimbabwe Stock Exchange (public market-data API)",
   "source_url": "https://www.zse.co.zw",
@@ -205,6 +205,18 @@
   ],
   "notices": [
     {
+      "date": "2026-12-11",
+      "title": "Notice of COTTCO Termination of Listing",
+      "category": "",
+      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/309/download"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Notice of UNIF.zw Termination of Listing",
+      "category": "",
+      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/310/download"
+    },
+    {
       "date": "2026-11-24",
       "title": "Notice of TANG.zw Termination of Listing",
       "category": "Public Notices",
@@ -239,18 +251,6 @@
       "title": "Appointment of ZSE Holdings Group CEO as ASEA Vice President",
       "category": "Public Notices",
       "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/302/download"
-    },
-    {
-      "date": "2026-08-07",
-      "title": "OMU.zw Delisting Notice",
-      "category": "Public Notices",
-      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/293/download"
-    },
-    {
-      "date": "2026-07-30",
-      "title": "Joint Press Announcement: ZSE & Lloyd Capital",
-      "category": "Public Notices",
-      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/291/download"
     }
   ]
 }
