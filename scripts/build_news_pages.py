@@ -407,6 +407,21 @@ def main():
 
     print(f"  Wrote {written} pages, skipped {skipped} existing")
 
+    # Lookup for partner sites (MosiMarket): the 6-character hash of the
+    # source URL (md5, as in make_slug) -> this page's path, for pages built
+    # in the last 45 days. Lets a site holding only the feed's source URL
+    # link to the Mutapa Times page instead of the source.
+    if region == "zw":
+        keep = (datetime.now(timezone.utc) - timedelta(days=45)).date().isoformat()
+        pages = {}
+        for name in sorted(os.listdir(out_dir)):
+            m = re.match(r"(\d{4}-\d{2}-\d{2})-.+-([0-9a-f]{6})\.html$", name)
+            if m and m.group(1) >= keep:
+                pages[m.group(2)] = f"/news/{name[:-5]}"
+        with open(os.path.join("data", "news-pages.json"), "w", encoding="utf-8") as f:
+            json.dump(pages, f, separators=(",", ":"), sort_keys=True)
+        print(f"  Wrote data/news-pages.json ({len(pages)} pages)")
+
     # Soft noindex sweep: /news/ are aggregated wire pages. Keep fresh ones
     # (<=30d) indexed for the Discover/News window, then noindex the stale
     # commodity pages so the quality signal concentrates on original work.
