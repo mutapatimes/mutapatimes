@@ -38,26 +38,26 @@
    "rank": 3,
    "team": "Amazulu",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
-   "played": 10,
-   "win": 7,
+   "played": 11,
+   "win": 8,
    "draw": 2,
    "loss": 1,
-   "gf": 14,
+   "gf": 15,
    "ga": 9,
-   "gd": 5,
-   "points": 23
+   "gd": 6,
+   "points": 26
   },
   {
    "rank": 4,
    "team": "Milford",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/mhng2d1784744401.png/tiny",
-   "played": 11,
+   "played": 12,
    "win": 5,
    "draw": 3,
-   "loss": 3,
+   "loss": 4,
    "gf": 12,
-   "ga": 9,
-   "gd": 3,
+   "ga": 10,
+   "gd": 2,
    "points": 18
   },
   {
@@ -91,5 +91,5 @@
    "away": "TS Galaxy"
   }
  ],
- "updated": "2026-12-10T10:26:53+00:00"
+ "updated": "2026-12-11T05:55:06+00:00"
 }
