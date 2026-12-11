@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-11T06:06:51.405372+00:00",
+  "fetched_at": "2026-12-11T23:53:13.949180+00:00",
   "source": "https://open.er-api.com/v6/latest/USD",
   "source_label": "open.er-api.com (official interbank composite)",
   "base": "USD",
   "as_of": "Fri, 11 Dec 2026 00:02:31 +0000",
-  "next_update": "Sat, 12 Dec 2026 00:13:01 +0000",
+  "next_update": "Sat, 12 Dec 2026 00:35:41 +0000",
   "rates": {
     "ZWG": 26.4833,
     "ZAR": 17.547879,
