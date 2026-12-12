@@ -1,0 +1,16 @@
+---
+title: "Ntshavheni tells Madlanga commission suspended intelligence watchdog overreached in cartel probe"
+date: 2026-12-11T12:04:45.000Z
+author: Mail & Guardian
+category: Business
+image: 
+summary: "Ntshavheni tells Madlanga commission suspended intelligence watchdog overreached in cartel probe"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRTV5c3ZTaW85RVBURWY3RllUNy1pa245TkxiakxoYWdUcUptbHBoR0JiWnBrNW1IV2d6MFlyblExRUVCMjZvS093bEJZbW1sRDJ1UVJ0RjN4alZQZlRCcWJwTWY4Z2dLV3AtUG5TNTN1SmlNUk1TUkpvNk9XWWFJeTUtb3E5ZEN6NE1CdUpTY3RnRVk1cDRQTnhYUndtNHRibmlGVy1QYUtVVHdCZHNrakZfamZHbENST3ptdElRUk0xaXZmbnUyajduUHRFM3pQd21TWmNZWGozY2JEWnc?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mail & Guardian.*
+[Read original article](https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRTV5c3ZTaW85RVBURWY3RllUNy1pa245TkxiakxoYWdUcUptbHBoR0JiWnBrNW1IV2d6MFlyblExRUVCMjZvS093bEJZbW1sRDJ1UVJ0RjN4alZQZlRCcWJwTWY4Z2dLV3AtUG5TNTN1SmlNUk1TUkpvNk9XWWFJeTUtb3E5ZEN6NE1CdUpTY3RnRVk1cDRQTnhYUndtNHRibmlGVy1QYUtVVHdCZHNrakZfamZHbENST3ptdElRUk0xaXZmbnUyajduUHRFM3pQd21TWmNZWGozY2JEWnc?oc=5)

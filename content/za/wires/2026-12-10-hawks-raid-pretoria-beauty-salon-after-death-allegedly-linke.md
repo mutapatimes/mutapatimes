@@ -1,0 +1,16 @@
+---
+title: "Hawks raid Pretoria beauty salon after death allegedly linked to weight-loss injections"
+date: 2026-12-10T16:58:43.000Z
+author: News24
+category: Business
+image: 
+summary: "Hawks raid Pretoria beauty salon after death allegedly linked to weight-loss injections"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi4wFBVV95cUxObDc4MHZIdUtyS0hzanh6YTNMak5OM1ZUV0luNTNYSnlUOXUyODl1Y09ieG05ODEwV0gxSmkzenNSTDBZbXFRUUROcTlfYmphRGxlTnR6alVWcURLLTlYR015RUNGQXdDY2JOSldQMFRqTVYxRlEwZklZTlVDVjZpeUszQmZPeTdXOWxlbi1WNEZ4eHlkQm1vYTV0UXNVc1BjdGVnbUxhdDR3SU0tMHY3amd4NXNlT1JPelF1ZVdRbUwwQnFrX3NoeDRuemhSNUo4MWx3YXNrY2w5UDRiTEZQSm1TZw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by News24.*
+[Read original article](https://news.google.com/rss/articles/CBMi4wFBVV95cUxObDc4MHZIdUtyS0hzanh6YTNMak5OM1ZUV0luNTNYSnlUOXUyODl1Y09ieG05ODEwV0gxSmkzenNSTDBZbXFRUUROcTlfYmphRGxlTnR6alVWcURLLTlYR015RUNGQXdDY2JOSldQMFRqTVYxRlEwZklZTlVDVjZpeUszQmZPeTdXOWxlbi1WNEZ4eHlkQm1vYTV0UXNVc1BjdGVnbUxhdDR3SU0tMHY3amd4NXNlT1JPelF1ZVdRbUwwQnFrX3NoeDRuemhSNUo4MWx3YXNrY2w5UDRiTEZQSm1TZw?oc=5)
