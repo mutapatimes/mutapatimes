@@ -1,89 +1,95 @@
 {
-  "fetched_at": "2026-12-11T07:39:20.420920+00:00",
-  "as_of": "2026-12-10",
+  "fetched_at": "2026-12-12T04:09:04.972245+00:00",
+  "as_of": "2026-12-11",
   "source": "Victoria Falls Stock Exchange (public market-data API)",
   "source_url": "https://www.vfex.exchange",
   "currency": "USD",
   "activity": {
-    "trades": 169,
-    "turnover": 226247.04,
-    "volume": 201370.0,
-    "market_cap": 8789337031.11
+    "trades": 203,
+    "turnover": 671397.58,
+    "volume": 570565.0,
+    "market_cap": 8864062311.13
   },
   "indices": [
     {
       "name": "VFEX ALLSHARE",
-      "value": 260.86,
-      "change_pct": 0.57,
-      "change_points": 1.48,
+      "value": 262.41,
+      "change_pct": 0.59,
+      "change_points": 1.55,
       "direction": "up"
     }
   ],
   "gainers": [
     {
-      "name": "Nedbank Group Limited Depository Receipts",
-      "symbol": "",
-      "price": 1300.14,
-      "change_pct": 8.35
-    },
-    {
-      "name": "First Capital Bank Limited",
-      "symbol": "FCA.VX",
-      "price": 16.6,
-      "change_pct": 2.15
-    },
-    {
-      "name": "Padenga Holdings Ltd",
-      "symbol": "PHL.VX",
-      "price": 148.23,
-      "change_pct": 2.04
-    },
-    {
-      "name": "Old Mutual Limited",
-      "symbol": "OMU.VX",
-      "price": 89.27,
-      "change_pct": 1.73
-    },
-    {
       "name": "Simbisa Brands Limited",
       "symbol": "SIM.VX",
-      "price": 64.74,
-      "change_pct": 0.51
-    }
-  ],
-  "losers": [
-    {
-      "name": "Invictus Energy Limited Depository Receipts",
-      "symbol": "",
-      "price": 10.0,
-      "change_pct": -9.09
-    },
-    {
-      "name": "Tanganda Tea Company Limited",
-      "symbol": "TANG.VX",
-      "price": 13.15,
-      "change_pct": -8.3
-    },
-    {
-      "name": "Caledonia Mining Corporation Plc",
-      "symbol": "CMCL.VX",
-      "price": 2520.13,
-      "change_pct": -4.45
+      "price": 76.25,
+      "change_pct": 17.78
     },
     {
       "name": "Zimplow Holdings Limited",
       "symbol": "ZIMW.VX",
-      "price": 8.78,
-      "change_pct": -2.66
+      "price": 10.2,
+      "change_pct": 16.17
+    },
+    {
+      "name": "Nedbank Group Limited Depository Receipts",
+      "symbol": "",
+      "price": 1400.0,
+      "change_pct": 7.68
+    },
+    {
+      "name": "Tanganda Tea Company Limited",
+      "symbol": "TANG.VX",
+      "price": 14.0,
+      "change_pct": 6.46
+    },
+    {
+      "name": "Caledonia Mining Corporation Plc",
+      "symbol": "CMCL.VX",
+      "price": 2657.49,
+      "change_pct": 5.45
+    }
+  ],
+  "losers": [
+    {
+      "name": "Econet Infraco",
+      "symbol": "INFR.VX",
+      "price": 25.37,
+      "change_pct": -2.42
+    },
+    {
+      "name": "Innscor Africa Limited",
+      "symbol": "INN.VX",
+      "price": 144.02,
+      "change_pct": -2.1
+    },
+    {
+      "name": "Invictus Energy Limited Depository Receipts",
+      "symbol": "",
+      "price": 9.8,
+      "change_pct": -2.0
+    },
+    {
+      "name": "Padenga Holdings Ltd",
+      "symbol": "PHL.VX",
+      "price": 145.5,
+      "change_pct": -1.84
     },
     {
       "name": "Axia Corporation Limited",
       "symbol": "AXIA.VX",
-      "price": 17.0,
-      "change_pct": -0.29
+      "price": 16.93,
+      "change_pct": -0.41
     }
   ],
   "notices": [
+    {
+      "date": "2026-12-11",
+      "title": "Press Release Ariana Resources Plc Listing",
+      "category": "Press Releases",
+      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/311/download"
+    },
     {
       "date": "2026-11-24",
       "title": "Press Release Tanganga Tea Company Listing",
@@ -125,12 +131,6 @@
       "title": "Press Release TSL Limited Listing",
       "category": "",
       "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/284/download"
-    },
-    {
-      "date": "2026-06-10",
-      "title": "Notice to VFEX Issuers - Ext of Waiver for HY Results review by external auditors",
-      "category": "",
-      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/276/download"
     }
   ]
 }
