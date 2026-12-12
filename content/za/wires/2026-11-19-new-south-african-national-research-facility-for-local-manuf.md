@@ -1,0 +1,16 @@
+---
+title: "New South African National Research Facility For Local Manufacturing Of Pharmaceuticals"
+date: 2026-11-19T08:00:00.000Z
+author: Legal 500
+category: Health
+image: 
+summary: "New South African National Research Facility For Local Manufacturing Of Pharmaceuticals"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMihAJBVV95cUxNU1NaOEViYWlBQ3RiRkg5UFF0aWZTWGFvY2dzZWxHZC1UOVhHQm9KTDNzWnp4N1c2VFU5LWtDY3B6cFNYMzdqMWx0WTFUMXZybnY2UXN4clJzS1BnQ2h2T2hJd2ZoaHA0WGVwVm1VcHBxUTVTMlpRUGEtbkliaVI5WEN3SXN0ZUp0VUtOVUt0LThfRFczbUZmRjFGMndlNmtCWDFqeklYZFZkVnpDaFUzOVNUNnNFX2JTRW83OHZJb2lvWVJDeUNYZ3ZQUVB3ZEFEY2pnZ0d5eVlnNnFOUjVBS0pRamJqbERWaUxsTkpZekJFc3JoLS1IWHF2QnBLay1pRlBmVw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Legal 500.*
+[Read original article](https://news.google.com/rss/articles/CBMihAJBVV95cUxNU1NaOEViYWlBQ3RiRkg5UFF0aWZTWGFvY2dzZWxHZC1UOVhHQm9KTDNzWnp4N1c2VFU5LWtDY3B6cFNYMzdqMWx0WTFUMXZybnY2UXN4clJzS1BnQ2h2T2hJd2ZoaHA0WGVwVm1VcHBxUTVTMlpRUGEtbkliaVI5WEN3SXN0ZUp0VUtOVUt0LThfRFczbUZmRjFGMndlNmtCWDFqeklYZFZkVnpDaFUzOVNUNnNFX2JTRW83OHZJb2lvWVJDeUNYZ3ZQUVB3ZEFEY2pnZ0d5eVlnNnFOUjVBS0pRamJqbERWaUxsTkpZekJFc3JoLS1IWHF2QnBLay1pRlBmVw?oc=5)
