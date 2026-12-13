@@ -1,97 +1,178 @@
 {
-  "fetched_at": "2026-12-12T09:30:51.742559+00:00",
+  "fetched_at": "2026-12-13T04:22:26.866862+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
     {
-      "title": "Property For Sale – New Marlborough",
-      "url": "https://www.property.co.zw/for-sale/houses-akp259399",
-      "price": "USD 160,000",
-      "location": "New Marlborough, Harare West",
-      "image": "https://www.property.co.zw/uploadedfiles/0f/73/b9/0f73b9bb-5fbe-49c2-8f6b-3e35329275ea_thumbnail591.webp",
+      "title": "Greendale 4-Bed Townhouse Complex - New Shell, Walled",
+      "url": "https://www.property.co.zw/for-sale/townhouses-cami256746",
+      "price": "USD 150,000",
+      "location": "Greendale, Harare East",
+      "image": "https://www.property.co.zw/uploadedfiles/5d/8f/a9/5d8fa97a-120a-43bf-8f7a-da40337b932e_thumbnail591.webp",
       "beds": "4",
       "baths": "3"
     },
     {
-      "title": "Glenview 1 - House For Sale - $45,000 Usd",
-      "url": "https://www.property.co.zw/for-sale/houses-chre261026",
-      "price": "USD 45,000",
-      "location": "Glen View, Harare High Density",
-      "image": "https://www.property.co.zw/uploadedfiles/60/2e/a9/602ea9e1-cd69-418e-bc2d-74267ab00fc7_thumbnail591.webp",
+      "title": "Prime Location Home - 2 Boreholes, 2 Pools & 2-Bed Cottage!",
+      "url": "https://www.property.co.zw/for-sale/houses-prl257873",
+      "price": "USD 1,300,000",
+      "location": "Highlands, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/e6/d9/1f/e6d91fcf-f395-42c7-b9e6-748575d9bd5a_thumbnail591.webp",
+      "beds": "6",
+      "baths": "5"
+    },
+    {
+      "title": "New Gated Community , Quinnington Harare North",
+      "url": "https://www.property.co.zw/for-sale/houses-hos245016",
+      "price": "USD 375,000",
+      "location": "Quinnington, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/54/36/41/54364197-63ba-477c-9863-0145af6b4a42_thumbnail591.webp",
+      "beds": "4",
+      "baths": "3"
+    },
+    {
+      "title": "Neat Family Home For Sale!!!",
+      "url": "https://www.property.co.zw/for-sale/houses-pnt260718",
+      "price": "USD 175,000",
+      "location": "Greendale, Harare East",
+      "image": "https://www.property.co.zw/uploadedfiles/f3/53/00/f35300f5-fb56-4877-9db6-f7207035ca21_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
+    },
+    {
+      "title": "Cold Comfort/Grace Lands - 4Br Family Home W/Borehole & 5Kva Solar",
+      "url": "https://www.property.co.zw/for-sale/houses-gat258319",
+      "price": "USD 58,000",
+      "location": "Cold Comfort, Harare West",
+      "image": "https://www.property.co.zw/uploadedfiles/49/43/df/4943dfd2-0067-4d6d-ae7f-921b357d6c5c_thumbnail591.webp",
+      "beds": "4",
+      "baths": ""
+    },
+    {
+      "title": "An incomplete house for sale in Madokero",
+      "url": "https://www.property.co.zw/for-sale/houses-xds261094",
+      "price": "USD 80,000",
+      "location": "Madokero Estate, Harare West",
+      "image": "https://www.property.co.zw/uploadedfiles/1b/c5/cf/1bc5cfe9-1e71-4434-a922-3a644228d76b_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
+    },
+    {
+      "title": "For Sale | Prime Highlands Property",
+      "url": "https://www.property.co.zw/for-sale/houses-syr256792",
+      "price": "USD 615,000",
+      "location": "Highlands, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/46/78/93/4678939f-39fd-4911-94ec-9988a4812f5f_thumbnail591.webp",
+      "beds": "4",
+      "baths": "1"
+    },
+    {
+      "title": "Woodlands180",
+      "url": "https://www.property.co.zw/for-sale/houses-rdr259751",
+      "price": "USD 180,000",
+      "location": "Woodlands, Bulawayo East",
+      "image": "https://www.property.co.zw/uploadedfiles/95/a0/70/95a07025-b769-4856-85ad-b9aab46c81a4_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
+    },
+    {
+      "title": "Charming Corner Stand Home For Sale - Harare South",
+      "url": "https://www.property.co.zw/for-sale/houses-key254635",
+      "price": "USD 100,000",
+      "location": "Chadcombe, Harare South",
+      "image": "https://www.property.co.zw/uploadedfiles/e9/0b/8d/e90b8d33-3f12-46f8-9c49-95f82afe067b_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
+    },
+    {
+      "title": "3 Bedroomed House For Sale In Mainway Meadows",
+      "url": "https://www.property.co.zw/for-sale/houses-gat256668",
+      "price": "USD 110,000",
+      "location": "Mainway Meadows, Harare South",
+      "image": "https://www.property.co.zw/uploadedfiles/57/90/89/57908910-9b08-4b91-be55-7a1250eda413_thumbnail591.webp",
+      "beds": "3",
+      "baths": "2"
+    },
+    {
+      "title": "Arlington 4BR Near-Complete Home on 500 m² with Garden",
+      "url": "https://www.property.co.zw/for-sale/houses-cami257687",
+      "price": "USD 150,000",
+      "location": "Arlington, Harare South",
+      "image": "https://www.property.co.zw/uploadedfiles/a8/34/08/a8340862-a71a-40e3-b1a1-67e2465defc6_thumbnail591.webp",
+      "beds": "4",
+      "baths": "3"
+    },
+    {
+      "title": "Luxury Townhouses for Sale in Marlborough",
+      "url": "https://www.property.co.zw/for-sale/townhouses-mtx254717",
+      "price": "USD 240,000",
+      "location": "Marlborough, Harare West",
+      "image": "https://www.property.co.zw/uploadedfiles/83/92/e0/8392e047-bf97-4fe1-9491-5b8df039ab90_thumbnail591.webp",
       "beds": "3",
       "baths": ""
     },
     {
-      "title": "Kambanji House",
-      "url": "https://www.property.co.zw/for-sale/houses-liz259325",
-      "price": "USD 1,500,000",
-      "location": "Kambanji, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/db/6b/e4/db6be4e4-0441-4e11-b3ab-4f516c366496_thumbnail591.webp",
-      "beds": "6",
-      "baths": "6"
-    },
-    {
-      "title": "Borrowdale Brooke Ridge Double Storey For Sale",
-      "url": "https://www.property.co.zw/for-sale/houses-trz254125",
-      "price": "USD 1,200,000",
-      "location": "Borrowdale Brooke, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/ed/3a/1f/ed3a1fac-371b-40b2-8e00-d9d428cf6e45_thumbnail591.webp",
-      "beds": "5",
-      "baths": ""
-    },
-    {
-      "title": "Unique Spacious Home With So Muc",
-      "url": "https://www.property.co.zw/for-sale/houses-knp260629",
-      "price": "USD 1,550,000",
-      "location": "Chisipite, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/c4/8a/40/c48a407c-0b8d-40a6-9c33-08772033a315_thumbnail591.webp",
-      "beds": "5",
-      "baths": "4"
-    },
-    {
-      "title": "4-Bedroom House On 3,000Sqm | Mandara, Harare For Sale | Usd $450,000",
-      "url": "https://www.property.co.zw/for-sale/houses-sbre255609",
-      "price": "USD 450,000",
-      "location": "Mandara, Harare East",
-      "image": "https://www.property.co.zw/uploadedfiles/1d/64/41/1d6441a6-ffef-4778-947a-43deeaa896cc_thumbnail591.webp",
-      "beds": "2",
-      "baths": "2"
-    },
-    {
-      "title": "Double-Story Gem in Carrick Creagh with Breathtaking Views!",
-      "url": "https://www.property.co.zw/for-sale/houses-sef224388",
-      "price": "USD 450,000",
-      "location": "Carrick Creagh, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/5e/61/bf/5e61bf23-74a0-418f-8340-333aa9a6f05b_thumbnail591.webp",
-      "beds": "6",
-      "baths": "8"
-    },
-    {
-      "title": "5-Bed Chitungwiza Home - Tiled Verandah & Walled Yard",
-      "url": "https://www.property.co.zw/for-sale/houses-nal239763",
-      "price": "USD 35,000",
-      "location": "Chitungwiza",
-      "image": "https://www.property.co.zw/uploadedfiles/cd/ec/dd/cdecdd31-8b40-440f-8a15-5466bbaed843_thumbnail591.webp",
-      "beds": "5",
+      "title": "Prospect Park – Prime Land with 3-Bedroom Home",
+      "url": "https://www.property.co.zw/for-sale/houses-pgp242300",
+      "price": "USD 500,000",
+      "location": "Prospect, Harare South",
+      "image": "https://www.property.co.zw/uploadedfiles/92/11/67/92116756-bc26-4f1a-a222-f2f2a6f396d8_thumbnail591.webp",
+      "beds": "3",
       "baths": "1"
     },
     {
-      "title": "Prime Gunhill Property | Close To Borrowdale Road",
-      "url": "https://www.property.co.zw/for-sale/houses-gat257144",
-      "price": "USD 500,000",
-      "location": "Gunhill, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/18/6b/41/186b4167-93df-494c-a450-2bed937d39bc_thumbnail591.webp",
-      "beds": "5",
+      "title": "Waterfalls cottage for sale",
+      "url": "https://www.property.co.zw/for-sale/houses-mac257203",
+      "price": "USD 90,000",
+      "location": "Waterfalls, Harare South",
+      "image": "https://www.property.co.zw/uploadedfiles/c4/2c/cb/c42ccbe1-680d-45ff-b4fa-c2f7a7daccbf_thumbnail591.webp",
+      "beds": "4",
+      "baths": "1"
+    },
+    {
+      "title": "Charming Family Home with Entertainment Oasis in Helensvale",
+      "url": "https://www.property.co.zw/for-sale/houses-dtp205612",
+      "price": "USD 1,050,000",
+      "location": "Helensvale, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/61/1b/8e/611b8e9c-5a85-46a9-8e25-1cb422e37f6a_thumbnail591.webp",
+      "beds": "4",
+      "baths": "5"
+    },
+    {
+      "title": "4-Bed Home with Borehole in Glaudina, Harare West",
+      "url": "https://www.property.co.zw/for-sale/houses-sef259148",
+      "price": "USD 60,000",
+      "location": "Glaudina, Harare West",
+      "image": "https://www.property.co.zw/uploadedfiles/c7/b7/9e/c7b79e17-d1f2-49cb-9cc7-540454307bcd_thumbnail591.webp",
+      "beds": "4",
       "baths": "2"
     },
     {
-      "title": "4-Bedroom Home For Sale | Letombo Park, Greendale (On Show)",
-      "url": "https://www.property.co.zw/for-sale/houses-gat260703",
-      "price": "USD 255,000",
-      "location": "Greendale, Harare East",
-      "image": "https://www.property.co.zw/uploadedfiles/ce/c5/56/cec5562c-3ddd-40c7-8f0c-4f05f52f1467_thumbnail591.webp",
+      "title": "Quality Townhouses – 2 Units Left!",
+      "url": "https://www.property.co.zw/for-sale/townhouses-knp258916",
+      "price": "USD 325,000",
+      "location": "Mount Pleasant, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/53/fb/8b/53fb8b5b-a699-4ad6-8a99-f89156ee8d7f_thumbnail591.webp",
       "beds": "4",
-      "baths": ""
+      "baths": "3"
+    },
+    {
+      "title": "Avondale Property For Sale Usd 500K Good Location",
+      "url": "https://www.property.co.zw/for-sale/houses-gby255289",
+      "price": "USD 500,000",
+      "location": "Avondale, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/1a/cf/78/1acf78de-0d6c-4e01-bd70-8a96973443e8_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
+    },
+    {
+      "title": "Chitungwiza unit O house for sale",
+      "url": "https://www.property.co.zw/for-sale/houses-kha260404",
+      "price": "USD 45,000",
+      "location": "Chitungwiza",
+      "image": "https://www.property.co.zw/uploadedfiles/4a/e5/24/4ae52490-6d9e-48d3-ab3f-04e6f3b2e899_thumbnail591.webp",
+      "beds": "4",
+      "baths": "2"
     },
     {
       "title": "House for Sale in Kariba",
@@ -103,103 +184,22 @@
       "baths": "2"
     },
     {
-      "title": "Elegant 4 Bedroom Residence With Prime Road Frontage",
-      "url": "https://www.property.co.zw/for-sale/houses-pgp259080",
-      "price": "USD 480,000",
-      "location": "The Grange, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/66/4c/f9/664cf938-4ea9-4c27-bf24-6f1e82554666_thumbnail591.webp",
-      "beds": "4",
-      "baths": "4"
-    },
-    {
-      "title": "Incomplete 4 Bedroomed House with Title Deeds",
-      "url": "https://www.property.co.zw/for-sale/houses-pgp258548",
-      "price": "USD 80,000",
-      "location": "Ashdown Park, Harare West",
-      "image": "https://www.property.co.zw/uploadedfiles/8d/e2/77/8de27769-e5b2-4d49-8afc-0d30ccb34d0b_thumbnail591.webp",
-      "beds": "4",
-      "baths": "2"
-    },
-    {
-      "title": "Madokero - Incomplete 4 Bed - Finish To Your Taste!*",
-      "url": "https://www.property.co.zw/for-sale/houses-syr259048",
-      "price": "USD 130,000",
-      "location": "Madokero Estate, Harare West",
-      "image": "https://www.property.co.zw/uploadedfiles/42/85/fc/4285fcf4-440f-4861-aab5-5483a2ede83a_thumbnail591.webp",
-      "beds": "4",
-      "baths": "2"
-    },
-    {
-      "title": "Borrowdale Pomona House for sale",
-      "url": "https://www.property.co.zw/for-sale/houses-mrnp258012",
-      "price": "USD 315,000",
-      "location": "Pomona, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/5c/c7/e8/5cc7e8b6-7c67-4d54-ae2e-dfc048076341_thumbnail591.webp",
-      "beds": "6",
-      "baths": "2"
-    },
-    {
-      "title": "Incomplete Family Home",
-      "url": "https://www.property.co.zw/for-sale/houses-riddl258041",
-      "price": "USD 65,000",
-      "location": "Sandton Park, Harare West",
-      "image": "https://www.property.co.zw/uploadedfiles/6f/f0/4d/6ff04db3-4ccd-4ff6-970f-941516852659_thumbnail591.webp",
+      "title": "Glen Lorne: 5-Bed Family Home on 5965m² — Pool & Borehole",
+      "url": "https://www.property.co.zw/for-sale/houses-rws254573",
+      "price": "USD 475,000",
+      "location": "Glen Lorne, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/fb/6e/57/fb6e5727-c91b-4cef-b933-f23bd9015d15_thumbnail591.webp",
       "beds": "5",
-      "baths": "2"
+      "baths": "3"
     },
     {
-      "title": "Exclusive Opportunity: Your Dream Home, Finished Your Way",
-      "url": "https://www.property.co.zw/for-sale/townhouses-clrp0762",
-      "price": "USD 165,000",
-      "location": "Four Winds, Bulawayo South",
-      "image": "https://www.property.co.zw/uploadedfiles/04/8e/00/048e00f3-627f-4ba9-b88b-5a8b5f13d624_thumbnail591.webp",
-      "beds": "3",
-      "baths": "2"
-    },
-    {
-      "title": "Superb opportunity in Glen View",
-      "url": "https://www.property.co.zw/for-sale/houses-rws260846",
-      "price": "USD 70,000",
-      "location": "Glen View, Harare High Density",
-      "image": "https://www.property.co.zw/uploadedfiles/df/94/6a/df946a78-c400-4a1c-92e0-f707198949fa_thumbnail591.webp",
+      "title": "Borrowdale Luxurious Brand new home for sale",
+      "url": "https://www.property.co.zw/for-sale/houses-rws252650",
+      "price": "USD 575,000",
+      "location": "Quinnington, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/b1/cb/8d/b1cb8ddf-8474-4b02-8576-a2dafe4f9be2_thumbnail591.webp",
       "beds": "4",
-      "baths": "2"
-    },
-    {
-      "title": "Borrowdale Home: 5-Bed, Pool, Tennis Court & Borehole",
-      "url": "https://www.property.co.zw/for-sale/houses-knp226759",
-      "price": "USD 825,000",
-      "location": "Borrowdale, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/6e/12/b2/6e12b2c8-ce1b-416a-809e-32f2d954e1bd_thumbnail591.webp",
-      "beds": "5",
-      "baths": "4"
-    },
-    {
-      "title": "Hogerty Hill",
-      "url": "https://www.property.co.zw/for-sale/houses-tsk252947",
-      "price": "USD 240,000",
-      "location": "Hogerty Hill, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/d6/5c/00/d65c00e6-57f4-4305-9316-83ca771561db_thumbnail591.webp",
-      "beds": "2",
-      "baths": ""
-    },
-    {
-      "title": "Highlands house for Sale",
-      "url": "https://www.property.co.zw/for-sale/houses-mac254796",
-      "price": "USD 550,000",
-      "location": "Highlands, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/01/6a/75/016a75f5-5f31-440f-860e-cdc4dfd8b5e5_thumbnail591.webp",
-      "beds": "5",
-      "baths": "2"
-    },
-    {
-      "title": "Residential Property For Sale In Norton",
-      "url": "https://www.property.co.zw/for-sale/houses-akp257321",
-      "price": "USD 50,000",
-      "location": "Norton",
-      "image": "https://www.property.co.zw/uploadedfiles/b4/d4/ba/b4d4ba40-c8c2-4ca8-9892-d60e0b13b39f_thumbnail591.webp",
-      "beds": "5",
-      "baths": "2"
+      "baths": "3"
     }
   ]
 }
