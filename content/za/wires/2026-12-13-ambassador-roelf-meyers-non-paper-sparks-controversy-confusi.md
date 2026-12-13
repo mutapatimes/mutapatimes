@@ -1,0 +1,16 @@
+---
+title: "Ambassador Roelf Meyer’s ‘non-paper’ sparks controversy, confusion"
+date: 2026-12-13T13:22:04.000Z
+author: Daily Maverick
+category: Business
+image: 
+summary: "Ambassador Roelf Meyer’s ‘non-paper’ sparks controversy, confusion"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMingJBVV95cUxQdzMwMGd4Ml9FakVqSU0tdnhRdzNpdThiRGJQOGU5djMwWkI4UlVmQU96aHFQb1duY01JYVQ1cDZGUTZ4ZHdfbVktaG4ySWk1QXlUbTBUWWNTNXYzLThTYUoyQzBzckwwOUhmb25DYmQyNGtPVTJOSldYNnMwREpHT0tXYi0tTllBaWYwTW5TY3k0WjM2UWs5bUMxYnlwZFVWLWhPazB5TGdNNXFqVjYxdl9weGVXTWdHRlZJdXBhSzNKT0c1V2FReW4ySU1fN0VaSXFEMTRybWlrMXMtelViYkFXSzhQcE4yMjhUSldwa0JfdDFZWUdLU2tRc0FyNUJ2ZktDU3JNelFWZ2pxTjV4QkxGZFQzYUQwOExqcFRn?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMingJBVV95cUxQdzMwMGd4Ml9FakVqSU0tdnhRdzNpdThiRGJQOGU5djMwWkI4UlVmQU96aHFQb1duY01JYVQ1cDZGUTZ4ZHdfbVktaG4ySWk1QXlUbTBUWWNTNXYzLThTYUoyQzBzckwwOUhmb25DYmQyNGtPVTJOSldYNnMwREpHT0tXYi0tTllBaWYwTW5TY3k0WjM2UWs5bUMxYnlwZFVWLWhPazB5TGdNNXFqVjYxdl9weGVXTWdHRlZJdXBhSzNKT0c1V2FReW4ySU1fN0VaSXFEMTRybWlrMXMtelViYkFXSzhQcE4yMjhUSldwa0JfdDFZWUdLU2tRc0FyNUJ2ZktDU3JNelFWZ2pxTjV4QkxGZFQzYUQwOExqcFRn?oc=5)
