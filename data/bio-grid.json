@@ -1,45 +1,29 @@
 {
-  "fetched_at": "2026-12-13T07:16:56+00:00",
+  "fetched_at": "2026-12-14T00:27:00+00:00",
   "count": 60,
   "tiles": [
     {
-      "kind": "news",
-      "title": "Hybrid solar cooling system could cut diesel reliance at Zimbabwe's off grid rural hospitals, study finds",
-      "link": "https://mutapatimes.com/articles/2026-12-13-hybrid-solar-cooling-system-could-cut-diesel-reliance-at-zim",
-      "image": "https://mutapatimes.com/img/cards/news/f3daad701a15.png",
-      "pubDate": "2026-12-13T00:23:32+00:00",
-      "category": "Health"
-    },
-    {
-      "kind": "news",
-      "title": "Hybrid solar cooling system could cut diesel reliance at Zimbabwe's off grid rural hospitals, study finds",
-      "link": "https://mutapatimes.com/news/2026-12-13-hybrid-solar-cooling-system-could-cut-diesel-reliance-at-zimbabwe-s-off-grid-b8b701",
-      "image": "https://mutapatimes.com/img/cards/news/6939aa7718d8.png",
-      "pubDate": "2026-12-13T00:23:32+00:00",
-      "category": "Health"
-    },
-    {
       "kind": "economy",
-      "title": "Zim services trade 2025 Q4: $449M deficit. Sold $134M, bought $584M.",
-      "link": "https://mutapatimes.com/economy?d=2026-12-13",
-      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-13",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "title": "Zim balance-of-payments residual 2025 Q3: net errors & omissions −$1.0B against current account $791M.",
+      "link": "https://mutapatimes.com/economy?d=2026-12-14",
+      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-14",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Economy"
     },
     {
       "kind": "fx",
-      "title": "Zim FX snapshot 13 Dec 2026: 1 USD = 26.45 ZWG · best from UK £100 → $126.21 via Wise",
-      "link": "https://mutapatimes.com/fx?d=2026-12-13",
-      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-13",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "title": "Zim FX snapshot 14 Dec 2026: 1 USD = 26.45 ZWG · best from UK £100 → $126.21 via Wise",
+      "link": "https://mutapatimes.com/fx?d=2026-12-14",
+      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-14",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "FX"
     },
     {
       "kind": "weather",
-      "title": "Zim weather 13 Dec: Harare partly cloudy · high 30° / low 15°",
-      "link": "https://mutapatimes.com/weather?d=2026-12-13",
-      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-13",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "title": "Zim weather 14 Dec: Harare light showers · high 28° / low 17°",
+      "link": "https://mutapatimes.com/weather?d=2026-12-14",
+      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-14",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Weather"
     },
     {
@@ -47,7 +31,7 @@
       "title": "Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-social-media-assistant",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-social-media-assistant.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -55,7 +39,7 @@
       "title": "Junior Editorial Coordinator — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-editorial-coordinator",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-editorial-coordinator.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -63,7 +47,7 @@
       "title": "Junior Data Analyst — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-data-analyst",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-data-analyst.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -71,15 +55,31 @@
       "title": "Business Development Associate — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#business-development-associate",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Internship"
+    },
+    {
+      "kind": "jobs",
+      "title": "Customer Service Representative",
+      "link": "https://vacancymail.co.zw/jobs/customer-service-representative-70592/",
+      "image": "https://mutapatimes.com/img/cards/jobs/fe269dede8b2.png",
+      "pubDate": "2026-12-13T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Marketing and Sales Interns",
+      "link": "https://vacancymail.co.zw/jobs/marketing-and-sales-interns-70591/",
+      "image": "https://mutapatimes.com/img/cards/jobs/16409476199b.png",
+      "pubDate": "2026-12-13T22:00:00+00:00",
+      "category": "Jobs"
     },
     {
       "kind": "jobs",
       "title": "Terms of Reference for the Energy Law and Governance Officer",
       "link": "https://vacancymail.co.zw/jobs/terms-of-reference-for-the-energy-law-and-governance-officer-70590/",
       "image": "https://mutapatimes.com/img/cards/jobs/c358c97fae15.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -87,7 +87,7 @@
       "title": "Sandvik — HR Generalist",
       "link": "https://vacancymail.co.zw/jobs/hr-generalist-70589/",
       "image": "https://mutapatimes.com/img/cards/jobs/93515724b3a9.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -95,7 +95,7 @@
       "title": "Sales Representative x 5",
       "link": "https://vacancymail.co.zw/jobs/sales-representative-x-5-70588/",
       "image": "https://mutapatimes.com/img/cards/jobs/41bbd66e3900.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -103,7 +103,7 @@
       "title": "Stanbic Bank — Compliance Monitoring Manager",
       "link": "https://vacancymail.co.zw/jobs/compliance-monitoring-manager-70587/",
       "image": "https://mutapatimes.com/img/cards/jobs/e23f01f36da1.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -111,7 +111,7 @@
       "title": "Ponai Medical Centre - Avondale Urgent Care Clinic — Pharmacy Technician",
       "link": "https://vacancymail.co.zw/jobs/pharmacy-technician-70586/",
       "image": "https://mutapatimes.com/img/cards/jobs/6451ce009fd2.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -119,7 +119,7 @@
       "title": "Ponai Medical Centre - Avondale Urgent Care Clinic — Dental Therapist",
       "link": "https://vacancymail.co.zw/jobs/dental-therapist-70585/",
       "image": "https://mutapatimes.com/img/cards/jobs/6e21a708c8d7.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -127,7 +127,7 @@
       "title": "Ponai Medical Centre - Avondale Urgent Care Clinic — Dental Therapist",
       "link": "https://vacancymail.co.zw/jobs/dental-therapist-70584/",
       "image": "https://mutapatimes.com/img/cards/jobs/a1cf1e7c2949.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -135,7 +135,7 @@
       "title": "Warehouse Supervisor.",
       "link": "https://vacancymail.co.zw/jobs/warehouse-supervisor-70583/",
       "image": "https://mutapatimes.com/img/cards/jobs/b154f6f17ce0.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -143,7 +143,7 @@
       "title": "Countersales Representatives",
       "link": "https://vacancymail.co.zw/jobs/countersales-representatives-70582/",
       "image": "https://mutapatimes.com/img/cards/jobs/ff500cae4231.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -151,7 +151,7 @@
       "title": "Accounting Officer - Stock Control",
       "link": "https://vacancymail.co.zw/jobs/accounting-officer-stock-control-70581/",
       "image": "https://mutapatimes.com/img/cards/jobs/b8306272d0d8.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -159,7 +159,7 @@
       "title": "Pangaea Zimbabwe Aids Trust. PZAT — Research Assistant",
       "link": "https://vacancymail.co.zw/jobs/research-assistant-70580/",
       "image": "https://mutapatimes.com/img/cards/jobs/f291099823bd.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -167,7 +167,7 @@
       "title": "Corporate 24 Hospital Group — Trainee Maintenance Officer",
       "link": "https://vacancymail.co.zw/jobs/trainee-maintenance-officer-70579/",
       "image": "https://mutapatimes.com/img/cards/jobs/1cdbc0ea90ab.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -175,7 +175,7 @@
       "title": "Credit Clerk",
       "link": "https://vacancymail.co.zw/jobs/credit-clerk-70578/",
       "image": "https://mutapatimes.com/img/cards/jobs/bee660648e99.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -183,7 +183,7 @@
       "title": "Tanker Driver",
       "link": "https://vacancymail.co.zw/jobs/tanker-driver-70574/",
       "image": "https://mutapatimes.com/img/cards/jobs/1edec3bd2073.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -191,7 +191,7 @@
       "title": "Stanbic Bank — Relationship Banker Private Banking",
       "link": "https://vacancymail.co.zw/jobs/relationship-banker-private-banking-70573/",
       "image": "https://mutapatimes.com/img/cards/jobs/acf8c3930cc4.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -199,7 +199,7 @@
       "title": "Projects Supervisor",
       "link": "https://vacancymail.co.zw/jobs/projects-supervisor-70572/",
       "image": "https://mutapatimes.com/img/cards/jobs/441f03e33a01.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -207,7 +207,7 @@
       "title": "Property Manager",
       "link": "https://vacancymail.co.zw/jobs/property-manager-70571/",
       "image": "https://mutapatimes.com/img/cards/jobs/859d26190e67.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -215,7 +215,7 @@
       "title": "EduOrbia — Teachers Wanted - Online",
       "link": "https://vacancymail.co.zw/jobs/teachers-wanted-online-70570/",
       "image": "https://mutapatimes.com/img/cards/jobs/623e5f6a52f0.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -223,7 +223,7 @@
       "title": "Green Fuel — Yellow Machine Operator Trainer",
       "link": "https://vacancymail.co.zw/jobs/yellow-machine-operator-trainer-70569/",
       "image": "https://mutapatimes.com/img/cards/jobs/88dab76c8a5d.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -231,7 +231,7 @@
       "title": "Sales Executive",
       "link": "https://vacancymail.co.zw/jobs/sales-executive-70568/",
       "image": "https://mutapatimes.com/img/cards/jobs/6ccde6ac37f7.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -239,7 +239,7 @@
       "title": "Accounts Clerk",
       "link": "https://vacancymail.co.zw/jobs/accounts-clerk-70567/",
       "image": "https://mutapatimes.com/img/cards/jobs/b682cbe013d3.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -247,7 +247,7 @@
       "title": "Sales Representative",
       "link": "https://vacancymail.co.zw/jobs/sales-representative-70566/",
       "image": "https://mutapatimes.com/img/cards/jobs/39cd8c6455ab.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -255,7 +255,7 @@
       "title": "HR Intern",
       "link": "https://vacancymail.co.zw/jobs/hr-intern-70565/",
       "image": "https://mutapatimes.com/img/cards/jobs/05416ab50f54.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -263,7 +263,7 @@
       "title": "Maranatha Christian Schools — Maths and Computer Science Teacher",
       "link": "https://vacancymail.co.zw/jobs/maths-and-computer-science-teacher-70556/",
       "image": "https://mutapatimes.com/img/cards/jobs/0a894314d510.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -271,7 +271,7 @@
       "title": "HR Manager",
       "link": "https://vacancymail.co.zw/jobs/hr-manager-70555/",
       "image": "https://mutapatimes.com/img/cards/jobs/81d318681aab.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -279,7 +279,7 @@
       "title": "The Buffalo Brewing Company — Assistant Data Analyst",
       "link": "https://vacancymail.co.zw/jobs/assistant-data-analyst-70554/",
       "image": "https://mutapatimes.com/img/cards/jobs/8fafbe0840ed.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -287,7 +287,7 @@
       "title": "FLIKNIK ENTERPRISES — SALES REPRESENTATIVE",
       "link": "https://vacancymail.co.zw/jobs/sales-representative-70553/",
       "image": "https://mutapatimes.com/img/cards/jobs/9c73d410885e.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -295,7 +295,7 @@
       "title": "Marketing Student on Attachment Wanted: SmartZim Technologies",
       "link": "https://vacancymail.co.zw/jobs/marketing-student-on-attachment-wanted-smartzim-technologies-70552/",
       "image": "https://mutapatimes.com/img/cards/jobs/37ccac7b3e76.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -303,7 +303,7 @@
       "title": "Operations Officer",
       "link": "https://vacancymail.co.zw/jobs/operations-officer-70551/",
       "image": "https://mutapatimes.com/img/cards/jobs/f323dccbb9a3.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -311,7 +311,7 @@
       "title": "Contact Centre Agent",
       "link": "https://vacancymail.co.zw/jobs/contact-centre-agent-70550/",
       "image": "https://mutapatimes.com/img/cards/jobs/bcb5d6e43fb5.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -319,7 +319,7 @@
       "title": "SUPPLIER REGISTRATION INVITATION – 2027",
       "link": "https://vacancymail.co.zw/jobs/supplier-registration-invitation-2027-70549/",
       "image": "https://mutapatimes.com/img/cards/jobs/cc80e5274379.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -327,7 +327,7 @@
       "title": "Symdunes Financial Services — Loans Officer Attaché",
       "link": "https://vacancymail.co.zw/jobs/loans-officer-attache-70548/",
       "image": "https://mutapatimes.com/img/cards/jobs/453cc4c1506d.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -335,7 +335,7 @@
       "title": "Proserve Consulting — Business Analyst / Business Process and Solutions Architect",
       "link": "https://vacancymail.co.zw/jobs/business-analyst-business-process-and-solutions-architect-70547/",
       "image": "https://mutapatimes.com/img/cards/jobs/f392edba4fb1.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -343,7 +343,7 @@
       "title": "Blackshark Protection Services — SERGEANT (RIDER)",
       "link": "https://vacancymail.co.zw/jobs/sergeant-rider-70546/",
       "image": "https://mutapatimes.com/img/cards/jobs/c0a8685e100f.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -351,7 +351,7 @@
       "title": "Marketing Officer",
       "link": "https://vacancymail.co.zw/jobs/marketing-officer-70545/",
       "image": "https://mutapatimes.com/img/cards/jobs/ca39cfbe7c01.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -359,7 +359,7 @@
       "title": "Blackshark Protection Services — SECURITY OFFICER – BULAWAYO",
       "link": "https://vacancymail.co.zw/jobs/security-officer-bulawayo-70544/",
       "image": "https://mutapatimes.com/img/cards/jobs/f8a82306c4a1.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -367,7 +367,7 @@
       "title": "Sales & Marketing Representative / Telesales",
       "link": "https://vacancymail.co.zw/jobs/sales-marketing-representative-telesales-70543/",
       "image": "https://mutapatimes.com/img/cards/jobs/4ca5b6fc8795.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -375,7 +375,7 @@
       "title": "Proserve Consulting — Business Analyst / Business Process and Solutions Architect",
       "link": "https://vacancymail.co.zw/jobs/business-analyst-business-process-and-solutions-architect-70542/",
       "image": "https://mutapatimes.com/img/cards/jobs/9c174f0b0f1c.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -383,7 +383,7 @@
       "title": "Proserve Consulting — Chief Financial Accounting & Stores",
       "link": "https://vacancymail.co.zw/jobs/chief-financial-accounting-stores-70541/",
       "image": "https://mutapatimes.com/img/cards/jobs/a9ab00bcf9d2.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -391,7 +391,7 @@
       "title": "Proserve Consulting — Senior Analyst - Data Management",
       "link": "https://vacancymail.co.zw/jobs/senior-analyst-data-management-70540/",
       "image": "https://mutapatimes.com/img/cards/jobs/b7c4e7a7de53.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -399,7 +399,7 @@
       "title": "Proserve Consulting — ANALYST – EMERGING TECHNOLOGIES RESEARCH",
       "link": "https://vacancymail.co.zw/jobs/analyst-emerging-technologies-research-70539/",
       "image": "https://mutapatimes.com/img/cards/jobs/7a48432b5efa.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -407,7 +407,7 @@
       "title": "ST-ONE Machinery — Sales Executive",
       "link": "https://vacancymail.co.zw/jobs/sales-executive-70534/",
       "image": "https://mutapatimes.com/img/cards/jobs/fcfeeee9a7d9.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -415,7 +415,7 @@
       "title": "ST-ONE Machinery — HR officer",
       "link": "https://vacancymail.co.zw/jobs/hr-officer-70532/",
       "image": "https://mutapatimes.com/img/cards/jobs/f11f8182749a.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -423,7 +423,7 @@
       "title": "Nhaka Construction Supplies P/L — Sales Representative",
       "link": "https://vacancymail.co.zw/jobs/sales-representative-70531/",
       "image": "https://mutapatimes.com/img/cards/jobs/18c6c72abe5b.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -431,7 +431,7 @@
       "title": "Air Zimbabwe — First Officer Boeing 767",
       "link": "https://vacancymail.co.zw/jobs/first-officer-boeing-767-70530/",
       "image": "https://mutapatimes.com/img/cards/jobs/797242c4a6a1.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -439,7 +439,7 @@
       "title": "Air Zimbabwe — Captain ERJ-145",
       "link": "https://vacancymail.co.zw/jobs/captain-erj-145-70529/",
       "image": "https://mutapatimes.com/img/cards/jobs/7d58ac286d13.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -447,7 +447,7 @@
       "title": "Air Zimbabwe — Captain Boeing 737",
       "link": "https://vacancymail.co.zw/jobs/captain-boeing-737-70528/",
       "image": "https://mutapatimes.com/img/cards/jobs/1e3239bf957d.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -455,7 +455,7 @@
       "title": "Air Zimbabwe — Captain Boeing 767",
       "link": "https://vacancymail.co.zw/jobs/captain-boeing-767-70527/",
       "image": "https://mutapatimes.com/img/cards/jobs/e52a8802ed52.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -463,7 +463,7 @@
       "title": "Willowvale Motor Industries Pvt Ltd — WE ARE HIRING – PRODUCTION ENGINEER",
       "link": "https://vacancymail.co.zw/jobs/we-are-hiring-production-engineer-70526/",
       "image": "https://mutapatimes.com/img/cards/jobs/fbaacd186ac0.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -471,7 +471,7 @@
       "title": "Willowvale Motor Industries Pvt Ltd — WE ARE HIRING – MAINTENANCE ENGINEER",
       "link": "https://vacancymail.co.zw/jobs/we-are-hiring-maintenance-engineer-70525/",
       "image": "https://mutapatimes.com/img/cards/jobs/1c821c830db4.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -479,7 +479,7 @@
       "title": "Willowvale Motor Industries Pvt Ltd — WE ARE HIRING – PROCESS CONTROLLER",
       "link": "https://vacancymail.co.zw/jobs/we-are-hiring-process-controller-70524/",
       "image": "https://mutapatimes.com/img/cards/jobs/4d4096a65af5.png",
-      "pubDate": "2026-12-12T22:00:00+00:00",
+      "pubDate": "2026-12-13T22:00:00+00:00",
       "category": "Jobs"
     }
   ]
