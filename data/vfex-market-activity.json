@@ -1,89 +1,95 @@
 {
-  "fetched_at": "2026-12-12T07:45:06.360803+00:00",
-  "as_of": "2026-12-11",
+  "fetched_at": "2026-12-15T08:35:41.859214+00:00",
+  "as_of": "2026-12-14",
   "source": "Victoria Falls Stock Exchange (public market-data API)",
   "source_url": "https://www.vfex.exchange",
   "currency": "USD",
   "activity": {
-    "trades": 203,
-    "turnover": 671397.58,
-    "volume": 570565.0,
-    "market_cap": 8864062311.13
+    "trades": 136,
+    "turnover": 280086.96,
+    "volume": 393710.0,
+    "market_cap": 8748481866.78
   },
   "indices": [
     {
       "name": "VFEX ALLSHARE",
-      "value": 262.41,
-      "change_pct": 0.59,
-      "change_points": 1.55,
-      "direction": "up"
+      "value": 257.44,
+      "change_pct": -1.89,
+      "change_points": -4.97,
+      "direction": "down"
     }
   ],
   "gainers": [
     {
-      "name": "Simbisa Brands Limited",
-      "symbol": "SIM.VX",
-      "price": 76.25,
-      "change_pct": 17.78
-    },
-    {
-      "name": "Zimplow Holdings Limited",
-      "symbol": "ZIMW.VX",
-      "price": 10.2,
-      "change_pct": 16.17
-    },
-    {
-      "name": "Nedbank Group Limited Depository Receipts",
+      "name": "Invictus Energy Limited Depository Receipts",
       "symbol": "",
-      "price": 1400.0,
-      "change_pct": 7.68
+      "price": 10.82,
+      "change_pct": 10.41
     },
     {
-      "name": "Tanganda Tea Company Limited",
-      "symbol": "TANG.VX",
-      "price": 14.0,
-      "change_pct": 6.46
-    },
-    {
-      "name": "Caledonia Mining Corporation Plc",
-      "symbol": "CMCL.VX",
-      "price": 2657.49,
-      "change_pct": 5.45
-    }
-  ],
-  "losers": [
-    {
-      "name": "Econet Infraco",
-      "symbol": "INFR.VX",
-      "price": 25.37,
-      "change_pct": -2.42
+      "name": "Ariana Resources Plc",
+      "symbol": "AAU.VX",
+      "price": 2.4,
+      "change_pct": 4.35
     },
     {
       "name": "Innscor Africa Limited",
       "symbol": "INN.VX",
-      "price": 144.02,
-      "change_pct": -2.1
-    },
-    {
-      "name": "Invictus Energy Limited Depository Receipts",
-      "symbol": "",
-      "price": 9.8,
-      "change_pct": -2.0
-    },
-    {
-      "name": "Padenga Holdings Ltd",
-      "symbol": "PHL.VX",
-      "price": 145.5,
-      "change_pct": -1.84
+      "price": 147.2,
+      "change_pct": 2.21
     },
     {
       "name": "Axia Corporation Limited",
       "symbol": "AXIA.VX",
-      "price": 16.93,
-      "change_pct": -0.41
+      "price": 17.0,
+      "change_pct": 0.41
+    },
+    {
+      "name": "Tsl Limited",
+      "symbol": "TSL.VX",
+      "price": 23.05,
+      "change_pct": 0.17
+    }
+  ],
+  "losers": [
+    {
+      "name": "Simbisa Brands Limited",
+      "symbol": "SIM.VX",
+      "price": 65.94,
+      "change_pct": -13.52
+    },
+    {
+      "name": "Caledonia Mining Corporation Plc",
+      "symbol": "CMCL.VX",
+      "price": 2411.88,
+      "change_pct": -9.24
+    },
+    {
+      "name": "Tanganda Tea Company Limited",
+      "symbol": "TANG.VX",
+      "price": 13.01,
+      "change_pct": -7.07
+    },
+    {
+      "name": "First Capital Bank Limited",
+      "symbol": "FCA.VX",
+      "price": 16.11,
+      "change_pct": -2.89
+    },
+    {
+      "name": "Old Mutual Limited",
+      "symbol": "OMU.VX",
+      "price": 88.51,
+      "change_pct": -1.6
     }
   ],
   "notices": [
+    {
+      "date": "2026-12-14",
+      "title": "Public Notice 2027 Public Holidays",
+      "category": "Public Notices",
+      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/312/download"
+    },
     {
       "date": "2026-12-11",
       "title": "Press Release Ariana Resources Plc Listing",
@@ -125,12 +131,6 @@
       "title": "Press Announcement Old Mutual Limited",
       "category": "",
       "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/285/download"
-    },
-    {
-      "date": "2026-07-10",
-      "title": "Press Release TSL Limited Listing",
-      "category": "",
-      "url": "http://ds88jcmqc11je.cloudfront.net/api/notices/284/download"
     }
   ]
 }
