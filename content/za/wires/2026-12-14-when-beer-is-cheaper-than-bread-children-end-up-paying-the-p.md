@@ -1,0 +1,16 @@
+---
+title: "When beer is cheaper than bread, children end up paying the price"
+date: 2026-12-14T14:46:07.000Z
+author: Daily Maverick
+category: Business
+image: 
+summary: "When beer is cheaper than bread, children end up paying the price"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMioAJBVV95cUxQSG1mQTlMbzJRTmNnc2xwLTNFbmxmeHd0VEVnTm5MNXhubXQxZG9lbTViaUJCZk14SGJQYWpnS182NExUOThvZnVBS1J6bGJ1RkwxS2dnTERVQjRWT0xhb0hQQnJhdFFDZWl2MTBlUHk2OTdEak5KRV9fYkNxdTMxRm5LekNtNjFwZ1VNbmZmQndndklBVC1SeUVUMjduazJwbzdnTkVsbmlPdXVqMjhLVS15MXRDaVIwU25OMkx3SVFpT0g0V2oxLWJDU0plZnFFeEd5amtpd2NSUzg2QkhJTVMxYXlVTlBrOG4teWJYNHJ1MTRjRHdaalQxMl9Qa3VROUcxUEZoUHdoWFFadDgzYWtpZEY3S0ZwbWUzdWNlYjk?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMioAJBVV95cUxQSG1mQTlMbzJRTmNnc2xwLTNFbmxmeHd0VEVnTm5MNXhubXQxZG9lbTViaUJCZk14SGJQYWpnS182NExUOThvZnVBS1J6bGJ1RkwxS2dnTERVQjRWT0xhb0hQQnJhdFFDZWl2MTBlUHk2OTdEak5KRV9fYkNxdTMxRm5LekNtNjFwZ1VNbmZmQndndklBVC1SeUVUMjduazJwbzdnTkVsbmlPdXVqMjhLVS15MXRDaVIwU25OMkx3SVFpT0g0V2oxLWJDU0plZnFFeEd5amtpd2NSUzg2QkhJTVMxYXlVTlBrOG4teWJYNHJ1MTRjRHdaalQxMl9Qa3VROUcxUEZoUHdoWFFadDgzYWtpZEY3S0ZwbWUzdWNlYjk?oc=5)

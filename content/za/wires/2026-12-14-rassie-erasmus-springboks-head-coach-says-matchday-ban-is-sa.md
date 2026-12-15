@@ -1,0 +1,16 @@
+---
+title: "Rassie Erasmus: Springboks head coach says matchday ban is sad and weird"
+date: 2026-12-14T16:25:43.000Z
+author: BBC
+category: Sport
+image: 
+summary: "Rassie Erasmus: Springboks head coach says matchday ban is sad and weird"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQMjhiYmNSYlNqeW9VODhzREQyS1hsekJiOFR2WmZzTVlfalpiX0Fxbk1FV05xQ3BmYzV4TWtja2RXNnVsSzFLU21vY2hlalJjN2VyMndPWkxoaU4xSlRGMkUzVGw2ODBCUU9vUDFiaGZSS1lELUJUT0x3Q3J1eV9zVlNtYThNVzRmbXJhSTdFbUZNUE9JYl9vWU5pY3lpQVZybHE5Q3luV2xtZGhmNEJPOVVodVF3MnNHYzJ1R3I3MmhpOWY0c3Z2QXBWVWQ1X0xia1JUTGVHT0dmaHMwbVd3M09IMTg4MWpBREptV1Z4cVNYYkRfNUE?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by BBC.*
+[Read original article](https://news.google.com/rss/articles/CBMi9gFBVV95cUxQMjhiYmNSYlNqeW9VODhzREQyS1hsekJiOFR2WmZzTVlfalpiX0Fxbk1FV05xQ3BmYzV4TWtja2RXNnVsSzFLU21vY2hlalJjN2VyMndPWkxoaU4xSlRGMkUzVGw2ODBCUU9vUDFiaGZSS1lELUJUT0x3Q3J1eV9zVlNtYThNVzRmbXJhSTdFbUZNUE9JYl9vWU5pY3lpQVZybHE5Q3luV2xtZGhmNEJPOVVodVF3MnNHYzJ1R3I3MmhpOWY0c3Z2QXBWVWQ1X0xia1JUTGVHT0dmaHMwbVd3M09IMTg4MWpBREptV1Z4cVNYYkRfNUE?oc=5)

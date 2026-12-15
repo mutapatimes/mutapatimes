@@ -1,0 +1,16 @@
+---
+title: "Notice of NERSA'S publication of the final report on the market inquiry into the impact of fixed charges, Generation capacity, charge and other charges levied by Electricicty distributors"
+date: 2026-12-14T15:16:54.000Z
+author: Mail & Guardian
+category: Business
+image: 
+summary: "Notice of NERSA'S publication of the final report on the market inquiry into the impact of fixed charges, Generation capacity, charge and other charges levied by Electricicty distributors"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMizwJBVV95cUxNZGgzbzl5RUFzaC1aVzZSX0ZOQ1NnWGlSUGFkelBFZElEMVhPeTlSVDM5RC1GYm5HQkZ4N18yYjg1M2g0RXg1RUktV3pCaVFjRmFyMkhQX2NKdnA4YWFjeVd5UndzOWdsdUlaVkcxM0RLVldJeVRwREJsOHd6TG5Bejl5ejYtUnJGZ2FFdDdpVm0yYlFPVGQzRHdFX0RpMHByajI0Rzh1akVrRTdHWHBHLWZsZWxBNFBRUWZ4WXhBSE1JYXNsQm1oY2p2d05qMS1rcnh2OVdiaklLX1BmZEJXaFdFcVRjRnRIRTlLekxPNkNjYWFtclBjcVctYmkyMFdzZmEtVGVTZ09hNGxqSlBvVDUyM1Raejkta2pLbE5BZlhwb3RTNU9vREFwTHhKX3Q5TnlxXzdUUG5VdVpnOHFkcERLSUpncHhCMHE4MlZYOA?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mail & Guardian.*
+[Read original article](https://news.google.com/rss/articles/CBMizwJBVV95cUxNZGgzbzl5RUFzaC1aVzZSX0ZOQ1NnWGlSUGFkelBFZElEMVhPeTlSVDM5RC1GYm5HQkZ4N18yYjg1M2g0RXg1RUktV3pCaVFjRmFyMkhQX2NKdnA4YWFjeVd5UndzOWdsdUlaVkcxM0RLVldJeVRwREJsOHd6TG5Bejl5ejYtUnJGZ2FFdDdpVm0yYlFPVGQzRHdFX0RpMHByajI0Rzh1akVrRTdHWHBHLWZsZWxBNFBRUWZ4WXhBSE1JYXNsQm1oY2p2d05qMS1rcnh2OVdiaklLX1BmZEJXaFdFcVRjRnRIRTlLekxPNkNjYWFtclBjcVctYmkyMFdzZmEtVGVTZ09hNGxqSlBvVDUyM1Raejkta2pLbE5BZlhwb3RTNU9vREFwTHhKX3Q5TnlxXzdUUG5VdVpnOHFkcERLSUpncHhCMHE4MlZYOA?oc=5)
