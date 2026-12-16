@@ -172,7 +172,7 @@
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 3392,
+          "price": 3399,
           "airline": "QR",
           "departure_at": "2026-12-22",
           "return_at": "2027-01-07",
@@ -309,7 +309,7 @@
           "currency": ""
         },
         {
-          "price": 3387,
+          "price": 3397,
           "airline": "SA",
           "departure_at": "2027-03-01",
           "return_at": "",
@@ -401,7 +401,7 @@
           "currency": ""
         },
         {
-          "price": 7838,
+          "price": 7839,
           "airline": "Aviakassa",
           "departure_at": "",
           "return_at": "",
@@ -463,7 +463,7 @@
       },
       "monthly": [
         {
-          "price": 1598,
+          "price": 1603,
           "airline": "FA",
           "departure_at": "2026-12-31",
           "return_at": "",
@@ -555,7 +555,7 @@
           "currency": ""
         },
         {
-          "price": 3740,
+          "price": 3741,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
