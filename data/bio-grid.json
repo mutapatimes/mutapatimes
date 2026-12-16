@@ -1,13 +1,29 @@
 {
-  "fetched_at": "2026-12-16T08:20:18+00:00",
+  "fetched_at": "2026-12-16T16:42:12+00:00",
   "count": 60,
   "tiles": [
     {
       "kind": "news",
-      "title": "Chinese Miners Seek More Time Before Zimbabwe’s Lithium Export Ban",
-      "link": "https://mutapatimes.com/articles/2026-12-16-chinese-miners-seek-more-time-before-zimbabwes-lithium-expor",
-      "image": "https://mutapatimes.com/img/cards/news/a8166a836545.png",
-      "pubDate": "2026-12-16T08:15:26+00:00",
+      "title": "Platinum Securities Takes 58% of ZSE Broker Commission",
+      "link": "https://mutapatimes.com/articles/2026-12-16-platinum-securities-58-percent-zse-commission",
+      "image": "https://mutapatimes.com/img/cards/news/a32c47766b94.png",
+      "pubDate": "2026-12-16T15:10:00+00:00",
+      "category": "Business"
+    },
+    {
+      "kind": "news",
+      "title": "Direct Investors Rise to 54,516, With Buys of About US$30",
+      "link": "https://mutapatimes.com/articles/2026-12-16-direct-investors-rise-to-54516",
+      "image": "https://mutapatimes.com/img/cards/news/370baf005a8d.png",
+      "pubDate": "2026-12-16T15:05:00+00:00",
+      "category": "Business"
+    },
+    {
+      "kind": "news",
+      "title": "Pension Funds Buy as Foreign Money Leaves the ZSE",
+      "link": "https://mutapatimes.com/articles/2026-12-16-pension-funds-buy-as-foreign-money-leaves-zse",
+      "image": "https://mutapatimes.com/img/cards/news/638962d5cc92.png",
+      "pubDate": "2026-12-16T15:00:00+00:00",
       "category": "Business"
     },
     {
@@ -16,14 +32,6 @@
       "link": "https://mutapatimes.com/news/2026-12-16-chinese-miners-seek-more-time-before-zimbabwe-s-lithium-export-ban-6e8e7b",
       "image": "https://mutapatimes.com/img/cards/news/8cca7479513e.png",
       "pubDate": "2026-12-16T08:15:26+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe opens door to talks with lithium miners over looming export ban",
-      "link": "https://mutapatimes.com/articles/2026-12-16-zimbabwe-opens-door-to-talks-with-lithium-miners-over-loomin",
-      "image": "https://mutapatimes.com/img/cards/news/f580b5380fdb.png",
-      "pubDate": "2026-12-16T07:33:02+00:00",
       "category": "Business"
     },
     {
@@ -41,14 +49,6 @@
       "image": "https://mutapatimes.com/img/cards/news/355f242849e3.png",
       "pubDate": "2026-12-16T06:37:49+00:00",
       "category": "Technology"
-    },
-    {
-      "kind": "news",
-      "title": "Samoa Men 7s vs Zimbabwe Men 7s | Zimbabwe Men 7s vs Samoa Men 7s | Squads & Team Sheets | Sevens Mens 3 Live",
-      "link": "https://mutapatimes.com/articles/2026-12-16-samoa-men-7s-vs-zimbabwe-men-7s-zimbabwe-men-7s-vs-samoa-men",
-      "image": "https://mutapatimes.com/img/cards/news/cb495b77b1f6.png",
-      "pubDate": "2026-12-16T03:06:23+00:00",
-      "category": "Sport"
     },
     {
       "kind": "news",
@@ -76,7 +76,7 @@
     },
     {
       "kind": "weather",
-      "title": "Zim weather 16 Dec: Harare light drizzle · high 24° / low 15°",
+      "title": "Zim weather 16 Dec: Harare drizzle · high 24° / low 16°",
       "link": "https://mutapatimes.com/weather?d=2026-12-16",
       "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-16",
       "pubDate": "2026-12-15T22:00:00+00:00",
@@ -113,6 +113,54 @@
       "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
       "pubDate": "2026-12-15T22:00:00+00:00",
       "category": "Internship"
+    },
+    {
+      "kind": "jobs",
+      "title": "Personal Assistant",
+      "link": "https://vacancymail.co.zw/jobs/personal-assistant-70631/",
+      "image": "https://mutapatimes.com/img/cards/jobs/a4927c105c90.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Cake Fairy ~~ 0 — Shop Assistants and Merchandiser (Cake Fairy Byo)",
+      "link": "https://vacancymail.co.zw/jobs/shop-assistants-and-merchandiser-cake-fairy-byo-70630/",
+      "image": "https://mutapatimes.com/img/cards/jobs/d56fe20b5983.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Corporate 24 Hospital Group — General Manager",
+      "link": "https://vacancymail.co.zw/jobs/general-manager-70629/",
+      "image": "https://mutapatimes.com/img/cards/jobs/db3fa39761ab.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Social Media Manager",
+      "link": "https://vacancymail.co.zw/jobs/social-media-manager-70628/",
+      "image": "https://mutapatimes.com/img/cards/jobs/4415abc46d67.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Club Promoters",
+      "link": "https://vacancymail.co.zw/jobs/club-promoters-70627/",
+      "image": "https://mutapatimes.com/img/cards/jobs/6270815f1bcf.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Sandvik — Foreman - Mechanical",
+      "link": "https://vacancymail.co.zw/jobs/foreman-mechanical-70626/",
+      "image": "https://mutapatimes.com/img/cards/jobs/e73566598cda.png",
+      "pubDate": "2026-12-15T22:00:00+00:00",
+      "category": "Jobs"
     },
     {
       "kind": "jobs",
@@ -431,54 +479,6 @@
       "title": "EduOrbia — Teachers Wanted - Online",
       "link": "https://vacancymail.co.zw/jobs/teachers-wanted-online-70570/",
       "image": "https://mutapatimes.com/img/cards/jobs/623e5f6a52f0.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Green Fuel — Yellow Machine Operator Trainer",
-      "link": "https://vacancymail.co.zw/jobs/yellow-machine-operator-trainer-70569/",
-      "image": "https://mutapatimes.com/img/cards/jobs/88dab76c8a5d.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sales Executive",
-      "link": "https://vacancymail.co.zw/jobs/sales-executive-70568/",
-      "image": "https://mutapatimes.com/img/cards/jobs/6ccde6ac37f7.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Accounts Clerk",
-      "link": "https://vacancymail.co.zw/jobs/accounts-clerk-70567/",
-      "image": "https://mutapatimes.com/img/cards/jobs/b682cbe013d3.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sales Representative",
-      "link": "https://vacancymail.co.zw/jobs/sales-representative-70566/",
-      "image": "https://mutapatimes.com/img/cards/jobs/39cd8c6455ab.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "HR Intern",
-      "link": "https://vacancymail.co.zw/jobs/hr-intern-70565/",
-      "image": "https://mutapatimes.com/img/cards/jobs/05416ab50f54.png",
-      "pubDate": "2026-12-15T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Maranatha Christian Schools — Maths and Computer Science Teacher",
-      "link": "https://vacancymail.co.zw/jobs/maths-and-computer-science-teacher-70556/",
-      "image": "https://mutapatimes.com/img/cards/jobs/0a894314d510.png",
       "pubDate": "2026-12-15T22:00:00+00:00",
       "category": "Jobs"
     }
