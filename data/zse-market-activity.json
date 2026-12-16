@@ -1,42 +1,42 @@
 {
-  "fetched_at": "2026-12-15T12:02:48.481823+00:00",
-  "as_of": "2026-12-14",
+  "fetched_at": "2026-12-16T05:01:10.182325+00:00",
+  "as_of": "2026-12-15",
   "source": "Zimbabwe Stock Exchange (public market-data API)",
   "source_url": "https://www.zse.co.zw",
   "currency": "ZWG",
   "activity": {
-    "trades": 64,
-    "turnover": 2990930.55,
-    "volume": 450500.0,
-    "market_cap": 123789815584.35
+    "trades": 43,
+    "turnover": 1982224.59,
+    "volume": 255300.0,
+    "market_cap": 119020642736.24
   },
   "indices": [
     {
       "name": "ALL SHARE",
-      "value": 539.05,
-      "change_pct": 0.9,
-      "change_points": 4.83,
-      "direction": "up"
+      "value": 523.06,
+      "change_pct": -2.97,
+      "change_points": -15.99,
+      "direction": "down"
     },
     {
       "name": "ZSE TOP 10",
-      "value": 530.95,
-      "change_pct": 1.2,
-      "change_points": 6.27,
-      "direction": "up"
+      "value": 512.02,
+      "change_pct": -3.57,
+      "change_points": -18.93,
+      "direction": "down"
     },
     {
       "name": "ZSE TOP 15",
-      "value": 539.87,
-      "change_pct": 1.07,
-      "change_points": 5.72,
-      "direction": "up"
+      "value": 523.07,
+      "change_pct": -3.11,
+      "change_points": -16.8,
+      "direction": "down"
     },
     {
       "name": "MID CAP INDEX",
-      "value": 606.57,
-      "change_pct": -0.41,
-      "change_points": -2.48,
+      "value": 605.54,
+      "change_pct": -0.17,
+      "change_points": -1.03,
       "direction": "down"
     },
     {
@@ -48,24 +48,24 @@
     },
     {
       "name": "CONSUMER DISCRETIONARY INDEX",
-      "value": 629.18,
-      "change_pct": 0.0,
-      "change_points": 0.0,
-      "direction": "flat"
+      "value": 552.57,
+      "change_pct": -12.18,
+      "change_points": -76.61,
+      "direction": "down"
     },
     {
       "name": "CONSUMER STAPLES INDEX",
-      "value": 337.5,
-      "change_pct": 0.46,
-      "change_points": 1.54,
+      "value": 341.87,
+      "change_pct": 1.29,
+      "change_points": 4.37,
       "direction": "up"
     },
     {
       "name": "FINANCIALS INDEX",
-      "value": 695.4,
-      "change_pct": 2.14,
-      "change_points": 14.55,
-      "direction": "up"
+      "value": 633.99,
+      "change_pct": -8.83,
+      "change_points": -61.41,
+      "direction": "down"
     },
     {
       "name": "INFORMATION, COMMUNICATION AND TECHNOLOGY INDEX",
@@ -76,9 +76,9 @@
     },
     {
       "name": "MATERIALS INDEX",
-      "value": 252.45,
-      "change_pct": 0.07,
-      "change_points": 0.18,
+      "value": 254.36,
+      "change_pct": 0.76,
+      "change_points": 1.91,
       "direction": "up"
     },
     {
@@ -90,123 +90,123 @@
     },
     {
       "name": "MODIFIED CONSUMER STAPLES",
-      "value": 449.94,
-      "change_pct": -0.33,
-      "change_points": -1.48,
-      "direction": "down"
+      "value": 452.71,
+      "change_pct": 0.62,
+      "change_points": 2.77,
+      "direction": "up"
     },
     {
       "name": "NEW INDUSTRIAL INDEX",
-      "value": 301.43,
+      "value": 301.48,
       "change_pct": 0.02,
       "change_points": 0.05,
       "direction": "up"
     },
     {
       "name": "OLD INDUSTRIAL INDEX",
-      "value": 528.05,
-      "change_pct": 0.89,
-      "change_points": 4.67,
-      "direction": "up"
-    },
-    {
-      "name": "REAL ESTATE INDEX",
-      "value": 682.93,
-      "change_pct": -1.38,
-      "change_points": -9.55,
+      "value": 512.59,
+      "change_pct": -2.93,
+      "change_points": -15.46,
       "direction": "down"
     },
     {
+      "name": "REAL ESTATE INDEX",
+      "value": 694.93,
+      "change_pct": 1.76,
+      "change_points": 12.0,
+      "direction": "up"
+    },
+    {
       "name": "ZIM NATIONAL",
-      "value": 193.54,
-      "change_pct": -0.35,
-      "change_points": -0.68,
+      "value": 191.01,
+      "change_pct": -1.31,
+      "change_points": -2.53,
       "direction": "down"
     },
     {
       "name": "ZSE AGRICULTURE INDEX",
-      "value": 340.53,
-      "change_pct": 3.24,
-      "change_points": 10.69,
+      "value": 351.03,
+      "change_pct": 3.08,
+      "change_points": 10.5,
       "direction": "up"
     },
     {
       "name": "ZSE ETF INDEX",
-      "value": 542.53,
-      "change_pct": 0.0,
-      "change_points": 0.0,
-      "direction": "flat"
+      "value": 559.61,
+      "change_pct": 3.15,
+      "change_points": 17.08,
+      "direction": "up"
     },
     {
       "name": "ZSE TOP 25",
-      "value": 582.85,
-      "change_pct": 0.92,
-      "change_points": 5.33,
-      "direction": "up"
+      "value": 565.21,
+      "change_pct": -3.03,
+      "change_points": -17.64,
+      "direction": "down"
     }
   ],
   "gainers": [
     {
-      "name": "British American Tobacco Zimbabwe Limited",
-      "symbol": "BAT.ZW",
-      "price": 16758.6,
-      "change_pct": 15.0
+      "name": "First Mutual Holdings Limited",
+      "symbol": "FML.ZW",
+      "price": 504.0,
+      "change_pct": 14.57
     },
     {
-      "name": "Fbc Holdings Limited",
-      "symbol": "FBC.ZW",
-      "price": 1500.0,
-      "change_pct": 11.11
+      "name": "British American Tobacco Zimbabwe Limited",
+      "symbol": "BAT.ZW",
+      "price": 19000.0,
+      "change_pct": 13.37
     },
     {
       "name": "Willdale Limited",
       "symbol": "WILD.ZW",
-      "price": 5.35,
-      "change_pct": 1.13
+      "price": 6.0,
+      "change_pct": 12.09
     },
     {
-      "name": "General Beltings Holdings Limited",
-      "symbol": "GBH.ZW",
-      "price": 7.6,
-      "change_pct": 1.06
+      "name": "Afdis Distillers Limited",
+      "symbol": "AFDS.ZW",
+      "price": 2300.0,
+      "change_pct": 8.58
     },
     {
-      "name": "Mashonaland Holdings Limited",
-      "symbol": "MASH.ZW",
-      "price": 166.21,
-      "change_pct": 0.78
+      "name": "Zimre Holdings Limited",
+      "symbol": "ZIMR.ZW",
+      "price": 64.25,
+      "change_pct": 0.39
     }
   ],
   "losers": [
     {
-      "name": "Afdis Distillers Limited",
-      "symbol": "AFDS.ZW",
-      "price": 2118.33,
-      "change_pct": -1.47
+      "name": "Cbz Holdings Limited",
+      "symbol": "CBZ.ZW",
+      "price": 4500.0,
+      "change_pct": -13.18
     },
     {
-      "name": "Ariston Holdings Limited",
-      "symbol": "ARIS.ZW",
-      "price": 13.95,
-      "change_pct": -1.16
+      "name": "Rainbow Tourism Group Limited",
+      "symbol": "RTG.ZW",
+      "price": 110.0,
+      "change_pct": -12.18
+    },
+    {
+      "name": "Fbc Holdings Limited",
+      "symbol": "FBC.ZW",
+      "price": 1337.84,
+      "change_pct": -10.81
     },
     {
       "name": "Tn Cybertech Investments Holdings Limited",
       "symbol": "TNCI.ZW",
-      "price": 84.38,
-      "change_pct": -0.62
+      "price": 78.0,
+      "change_pct": -7.56
     },
     {
-      "name": "Delta Corporation Limited",
-      "symbol": "DLTA.ZW",
-      "price": 3312.31,
-      "change_pct": -0.31
-    },
-    {
-      "name": "First Mutual Holdings Limited",
-      "symbol": "FML.ZW",
-      "price": 439.89,
-      "change_pct": -0.25
+      "name": "Seed Co Limited",
+      "symbol": "SEED.ZW",
+      "price": 430.08,
+      "change_pct": -1.5
     }
   ],
   "notices": [
