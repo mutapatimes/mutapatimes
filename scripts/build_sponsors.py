@@ -14,8 +14,8 @@ Format on disk (frontmatter only — body is optional):
   ---
 
 Only sponsors with active=true AND today within [start_date, end_date]
-make it into the published JSON. Editorial-strip pattern only — no
-banner ad slots, ever.
+make it into the published JSON. Editorial-strip pattern for sponsors; the
+only banner-style slot is the side rails (rail_*), kept for our own campaigns.
 """
 import glob
 import json
@@ -110,6 +110,9 @@ def collect():
             "weight": weight,
             "creative_url": _grab(fm, "creative_url") or None,
             "end_date": end.isoformat() if end else None,
+            "rail_placements": _grab_list(fm, "rail_placements") or [],
+            "rail_left": _grab(fm, "rail_left") or None,
+            "rail_right": _grab(fm, "rail_right") or None,
             "creative_iframe_src": _grab(fm, "creative_iframe_src") or None,
             "creative_width": _int("creative_width"),
             "creative_height": _int("creative_height"),
