@@ -23,8 +23,8 @@
  *   - impression_pixel   → Impact /i/... pixel, fired as hidden 0×0
  *   - weight             → relative share when several sponsors match
  *
- *   3. Rails   — sticky 9:16 posters in both side margins on wide screens
- *                (rail_placements, rail_left, rail_right). Our own campaigns only.
+ *   3. Rail    — one sticky 2:5 poster in the right margin on wide screens,
+ *                closable (rail_placements, rail). Our own campaigns only.
  *
  * Page key is read from <body data-sponsor-page> or derived from the URL.
  * One sponsor per page per pageview, weighted-random when several match.
@@ -205,19 +205,33 @@
     main.appendChild(card);
   }
 
-  // ─── RAILS (sticky side posters, wide screens only) ───────────────
-  // Our own campaigns only. Each side gets a 9:16 poster pinned in the page
-  // margin, shown when the margin has room and no hero or footer is on screen.
+  // ─── RAIL (sticky tall poster, right margin, wide screens only) ────
+  // Our own campaigns only. One poster (2:5) pinned in the right margin,
+  // shown when the margin has room and no hero or footer is on screen.
+  // The reader can close it; it stays closed for a day.
 
-  function buildRail(s, src, side) {
+  var RAIL_W = 600, RAIL_H = 1500;
+
+  function railKey(s) { return 'mt-rail-closed:' + (s.name || '') + ':' + (s.rail || ''); }
+
+  function railClosed(s) {
+    try {
+      var t = +localStorage.getItem(railKey(s));
+      return t && Date.now() - t < 864e5;
+    } catch (e) { return false; }
+  }
+
+  function buildRail(s, src) {
     var rail = document.createElement('aside');
-    rail.className = 'sponsor-rail sponsor-rail-' + side;
+    rail.className = 'sponsor-rail sponsor-rail-right';
     rail.setAttribute('role', 'complementary');
     rail.setAttribute('aria-label', 'Sponsored: ' + (s.name || 'sponsor'));
     rail.style.cssText = 'position:fixed;top:50%;z-index:40;transform:translateY(-50%);display:none;' +
       'text-align:center;font:12px/1.4 Inter,system-ui,sans-serif;color:#6b6b6b;';
+    var box = document.createElement('div');
+    box.style.position = 'relative';
     var a = document.createElement('a');
-    a.href = s.url + (s.url.indexOf('?') === -1 ? '?' : '&') + 'slot=rail-' + side;
+    a.href = s.url + (s.url.indexOf('?') === -1 ? '?' : '&') + 'slot=rail';
     a.target = '_blank';
     a.rel = 'noopener sponsored';
     a.style.display = 'block';
@@ -225,50 +239,59 @@
     img.src = src;
     img.alt = s.creative_caption || s.strip_copy || (s.name || '');
     img.loading = 'lazy';
-    img.width = 540;
-    img.height = 960;
+    img.width = RAIL_W;
+    img.height = RAIL_H;
     img.style.cssText = 'display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);';
     a.appendChild(img);
-    rail.appendChild(a);
+    box.appendChild(a);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    close.style.cssText = 'position:absolute;top:6px;right:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;' +
+      'border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;padding:0;';
+    box.appendChild(close);
+    rail.appendChild(box);
     var label = document.createElement('p');
     label.textContent = 'Sponsored';
     label.style.margin = '6px 0 0';
     rail.appendChild(label);
+    rail._close = close;
     return rail;
   }
 
-  function placeRails(s, page) {
-    var left = s.rail_left ? buildRail(s, s.rail_left, 'left') : null;
-    var right = s.rail_right ? buildRail(s, s.rail_right || s.rail_left, 'right') : null;
-    var rails = [left, right].filter(Boolean);
-    if (!rails.length) return;
-    rails.forEach(function (r) { document.body.appendChild(r); });
+  function placeRail(s, page) {
+    var src = s.rail || s.rail_right || s.rail_left;
+    if (!src || railClosed(s)) return;
+    var rail = buildRail(s, src);
+    document.body.appendChild(rail);
     var anchorSel = page === 'articles' ? '.article-full' : 'main';
     var ticking = false;
 
     function update() {
       ticking = false;
       var anchor = document.querySelector(anchorSel);
-      if (!anchor) return;
+      if (!anchor || !rail.parentNode) return;
       var box = anchor.getBoundingClientRect();
-      var margin = Math.min(box.left, window.innerWidth - box.right);
-      var width = Math.min(260, margin - 48);
+      var margin = window.innerWidth - box.right;
+      var width = Math.min(260, margin - 48, (window.innerHeight - 136) * RAIL_W / RAIL_H);
       var hero = document.querySelector('.article-longform-header, .article-hero');
       var foot = document.querySelector('footer');
       var heroShowing = hero && hero.getBoundingClientRect().bottom > 120;
       var footShowing = foot && foot.getBoundingClientRect().top < window.innerHeight;
-      var tall = width * 16 / 9 + 40 < window.innerHeight - 96;
-      var show = width >= 150 && tall && !heroShowing && !footShowing;
-      rails.forEach(function (r) {
-        r.style.display = show ? 'block' : 'none';
-        if (!show) return;
-        r.style.width = width + 'px';
-        var gap = (margin - width) / 2;
-        if (r === left) { r.style.left = (box.left - margin + gap) + 'px'; r.style.right = ''; }
-        else { r.style.right = (window.innerWidth - box.right - margin + gap) + 'px'; r.style.left = ''; }
-      });
+      var show = width >= 150 && !heroShowing && !footShowing;
+      rail.style.display = show ? 'block' : 'none';
+      if (!show) return;
+      rail.style.width = width + 'px';
+      rail.style.right = (margin - width) / 2 + 'px';
     }
     function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    rail._close.addEventListener('click', function () {
+      try { localStorage.setItem(railKey(s), String(Date.now())); } catch (e) {}
+      rail.remove();
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    });
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     update();
@@ -284,7 +307,8 @@
       var page = detectPage();
       var now = Date.now();
       d.sponsors = d.sponsors.filter(function (s) {
-        return !s.end_date || Date.parse(s.end_date) > now;
+        return (!s.end_date || Date.parse(s.end_date) > now)
+            && (!s.start_date || Date.parse(s.start_date) <= now);
       });
 
       var stripMatches = d.sponsors.filter(function (s) {
@@ -298,9 +322,10 @@
       if (stripMatches.length) placeStrip(buildStrip(pickWeighted(stripMatches)));
       if (cardMatches.length)  placeCard(buildCard(pickWeighted(cardMatches)));
       var railMatches = d.sponsors.filter(function (s) {
-        return (s.rail_placements || []).indexOf(page) !== -1 && s.rail_left;
+        return (s.rail_placements || []).indexOf(page) !== -1
+            && (s.rail || s.rail_right || s.rail_left);
       });
-      if (railMatches.length) placeRails(pickWeighted(railMatches), page);
+      if (railMatches.length) placeRail(pickWeighted(railMatches), page);
     })
     .catch(function () {});
 })();

@@ -31,19 +31,18 @@ creative_height: 675
 creative_eyebrow: "Presented by Mosi Academy"
 creative_caption: "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up →"
 
-# Side rails: sticky 9:16 posters in the page margins on wide screens
-# (js/sponsors.js placeRails), the only banner-style slot, for our own webinar.
+# Rail: one sticky tall poster (2:5) in the right margin on wide screens
+# (js/sponsors.js placeRail), closable; the only banner-style slot, for our own campaigns.
 rail_placements:
   - news
   - articles
-rail_left: "/img/uploads/mosi-academy-webinar/rail-lineup.jpg"
-rail_right: "/img/uploads/mosi-academy-webinar/rail-programme.jpg"
+rail: "/img/uploads/mosi-academy-webinar/rail-tall.jpg"
 
 weight: 3
 start_date: 2026-12-16T00:00:00.000Z
-end_date: 2026-12-22T18:00:00.000Z
+end_date: 2026-12-22T17:00:00.000Z
 notes: |
   House ad for the MosiMarket webinar (academy.mosimarket.com/webinar).
-  Ends 20:00 Zimbabwe time on 22 Dec; sponsors.js also hides it after
-  end_date, so no rebuild is needed to take it down.
+  Ends when the webinar goes live (19:00 Zimbabwe time, 22 Dec); sponsors.js
+  hides it after end_date, and mosi-academy-course.md takes over at that moment.
 ---

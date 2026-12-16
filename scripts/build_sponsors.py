@@ -76,7 +76,9 @@ def collect():
             continue
         start = _parse_iso(_grab(fm, "start_date"))
         end = _parse_iso(_grab(fm, "end_date"))
-        if start and now < start:
+        # Future campaigns ship early (up to 30 days) with their start_date;
+        # sponsors.js shows them from that moment, so no rebuild is needed.
+        if start and (start - now).days > 30:
             continue
         if end and now > end:
             continue
@@ -109,7 +111,9 @@ def collect():
             "impression_pixel": _grab(fm, "impression_pixel") or None,
             "weight": weight,
             "creative_url": _grab(fm, "creative_url") or None,
+            "start_date": start.isoformat() if start else None,
             "end_date": end.isoformat() if end else None,
+            "rail": _grab(fm, "rail") or None,
             "rail_placements": _grab_list(fm, "rail_placements") or [],
             "rail_left": _grab(fm, "rail_left") or None,
             "rail_right": _grab(fm, "rail_right") or None,
