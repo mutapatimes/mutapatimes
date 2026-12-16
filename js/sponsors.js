@@ -209,6 +209,10 @@
     .then(function (d) {
       if (!d || !Array.isArray(d.sponsors) || !d.sponsors.length) return;
       var page = detectPage();
+      var now = Date.now();
+      d.sponsors = d.sponsors.filter(function (s) {
+        return !s.end_date || Date.parse(s.end_date) > now;
+      });
 
       var stripMatches = d.sponsors.filter(function (s) {
         return (s.placements || []).indexOf(page) !== -1;

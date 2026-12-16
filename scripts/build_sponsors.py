@@ -109,6 +109,7 @@ def collect():
             "impression_pixel": _grab(fm, "impression_pixel") or None,
             "weight": weight,
             "creative_url": _grab(fm, "creative_url") or None,
+            "end_date": end.isoformat() if end else None,
             "creative_iframe_src": _grab(fm, "creative_iframe_src") or None,
             "creative_width": _int("creative_width"),
             "creative_height": _int("creative_height"),
