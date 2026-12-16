@@ -23,6 +23,19 @@
   },
   {
    "rank": 2,
+   "team": "Amazulu",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
+   "played": 12,
+   "win": 9,
+   "draw": 2,
+   "loss": 1,
+   "gf": 16,
+   "ga": 9,
+   "gd": 7,
+   "points": 29
+  },
+  {
+   "rank": 3,
    "team": "Orlando Pirates",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/y6dbv61583616330.png/tiny",
    "played": 10,
@@ -35,61 +48,48 @@
    "points": 28
   },
   {
-   "rank": 3,
-   "team": "Amazulu",
-   "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
-   "played": 11,
-   "win": 8,
-   "draw": 2,
-   "loss": 1,
-   "gf": 15,
-   "ga": 9,
-   "gd": 6,
-   "points": 26
-  },
-  {
    "rank": 4,
    "team": "Milford",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/mhng2d1784744401.png/tiny",
-   "played": 12,
+   "played": 13,
    "win": 5,
-   "draw": 3,
+   "draw": 4,
    "loss": 4,
    "gf": 12,
    "ga": 10,
    "gd": 2,
-   "points": 18
+   "points": 19
   },
   {
    "rank": 5,
    "team": "Kaizer Chiefs",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/akwtlr1583614121.png/tiny",
-   "played": 11,
+   "played": 12,
    "win": 4,
-   "draw": 5,
+   "draw": 6,
    "loss": 2,
-   "gf": 16,
-   "ga": 12,
+   "gf": 17,
+   "ga": 13,
    "gd": 4,
-   "points": 17
+   "points": 18
   }
  ],
  "results": [
   {
-   "date": "2026-12-15",
-   "home": "Kruger United",
-   "away": "Siwelele",
-   "hs": 1,
-   "as": 1
+   "date": "2026-12-16",
+   "home": "Polokwane City",
+   "away": "Golden Arrows",
+   "hs": 0,
+   "as": 0
   }
  ],
  "fixtures": [
   {
-   "date": "2026-12-16",
-   "time": "13:30",
-   "home": "Richards Bay",
-   "away": "Orlando Pirates"
+   "date": "2026-12-18",
+   "time": "17:30",
+   "home": "Stellenbosch",
+   "away": "Mamelodi Sundowns"
   }
  ],
- "updated": "2026-12-16T05:58:50+00:00"
+ "updated": "2026-12-16T17:18:02+00:00"
 }
