@@ -1,0 +1,16 @@
+---
+title: "ReuNION plans subsea cable linking La Reunion to South Africa and Singapore"
+date: 2026-11-18T08:00:00.000Z
+author: Developing Telecoms
+category: Tech
+image: 
+summary: "ReuNION plans subsea cable linking La Reunion to South Africa and Singapore"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOR0xRQ2drTTRGNXllR3R0R0kzU2VIOUthWHhMbnFhT0RYd1A1X2pxLWZOQVNYWVRJVFFFOVNiVVlyVk9TM1dILVlpZGJzZmlQWTd3d29BWGVBeWtxNE4wXzV0SXIzSG5iUnRKTm41b3lVTGRqdmZFRUZsVWVyYzJUZjJkbWRidHotZjhSZktIYkhZVnAyT19wOVZRSUlzbzZmVnl4N2NKYnlhYXFreWZFMVdFTkExQnRSc0tLRGUzWDRaVjVCNFN6VWptNU1sM1hOVlNvNUJ2ZFFMcVJwV3RFSzdoeXc4SjhDVDRFdVU5cXE?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Developing Telecoms.*
+[Read original article](https://news.google.com/rss/articles/CBMi8AFBVV95cUxOR0xRQ2drTTRGNXllR3R0R0kzU2VIOUthWHhMbnFhT0RYd1A1X2pxLWZOQVNYWVRJVFFFOVNiVVlyVk9TM1dILVlpZGJzZmlQWTd3d29BWGVBeWtxNE4wXzV0SXIzSG5iUnRKTm41b3lVTGRqdmZFRUZsVWVyYzJUZjJkbWRidHotZjhSZktIYkhZVnAyT19wOVZRSUlzbzZmVnl4N2NKYnlhYXFreWZFMVdFTkExQnRSc0tLRGUzWDRaVjVCNFN6VWptNU1sM1hOVlNvNUJ2ZFFMcVJwV3RFSzdoeXc4SjhDVDRFdVU5cXE?oc=5)
