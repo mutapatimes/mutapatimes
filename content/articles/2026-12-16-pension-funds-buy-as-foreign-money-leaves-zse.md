@@ -31,8 +31,8 @@ Five bank-owned custodians report assets on the market. They hold shares for ins
 
 Working from those two figures, foreign holdings in custody fell from about ZWG63 billion to about ZWG14 billion in three months. Assets held for local clients barely moved, slipping from about ZWG196 billion to ZWG188 billion.
 
-![An elderly couple going through household finances at home](/img/uploads/seczim-q3-2026/couple-finances.jpg)
-*Pension funds invest the contributions of working Zimbabweans for retirement decades away. Photo: Vitaly Gariev / Unsplash*
+![An older couple talking on a bench outdoors](/img/uploads/seczim-q3-2026/pensioners.jpg)
+*Pension funds invest the contributions of working Zimbabweans for retirement decades away. Photo: Nappy / Unsplash*
 
 ## Prices held
 
