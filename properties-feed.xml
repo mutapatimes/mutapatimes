@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Live Zimbabwe property listings with branded hybrid cards — photo on top, price and specs on the brand strip. One item per active listing for the Mutapa Times properties autolist.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 19:16:39 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 21:02:04 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/properties-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -139,9 +139,9 @@
       <enclosure url="https://mutapatimes.com/img/cards/properties/17594294aa27.png" type="image/png" length="200000"/>
     </item>
     <item>
-      <title>USD 130,000 — Modern 4-Bed Home in Mabvazuva, Ruwa, Borehole $130k (Mabvazuva Estate, Ruwa)</title>
+      <title>USD 125,000 — Modern 4-Bed Home in Mabvazuva, Ruwa, Borehole $125k (Mabvazuva Estate, Ruwa)</title>
       <link>https://mutapatimes.com/property-landing/5f988930d5ab.html</link>
-      <description>USD 130,000 — Mabvazuva Estate, Ruwa. 4 beds, 2 baths. Modern 4-Bed Home in Mabvazuva, Ruwa, Borehole $130k. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
+      <description>USD 125,000 — Mabvazuva Estate, Ruwa. 4 beds, 2 baths. Modern 4-Bed Home in Mabvazuva, Ruwa, Borehole $125k. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
       <pubDate>Tue, 15 Dec 2026 22:00:00 +0000</pubDate>
       <guid isPermaLink="true">https://mutapatimes.com/property-landing/5f988930d5ab.html</guid>
       <category>Property</category>
@@ -173,18 +173,6 @@
       <media:content url="https://mutapatimes.com/img/cards/properties/005a51700bbe.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/properties/005a51700bbe.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/properties/005a51700bbe.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>USD 240,000 — Hogerty Hill (Hogerty Hill, Harare North)</title>
-      <link>https://mutapatimes.com/property-landing/3b03eed027c0.html</link>
-      <description>USD 240,000 — Hogerty Hill, Harare North. 2 beds. Hogerty Hill. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
-      <pubDate>Tue, 15 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/property-landing/3b03eed027c0.html</guid>
-      <category>Property</category>
-      <dc:creator>Property.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/properties/3b03eed027c0.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/3b03eed027c0.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/properties/3b03eed027c0.png" type="image/png" length="200000"/>
     </item>
     <item>
       <title>USD 250,000 — Gated 4-Bed Sandton Park Home with Designer Kitchen (Sandton Park, Harare West)</title>
@@ -281,6 +269,18 @@
       <media:content url="https://mutapatimes.com/img/cards/properties/254b4aeed4dd.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/properties/254b4aeed4dd.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/properties/254b4aeed4dd.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>USD 225,000 — Spacious 4-Bedroom Family Home For Sale | Adylinn, Westgate (Adylinn, Harare West)</title>
+      <link>https://mutapatimes.com/property-landing/cc74d6190075.html</link>
+      <description>USD 225,000 — Adylinn, Harare West. 4 beds. Spacious 4-Bedroom Family Home For Sale | Adylinn, Westgate. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
+      <pubDate>Tue, 15 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/property-landing/cc74d6190075.html</guid>
+      <category>Property</category>
+      <dc:creator>Property.co.zw</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/properties/cc74d6190075.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/cc74d6190075.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/properties/cc74d6190075.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>
