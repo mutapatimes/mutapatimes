@@ -25,18 +25,29 @@ card_placements:
   - vfex
   - jobs
 
-creative_url: "/img/uploads/mosi-academy-webinar/lineup-land.jpg"
+creative_url: "/img/uploads/mosi-academy-webinar/speaker-daniel-land.jpg"
+# Frames that fade in after the first, in turn (js/sponsors.js cycleFrames).
+creative_frames:
+  - /img/uploads/mosi-academy-webinar/speaker-rutendo-land.jpg
+  - /img/uploads/mosi-academy-webinar/speaker-takunda-land.jpg
+  - /img/uploads/mosi-academy-webinar/speaker-valentine-land.jpg
+  - /img/uploads/mosi-academy-webinar/lineup-land.jpg
 creative_width: 1200
 creative_height: 675
 creative_eyebrow: "Presented by Mosi Academy"
-creative_caption: "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up →"
+creative_caption: "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up now →"
 
 # Rail: one sticky tall poster (2:5) in the right margin on wide screens
 # (js/sponsors.js placeRail), closable; the only banner-style slot, for our own campaigns.
 rail_placements:
   - news
   - articles
-rail: "/img/uploads/mosi-academy-webinar/rail-tall.jpg"
+rail: "/img/uploads/mosi-academy-webinar/rail-daniel.jpg"
+rail_frames:
+  - /img/uploads/mosi-academy-webinar/rail-rutendo.jpg
+  - /img/uploads/mosi-academy-webinar/rail-takunda.jpg
+  - /img/uploads/mosi-academy-webinar/rail-valentine.jpg
+  - /img/uploads/mosi-academy-webinar/rail-tall.jpg
 
 weight: 3
 start_date: 2026-12-16T00:00:00.000Z

@@ -165,6 +165,7 @@
       if (s.creative_width)  img.width  = s.creative_width;
       if (s.creative_height) img.height = s.creative_height;
       media.appendChild(img);
+      cycleFrames(media, s.creative_frames);
     } else {
       // No creative provided — degrade to strip-style text inside card.
       var fallback = document.createElement('p');
@@ -212,6 +213,31 @@
 
   var RAIL_W = 600, RAIL_H = 1500;
 
+  // Extra frames (rail_frames, creative_frames) fade in over the first image
+  // in turn, like a slideshow; with reduced motion only the first one shows.
+  function cycleFrames(host, frames, radius) {
+    if (!frames || !frames.length) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    host.style.position = 'relative';
+    var layers = frames.map(function (src) {
+      var im = document.createElement('img');
+      im.src = src;
+      im.alt = '';
+      im.loading = 'lazy';
+      im.setAttribute('aria-hidden', 'true');
+      im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;' +
+        'transition:opacity .6s ease;pointer-events:none;' + (radius ? 'border-radius:' + radius + ';' : '');
+      host.appendChild(im);
+      return im;
+    });
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      i = (i + 1) % (layers.length + 1);
+      layers.forEach(function (im, n) { im.style.opacity = n + 1 === i ? '1' : '0'; });
+    }, 3500);
+  }
+
   function railKey(s) { return 'mt-rail-closed:' + (s.name || '') + ':' + (s.rail || ''); }
 
   function railClosed(s) {
@@ -244,6 +270,7 @@
     img.style.cssText = 'display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);';
     a.appendChild(img);
     box.appendChild(a);
+    cycleFrames(a, s.rail_frames, '6px');
     var close = document.createElement('button');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close');

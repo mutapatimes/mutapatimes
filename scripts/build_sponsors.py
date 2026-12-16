@@ -114,6 +114,8 @@ def collect():
             "start_date": start.isoformat() if start else None,
             "end_date": end.isoformat() if end else None,
             "rail": _grab(fm, "rail") or None,
+            "rail_frames": _grab_list(fm, "rail_frames") or [],
+            "creative_frames": _grab_list(fm, "creative_frames") or [],
             "rail_placements": _grab_list(fm, "rail_placements") or [],
             "rail_left": _grab(fm, "rail_left") or None,
             "rail_right": _grab(fm, "rail_right") or None,

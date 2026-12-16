@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-16T16:55:55.253339+00:00",
+  "fetched_at": "2026-12-16T17:09:26.804146+00:00",
   "count": 6,
   "sponsors": [
     {
@@ -17,6 +17,8 @@
       "start_date": "2026-05-26T00:00:00+00:00",
       "end_date": "2026-12-31T23:59:59+00:00",
       "rail": null,
+      "rail_frames": [],
+      "creative_frames": [],
       "rail_placements": [],
       "rail_left": null,
       "rail_right": null,
@@ -48,6 +50,8 @@
       "start_date": "2026-05-26T00:00:00+00:00",
       "end_date": "2026-12-31T23:59:59+00:00",
       "rail": null,
+      "rail_frames": [],
+      "creative_frames": [],
       "rail_placements": [],
       "rail_left": null,
       "rail_right": null,
@@ -80,6 +84,8 @@
       "start_date": "2026-05-26T00:00:00+00:00",
       "end_date": "2026-12-31T23:59:59+00:00",
       "rail": null,
+      "rail_frames": [],
+      "creative_frames": [],
       "rail_placements": [],
       "rail_left": null,
       "rail_right": null,
@@ -118,6 +124,8 @@
       "start_date": "2026-12-22T17:00:00+00:00",
       "end_date": "2026-12-31T22:00:00+00:00",
       "rail": "/img/uploads/mosi-academy/rail-tall.jpg",
+      "rail_frames": [],
+      "creative_frames": [],
       "rail_placements": [
         "news",
         "articles"
@@ -155,10 +163,22 @@
       ],
       "impression_pixel": null,
       "weight": 3.0,
-      "creative_url": "/img/uploads/mosi-academy-webinar/lineup-land.jpg",
+      "creative_url": "/img/uploads/mosi-academy-webinar/speaker-daniel-land.jpg",
       "start_date": "2026-12-16T00:00:00+00:00",
       "end_date": "2026-12-22T17:00:00+00:00",
-      "rail": "/img/uploads/mosi-academy-webinar/rail-tall.jpg",
+      "rail": "/img/uploads/mosi-academy-webinar/rail-daniel.jpg",
+      "rail_frames": [
+        "/img/uploads/mosi-academy-webinar/rail-rutendo.jpg",
+        "/img/uploads/mosi-academy-webinar/rail-takunda.jpg",
+        "/img/uploads/mosi-academy-webinar/rail-valentine.jpg",
+        "/img/uploads/mosi-academy-webinar/rail-tall.jpg"
+      ],
+      "creative_frames": [
+        "/img/uploads/mosi-academy-webinar/speaker-rutendo-land.jpg",
+        "/img/uploads/mosi-academy-webinar/speaker-takunda-land.jpg",
+        "/img/uploads/mosi-academy-webinar/speaker-valentine-land.jpg",
+        "/img/uploads/mosi-academy-webinar/lineup-land.jpg"
+      ],
       "rail_placements": [
         "news",
         "articles"
@@ -168,7 +188,7 @@
       "creative_iframe_src": null,
       "creative_width": 1200,
       "creative_height": 675,
-      "creative_caption": "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up \u2192",
+      "creative_caption": "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up now \u2192",
       "creative_eyebrow": "Presented by Mosi Academy"
     },
     {
@@ -195,6 +215,8 @@
       "start_date": "2026-05-26T00:00:00+00:00",
       "end_date": "2026-12-31T23:59:59+00:00",
       "rail": null,
+      "rail_frames": [],
+      "creative_frames": [],
       "rail_placements": [],
       "rail_left": null,
       "rail_right": null,
