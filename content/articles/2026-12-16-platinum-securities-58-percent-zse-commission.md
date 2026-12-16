@@ -7,7 +7,8 @@ category: Business
 image: /img/uploads/seczim-q3-2026/trader-desk.jpg
 summary: "Two firms earned nearly three-quarters of all stockbroking commission on the Zimbabwe Stock Exchange in the third quarter, as industry income more than tripled, according to SECZim."
 meta_description: "SECZim's Q3 2026 newsletter shows Platinum Securities earned 57.86% of ZSE brokerage commission and Akribos 15.67%, while 17 other brokers shared 11.34%. Brokerage income rose 218% to ZWG82.33 million."
-featured: false
+featured: true
+headline_position: 3
 source_type: original
 spotlight: false
 feature_story: false

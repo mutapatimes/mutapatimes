@@ -7,7 +7,8 @@ category: Business
 image: /img/uploads/seczim-q3-2026/phone-chart.jpg
 summary: "The number of people trading shares themselves through C-Trade and ZSE Direct rose 12.9% in the third quarter, and their average purchase came to about US$30, according to SECZim figures."
 meta_description: "SECZim's Q3 2026 newsletter counts 54,516 active investors on C-Trade and ZSE Direct, up 12.9%. They placed 9,156 buy orders worth ZWG7.27 million, an average of about US$30."
-featured: false
+featured: true
+headline_position: 2
 source_type: original
 spotlight: false
 feature_story: false

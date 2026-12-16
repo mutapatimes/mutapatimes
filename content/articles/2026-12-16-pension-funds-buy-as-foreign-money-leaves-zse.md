@@ -7,7 +7,8 @@ category: Business
 image: /img/uploads/seczim-q3-2026/market-screen.jpg
 summary: "Pension funds bought 82% of the shares settled on the Zimbabwe Stock Exchange between July and September, while foreign holdings in custody fell by about three-quarters, according to SECZim."
 meta_description: "SECZim's Q3 2026 newsletter shows pension funds bought ZWG3.68 billion of ZSE shares as nominee accounts sold ZWG3.36 billion and the foreign share of custody fell from 24.3% to 7.0%."
-featured: false
+featured: true
+headline_position: 1
 source_type: original
 spotlight: false
 feature_story: false

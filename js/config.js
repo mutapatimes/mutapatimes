@@ -2364,6 +2364,11 @@ function renderOriginalsStories(articles) {
     return;
   }
 
+  // Newest first here, whatever the main feed's pins
+  filtered = filtered.slice().sort(function(a, b) {
+    return (new Date(b.publishedAt).getTime() || 0) - (new Date(a.publishedAt).getTime() || 0);
+  });
+
   for (var i = 0; i < filtered.length && i < 12; i++) {
     var a = filtered[i];
     var pubDate = formatDate(a.publishedAt);
