@@ -1,7 +1,7 @@
 ---
 name: Mosi Academy
 active: true
-strip_copy: "Free webinar: First look at Mosi Academy, Tuesday 22 December at 19:00 Zimbabwe time."
+strip_copy: "Free webinar: Introduction to Mosi Academy, Tuesday 22 December at 19:00 Zimbabwe time."
 url: "https://academy.mosimarket.com/webinar?src=mutapatimes"
 impression_pixel: ""
 
