@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Daily weather forecast for Zimbabwe's main cities plus the Tsumo yezuva (proverb of the day). One item per day, dedicated for the Mutapa Times weather autolist.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 21:14:32 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 01:42:20 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/weather-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -19,16 +19,16 @@
     <managingEditor>news@mutapatimes.com (The Mutapa Times)</managingEditor>
     <webMaster>news@mutapatimes.com (The Mutapa Times)</webMaster>
     <item>
-      <title>Zim weather 16 Dec: Harare drizzle · high 24° / low 16°</title>
-      <link>https://mutapatimes.com/weather?d=2026-12-16</link>
-      <description>Harare: high 24°, low 16° (drizzle) · Bulawayo: high 28°, low 16° (overcast) · Mutare: high 28°, low 17° (light drizzle) · Gweru: high 26°, low 15° (overcast) · Masvingo: high 26°, low 16° (overcast) · Victoria Falls: high 28°, low 20° (heavy drizzle) Tsumo yezuva: Chinono chinogara chiuru. (The small and steady accumulates a thousand.) #Zimbabwe #Weather #ZimbabweWeather #ZimbabweNews</description>
-      <pubDate>Tue, 15 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/weather?d=2026-12-16</guid>
+      <title>Zim weather 17 Dec: Harare drizzle · high 24° / low 16°</title>
+      <link>https://mutapatimes.com/weather?d=2026-12-17</link>
+      <description>Harare: high 24°, low 16° (drizzle) · Bulawayo: high 28°, low 16° (overcast) · Mutare: high 28°, low 17° (light drizzle) · Gweru: high 26°, low 15° (overcast) · Masvingo: high 26°, low 16° (overcast) · Victoria Falls: high 28°, low 20° (heavy drizzle) Tsumo yezuva: Aive madziva ava mazambuko. (What used to be hard is now simple.) #Zimbabwe #Weather #ZimbabweWeather #ZimbabweNews</description>
+      <pubDate>Wed, 16 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/weather?d=2026-12-17</guid>
       <category>Weather</category>
       <dc:creator>The Mutapa Times</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-16" medium="image" type="image/jpeg"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-16"/>
-      <enclosure url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-16" type="image/jpeg" length="200000"/>
+      <media:content url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-17" medium="image" type="image/jpeg"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-17"/>
+      <enclosure url="https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-17" type="image/jpeg" length="200000"/>
     </item>
   </channel>
 </rss>
