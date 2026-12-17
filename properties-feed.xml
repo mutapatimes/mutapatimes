@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Live Zimbabwe property listings with branded hybrid cards — photo on top, price and specs on the brand strip. One item per active listing for the Mutapa Times properties autolist.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 11:12:07 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:59:21 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/properties-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -151,18 +151,6 @@
       <enclosure url="https://mutapatimes.com/img/cards/properties/b3fbc494e333.png" type="image/png" length="200000"/>
     </item>
     <item>
-      <title>USD 500,000 — Greystone park house for sale (Greystone Park, Harare North)</title>
-      <link>https://mutapatimes.com/property-landing/5bc194f097a9.html</link>
-      <description>USD 500,000 — Greystone Park, Harare North. 5 beds, 4 baths. Greystone park house for sale. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
-      <pubDate>Wed, 16 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/property-landing/5bc194f097a9.html</guid>
-      <category>Property</category>
-      <dc:creator>Property.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/properties/5bc194f097a9.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/5bc194f097a9.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/properties/5bc194f097a9.png" type="image/png" length="200000"/>
-    </item>
-    <item>
       <title>USD 144,000 — Madokero 3-Bed/3-Bath Home — Garage, Modern Kitchen &amp; Borehole (Madokero Estate, Harare West)</title>
       <link>https://mutapatimes.com/property-landing/dae8892b5e10.html</link>
       <description>USD 144,000 — Madokero Estate, Harare West. 3 beds, 3 baths. Madokero 3-Bed/3-Bath Home — Garage, Modern Kitchen &amp; Borehole. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
@@ -281,6 +269,18 @@
       <media:content url="https://mutapatimes.com/img/cards/properties/5e40a1383daf.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/properties/5e40a1383daf.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/properties/5e40a1383daf.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>USD 640,000 — 5 Bedroom Signature Residence in Helensvale (Helensvale, Harare North)</title>
+      <link>https://mutapatimes.com/property-landing/16ce39374feb.html</link>
+      <description>USD 640,000 — Helensvale, Harare North. 5 beds, 5 baths. 5 Bedroom Signature Residence in Helensvale. Browse all listings at mutapatimes.com/property #Zimbabwe #Property #ZimbabweProperty #RealEstate #ZimbabweNews</description>
+      <pubDate>Wed, 16 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/property-landing/16ce39374feb.html</guid>
+      <category>Property</category>
+      <dc:creator>Property.co.zw</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/properties/16ce39374feb.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/properties/16ce39374feb.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/properties/16ce39374feb.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>

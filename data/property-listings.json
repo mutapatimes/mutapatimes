@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T05:48:56.767533+00:00",
+  "fetched_at": "2026-12-17T12:59:15.466703+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -103,15 +103,6 @@
       "baths": "3"
     },
     {
-      "title": "Greystone park house for sale",
-      "url": "https://www.property.co.zw/for-sale/houses-dsi259117",
-      "price": "USD 500,000",
-      "location": "Greystone Park, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/55/25/30/55253056-0f55-44e3-9476-4f59d1221e86_thumbnail591.webp",
-      "beds": "5",
-      "baths": "4"
-    },
-    {
       "title": "Madokero 3-Bed/3-Bath Home — Garage, Modern Kitchen & Borehole",
       "url": "https://www.property.co.zw/for-sale/houses-leg259459",
       "price": "USD 144,000",
@@ -200,6 +191,15 @@
       "image": "https://www.property.co.zw/uploadedfiles/32/c7/2b/32c72b2f-4dcf-4424-a335-c9fc89e76676_thumbnail591.webp",
       "beds": "5",
       "baths": "6"
+    },
+    {
+      "title": "5 Bedroom Signature Residence in Helensvale",
+      "url": "https://www.property.co.zw/for-sale/houses-mtx241891",
+      "price": "USD 640,000",
+      "location": "Helensvale, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/dc/ad/87/dcad87f9-9781-4a35-ba30-8c1b149538df_thumbnail591.webp",
+      "beds": "5",
+      "baths": "5"
     }
   ]
 }
