@@ -1,0 +1,16 @@
+---
+title: "The financial risks of changing your tax residency"
+date: 2026-12-17T09:36:53.000Z
+author: Daily Maverick
+category: Business
+image: 
+summary: "The financial risks of changing your tax residency"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMijgJBVV95cUxNaWVpZ2xRSG5WYnB0cExDSi1ZVzVWNXBRZ1hKd3hzZkQ3ZENjNC1BU1hQQUVZNFhXWW5XX1NIeUJnSFdEX0VIay1iQmVUc3B1T1hTSFdUZWR3NG92RTVPNkZ2ZXptMWpaRXYta1Utc01NYzhUZjd1SVpqVEJhU0hoN3ZNa1dKczZyOUc0Q0YyeDhrQnp2WjNpSkdsZGdJbl9yZVBubTQxTVFBSG00STI3TVlhSlZEakxrVHpzMUZTdUJHTlduWEIzNEJNRFlzcFdKbGZ5c3ZoVFY3MmZTQWl2d21EdFZucS1VMm5PZUo1ZmswU0s3eGx6bXlmd2kwTUtKVUl2U0gxRnk2eVREWFE?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMijgJBVV95cUxNaWVpZ2xRSG5WYnB0cExDSi1ZVzVWNXBRZ1hKd3hzZkQ3ZENjNC1BU1hQQUVZNFhXWW5XX1NIeUJnSFdEX0VIay1iQmVUc3B1T1hTSFdUZWR3NG92RTVPNkZ2ZXptMWpaRXYta1Utc01NYzhUZjd1SVpqVEJhU0hoN3ZNa1dKczZyOUc0Q0YyeDhrQnp2WjNpSkdsZGdJbl9yZVBubTQxTVFBSG00STI3TVlhSlZEakxrVHpzMUZTdUJHTlduWEIzNEJNRFlzcFdKbGZ5c3ZoVFY3MmZTQWl2d21EdFZucS1VMm5PZUo1ZmswU0s3eGx6bXlmd2kwTUtKVUl2U0gxRnk2eVREWFE?oc=5)
