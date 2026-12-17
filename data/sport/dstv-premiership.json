@@ -23,6 +23,19 @@
   },
   {
    "rank": 2,
+   "team": "Orlando Pirates",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/y6dbv61583616330.png/tiny",
+   "played": 11,
+   "win": 9,
+   "draw": 2,
+   "loss": 0,
+   "gf": 23,
+   "ga": 2,
+   "gd": 21,
+   "points": 29
+  },
+  {
+   "rank": 3,
    "team": "Amazulu",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/xcb9e71784744424.png/tiny",
    "played": 12,
@@ -33,19 +46,6 @@
    "ga": 9,
    "gd": 7,
    "points": 29
-  },
-  {
-   "rank": 3,
-   "team": "Orlando Pirates",
-   "badge": "https://r2.thesportsdb.com/images/media/team/badge/y6dbv61583616330.png/tiny",
-   "played": 10,
-   "win": 9,
-   "draw": 1,
-   "loss": 0,
-   "gf": 23,
-   "ga": 2,
-   "gd": 21,
-   "points": 28
   },
   {
    "rank": 4,
@@ -91,5 +91,5 @@
    "away": "Mamelodi Sundowns"
   }
  ],
- "updated": "2026-12-17T13:11:54+00:00"
+ "updated": "2026-12-17T19:03:12+00:00"
 }
