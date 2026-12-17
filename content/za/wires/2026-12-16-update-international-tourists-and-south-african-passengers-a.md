@@ -1,0 +1,16 @@
+---
+title: "Update: International tourists and South African passengers are currently in hospitals and contact details for the rank managers have been released"
+date: 2026-12-16T15:14:24.000Z
+author: Arrive Alive
+category: Health
+image: 
+summary: "Update: International tourists and South African passengers are currently in hospitals and contact details for the rank managers have been released"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQa1l1bGk5VUVXM3BHcVJSV1JpZkcwSmFidGR3TXBrcS1BWkJoVENlZ0lPQVp1bm9yQnFBODNyS1BGRHNJVnlBY3A4Nm4tTHRRcmpDQ1N5MmxjV1pOdndKQkY0N0FKdDU4ajE4MjNpMGtsNXZOTG9SU0VzMmVES21CbU15WTF6VllxSGowNkN6Q1lxS09GMm9maHJ1NnhuRTJCdFRGZUNJbWRtMllNRGp0dUY4RzBSTHk3emVwUkNld3lNdTFBNDhFMFdtLXBCS29hMTNnZmVxSU5QeF9feC1PWDk0UWhqT3BSbno0VWF4WmxIdi1iQXgzYlllR3pfQ0FQNVVYYkhGZXJ3bWVleVdzWXNJdUM5cHZSOFpidnA4V1NsbUVhUnhDRlpEQQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Arrive Alive.*
+[Read original article](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQa1l1bGk5VUVXM3BHcVJSV1JpZkcwSmFidGR3TXBrcS1BWkJoVENlZ0lPQVp1bm9yQnFBODNyS1BGRHNJVnlBY3A4Nm4tTHRRcmpDQ1N5MmxjV1pOdndKQkY0N0FKdDU4ajE4MjNpMGtsNXZOTG9SU0VzMmVES21CbU15WTF6VllxSGowNkN6Q1lxS09GMm9maHJ1NnhuRTJCdFRGZUNJbWRtMllNRGp0dUY4RzBSTHk3emVwUkNld3lNdTFBNDhFMFdtLXBCS29hMTNnZmVxSU5QeF9feC1PWDk0UWhqT3BSbno0VWF4WmxIdi1iQXgzYlllR3pfQ0FQNVVYYkhGZXJ3bWVleVdzWXNJdUM5cHZSOFpidnA4V1NsbUVhUnhDRlpEQQ?oc=5)
