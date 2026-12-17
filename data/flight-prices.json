@@ -53,15 +53,6 @@
           "stops": 1,
           "duration": 1505,
           "currency": ""
-        },
-        {
-          "price": 540,
-          "airline": "EY",
-          "departure_at": "2027-06-17",
-          "return_at": "2027-06-30",
-          "stops": 1,
-          "duration": null,
-          "currency": ""
         }
       ],
       "by_airline": [
@@ -75,24 +66,6 @@
           "currency": ""
         },
         {
-          "price": 540,
-          "airline": "EY",
-          "departure_at": "2027-06-17",
-          "return_at": "2027-06-30",
-          "stops": 1,
-          "duration": null,
-          "currency": ""
-        },
-        {
-          "price": 545,
-          "airline": "Mytrip.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 2335,
-          "currency": ""
-        },
-        {
           "price": 591,
           "airline": "ET",
           "departure_at": "2027-02-25",
@@ -102,12 +75,30 @@
           "currency": ""
         },
         {
-          "price": 597,
+          "price": 598,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
           "stops": 1,
           "duration": 1830,
+          "currency": ""
+        },
+        {
+          "price": 645,
+          "airline": "UM",
+          "departure_at": "2026-12-27",
+          "return_at": "",
+          "stops": 0,
+          "duration": 630,
+          "currency": ""
+        },
+        {
+          "price": 692,
+          "airline": "Mytrip.com",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 1,
+          "duration": 2265,
           "currency": ""
         }
       ],
@@ -121,7 +112,7 @@
         {
           "endpoint": "monthly",
           "origin": "LON",
-          "n": 2,
+          "n": 1,
           "error": null
         },
         {
@@ -133,19 +124,19 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 2,
+          "n": 1,
           "error": null
         },
         {
           "endpoint": "v3",
           "origin": "LHR",
-          "n": 3,
+          "n": 2,
           "error": null
         },
         {
           "endpoint": "monthly",
           "origin": "LHR",
-          "n": 2,
+          "n": 1,
           "error": null
         },
         {
@@ -157,11 +148,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 2,
+          "n": 1,
           "error": null
         }
       ],
-      "observations": 11
+      "observations": 8
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -218,7 +209,7 @@
           "currency": ""
         },
         {
-          "price": 2613,
+          "price": 2616,
           "airline": "Wingie",
           "departure_at": "",
           "return_at": "",
@@ -227,7 +218,7 @@
           "currency": ""
         },
         {
-          "price": 2772,
+          "price": 2775,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -236,7 +227,7 @@
           "currency": ""
         },
         {
-          "price": 3389,
+          "price": 3393,
           "airline": "Flightnetwork",
           "departure_at": "",
           "return_at": "",
@@ -279,7 +270,7 @@
       "currency": "ZAR",
       "currency_sym": "R",
       "cheapest_overall": {
-        "price": 3099,
+        "price": 3102,
         "airline": "SA",
         "departure_at": "2027-02-10",
         "return_at": "",
@@ -308,7 +299,7 @@
           "currency": ""
         },
         {
-          "price": 3099,
+          "price": 3102,
           "airline": "SA",
           "departure_at": "2027-02-10",
           "return_at": "",
@@ -373,21 +364,12 @@
       ],
       "by_airline": [
         {
-          "price": 3099,
+          "price": 3102,
           "airline": "SA",
           "departure_at": "2027-02-10",
           "return_at": "",
           "stops": 1,
           "duration": 805,
-          "currency": ""
-        },
-        {
-          "price": 7574,
-          "airline": "Trip.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1125,
           "currency": ""
         },
         {
@@ -400,7 +382,16 @@
           "currency": ""
         },
         {
-          "price": 7608,
+          "price": 7582,
+          "airline": "Trip.com",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1125,
+          "currency": ""
+        },
+        {
+          "price": 7617,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -409,7 +400,7 @@
           "currency": ""
         },
         {
-          "price": 7819,
+          "price": 7828,
           "airline": "Aviakassa",
           "departure_at": "",
           "return_at": "",
@@ -471,12 +462,12 @@
       },
       "monthly": [
         {
-          "price": 1603,
-          "airline": "FA",
-          "departure_at": "2026-12-31",
-          "return_at": "",
+          "price": 3835,
+          "airline": "FN",
+          "departure_at": "2026-12-23",
+          "return_at": "2026-12-30",
           "stops": 0,
-          "duration": 110,
+          "duration": null,
           "currency": ""
         },
         {
@@ -516,12 +507,21 @@
           "currency": ""
         },
         {
-          "price": 1735,
+          "price": 1740,
           "airline": "FN",
-          "departure_at": "2027-11-30",
+          "departure_at": "2027-05-30",
           "return_at": "",
           "stops": 0,
           "duration": 105,
+          "currency": ""
+        },
+        {
+          "price": 3750,
+          "airline": "FN",
+          "departure_at": "2027-10-01",
+          "return_at": "2027-10-01",
+          "stops": 0,
+          "duration": null,
           "currency": ""
         }
       ],
@@ -545,7 +545,7 @@
           "currency": ""
         },
         {
-          "price": 3456,
+          "price": 3460,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -554,7 +554,7 @@
           "currency": ""
         },
         {
-          "price": 3538,
+          "price": 3542,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -563,7 +563,7 @@
           "currency": ""
         },
         {
-          "price": 3731,
+          "price": 3735,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -576,13 +576,13 @@
         {
           "endpoint": "v3",
           "origin": "JNB",
-          "n": 14,
+          "n": 10,
           "error": null
         },
         {
           "endpoint": "monthly",
           "origin": "JNB",
-          "n": 4,
+          "n": 5,
           "error": null
         },
         {
@@ -598,7 +598,7 @@
           "error": null
         }
       ],
-      "observations": 44
+      "observations": 41
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -766,7 +766,7 @@
           "currency": ""
         },
         {
-          "price": 1965,
+          "price": 1967,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -775,7 +775,7 @@
           "currency": ""
         },
         {
-          "price": 1997,
+          "price": 1999,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -851,7 +851,7 @@
       "currency": "GBP",
       "currency_sym": "£",
       "cheapest_overall": {
-        "price": 660,
+        "price": 661,
         "airline": "FR",
         "departure_at": "2026-12-27",
         "return_at": "",
@@ -862,7 +862,7 @@
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 660,
+          "price": 661,
           "airline": "FR",
           "departure_at": "2026-12-27",
           "return_at": "",
@@ -871,7 +871,7 @@
           "currency": ""
         },
         {
-          "price": 1336,
+          "price": 1337,
           "airline": "KL",
           "departure_at": "2027-01-05",
           "return_at": "2027-01-09",
@@ -891,7 +891,7 @@
       ],
       "by_airline": [
         {
-          "price": 660,
+          "price": 661,
           "airline": "FR",
           "departure_at": "2026-12-27",
           "return_at": "",
@@ -918,7 +918,7 @@
           "currency": ""
         },
         {
-          "price": 1249,
+          "price": 1251,
           "airline": "Flightnetwork",
           "departure_at": "",
           "return_at": "",
@@ -927,7 +927,7 @@
           "currency": ""
         },
         {
-          "price": 1319,
+          "price": 1321,
           "airline": "Wowtickets",
           "departure_at": "",
           "return_at": "",
