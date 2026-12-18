@@ -84,7 +84,7 @@ The three educators answer that with explanation. Their work is to explain how m
 
 ## All three on one stage
 
-Nharaunda, Gwapedza and Horonga will speak together at Introduction to Mosi Academy, a free online session on Tuesday 22 December at 19:00 Zimbabwe time. Nharaunda opens the evening. Horonga walks through Mosi Academy's four-week course on the ZSE and the VFEX, and Gwapedza walks through MosiMarket, the stock market app. The session ends with questions for Valentine Eluwasi, chief technology officer of MosiMarket.
+Nharaunda, Gwapedza and Horonga will speak together at Introduction to Mosi Academy, a free online session on Tuesday 22 December at 19:00 Zimbabwe time. Nharaunda opens the evening. Horonga walks through Mosi Academy's four-week course on the ZSE and the VFEX, and Gwapedza walks through MosiMarket, the stock market app.
 
 The session is free, and places can be reserved at [academy.mosimarket.com/webinar](https://academy.mosimarket.com/webinar?src=mutapatimes-feature).
 
