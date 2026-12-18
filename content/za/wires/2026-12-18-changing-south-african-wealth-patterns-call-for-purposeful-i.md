@@ -1,0 +1,16 @@
+---
+title: "Changing South African wealth patterns call for purposeful international planning"
+date: 2026-12-18T09:49:40.000Z
+author: TimesLIVE
+category: Business
+image: 
+summary: "Changing South African wealth patterns call for purposeful international planning"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMURMVWxYRUFGOWlsSHIzMEoyUW5wQ1FKYzBhZW1EZGRKYVh0QUpUQUFWd3d2b1BuSFBEZGdyVFltTUVtdFgzcVcyVlpXWV84bzllSmVBUFFwTXp5bGxKdEpNRVpvUUJjdUJuMWgxcjNsLXVyRG0wRXpGbXctbVdEOTlxNHlYQmV4X2ZHTV9rOTJKSTczUHBtYzlYT1V4R3kwUHhpZ3oyeWsxNnBvUm05MXlGT05teGxNTURpcVNxV01SUmpXal9yMGdYMXp1NENFV012Zg?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by TimesLIVE.*
+[Read original article](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMURMVWxYRUFGOWlsSHIzMEoyUW5wQ1FKYzBhZW1EZGRKYVh0QUpUQUFWd3d2b1BuSFBEZGdyVFltTUVtdFgzcVcyVlpXWV84bzllSmVBUFFwTXp5bGxKdEpNRVpvUUJjdUJuMWgxcjNsLXVyRG0wRXpGbXctbVdEOTlxNHlYQmV4X2ZHTV9rOTJKSTczUHBtYzlYT1V4R3kwUHhpZ3oyeWsxNnBvUm05MXlGT05teGxNTURpcVNxV01SUmpXal9yMGdYMXp1NENFV012Zg?oc=5)

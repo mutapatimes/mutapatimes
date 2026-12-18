@@ -1,0 +1,16 @@
+---
+title: "Three decades of tracking South Africa’s drug use — and why the evidence matters"
+date: 2026-12-18T12:38:57.000Z
+author: Daily Maverick
+category: Health
+image: 
+summary: "Three decades of tracking South Africa’s drug use — and why the evidence matters"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMixAJBVV95cUxPb2xuaTlGT2V2TDRHdUo1TE1FYkxzOV9ZY3k2NTYybnNQdTJlanZoczVIcmtaR3dmRS1zQ2wtUDl5UEU3cjBWUVJWU2FWZTRjZmZFMWg2aTNTeVgyZGFWc2JXVWlyWF9fc3pwUTRMZ2gtZGNFbmhtY3pOM3luMkl0U3VKcngwX1BrTjV3WlU0eGZuYzUwdzRVQUdySnBaVWpoNXNlc2ppbDh5YzVFc0JkMDRkWWVoekFuS2JHZkhQX2N4c3doLWFDSTJTWnJEZndlY0kxcXpndFhlR2E4ekJ5TC1nWkJYT3hUb2V5UWdaSkdBQ2xBaU83bTJoQlg1eGFjLXR2cjhGamFmeUlFcGNjVU5EWFV3U3Fuc0g4UDZ5aWttRnZGV1J2ak9TWTN2OWNmYW5BOEprcEdjbkQtdl9pRkRtcVM?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMixAJBVV95cUxPb2xuaTlGT2V2TDRHdUo1TE1FYkxzOV9ZY3k2NTYybnNQdTJlanZoczVIcmtaR3dmRS1zQ2wtUDl5UEU3cjBWUVJWU2FWZTRjZmZFMWg2aTNTeVgyZGFWc2JXVWlyWF9fc3pwUTRMZ2gtZGNFbmhtY3pOM3luMkl0U3VKcngwX1BrTjV3WlU0eGZuYzUwdzRVQUdySnBaVWpoNXNlc2ppbDh5YzVFc0JkMDRkWWVoekFuS2JHZkhQX2N4c3doLWFDSTJTWnJEZndlY0kxcXpndFhlR2E4ekJ5TC1nWkJYT3hUb2V5UWdaSkdBQ2xBaU83bTJoQlg1eGFjLXR2cjhGamFmeUlFcGNjVU5EWFV3U3Fuc0g4UDZ5aWttRnZGV1J2ak9TWTN2OWNmYW5BOEprcEdjbkQtdl9pRkRtcVM?oc=5)
