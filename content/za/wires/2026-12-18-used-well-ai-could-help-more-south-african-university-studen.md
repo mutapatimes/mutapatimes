@@ -1,0 +1,16 @@
+---
+title: "Used well, AI could help more South African university students succeed"
+date: 2026-12-18T03:02:47.000Z
+author: Daily Maverick
+category: Tech
+image: 
+summary: "Used well, AI could help more South African university students succeed"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQd1o3RmhWUGNXM0dZVnE3R05rejVLQVY2aVBOUHdsbF9wRDBSUGo1djZEU1NRNGlhOXh6Q1E3RGhzOWFOR3Y2ZS1OUERhX3ZnbUJ3b2MyTmV2Mll1ellBR2RIUmpNSXl1bm1oSTRhR1pxck16SWFIRnpKMVBOaFZvRTNhMVQtaGNhdnR4Q0UtbTA1Uk42Mk5SemxGMm9KbURwY3dhdU1pQXBWSnRNX0ZDSUgxcmdUMWR6R085QTQxT05jWlYzZF9BOWNuU0IweGRESTRyTDZFN0hMYThUbDdYRmFSVmFDellEZnlUZzRpSGRrY0JNcFN3RC1qWDFVMUNEUHdWQW9oRkg1OFFpaU82U0VLZnMwOUZmY3ZwTjlVSDZVbUJ2Q3Z6Sw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMiqAJBVV95cUxQd1o3RmhWUGNXM0dZVnE3R05rejVLQVY2aVBOUHdsbF9wRDBSUGo1djZEU1NRNGlhOXh6Q1E3RGhzOWFOR3Y2ZS1OUERhX3ZnbUJ3b2MyTmV2Mll1ellBR2RIUmpNSXl1bm1oSTRhR1pxck16SWFIRnpKMVBOaFZvRTNhMVQtaGNhdnR4Q0UtbTA1Uk42Mk5SemxGMm9KbURwY3dhdU1pQXBWSnRNX0ZDSUgxcmdUMWR6R085QTQxT05jWlYzZF9BOWNuU0IweGRESTRyTDZFN0hMYThUbDdYRmFSVmFDellEZnlUZzRpSGRrY0JNcFN3RC1qWDFVMUNEUHdWQW9oRkg1OFFpaU82U0VLZnMwOUZmY3ZwTjlVSDZVbUJ2Q3Z6Sw?oc=5)
