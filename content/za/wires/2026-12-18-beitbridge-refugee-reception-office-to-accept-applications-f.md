@@ -1,0 +1,16 @@
+---
+title: "Beitbridge refugee reception office to accept applications from late January"
+date: 2026-12-18T14:44:27.000Z
+author: TimesLIVE
+category: Tech
+image: 
+summary: "Beitbridge refugee reception office to accept applications from late January"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMizwFBVV95cUxPQS1QTnpxSG0zYWpoWGdDVTRadERCR3F2UjZEV3R5SGtDeXBHVjZRUjJLYjY1bU41UC1pSVlUTjhONlMzdWhWajFVZThHQjRhd3NTR1hpTWxVZnY1SW1nUnp2bVhCN2FrQXBidkxHVS1jdjNSQkRsbFByZzV2aHhfVll4YU1UU1k2NGp1WGhIRHFuWUJPaHpoQU5EcExtZ1dwYzUtSTNtN3p4c3VNTndmUkdaME1IYkZfVDFHRUhabEFSR1QwbWZRX3VDYkp1RlE?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by TimesLIVE.*
+[Read original article](https://news.google.com/rss/articles/CBMizwFBVV95cUxPQS1QTnpxSG0zYWpoWGdDVTRadERCR3F2UjZEV3R5SGtDeXBHVjZRUjJLYjY1bU41UC1pSVlUTjhONlMzdWhWajFVZThHQjRhd3NTR1hpTWxVZnY1SW1nUnp2bVhCN2FrQXBidkxHVS1jdjNSQkRsbFByZzV2aHhfVll4YU1UU1k2NGp1WGhIRHFuWUJPaHpoQU5EcExtZ1dwYzUtSTNtN3p4c3VNTndmUkdaME1IYkZfVDFHRUhabEFSR1QwbWZRX3VDYkp1RlE?oc=5)

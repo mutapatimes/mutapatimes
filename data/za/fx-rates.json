@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-18T12:47:58.570629+00:00",
+  "fetched_at": "2026-12-18T19:46:42.404547+00:00",
   "source": "https://open.er-api.com/v6/latest/USD",
   "source_label": "open.er-api.com (official interbank composite)",
   "base": "USD",
   "as_of": "Fri, 18 Dec 2026 00:02:31 +0000",
-  "next_update": "Sat, 19 Dec 2026 00:22:21 +0000",
+  "next_update": "Sat, 19 Dec 2026 00:31:41 +0000",
   "rates": {
     "ZAR": 17.684706,
     "USD": 1.0,
