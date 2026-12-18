@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Packed Instagram-Story autolist — business, property, jobs and internships in one feed. Each item ships with a 1080×1920 story card and a 'Read more on Mutapa Times' CTA.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 05:37:26 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:55:16 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/stories-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -29,6 +29,30 @@
       <media:content url="https://mutapatimes.com/img/cards/stories/0bb443d968f4.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/stories/0bb443d968f4.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/stories/0bb443d968f4.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>Zim launches gold, commodities exchange</title>
+      <link>https://mutapatimes.com/stories/c6d597d1bf0f.html</link>
+      <description>Africa Moyo Deputy National Editor ZIMBABWE has moved to strengthen control over the trading and valuation of its strategic mineral resources through… via Ebusiness Weekly #Zimbabwe #Business #ZimbabweEconomy #ZimbabweNews</description>
+      <pubDate>Thu, 17 Dec 2026 22:19:45 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/c6d597d1bf0f.html</guid>
+      <category>Business</category>
+      <dc:creator>Ebusiness Weekly</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/c6d597d1bf0f.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/c6d597d1bf0f.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/c6d597d1bf0f.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>Girls outshine boys in Grade 7 results</title>
+      <link>https://mutapatimes.com/stories/c23024fb549c.html</link>
+      <description>Ray Bande Senior Reporter GIRLS outperformed boys in the Zimbabwe School Examinations Council (ZIMSEC) 2026 Grade Seven examinations in Manicaland, with 14… via Ebusiness Weekly #Zimbabwe #Business #ZimbabweEconomy #ZimbabweNews</description>
+      <pubDate>Thu, 17 Dec 2026 22:11:05 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/c23024fb549c.html</guid>
+      <category>Business</category>
+      <dc:creator>Ebusiness Weekly</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/c23024fb549c.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/c23024fb549c.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/c23024fb549c.png" type="image/png" length="200000"/>
     </item>
     <item>
       <title>Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)</title>
@@ -713,30 +737,6 @@
       <media:content url="https://mutapatimes.com/img/cards/stories/6e21a708c8d7.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/stories/6e21a708c8d7.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/stories/6e21a708c8d7.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Ponai Medical Centre - Avondale Urgent Care Clinic — Dental Therapist</title>
-      <link>https://mutapatimes.com/stories/a1cf1e7c2949.html</link>
-      <description>Bindura Urgent Care Clinic is looking for an experienced dental therapist to join our team in Bindura. Bindura · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Thu, 17 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/a1cf1e7c2949.html</guid>
-      <category>Jobs</category>
-      <dc:creator>Ponai Medical Centre - Avondale Urgent Care Clinic</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/a1cf1e7c2949.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/a1cf1e7c2949.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/a1cf1e7c2949.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Warehouse Supervisor.</title>
-      <link>https://mutapatimes.com/stories/b154f6f17ce0.html</link>
-      <description>A reputable organisation in the motor industry is inviting applications from suitably qualified, hardworking and organised individuals to fill the position of Warehouse Supervisor. Harare · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Thu, 17 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/b154f6f17ce0.html</guid>
-      <category>Jobs</category>
-      <dc:creator>vacancymail.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/b154f6f17ce0.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/b154f6f17ce0.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/b154f6f17ce0.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>

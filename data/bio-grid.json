@@ -1,30 +1,22 @@
 {
-  "fetched_at": "2026-12-18T03:42:44+00:00",
+  "fetched_at": "2026-12-18T11:55:16+00:00",
   "count": 60,
   "tiles": [
     {
       "kind": "news",
-      "title": "Zimbabwe’s diamond crisis leaves workers unpaid and families struggling",
-      "link": "https://mutapatimes.com/articles/2026-12-18-zimbabwes-diamond-crisis-leaves-workers-unpaid-and-families",
-      "image": "https://mutapatimes.com/img/cards/news/0bb443d968f4.png",
-      "pubDate": "2026-12-18T03:15:58+00:00",
+      "title": "Zim launches gold, commodities exchange",
+      "link": "https://mutapatimes.com/articles/2026-12-17-zim-launches-gold-commodities-exchange",
+      "image": "https://mutapatimes.com/img/cards/news/c6d597d1bf0f.png",
+      "pubDate": "2026-12-17T22:19:45+00:00",
       "category": "Business"
     },
     {
       "kind": "news",
-      "title": "Japan extends US$1,9m medical equipment grant",
-      "link": "https://mutapatimes.com/articles/2026-12-17-japan-extends-us19m-medical-equipment-grant",
-      "image": "https://mutapatimes.com/img/cards/news/eeab5b36f04b.png",
-      "pubDate": "2026-12-17T22:17:20+00:00",
-      "category": "Health"
-    },
-    {
-      "kind": "news",
-      "title": "Japan extends US$1,9m medical equipment grant",
-      "link": "https://mutapatimes.com/news/2026-12-18-japan-extends-us-1-9m-medical-equipment-grant-cba684",
-      "image": "https://mutapatimes.com/img/cards/news/f0afc307c713.png",
-      "pubDate": "2026-12-17T22:17:20+00:00",
-      "category": "Health"
+      "title": "Girls outshine boys in Grade 7 results",
+      "link": "https://mutapatimes.com/articles/2026-12-17-girls-outshine-boys-in-grade-7-results",
+      "image": "https://mutapatimes.com/img/cards/news/c23024fb549c.png",
+      "pubDate": "2026-12-17T22:11:05+00:00",
+      "category": "Business"
     },
     {
       "kind": "economy",
@@ -36,7 +28,7 @@
     },
     {
       "kind": "fx",
-      "title": "Zim FX snapshot 18 Dec 2026: 1 USD = 26.40 ZWG · best from UK £100 → $124.66 via Wise",
+      "title": "Zim FX snapshot 18 Dec 2026: 1 USD = 26.37 ZWG · best from UK £100 → $124.80 via Wise",
       "link": "https://mutapatimes.com/fx?d=2026-12-18",
       "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-18",
       "pubDate": "2026-12-17T22:00:00+00:00",
@@ -44,7 +36,7 @@
     },
     {
       "kind": "weather",
-      "title": "Zim weather 18 Dec: Harare overcast · high 26° / low 15°",
+      "title": "Zim weather 18 Dec: Harare overcast · high 28° / low 16°",
       "link": "https://mutapatimes.com/weather?d=2026-12-18",
       "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-18",
       "pubDate": "2026-12-17T22:00:00+00:00",
@@ -479,6 +471,14 @@
       "title": "Sales Representative x 5",
       "link": "https://vacancymail.co.zw/jobs/sales-representative-x-5-70588/",
       "image": "https://mutapatimes.com/img/cards/jobs/41bbd66e3900.png",
+      "pubDate": "2026-12-17T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Stanbic Bank — Compliance Monitoring Manager",
+      "link": "https://vacancymail.co.zw/jobs/compliance-monitoring-manager-70587/",
+      "image": "https://mutapatimes.com/img/cards/jobs/e23f01f36da1.png",
       "pubDate": "2026-12-17T22:00:00+00:00",
       "category": "Jobs"
     }
