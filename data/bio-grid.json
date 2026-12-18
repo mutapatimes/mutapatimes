@@ -1,22 +1,54 @@
 {
-  "fetched_at": "2026-12-18T11:55:16+00:00",
+  "fetched_at": "2026-12-18T17:18:03+00:00",
   "count": 60,
   "tiles": [
     {
+      "kind": "zse",
+      "title": "ZSE close 18 Dec 2026: All Share 531.46 (-1.06%)",
+      "link": "https://mutapatimes.com/zse?d=2026-12-18",
+      "image": "https://mutapatimes.com/img/cards/zse/eod-latest.png?v=2026-12-18",
+      "pubDate": "2026-12-18T13:30:00+00:00",
+      "category": "Markets"
+    },
+    {
       "kind": "news",
-      "title": "Zim launches gold, commodities exchange",
-      "link": "https://mutapatimes.com/articles/2026-12-17-zim-launches-gold-commodities-exchange",
-      "image": "https://mutapatimes.com/img/cards/news/c6d597d1bf0f.png",
-      "pubDate": "2026-12-17T22:19:45+00:00",
+      "title": "Another Zimbabwean dies in Ukraine after alleged recruitment through Russian travel company",
+      "link": "https://mutapatimes.com/articles/2026-12-18-another-zimbabwean-dies-in-ukraine-after-alleged-recruitment",
+      "image": "https://mutapatimes.com/img/cards/news/f3279be6832c.png",
+      "pubDate": "2026-12-18T04:43:31+00:00",
       "category": "Business"
     },
     {
       "kind": "news",
-      "title": "Girls outshine boys in Grade 7 results",
-      "link": "https://mutapatimes.com/articles/2026-12-17-girls-outshine-boys-in-grade-7-results",
-      "image": "https://mutapatimes.com/img/cards/news/c23024fb549c.png",
-      "pubDate": "2026-12-17T22:11:05+00:00",
+      "title": "He went to UK to steal? – Prolific shoplifting Zimbabwean man jailed for stealing everyday, 34 times in 34 days!",
+      "link": "https://mutapatimes.com/news/2026-12-18-he-went-to-uk-to-steal-prolific-shoplifting-zimbabwean-man-jailed-for-stealing-afad6c",
+      "image": "https://mutapatimes.com/img/cards/news/af1fd1239e7f.png",
+      "pubDate": "2026-12-18T04:31:40+00:00",
+      "category": "News"
+    },
+    {
+      "kind": "news",
+      "title": "REA plans US$10m solar plant in Chipinge",
+      "link": "https://mutapatimes.com/articles/2026-12-18-rea-plans-us10m-solar-plant-in-chipinge",
+      "image": "https://mutapatimes.com/img/cards/news/97e7a11e8f91.png",
+      "pubDate": "2026-12-18T03:18:59+00:00",
       "category": "Business"
+    },
+    {
+      "kind": "news",
+      "title": "Mutare pumps US$1.6m into sports facilities",
+      "link": "https://mutapatimes.com/articles/2026-12-18-mutare-pumps-us16m-into-sports-facilities",
+      "image": "https://mutapatimes.com/img/cards/news/23bac9f92264.png",
+      "pubDate": "2026-12-18T03:17:39+00:00",
+      "category": "Business"
+    },
+    {
+      "kind": "news",
+      "title": "Japan extends US$1,9m medical equipment grant",
+      "link": "https://mutapatimes.com/news/2026-12-18-japan-extends-us-1-9m-medical-equipment-grant-cba684",
+      "image": "https://mutapatimes.com/img/cards/news/f0afc307c713.png",
+      "pubDate": "2026-12-17T22:17:20+00:00",
+      "category": "Health"
     },
     {
       "kind": "economy",
@@ -73,6 +105,38 @@
       "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
       "pubDate": "2026-12-17T22:00:00+00:00",
       "category": "Internship"
+    },
+    {
+      "kind": "jobs",
+      "title": "Laptop Repair, Refurbishment & Quality Control Technician",
+      "link": "https://vacancymail.co.zw/jobs/laptop-repair-refurbishment-quality-control-technician-70654/",
+      "image": "https://mutapatimes.com/img/cards/jobs/9cce51f8a698.png",
+      "pubDate": "2026-12-17T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Associated Belts and Bearings — Systems Administrator-Junior / Middle-Level",
+      "link": "https://vacancymail.co.zw/jobs/systems-administrator-junior-middle-level-70653/",
+      "image": "https://mutapatimes.com/img/cards/jobs/e327c48d5f08.png",
+      "pubDate": "2026-12-17T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Royal Villah Lodge — Bartender",
+      "link": "https://vacancymail.co.zw/jobs/bartender-70652/",
+      "image": "https://mutapatimes.com/img/cards/jobs/b8da541ebc1f.png",
+      "pubDate": "2026-12-17T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Adult RApe Clinic — Media and Communications Officer",
+      "link": "https://vacancymail.co.zw/jobs/media-and-communications-officer-70651/",
+      "image": "https://mutapatimes.com/img/cards/jobs/4e177f31cfa9.png",
+      "pubDate": "2026-12-17T22:00:00+00:00",
+      "category": "Jobs"
     },
     {
       "kind": "jobs",
@@ -415,70 +479,6 @@
       "title": "Midlands State University MSU — Cooks (3 Posts) – Holy Cross Lodges, Chirumanzu",
       "link": "https://vacancymail.co.zw/jobs/cooks-3-posts-holy-cross-lodges-chirumanzu-70604/",
       "image": "https://mutapatimes.com/img/cards/jobs/1edce066d6e8.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Midlands State University MSU — Cashier (1 Post) – Holy Cross Lodges, Chirumanzu",
-      "link": "https://vacancymail.co.zw/jobs/cashier-1-post-holy-cross-lodges-chirumanzu-70603/",
-      "image": "https://mutapatimes.com/img/cards/jobs/64ac59593e94.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Midlands State University MSU — Food & Beverage and Events Supervisor (1 Post) – Holy Cross Lodges, Chirumanzu",
-      "link": "https://vacancymail.co.zw/jobs/food-beverage-and-events-supervisor-1-post-holy-cross-lodges-chirumanzu-70602/",
-      "image": "https://mutapatimes.com/img/cards/jobs/4998bb578d9b.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Customer Service Representative",
-      "link": "https://vacancymail.co.zw/jobs/customer-service-representative-70592/",
-      "image": "https://mutapatimes.com/img/cards/jobs/fe269dede8b2.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Marketing and Sales Interns",
-      "link": "https://vacancymail.co.zw/jobs/marketing-and-sales-interns-70591/",
-      "image": "https://mutapatimes.com/img/cards/jobs/16409476199b.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Terms of Reference for the Energy Law and Governance Officer",
-      "link": "https://vacancymail.co.zw/jobs/terms-of-reference-for-the-energy-law-and-governance-officer-70590/",
-      "image": "https://mutapatimes.com/img/cards/jobs/c358c97fae15.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sandvik — HR Generalist",
-      "link": "https://vacancymail.co.zw/jobs/hr-generalist-70589/",
-      "image": "https://mutapatimes.com/img/cards/jobs/93515724b3a9.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sales Representative x 5",
-      "link": "https://vacancymail.co.zw/jobs/sales-representative-x-5-70588/",
-      "image": "https://mutapatimes.com/img/cards/jobs/41bbd66e3900.png",
-      "pubDate": "2026-12-17T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Stanbic Bank — Compliance Monitoring Manager",
-      "link": "https://vacancymail.co.zw/jobs/compliance-monitoring-manager-70587/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e23f01f36da1.png",
       "pubDate": "2026-12-17T22:00:00+00:00",
       "category": "Jobs"
     }
