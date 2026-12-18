@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T05:18:38.565139+00:00",
+  "fetched_at": "2026-12-18T12:41:13.889413+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -92,15 +92,6 @@
       "image": "https://www.property.co.zw/uploadedfiles/d3/84/2d/d3842d32-12d6-4f87-8421-0b07605f50ec_thumbnail591.webp",
       "beds": "3",
       "baths": "1"
-    },
-    {
-      "title": "St. Martin's House for Sale",
-      "url": "https://www.property.co.zw/for-sale/houses-pgp259357",
-      "price": "USD 85,000",
-      "location": "St. Martins, Harare South",
-      "image": "https://www.property.co.zw/uploadedfiles/cb/e4/08/cbe408b4-8909-44ad-895b-a881f35a9aee_thumbnail591.webp",
-      "beds": "3",
-      "baths": "2"
     },
     {
       "title": "Room to Grow, Potential to Realise ONLINE AUCTION - 14 DECEMBER 2026",
@@ -200,6 +191,15 @@
       "image": "https://www.property.co.zw/uploadedfiles/89/e6/09/89e6093e-0a8c-4826-8b78-886e5bdedd44_thumbnail591.webp",
       "beds": "4",
       "baths": "3"
+    },
+    {
+      "title": "House For Sale",
+      "url": "https://www.property.co.zw/for-sale/houses-sigh261104",
+      "price": "USD 76,000",
+      "location": "Rusape",
+      "image": "https://www.property.co.zw/uploadedfiles/88/32/7e/88327e13-75ec-4d1e-a4a1-b2c5c477b382_thumbnail591.webp",
+      "beds": "3",
+      "baths": "2"
     }
   ]
 }
