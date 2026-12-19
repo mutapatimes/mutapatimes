@@ -60,7 +60,7 @@ jobs:
 
       - name: Index published Chinese-edition stories
         run: |
-          cp scripts/build_zh_news.py scripts/build_zh_pages.py "$RUNNER_TEMP/"
+          cp scripts/collect_zh_sources.py scripts/build_zh_news.py scripts/build_zh_pages.py "$RUNNER_TEMP/"
           python3 "$RUNNER_TEMP/build_zh_news.py" --collect "$RUNNER_TEMP/zh.json"
 
       - name: Trim to what the site serves
@@ -68,6 +68,10 @@ jobs:
 
       - name: Resolve article destinations after trimming
         run: python3 "$RUNNER_TEMP/build_zh_news.py" --finish "$RUNNER_TEMP/zh.json"
+
+      - name: Collect Chinese publisher headlines
+        continue-on-error: true
+        run: timeout 120 python3 "$RUNNER_TEMP/collect_zh_sources.py"
 
       - name: Render Chinese edition
         run: python3 "$RUNNER_TEMP/build_zh_pages.py"
