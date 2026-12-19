@@ -89,3 +89,4 @@ body[data-section] :is(.articles-page,.city-page,.markets-page) .section-heading
 [data-section] .markets-chip {background:none;padding:0;letter-spacing:normal}
 [data-section] .markets-card-country {text-transform:none;letter-spacing:normal}
 [data-section] .city-article-summary {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+[data-section=city] :is(.city-article,.city-feed-stays,.city-weather)[hidden] {display:none}

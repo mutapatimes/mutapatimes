@@ -89,14 +89,22 @@
             + '&timezone=Africa%2FHarare&forecast_days=1';
     fetch(url, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) paintWeather(d, name); })
-      .catch(function () {});
+      .then(function (d) {
+        if (d && d.current) paintWeather(d, name);
+        else document.getElementById('cityWeather').hidden = true;
+      })
+      .catch(function () { document.getElementById('cityWeather').hidden = true; });
   }
 
   // ── Article list refresh ────────────────────────────────────────
   function articleMatchesCity(article, slug) {
     var hay = ((article.title || '') + ' ' + (article.summary || '')).toLowerCase();
     var matchers = {
+      'johannesburg': [/\b(johannesburg|joburg|jo'burg|sandton|soweto)\b/i],
+      'cape-town': [/\b(cape town|western cape)\b/i],
+      'durban': [/\b(durban|ethekwini|kzn)\b|\bkwazulu/i],
+      'pretoria': [/\b(pretoria|tshwane)\b/i],
+      'gqeberha': [/\b(gqeberha|port elizabeth|nelson mandela bay)\b/i],
       'harare':         [/\bharare\b/i],
       'bulawayo':       [/\bbulawayo\b/i],
       'mutare':         [/\bmutare\b/i, /\bmanicaland\b/i],
@@ -152,18 +160,34 @@
   function renderArticlesList(picks) {
     var container = document.getElementById('cityArticles');
     if (!container) return;
-    container.innerHTML = '';
+    container.querySelectorAll('.city-article:not(.city-article--pinned), .loading-msg').forEach(function (row) { row.remove(); });
+    var pinned = container.querySelector('.city-article--pinned');
+    var stays = container.querySelector('.city-feed-stays');
+    var filtered = _activeCategory !== 'all' || !!_activeSearch.trim();
+    if (pinned) pinned.hidden = filtered;
+    if (stays) stays.hidden = filtered || picks.length < 10;
     if (!picks.length) {
       var msg = el('p', { class: 'loading-msg', text: 'No articles match this filter yet.' });
       container.appendChild(msg);
       return;
     }
-    picks.forEach(function (a, i) { container.appendChild(renderArticle(a, i)); });
+    picks.forEach(function (a, i) {
+      container.appendChild(renderArticle(a, i));
+      if (stays && i === 9) container.appendChild(stays);
+    });
   }
 
   function applyFilters() {
-    if (!_cityArticlesCache) return;
     var q = _activeSearch.trim().toLowerCase();
+    if (!_cityArticlesCache) {
+      // The static headlines are searchable while the full archive loads.
+      document.querySelectorAll('#cityArticles .city-article').forEach(function (row) {
+        var category = row.querySelector('.city-article-cat');
+        var matches = _activeCategory === 'all' || (category && category.textContent.trim().toLowerCase() === _activeCategory.toLowerCase());
+        row.hidden = !matches || (q && !row.textContent.toLowerCase().includes(q));
+      });
+      return;
+    }
     var picks = _cityArticlesCache.filter(function (a) {
       if (_activeCategory !== 'all' &&
           (a.category || '').toLowerCase() !== _activeCategory.toLowerCase()) {
@@ -209,7 +233,7 @@
     var container = document.getElementById('cityArticles');
     if (!main || !container) return;
     var slug = main.getAttribute('data-city-slug');
-    fetch(mtUrl('/content/articles/index.json'), { cache: 'no-cache' })
+    fetch('/' + (window.MT_CONTENT_DIR || 'content') + '/articles/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!Array.isArray(data) || !data.length) return;
@@ -220,7 +244,7 @@
         var picks = [];
         for (var i = 0; i < data.length; i++) {
           var a = data[i];
-          if (a && a.slug && articleMatchesCity(a, slug)) picks.push(a);
+          if (a && a.slug && !a.draft && articleMatchesCity(a, slug)) picks.push(a);
         }
         if (!picks.length) return;  // keep the static render
         _cityArticlesCache = picks;
@@ -255,6 +279,7 @@
   function init() {
     loadWeather();
     wireChips();
+    wireSearch();
     refreshArticles();
     wireDropdown();
   }

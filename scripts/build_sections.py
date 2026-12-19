@@ -77,8 +77,8 @@ def section(path):
     if key=='originals':
         page = page.replace('Search articles...', 'Search Originals')
     page = stamp(page)
-    page = re.sub(r'(js/(?:articles|property-listings|jobs|city)\.js)(?:\?v=[\w-]+)?"',r'\1?v=sections1"',page)
-    page = page.replace('</head>','<link rel="stylesheet" href="/css/sections.css?v=1">\n</head>',1)
+    page = re.sub(r'(js/(?:articles|property-listings|jobs|city)\.js)(?:\?v=[\w-]+)?"',r'\1?v=sections3"',page)
+    page = page.replace('</head>','<link rel="stylesheet" href="/css/sections.css?v=2">\n</head>',1)
     page = re.sub(r'<body\b',f'<body data-section="{key}"',page,count=1)
     path.write_text(page)
 
