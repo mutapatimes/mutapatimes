@@ -1,0 +1,14 @@
+.market-rail {padding:0 18px 18px;color:var(--ink);overflow-wrap:anywhere}
+.market-rail a {display:block;text-decoration:none;color:inherit}
+.market-rail h3 {display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px;padding:14px 0 8px;border-bottom:2px solid var(--ink);font:700 23px/1.15 'Playfair Display',Georgia,serif}
+.market-rail h3 a,.market-rail h4,.market-rail small {font:600 12px/1.4 Arial,sans-serif}
+.market-rail h3 a,.market-rail a:hover strong {color:#a81c17}
+.market-rail h4 {margin:0 0 9px;letter-spacing:.1em;text-transform:uppercase}
+.rail-homes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-bottom:18px}
+.rail-house img,.rail-placeholder {display:block;width:100%;aspect-ratio:1.55;object-fit:cover;background:#eae6de;margin-bottom:7px}
+.rail-house strong,.rail-job strong {display:block;font:700 16px/1.25 Georgia,serif}
+.rail-house span,.market-rail small {display:block;margin-top:3px;font:13px/1.35 Arial,sans-serif;color:var(--text-mid)}
+.market-rail .rail-job {padding:11px 0;border-bottom:1px solid var(--rule)}
+.market-rail h3+.rail-job {padding-top:0}
+.content-layout > .main-column,.content-layout > .sidebar {min-width:0}
+@media(max-width:600px){.content-layout{grid-template-columns:minmax(0,1fr)}}
