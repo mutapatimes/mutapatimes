@@ -111,14 +111,17 @@ def rail():
 for key,name in pages.items():
     tagline='津巴布韦商业、投资与生活指南'
     seo={
-      '':'穆塔帕时报 Mutapa Times｜'+tagline,
-      'china':'津巴布韦与中国相关报道｜穆塔帕时报 Mutapa Times',
+      '':'津巴布韦中文新闻与哈拉雷生活指南｜穆塔帕时报',
+      'property':'津巴布韦房产：哈拉雷租房、买房与房价｜穆塔帕时报',
+      'schools':'津巴布韦国际学校与私立学校名录｜穆塔帕时报',
+      'mining':'津巴布韦矿山名录：锂矿、金矿与铂矿｜穆塔帕时报',
+      'china':'中津关系与中非经贸新闻｜穆塔帕时报',
       'fx':'津巴布韦汇率换算：美元、人民币与津巴布韦金元｜穆塔帕时报 Mutapa Times',
     }.get(key,labels[key]+'｜穆塔帕时报 Mutapa Times')
     description={
-      '':'阅读津巴布韦商业与投资新闻，查询汇率、买房与租房、矿山和 ATS 学校，了解哈拉雷生活。',
+      '':'阅读津巴布韦商业与投资新闻，查询汇率、房价、租金、矿山和 ATS 学校，了解哈拉雷生活。',
       'business':'按发布时间浏览津巴布韦企业、金融市场、矿业能源和经济贸易报道。',
-      'china':'检索津巴布韦版和南非版的中国相关报道，按发布时间查看涉及中资企业、台湾、香港和澳门的新闻。',
+      'china':'追踪中国与津巴布韦、南非的经贸往来，阅读中国驻津巴布韦大使馆消息、中资企业动态和矿业投资报道。',
       'property':'浏览津巴布韦出售及出租房屋，按地区、卧室和价格筛选，以美元或人民币查看报价，对比历年租金与售价。',
       'fx':'查询津巴布韦金元、人民币、美元及南非兰特的参考汇率，输入金额即可双向换算。',
       'mining':'按矿种和名称检索津巴布韦矿山，查阅锂矿、金矿、铂族金属及其他矿区资料。',
@@ -168,3 +171,62 @@ for key,name in pages.items():
 <div class="strip" role="region" aria-label="哈拉雷天气和汇率"><div class="wrap" id="rates"><span id="weather"></span><span id="quotes"></span></div></div>
 <main class="wrap" id="main">{body}<noscript>启用 JavaScript 后可使用实时数据及查询功能。</noscript></main>
 {foot}</body></html>''')
+
+# Render meaningful directory content before the interactive filters load.
+def snapshot(key):
+    files = {'property':'property-listings', 'mining':'mines', 'schools':'ats-schools', 'fx':'fx-rates'}
+    data = json.loads(Path('data', files[key]+'.json').read_text())
+    if key == 'fx':
+        rows = ''.join(f'<tr><th>{name}</th><td>{data["rates"][code]}</td></tr>'
+                       for code,name in [('CNY','人民币 CNY'),('ZWG','津巴布韦金元 ZWG'),('ZAR','南非兰特 ZAR')]
+                       if code in data['rates'])
+        return f'<h2>1 美元可兑换</h2><table>{rows}</table><p>参考汇率 · {h(data["as_of"])}</p>'
+    cards = []
+    if key == 'property':
+        for field,kind in [('listings','售价'),('rentals','月租')]:
+            for item in data.get(field,[]):
+                if not item['url'].startswith('https://www.property.co.zw/'):
+                    continue
+                cards.append(f'<a class="entry" href="{h(item["url"])}"><em>{kind} {h(item["price"] or "面议")}</em>'
+                             f'<h3>{h(item["location"] or item["title"])}</h3><p>{h(item["title"])}</p></a>')
+    else:
+        for item in data['schools' if key=='schools' else 'mines']:
+            detail = item.get('city') or item.get('commodity') or ''
+            cards.append(f'<a class="entry" href="/{key}/{h(item["slug"])}.html">'
+                         f'<h3>{h(item["name"])}</h3><p>{h(detail)}</p><small>英文详情 ↗</small></a>')
+    return ''.join(cards)
+
+origin = 'https://mutapatimes.com'
+pairs = {'':('index.html','/'), 'property':('property.html','/property'),
+         'schools':('schools/index.html','/schools/'), 'mining':('mining/index.html','/mining/'),
+         'fx':('fx.html','/fx')}
+
+def language_links(doc, en, zh):
+    head, rest = doc.split('</head>',1)
+    head = re.sub(r'<link\b[^>]*hreflang="(?:en|zh-Hans|x-default)"[^>]*>', '', head, flags=re.I)
+    links = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{url}">\n'
+                    for lang,url in [('en',en),('zh-Hans',zh),('x-default',en)])
+    return head.rstrip()+'\n'+links+'</head>'+rest
+
+for key in [*pages,'renting','admissions','settle']:
+    file = root/key/'index.html'
+    doc = file.read_text()
+    canonical = origin+'/'+str(file.parent)+'/'
+    if key in pairs:
+        filename, en = pairs[key]
+        peer = Path(filename)
+        peer.write_text(language_links(peer.read_text(),origin+en,canonical))
+        doc = language_links(doc,origin+en,canonical)
+    if key in ('schools','mining','property','fx'):
+        target = '<div id="table">' if key=='fx' else '<div id="results" class="grid">'
+        doc = doc.replace(target+'</div>',target+snapshot(key)+'</div>')
+        doc = doc.replace('读取目录…','房价与出租状态请向发布方核实。' if key=='property' else '点击条目查看英文详情。')
+        doc = doc.replace('读取汇率…','美元兑人民币、津巴布韦金元及南非兰特')
+    title = unescape(re.search(r'<title>(.*?)</title>',doc).group(1))
+    description = unescape(re.search(r'<meta name="description" content="([^"]+)"',doc).group(1))
+    schema = {'@context':'https://schema.org','@type':'CollectionPage' if key in pages and key!='fx' else 'WebPage',
+              'name':title,'url':canonical,'description':description,'inLanguage':'zh-Hans',
+              'isPartOf':{'@type':'WebSite','name':'穆塔帕时报 Mutapa Times','url':origin+'/zh/'}}
+    doc = re.sub(r'<script id="zh-schema"[^>]*>.*?</script>', '', doc)
+    encoded = json.dumps(schema,ensure_ascii=False).replace('<',r'\u003c')
+    file.write_text(doc.replace('</head>',f'<script id="zh-schema" type="application/ld+json">{encoded}</script></head>'))
