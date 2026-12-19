@@ -8,7 +8,7 @@
     <link>https://mutapatimes.com</link>
     <description>Packed Instagram-Story autolist — business, property, jobs and internships in one feed. Each item ships with a 1080×1920 story card and a 'Read more on Mutapa Times' CTA.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:32 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:30:46 +0000</lastBuildDate>
     <atom:link href="https://mutapatimes.com/stories-feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <title>The Mutapa Times</title>
@@ -89,6 +89,30 @@
       <media:content url="https://mutapatimes.com/img/cards/stories/278c2748c0ac.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/stories/278c2748c0ac.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/stories/278c2748c0ac.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>CeSHHAR Zimbabwe — Field Research Officer</title>
+      <link>https://mutapatimes.com/stories/c47f6e135c52.html</link>
+      <description>CeSHHAR Zimbabwe is an organisation that specialises in population health research and programming, including on sexual and reproductive health and HIV/AIDS. CeSHHAR has an extensive national, region… Harare · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
+      <pubDate>Fri, 18 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/c47f6e135c52.html</guid>
+      <category>Jobs</category>
+      <dc:creator>CeSHHAR Zimbabwe</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/c47f6e135c52.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/c47f6e135c52.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/c47f6e135c52.png" type="image/png" length="200000"/>
+    </item>
+    <item>
+      <title>CeSHHAR Zimbabwe — Clinical Research Assistant- Data Collection</title>
+      <link>https://mutapatimes.com/stories/5d6c90583153.html</link>
+      <description>CeSHHAR Zimbabwe is an organisation that specialises in population health research and programming, including on sexual and reproductive health and HIV/AIDS. CeSHHAR has an extensive national, region… Harare · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
+      <pubDate>Fri, 18 Dec 2026 22:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://mutapatimes.com/stories/5d6c90583153.html</guid>
+      <category>Jobs</category>
+      <dc:creator>CeSHHAR Zimbabwe</dc:creator>
+      <media:content url="https://mutapatimes.com/img/cards/stories/5d6c90583153.png" medium="image" type="image/png"/>
+      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/5d6c90583153.png"/>
+      <enclosure url="https://mutapatimes.com/img/cards/stories/5d6c90583153.png" type="image/png" length="200000"/>
     </item>
     <item>
       <title>CeSHHAR Zimbabwe — Clinical Research Coordinator</title>
@@ -713,30 +737,6 @@
       <media:content url="https://mutapatimes.com/img/cards/stories/4998bb578d9b.png" medium="image" type="image/png"/>
       <media:thumbnail url="https://mutapatimes.com/img/cards/stories/4998bb578d9b.png"/>
       <enclosure url="https://mutapatimes.com/img/cards/stories/4998bb578d9b.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Customer Service Representative</title>
-      <link>https://mutapatimes.com/stories/fe269dede8b2.html</link>
-      <description>Harare Full Time Salary $200 starting excluding transport Job Description Jobs Jobsearch services Location: Harare Are you a dynamic, articulate, and driven individual looking to kickstart your caree… Harare · Full Time (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Fri, 18 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/fe269dede8b2.html</guid>
-      <category>Jobs</category>
-      <dc:creator>vacancymail.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/fe269dede8b2.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/fe269dede8b2.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/fe269dede8b2.png" type="image/png" length="200000"/>
-    </item>
-    <item>
-      <title>Marketing and Sales Interns</title>
-      <link>https://mutapatimes.com/stories/16409476199b.html</link>
-      <description>We are seeking for motivated, enthusiastic and results-oriented Marketing &amp; Sales Interns to support our marketing and business development activities. The successful candidates will assist in identi… Harare · Internship (via vacancymail.co.zw) #Zimbabwe #Jobs #ZimbabweJobs #Hiring #ZimbabweNews</description>
-      <pubDate>Fri, 18 Dec 2026 22:00:00 +0000</pubDate>
-      <guid isPermaLink="true">https://mutapatimes.com/stories/16409476199b.html</guid>
-      <category>Jobs</category>
-      <dc:creator>vacancymail.co.zw</dc:creator>
-      <media:content url="https://mutapatimes.com/img/cards/stories/16409476199b.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://mutapatimes.com/img/cards/stories/16409476199b.png"/>
-      <enclosure url="https://mutapatimes.com/img/cards/stories/16409476199b.png" type="image/png" length="200000"/>
     </item>
   </channel>
 </rss>
