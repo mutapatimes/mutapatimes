@@ -295,10 +295,10 @@
   function applyCatFromHash() {
     if (!onHome) return;
     var m = (location.hash || '').match(/^#cat=(.+)$/);
-    if (!m) return;
-    var cat = decodeURIComponent(m[1]);
+    if (!m && (location.hash || !document.body.classList.contains('section-view'))) return;
+    var cat = m ? decodeURIComponent(m[1]) : 'all';
     var chip = document.querySelector('.category-chip[data-category="' + cat + '"]');
-    if (chip) { chip.click(); var feed = document.querySelector('.category-filter'); if (feed) feed.scrollIntoView({ block: 'start' }); }
+    if (chip) { chip.click(); var feed = document.querySelector('.feed-label, .category-filter'); if (feed) feed.scrollIntoView({ block: 'start' }); }
   }
 
   var nav = document.createElement('nav');
@@ -343,6 +343,7 @@
   refreshActive();
 
   if (onHome) {
+    document.addEventListener('categorychange', refreshActive);
     window.addEventListener('hashchange', function () { applyCatFromHash(); refreshActive(); });
     // Apply once the feed/chips are ready (config.js binds on ready).
     if (document.readyState === 'complete') applyCatFromHash();

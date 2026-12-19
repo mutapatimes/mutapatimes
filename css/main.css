@@ -12343,3 +12343,9 @@ em, i, cite, dfn, var, address, q, blockquote { font-style: normal; }
 .sponsor-card .sponsor-card-eyebrow {padding-right:38px}
 .sponsor-dismiss {position:absolute;right:2px;top:2px;width:44px;height:44px;background:transparent;border:0;color:#58544d;font:normal 23px/1 Arial,sans-serif;cursor:pointer;padding:0}
 .sponsor-dismiss:hover,.sponsor-dismiss:focus-visible {background:#eae7de;color:#171612}
+
+/* Preserve editorial casing in section labels and partnership credits. */
+body [class*="eyebrow"],body .sponsor-strip .sponsor-strip-eyebrow {
+  text-transform:none;
+  letter-spacing:normal;
+}

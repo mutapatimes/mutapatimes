@@ -1,0 +1,91 @@
+/* Section fronts. Rules separate subjects and entries. */
+body[data-section] {--section-ink:#201f1c;--section-rule:#cccac2;--section-muted:#575750;--section-gutter:clamp(14px,2.5vw,32px);--section-width:1120px}
+.section-brand {display:block;margin:24px auto;text-align:center;font:bold clamp(24px,4vw,42px)/1 Georgia,serif;letter-spacing:-.05em;text-transform:uppercase;color:var(--section-ink);text-decoration:none}
+.section-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0 20px;border-top:3px solid;border-bottom:1px solid;max-width:var(--section-width);margin:16px auto 0;text-align:left;color:var(--section-ink)}
+.section-heading h1,body[data-section] .sport-head h1 {font:700 clamp(38px,5vw,62px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:6px 0}
+.section-heading p {font:17px/1.4 Georgia,serif;margin:5px 0 0;max-width:62ch;color:var(--section-muted)}
+.section-heading img {width:34%;height:138px;object-fit:cover}
+body[data-section] :is(.section-heading,.jobs-filter-bar,.jobs-listings-section,.prop-listings-section,.prop-highlights,.mn-stats,.sd-quickfacts,.mn-filterbar,.sd-filterbar,.mn-grid,.sd-grid,.mn-count,.sd-count) {box-sizing:border-box;width:calc(100% - 2 * var(--section-gutter));max-width:var(--section-width);margin-inline:auto;padding-inline:0}
+body[data-section] :is(.articles-page,.city-page,.markets-page) .section-heading {width:100%}
+[data-section=economy] .section-heading {display:block}
+[data-section] :is(.articles-search,.articles-sort,.jobs-search,.jobs-select,.prop-select,.prop-search,.mn-search,.sd-search,.articles-page-btn,.prop-currency-btn,.jobs-loadmore) {border-radius:0;box-shadow:none;border-color:#aaa99f;min-height:40px;background-color:transparent;color:var(--section-ink)}
+[data-section] :is(.articles-toolbar,.jobs-filter-bar,.mn-filterbar,.sd-filterbar,.prop-currency-options) {border:0;border-radius:0;background:none;box-shadow:none;padding-block:14px;margin-block:0}
+[data-section] :is(.mn-chips,.sd-chips,.articles-category-chips,.listing-tabs,.prop-currency-options) {display:flex;flex-wrap:wrap;gap:0 15px}
+[data-section] :is(.articles-chip,.mn-chip,.sd-chip,.listing-tabs button,.prop-currency-btn) {font:500 14px/1.3 Arial,sans-serif;letter-spacing:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#474742;box-shadow:none;padding:9px 0;cursor:pointer;transform:none}
+[data-section] :is(.articles-chip,.mn-chip,.sd-chip,.listing-tabs button,.prop-currency-btn):is(.active,[aria-pressed=true],:hover) {border-color:var(--section-ink);color:var(--section-ink);background:none;font-weight:700}
+[data-section] :is(.mn-card,.sd-card,.job-card,.prop-listing-card,.city-article,.article-card,.sd-news-card,.mn-news-card,.prop-mover-card,.markets-card,.sport-card) {background:transparent;box-shadow:none;border:0;border-top:1px solid var(--section-rule);border-radius:0;transition:none;transform:none;min-width:0;padding:17px 0;text-align:left;color:var(--section-ink)}
+[data-section] :is(.mn-card,.sd-card,.job-card,.prop-listing-card,.city-article,.article-card,.sd-news-card,.mn-news-card):hover {box-shadow:none;transform:none;background:transparent;border-color:var(--section-ink)}
+[data-section] :is(.mn-card-name,.sd-card-name,.job-card-title,.article-card-title,.city-article-title,.prop-listing-price,.city-section-heading,.prop-section-title,.markets-section-h) {font:700 23px/1.14 Georgia,serif;text-transform:none;letter-spacing:-.025em;color:var(--section-ink);margin:2px 0 5px}
+[data-section] :is(.mn-card,.sd-card,.job-card,.article-card):hover h3 {text-decoration:underline;text-underline-offset:3px}
+[data-section] :is(.mn-card-mark,.sd-card-mark,.job-card-logo--placeholder) {display:none}
+[data-section] :is(.mn-card-img,.sd-card-img) {float:right;margin:0 0 6px 14px;width:105px;height:76px;object-fit:cover;border-radius:0}
+[data-section] :is(.mn-grid,.sd-grid,.jobs-grid) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+[data-section] :is(.mn-card,.sd-card) {display:block}
+[data-section] :is(.mn-card-head,.sd-card-head) {display:block;margin:0}
+[data-section] :is(.mn-card-com,.sd-card-loc,.article-card-category,.long-read-badge,.city-article-cat,.job-card-pill,.sd-pill) {font:600 12px/1.45 Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--section-muted);padding:0;background:none;border:0;border-radius:0}
+[data-section] :is(.sd-card-pills,.job-card-meta) {gap:4px 14px;margin:6px 0}
+[data-section] :is(.mn-card-meta,.job-card-company) {font:14px/1.45 Arial,sans-serif;color:var(--section-muted);margin:4px 0}
+[data-section] .mn-card-meta strong {font-weight:400}
+[data-section] :is(.mn-stats,.sd-quickfacts,.sd-detail-facts,.prop-highlights,.page-hero-stats) {border:0;border-bottom:1px solid var(--section-rule);border-radius:0;box-shadow:none;background:none;padding-block:14px;gap:12px;margin-block:0}
+[data-section] :is(.mn-stat,.sd-fact,.prop-highlight-card,.page-hero-stat) {border:0;border-radius:0;background:none;padding:0 8px 0 0;box-shadow:none;text-align:left}
+[data-section] :is(.mn-stat-value,.sd-quickfacts .sd-fact-value,.prop-highlight-value) {font:700 25px/1.2 Georgia,serif;color:var(--section-ink);letter-spacing:-.02em}
+[data-section] :is(.mn-detail-title,.sd-detail-title) {font:700 clamp(32px,5vw,54px)/1.06 Georgia,serif;letter-spacing:-.035em}
+[data-section] :is(.mn-detail-img-inner,.sd-detail-img-inner,.mn-detail-hero,.sd-detail-hero,.prop-listing-image,.prop-chart-wrap,.prop-table-wrap) {border-radius:0;box-shadow:none}
+[data-section] .job-card {gap:5px}
+[data-section] .job-card-toggle {border:0;background:none;padding:0;text-align:left;color:inherit;text-decoration:underline}
+[data-section] .prop-listings-header {margin-bottom:0}
+[data-section] .prop-listing-body {padding:10px 0}
+[data-section] .prop-listings-grid {gap:0 22px}
+[data-section] .prop-listing-card {border:0}
+[data-section] .prop-listing-title {font:16px/1.3 Georgia,serif}
+[data-section] #articles-list {display:block}
+[data-section] .article-card {display:flex;align-items:flex-start;gap:22px;flex-direction:row-reverse;justify-content:space-between}
+[data-section] .article-card-body {padding:0;min-width:0;flex:1}
+.archive-photo {width:25%;aspect-ratio:1.6;object-fit:cover}
+[data-section] :is(.article-card-summary,.city-article-summary) {font:16px/1.45 Georgia,serif;color:#44443d;max-width:80ch;margin:6px 0}
+[data-section] .article-card-title,[data-section] .city-article-title {font-size:clamp(21px,2.2vw,29px)}
+[data-section] .article-card:first-child .article-card-title {font-size:clamp(26px,3.2vw,38px)}
+[data-section] .long-read-badge {margin-right:10px}
+[data-section] .city-weather {background:none;border:0;border-bottom:1px solid var(--section-rule);box-shadow:none;border-radius:0;padding:10px 0;margin:0 0 18px;color:var(--section-ink)}
+[data-section] .city-weather-inner {display:flex;flex-flow:row wrap;align-items:baseline;gap:6px 16px;padding:0;background:none}
+[data-section] .city-weather-inner>* {font:14px/1.4 Arial,sans-serif;color:inherit;letter-spacing:0}
+[data-section] .city-weather-temp {font:bold 22px Georgia,serif}
+[data-section] .city-context {background:none;border:0;border-top:1px solid var(--section-rule);border-radius:0;padding:16px 0}
+@media(max-width:720px){
+ .section-heading {display:block;padding:12px 0}
+ .section-heading img {width:100%;height:100px;margin-top:12px}
+ .section-heading p {font-size:16px}
+ [data-section] :is(.mn-grid,.sd-grid,.jobs-grid) {grid-template-columns:minmax(0,1fr)}
+ [data-section] :is(.mn-stats,.sd-quickfacts,.prop-highlights) {display:grid;grid-template-columns:1fr 1fr}
+ [data-section] :is(.mn-card-img,.sd-card-img) {width:78px;height:65px}
+ [data-section] .article-card {display:block}
+ .archive-photo {width:100%;aspect-ratio:2.15;margin-bottom:10px}
+ [data-section] .prop-listings-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+ [data-section] .prop-listing-price {font-size:18px}
+ [data-section] :is(.jobs-filter-bar,.articles-controls) {flex-wrap:wrap}
+ [data-section] :is(.jobs-search,.jobs-select,.articles-search,.mn-search,.sd-search) {min-width:0;max-width:100%;font-size:16px}
+}
+[data-section] :is(.mn-card,.sd-card)[hidden] {display:none}
+[data-section] .section-stories {max-width:var(--section-width);margin:20px auto;border-block:1px solid var(--section-rule);padding:12px}
+.section-stories summary {cursor:pointer;font:bold 18px Georgia,serif}
+.section-stories :is(.story-thumb,.story-chip,.story-chip-glow,.story-chip-label) {background:none!important;box-shadow:none;animation:none;border-radius:0;color:var(--section-ink);height:auto;min-height:0;width:auto;white-space:nowrap;padding:4px}
+.section-stories .story-chip-label {font:600 14px Arial,sans-serif;position:static}
+[data-section] :is(.econ-pill,.econ-select,.econ-chart-wrap,.econ-break-callout,.fx-send-input,.markets-tile,.sport-standings) {border-radius:0;box-shadow:none}
+[data-section] .econ-pullquote {border:0;padding:0;font:italic 20px/1.35 Georgia,serif}
+[data-section] .econ-chapter-title {font:700 clamp(27px,3vw,36px)/1.1 Georgia,serif;letter-spacing:-.025em}
+[data-section] .sport-standings-h {border-color:var(--section-ink)}
+[data-section] .articles-page {max-width:1000px}
+[data-section] .job-card--intern {border-color:var(--section-rule)}
+@media(max-width:720px){
+ [data-section] .jobs-filter-bar {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ [data-section] .jobs-search {grid-column:1/-1}
+ [data-section] .jobs-select {width:100%}
+ [data-section] .titleDiv .title {font-size:clamp(21px,6.6vw,32px)}
+ [data-section] .page-hero-actions {margin-top:10px;padding:0}
+}
+
+[data-section] :is(.mn-detail-eyebrow,.sd-detail-eyebrow,.city-weather-label,.mn-stat-label,.sd-fact-label,.prop-highlight-label,.job-card-expanded-label,.econ-control-label) {text-transform:none;letter-spacing:normal}
+[data-section] .markets-grid {background:none;border:0;gap:0 24px}
+[data-section] .markets-chip {background:none;padding:0;letter-spacing:normal}
+[data-section] .markets-card-country {text-transform:none;letter-spacing:normal}
+[data-section] .city-article-summary {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}

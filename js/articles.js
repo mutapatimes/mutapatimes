@@ -355,6 +355,9 @@
         : '';
       var cardCls = 'article-card article-card--text' + (a.longform ? ' is-longform' : '');
       html += '<a href="' + mtUrl('/articles/' + encodeURIComponent(a.slug)) + '" class="' + cardCls + '">';
+      if (document.body.dataset.section && !isWire && /^\/img\//.test(a.image || '')) {
+        html += '<img class="archive-photo" alt="" loading="lazy" src="' + escapeHtml(a.image) + '">';
+      }
       html += '<div class="article-card-body">';
       if (a.longform) {
         html += '<span class="long-read-badge">Long Read</span>';

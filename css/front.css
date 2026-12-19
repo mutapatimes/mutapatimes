@@ -5,7 +5,7 @@
 .front a,.front h2,.front h3,.feed-label,.brief-controls h2 {color:inherit;text-decoration:none;margin:0;letter-spacing:normal;text-transform:none}
 .front a:hover h2,.front a:hover h3,.brief-card:hover strong {color:#9e231b}
 .front-lead img {width:100%;aspect-ratio:2.07;object-fit:cover;display:block;margin:0 0 14px}
-.front-lead span,.brief-card span {font:700 11px/1.4 Inter,Arial,sans-serif;color:#9c251d;text-transform:uppercase;letter-spacing:.08em}
+.front-lead span,.brief-card span {font:700 11px/1.4 Inter,Arial,sans-serif;color:#9c251d;text-transform:none;letter-spacing:normal}
 .front-lead h2 {font:700 clamp(27px,2.6vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:6px 0 10px;text-wrap:balance}
 .front small,.front-markets p {font:12px/1.5 Inter,Arial,sans-serif;color:#555;display:block}
 .front-side {border-left:1px solid var(--rule);padding-left:20px}
@@ -80,3 +80,16 @@
  .newsroom-pick img { aspect-ratio:1.6 }
  .newsroom h2 { font-size:18px }
 }
+
+/* Category views share the homepage feed and its chronological order. */
+.section-view :is(.front,.newsroom,#stories-rail) {display:none}
+.feed-label {scroll-margin-top:65px}
+.section-view .feed-label {font:700 clamp(35px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-.04em}
+.content-layout .category-filter {gap:0 14px;padding-block:10px}
+.category-filter .category-chip {background:none;color:var(--ink);border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;padding:9px 0;font:14px/1.3 Arial,sans-serif}
+.category-filter .category-chip:is(.active,:hover) {background:none;color:var(--ink);border-color:currentColor;font-weight:bold}
+.section-view .main-article {box-shadow:none;border-radius:0;background:transparent;border-top:1px solid var(--rule)}
+.section-view .main-article:first-of-type .main-article-title {font:700 clamp(26px,3vw,38px)/1.1 Georgia,serif;letter-spacing:-.025em}
+.section-view .main-article-desc {font:16px/1.45 Georgia,serif}
+.section-view .main-article-tags :is(.press-marker,.category-tag) {color:#505049;background:none;border:0;padding:0;font:500 12px/1.4 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+.section-view .main-article-tags .original-press {font-weight:700}

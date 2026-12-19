@@ -116,8 +116,12 @@
     var h3 = el('h3', { class: 'city-article-title' });
     h3.appendChild(el('a', { href: mtUrl('/articles/' + a.slug + '.html'), text: a.title }));
     card.appendChild(h3);
-    if (a.summary) {
-      card.appendChild(el('p', { class: 'city-article-summary', text: a.summary.slice(0, 240) }));
+    var summary = (a.summary || '').trim();
+    if (a.title && summary.toLowerCase().startsWith(a.title.trim().toLowerCase())) {
+      summary = summary.slice(a.title.trim().length).replace(/^[\s–—-]+/, '');
+    }
+    if (summary && summary !== a.author) {
+      card.appendChild(el('p', { class: 'city-article-summary', text: summary.slice(0, 240) }));
     }
     var meta = el('p', { class: 'city-article-meta' });
     if (a.category) {

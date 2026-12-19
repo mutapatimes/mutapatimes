@@ -326,6 +326,22 @@ function fetchNews() {
     $(this).addClass("active");
     _activeCategory = $(this).data("category");
     filterByCategory(_activeCategory);
+    var label = document.querySelector(".feed-label");
+    if (label) {
+      var filtered = _activeCategory !== "all";
+      document.body.classList.toggle("section-view", filtered);
+      label.textContent = filtered ? $(this).text().trim() : "Latest news";
+      $(".category-chip").attr("aria-pressed", "false");
+      $(this).attr("aria-pressed", "true");
+      if (location.pathname === "/" || location.pathname === "/index.html") {
+        var hash = filtered ? "#cat=" + encodeURIComponent(_activeCategory) : "";
+        if (location.hash !== hash) {
+          history.replaceState(history.state, "", location.pathname + location.search + hash);
+          document.dispatchEvent(new Event("categorychange"));
+        }
+      }
+      label.scrollIntoView({block:"start"});
+    }
   });
 
   // Sort control

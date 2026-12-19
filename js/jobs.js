@@ -190,7 +190,7 @@
         '</div>';
 
     var metaLine = [];
-    if (j.location) metaLine.push('<span class="job-card-pill job-card-pill--loc">📍 ' + escapeHtml(j.location) + '</span>');
+    if (j.location) metaLine.push('<span class="job-card-pill job-card-pill--loc">' + escapeHtml(j.location) + '</span>');
     if (j.type) metaLine.push('<span class="job-card-pill">' + escapeHtml(j.type) + '</span>');
     if (j.salary) metaLine.push('<span class="job-card-pill job-card-pill--pay">' + escapeHtml(j.salary) + '</span>');
     if (j.expires) metaLine.push('<span class="job-card-pill job-card-pill--time">Closes ' + escapeHtml(j.expires) + '</span>');

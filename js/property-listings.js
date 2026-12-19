@@ -56,13 +56,19 @@
   }
 
   function render(data) {
-    var listings = (data && data.listings) || [];
-    if (!listings.length) {
-      grid.innerHTML = '<p class="prop-listings-error">No listings available right now. Check back soon.</p>';
-      return;
+    var tabs = document.querySelectorAll('.listing-tabs button');
+    function select(key) {
+      var rows = data[key] || [];
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-pressed', String(tab.dataset.list === key));
+      });
+      grid.innerHTML = rows.length ? rows.slice(0, DISPLAY_COUNT).map(renderCard).join('') :
+        '<p class="prop-listings-error">No listings available in this category.</p>';
     }
-    var slice = listings.slice(0, DISPLAY_COUNT);
-    grid.innerHTML = slice.map(renderCard).join('');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { select(tab.dataset.list); });
+    });
+    select(data.listings && data.listings.length ? 'listings' : 'rentals');
     if (meta && data.fetched_at) {
       meta.textContent = relativeAge(data.fetched_at);
     }

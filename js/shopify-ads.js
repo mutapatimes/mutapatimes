@@ -105,7 +105,7 @@
 
     var eyebrow = document.createElement('p');
     eyebrow.className = 'shopify-banner-eyebrow';
-    eyebrow.textContent = 'PRESENTED BY SHOPIFY';
+    eyebrow.textContent = 'Presented by Shopify';
     card.appendChild(eyebrow);
 
     var a = document.createElement('a');

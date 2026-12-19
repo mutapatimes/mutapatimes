@@ -18,7 +18,7 @@
  *   - creative_url       → Impact /display-ad/... image
  *   - creative_iframe_src→ Impact /gen-ad-code/... iframe (for rich media)
  *   - creative_width/height
- *   - creative_eyebrow   → defaults to "PRESENTED BY {NAME}"
+ *   - creative_eyebrow   → defaults to "Presented by {NAME}"
  *   - creative_caption   → defaults to strip_copy
  *   - impression_pixel   → Impact /i/... pixel, fired as hidden 0×0
  *   - weight             → relative share when several sponsors match
@@ -82,7 +82,7 @@
 
     var eyebrow = document.createElement('span');
     eyebrow.className = 'sponsor-strip-eyebrow';
-    eyebrow.textContent = 'SPONSORED';
+    eyebrow.textContent = 'Sponsored';
     inner.appendChild(eyebrow);
 
     var a = document.createElement('a');
@@ -153,7 +153,7 @@
     var eyebrow = document.createElement('p');
     eyebrow.className = 'sponsor-card-eyebrow';
     eyebrow.textContent = (s.creative_eyebrow
-                           || ('Presented by ' + (s.name || 'sponsor'))).toUpperCase();
+                           || ('Presented by ' + (s.name || 'sponsor')));
     card.appendChild(eyebrow);
 
     var a = document.createElement('a');
