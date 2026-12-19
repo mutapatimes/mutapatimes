@@ -405,7 +405,8 @@ REGIONS = {
         "demonym": "South African",
         "path": "za",               # served at /za/
         "hreflang": "en-ZA",
-        "indexable": False,         # PRE-LAUNCH: noindex until Phase 3 sign-off
+        "indexable": False,         # Keep syndicated article and news templates excluded.
+        "public_hubs": True,       # Publish only the reviewed section and city pages.
         "data_dir": "data/za",
         "content_dir": "content/za",
         "newsletter_form_url": "https://e8bb9c12.sibforms.com/serve/MUIFAG7VVccFkFF2xK48g6M774UnwvBuprOAvKgs289BnjHnSDTVGcO_BcZZau9wwBHBaNCwxfMfaOexCI0hHwRCP6jZhokdH9rVTZ2lbN_YbPP5UFl3zBlXAA6flC_ywqPKgAo__IPOpxxeQtTTw1ZyF_PbV7D6zhsOz-7PAVxDrcOknsZgkXsryDojw3ssFGhXB1ITtMj5_KYVng==",

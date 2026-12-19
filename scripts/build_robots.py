@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from regions import (  # noqa: E402
-    BASE_URL, all_region_codes, region_path_prefix, region_is_indexable,
+    BASE_URL, all_region_codes, region_path_prefix, region_is_indexable, get_region,
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +25,8 @@ ROBOTS = os.path.join(ROOT, "robots.txt")
 def sitemap_block():
     lines = []
     for code in all_region_codes():
+        if get_region(code).get("public_hubs") and not region_is_indexable(code):
+            lines.append(f"Sitemap: {BASE_URL}{region_path_prefix(code)}/sitemap.xml")
         if not region_is_indexable(code):
             continue
         pfx = region_path_prefix(code)

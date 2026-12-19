@@ -129,6 +129,16 @@ def main():
     }
 
     os.makedirs(data_dir, exist_ok=True)
+    if data_dir == DATA_DIR and output["as_of"]:
+        from email.utils import parsedate_to_datetime
+        from pathlib import Path
+        history = Path(data_dir, "fx-chart.json")
+        series = json.loads(history.read_text()) if history.exists() else {}
+        day = parsedate_to_datetime(output["as_of"]).date().isoformat()
+        keys = ("ZAR", "GBP", "EUR", "ZWG")
+        if all(rates.get(k) for k in keys):
+            series[day] = {k:rates[k] for k in keys}
+            history.write_text(json.dumps({k:series[k] for k in sorted(series)[-45:]}, indent=2, sort_keys=True)+"\n")
     with open(out_file, "w") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 

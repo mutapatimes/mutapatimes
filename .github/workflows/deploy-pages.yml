@@ -66,6 +66,12 @@ jobs:
       - name: Build English homepage listings and news index
         run: python3 scripts/build_home_sidebar.py
 
+      - name: Render both front pages and publish South African section metadata
+        run: |
+          python3 scripts/build_fronts.py
+          python3 scripts/build_robots.py
+          python3 scripts/generate_sitemap.py --region za
+
       - name: Trim to what the site serves
         run: python3 scripts/trim_pages_artifact.py
 

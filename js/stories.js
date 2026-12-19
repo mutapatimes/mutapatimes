@@ -405,8 +405,57 @@
   }
 
   // ---- Rail rendering ----
+  // Keep the same highlight viewer, progress state and keyboard behaviour.
+  function photoRail(rail, highlights) {
+    var strip = el("div", {class: "brief-strip"});
+    var used = new Set(Array.from(document.querySelectorAll(".front a[href]"), function (a) {
+      return a.pathname.split("/").pop().replace(/\.html$/, "");
+    }));
+    var photos = ["busy-newsroom", "investigative-data", "interview-microphone",
+      "generic-typing-keyboard", "checking-story", "archive-library-research"];
+    highlights.forEach(function (h, index) {
+      var candidates = h.items.filter(function (s) {
+        return s.slug && !used.has(s.slug) && !s._isFeatureAd && !s._isShopifyAd && !s._isSubscribeAd &&
+          !/\b(rape|raping|raped|murder|sexual assault|kidnapping)\b/i.test(s.title);
+      });
+      var story = candidates[0];
+      if (h.key === "Business") {
+        story = candidates.find(function (s) {
+          return /bank|trade|investment|retail|business|shopping|exports?|market|inflation|industry|funds?|airlines?|mining|finance|tariff|rand |revenue|profits?/i.test(s.title);
+        }) || story;
+      }
+      if (!story) return;
+      used.add(story.slug);
+      var fallback = "/img/uploads/image_bank_academy/" + photos[index % photos.length] + ".jpg";
+      if (h.key === "Business") fallback = mtContentDir === "content" ? "/img/zse/_hero.jpg" : "/img/za/break-2.jpg";
+      if (h.key === "Environment") fallback = "/img/break-2.jpg";
+      var src = h.chipImage || story.image || fallback;
+      var image = el("img", {alt:"", loading:"lazy", referrerpolicy:"no-referrer"});
+      image.onerror = function () { image.onerror = null; image.src = fallback; };
+      image.src = /^(https:\/\/|\/(?!\/))/.test(src) ? src : fallback;
+      var seen = isHighlightFullyViewed(h);
+      var button = el("button", {
+        type:"button", class:"brief-card" + (seen ? " seen" : ""), "data-highlight":h.key,
+        onclick:function () { openViewer(highlights, index, h.items.indexOf(story)); }
+      }, [image, el("span", {text:h.label}), el("strong", {text:story.title || h.label})]);
+      strip.appendChild(button);
+    });
+    var label = el("h2", {text:"The briefing"});
+    var controls = el("div", {class:"brief-controls"}, [label]);
+    [-1,1].forEach(function (dir) {
+      controls.appendChild(el("button", {
+        type:"button", "aria-label":dir < 0 ? "Previous stories" : "More stories",
+        text:dir < 0 ? "←" : "→",
+        onclick:function () { strip.scrollBy({left:dir * (strip.firstElementChild.offsetWidth + 16)}); }
+      }));
+    });
+    rail.appendChild(controls);
+    rail.appendChild(strip);
+  }
+
   function renderRail(rail, highlights) {
     rail.innerHTML = "";
+    if (document.querySelector(".feed-label")) return photoRail(rail, highlights);
     var inner = el("div", { class: "stories-rail-inner" });
     highlights.forEach(function (h, i) {
       var viewed = isHighlightFullyViewed(h);

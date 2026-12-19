@@ -1,0 +1,59 @@
+/* Shared newspaper front page */
+.front,.feed-label,#stories-rail {text-align:left;text-transform:none;letter-spacing:normal}
+.front {display:grid;grid-template-columns:1.75fr 1fr 1fr;gap:22px;margin:16px 20px 24px;border-top:3px solid var(--ink);padding-top:16px;color:var(--ink)}
+.front > *,.content-layout > * {min-width:0}
+.front a,.front h2,.front h3,.feed-label,.brief-controls h2 {color:inherit;text-decoration:none;margin:0;letter-spacing:normal;text-transform:none}
+.front a:hover h2,.front a:hover h3,.brief-card:hover strong {color:#9e231b}
+.front-lead img {width:100%;aspect-ratio:2.07;object-fit:cover;display:block;margin:0 0 14px}
+.front-lead span,.brief-card span {font:700 11px/1.4 Inter,Arial,sans-serif;color:#9c251d;text-transform:uppercase;letter-spacing:.08em}
+.front-lead h2 {font:700 clamp(27px,2.6vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:6px 0 10px;text-wrap:balance}
+.front small,.front-markets p {font:12px/1.5 Inter,Arial,sans-serif;color:#555;display:block}
+.front-side {border-left:1px solid var(--rule);padding-left:20px}
+.front-side h2,.front-markets h2,.brief-controls h2,.feed-label {font:700 21px/1.15 Georgia,serif;letter-spacing:-.025em}
+.front-side a {display:block;border-top:1px solid var(--rule);padding:13px 0}
+.front-side h2 {padding-bottom:12px}
+.front-side h3 {font:700 clamp(17px,1.35vw,21px)/1.18 Georgia,serif;margin:0 0 7px}
+.front-markets {background:#edf0e9;align-self:start;padding:16px 17px}
+.front-markets h2 {padding-bottom:10px}
+.market-row {display:grid;grid-template-columns:1.1fr 1fr;gap:3px 8px;padding:12px 0;border-top:1px solid #c6cec3;align-items:center;font:600 13px/1.3 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.market-row time {text-align:right;font:12px Arial;color:#4b564e}
+.market-row svg {grid-column:2;grid-row:2/4;width:100%}
+.market-row strong {font:700 21px Georgia,serif;letter-spacing:-.02em}
+.market-row.up :is(svg,b) {color:#006347}
+.market-row.down :is(svg,b) {color:#a32621}
+.market-row:hover span {text-decoration:underline}
+.front-markets p {border-top:1px solid #c6cec3;padding-top:10px;margin:0}
+#stories-rail {box-sizing:border-box;width:auto;margin:0 20px 14px;min-width:0;border-top:2px solid var(--ink)}
+.brief-controls {display:flex;align-items:center;gap:6px;padding:10px 0}
+.brief-controls h2 {margin-right:auto}
+.brief-controls button {border:1px solid var(--rule);font:20px Arial;width:36px;height:32px;background:none;color:var(--ink);cursor:pointer}
+.brief-strip {display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding-bottom:12px}
+.brief-card {scroll-snap-align:start;flex:0 0 calc((100% - 64px)/5);min-width:158px;background:none;color:var(--ink);border:none;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.brief-card img {display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-bottom:2px solid #9c251d}
+.brief-card.seen img {border-color:var(--rule)}
+.brief-card strong {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 16px/1.2 Georgia,serif}
+.feed-label {padding:12px 0 0;margin:0 20px;border-top:2px solid var(--ink)}
+@media(max-width:940px){
+ .front {grid-template-columns:1.4fr 1fr;gap:16px}
+ .front-markets {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+ .front-markets :is(h2,p,small){grid-column:1/-1}
+}
+@media(max-width:640px){
+ .front {display:block;margin:8px 12px 18px;padding-top:10px}
+ .front-lead img {margin-bottom:8px}
+ .front-side {border:none;padding:0;margin:20px 0 6px}
+ .front-side h2 {padding-bottom:8px}
+ .front-side a {padding:10px 0}
+ .front-markets {display:block;padding:12px}
+ .market-row {grid-template-columns:1.4fr 1fr 1fr;gap:2px 6px;padding:9px 0}
+ .market-row time {grid-column:1;grid-row:2;text-align:left}
+ .market-row svg {grid-column:2;grid-row:1/3}
+ .market-row strong,.market-row b {grid-column:3;text-align:right;font-size:15px}
+ .market-row b {font-size:12px}
+ #stories-rail,.feed-label {margin-inline:12px}
+ .brief-card {flex-basis:44%}
+ .content-layout {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .paper :is(.editorial-landscape-wrap,.mobile-newsletter,.spotlight-section,.lower-section){width:100%;margin-inline:0}
+}

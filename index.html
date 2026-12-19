@@ -189,6 +189,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/css/home-rail.css">
+<link rel="stylesheet" href="/css/front.css?v=1">
 </head>
 
   <body>
@@ -294,19 +295,11 @@
     <iframe name="brevo-drawer-frame" title="Newsletter signup confirmation" style="display:none" aria-hidden="true"></iframe>
   </aside>
 
-  <!-- Stories rail — IG-style highlights, thin strip at the top. -->
-  <div id="stories-rail" aria-label="Story highlights"></div>
-
-  <!-- News-first: the main feed sits immediately under the stories rail
-       so readers land on the BBC / Reuters / SCMP / NewsDay headlines
-       within one screen. Editorial promotions (Scene Report carousel,
-       Feature Story of the Week) moved below the grid; they are still
-       prominent but no longer pre-empt the live news. -->
-
-  <!-- Main layout: stories + sidebar -->
   <main>
-  <!-- Dominant lead: Feature Story of the Week (js/feature-story.js). -->
-  <div id="feature-story-slot" class="home-feature-lead"></div>
+  <!-- editorial-start -->
+  <!-- editorial-end -->
+  <div id="stories-rail" aria-label="Story highlights"></div>
+  <h2 class="feed-label">Latest news</h2>
   <div class="content-layout">
     <div class="main-column">
       <div class="category-filter" role="navigation" aria-label="Filter news by category">
@@ -365,6 +358,7 @@
       </div>
     </div>
   </div>
+  <div id="feature-story-slot" class="home-feature-lead"></div>
   </main>
 
   <!-- Editorial picks — surfaced AFTER the live news feed.
@@ -589,6 +583,7 @@
             <li><a href="/markets">Markets</a></li>
             <li><a href="/property">Property</a></li>
             <li><a href="/jobs">Jobs</a></li>
+            <li><a href="/za/">South Africa edition</a></li>
             <li><a href="/articles">Articles</a></li>
             <li><a href="/weather">Weather</a></li>
           </ul>
@@ -708,7 +703,7 @@ function googleTranslateElementInit() {new google.translate.TranslateElement({pa
   <script defer src="js/feature-story.js?v=1"></script>
   <script defer src="/js/ticker-tape.js?v=2"></script>
   <script defer src="js/series.js?v=3"></script>
-  <script defer src="js/stories.js?v=9cfd59e0"></script>
+  <script defer src="js/stories.js?v=front1"></script>
 
 <script>
 if ('serviceWorker' in navigator) {
