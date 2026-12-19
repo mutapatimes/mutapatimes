@@ -1,0 +1,16 @@
+---
+title: "Telkom signs distribution deal with Amazon Leo for South Africa"
+date: 2026-11-19T08:00:00.000Z
+author: Developing Telecoms
+category: Tech
+image: 
+summary: "Telkom signs distribution deal with Amazon Leo for South Africa"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOR0o5TG5qOGNxWjM4djBqX3JpSkcyc0RqYVBQWExENFRZcG1IYU55YU1vbWhNelBvVnhnVTNjRmc2LXVrSnFKdDRQUGZEZklmaTlRbkYwdFVrNzlLVUFJa2ZEb1N4eVR0ckdkRkc0TVI0SXAwZUNJVDk3anZ2VWJ6dHZ1NjFsejMwek1NS2F0M184N0hmbkJRc0R1Sk1oU2paemx3VUZqWEtMV2ZmTUpDQUZKaXo1MVpEQXpHT1d2WmdkblYxX3Z0R0ZuTTZVUEh0ZlVkWFVJZzFPMTZzRUIxMUxXcjFGcVJ3Q1kzcDlnSQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Developing Telecoms.*
+[Read original article](https://news.google.com/rss/articles/CBMi7wFBVV95cUxOR0o5TG5qOGNxWjM4djBqX3JpSkcyc0RqYVBQWExENFRZcG1IYU55YU1vbWhNelBvVnhnVTNjRmc2LXVrSnFKdDRQUGZEZklmaTlRbkYwdFVrNzlLVUFJa2ZEb1N4eVR0ckdkRkc0TVI0SXAwZUNJVDk3anZ2VWJ6dHZ1NjFsejMwek1NS2F0M184N0hmbkJRc0R1Sk1oU2paemx3VUZqWEtMV2ZmTUpDQUZKaXo1MVpEQXpHT1d2WmdkblYxX3Z0R0ZuTTZVUEh0ZlVkWFVJZzFPMTZzRUIxMUxXcjFGcVJ3Q1kzcDlnSQ?oc=5)
