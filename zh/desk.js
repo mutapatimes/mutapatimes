@@ -88,11 +88,12 @@ function stories(){
 }
 function tabs(){
  const names=page==='business'?['全部','企业动态','金融市场','矿业能源','经济贸易']:page==='china'?['全部','津巴布韦版','南非版','台湾','香港','澳门','中资企业']:['最新','商业财经','中国相关','台湾','香港','中资企业'];
- html('#tabs',names.map(n=>'<button aria-pressed="'+(tab===n)+'">'+n+'</button>').join(''));
+ html('#tabs',names.map((n,i)=>'<button data-index="'+i+'" aria-pressed="'+(tab===n)+'">'+n+'</button>').join(''));
  $('#tabs').onclick=e=>{
-  if(e.target.tagName!=='BUTTON')return;
-  tab=e.target.textContent;limit=15;
-  $('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
+  const button=e.target.closest('button[data-index]');
+  if(!button)return;
+  tab=names[button.dataset.index];limit=15;
+  $('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
   stories();
  };
 }
@@ -122,7 +123,7 @@ if($('#feed')){
  $('#refresh').onclick=()=>refresh(true);
  $('#more').onclick=()=>{limit+=15;stories()};
  search.onsubmit=e=>{
-  e.preventDefault();tab=['china','business'].includes(page)?'全部':'最新';tabs();limit=15;stories();
+  e.preventDefault();limit=15;stories();
   history.replaceState(null,'',location.pathname+'?q='+encodeURIComponent(query.value)+'#feed');
   $('#feed').scrollIntoView();
  };

@@ -157,7 +157,7 @@ for key,name in pages.items():
 <meta property="og:image" content="https://mutapatimes.com/img/harare-palms.jpg">
 <link rel="canonical" href="https://mutapatimes.com/{path}/"><link rel="icon" href="/img/brand/mark-favicon-256.png">
 <link rel="stylesheet" href="/zh/desk.css">{'<script defer src="/js/property-data.js"></script>' if key=='property' else ''}
-<script defer src="/zh/desk.js"></script>{common}</head>
+<script defer src="/zh/desk.js?v=20261219b"></script>{common}</head>
 <body data-page="{key}"><a class="sr" href="#main">跳到正文</a>
 <header><div class="wrap"><div class="mini"><span id="date">津巴布韦</span><span id="clock"></span><a class="subscribe-jump" href="#subscribe">订阅</a><a class="counterpart" hreflang="en" lang="en" href="{english[0]}">English · {english[1]}</a></div>
 <div class="mast"><div class="identity"><a href="/zh/" class="brand"><span lang="en">THE MUTAPA TIMES</span><b>穆塔帕时报</b></a><p>{tagline}</p></div>

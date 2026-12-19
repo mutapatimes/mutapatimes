@@ -1,7 +1,7 @@
 """Run with python3 scripts/test_zh_news.py."""
 import json,tempfile,unittest
 from pathlib import Path
-from build_zh_news import classify,parse,finish
+from build_zh_news import regional_tags,classify,parse,finish
 
 class TestNews(unittest.TestCase):
     def test_matching(self):
@@ -12,8 +12,15 @@ class TestNews(unittest.TestCase):
         page='<article class="article-full"><div class="article-body"><p>{}</p></div><div class="article-share">Taiwan</div></article>'
         meta={'title':'Investment update','date':'2026-12-15T09:11:00Z'}
         story=lambda value:parse('articles/test.html',page.format(value),meta,0)
-        self.assertEqual(story('China')['tags'],['中国'])
-        self.assertEqual(story('local business')['tags'],[])
+        self.assertEqual(story('China')['tags'],[])
+        meta['title']='Chinese miners seek more time in Zimbabwe'
+        self.assertEqual(story('local business')['tags'],['中国'])
+
+    def test_regional_focus(self):
+        for title in ['Dune screenings in China cancelled','Chery Q charges into Mzansi','Zimbabwe launches Gold Exchange','HeliDrive saves lives']:
+            self.assertFalse(regional_tags(title))
+        self.assertTrue(regional_tags('South African farm exports to China'))
+
     def test_trim(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

@@ -24,6 +24,13 @@ def part(s,beg,end):
     return s[i:].split(end,1)[0]
 def classify(s):
     return [k for k,pat in RULES.items() if pat.search(s) or (k in HAN and re.search(HAN[k],s))]
+REGION=re.compile(r'\b(?:zim(?:babwe\w*)?|harare|bulawayo|south africa\w*|southern africa|sadc|johannesburg|pretoria|cape town|botswana|zambia\w*|namibia\w*|mozambique|malawi|angola|lesotho|eswatini|sino-african|focac)\b|中津|津巴布韦|南非',re.I)
+
+def regional_tags(title):
+    if not REGION.search(title) or re.search(r'\b(?:drawn against|world cup draw)\b',title,re.I):
+        return []
+    return classify(title)
+
 def stamp(raw):
     try:d=datetime.fromisoformat(raw.replace('Z','+00:00'))
     except ValueError:
@@ -59,8 +66,6 @@ def parse(path,page,meta,cutoff):
         source=text(part(article,'class="news-source-line">','</p>')).removeprefix('VIA ')
         category=text(part(article,'class="news-category">','</span>'))
         ext=unescape(part(article,'class="news-cta-btn" href="','"'))
-        body=text(article.split('news-cta-wrap')[0].split('</h1>')[-1].split('news-source-line')[0])
-        match=classify(title+' '+body)
         rawdate=part(article,'datetime="','"')
     else:
         article=part(page,'<article class="article-full','</article>')
@@ -71,9 +76,8 @@ def parse(path,page,meta,cutoff):
         body=part(article,'<div class="article-body','<div class="article-share')
         if not article:return
         ext=unescape(part(body.partition('Originally published by')[2],'href="','"'))
-        body=text(body.partition('>')[2].split('Originally published by')[0])
-        match=classify(title+' '+(meta.get('summary') or '')+' '+body)
     if not title:return
+    match=regional_tags(title)
     date=stamp(rawdate) or stamp(Path(path).name[:10])
     if not date or (not match and (date<cutoff or path.startswith('za/'))):return
     if not re.match(r'^https?://[a-zA-Z0-9]',ext):ext=''
