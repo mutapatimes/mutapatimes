@@ -33,6 +33,10 @@ def region_static_pages(region):
     return pages
 
 STATIC_PAGES = [
+    ("zh/", 0.9, "hourly"), ("zh/business/", 0.9, "hourly"), ("zh/china/", 0.9, "hourly"),
+    ("zh/mining/", 0.8, "weekly"), ("zh/fx/", 0.8, "daily"),
+    ("zh/settle/", 0.7, "monthly"), ("zh/admissions/", 0.7, "monthly"), ("zh/renting/", 0.7, "monthly"),
+    ("zh/property/", 0.8, "weekly"), ("zh/schools/", 0.8, "weekly"),
     ("", 1.0, "hourly"),
     ("articles", 0.9, "daily"),
     ("economy", 0.8, "daily"),

@@ -7272,4 +7272,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://mutapatimes.com/zh/</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/business/</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/china/</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/fx/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/mining/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/settle/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/renting/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/admissions/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/property/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://mutapatimes.com/zh/schools/</loc><changefreq>weekly</changefreq></url>
 </urlset>

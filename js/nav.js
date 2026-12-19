@@ -9,6 +9,40 @@
 (function () {
   'use strict';
 
+  // Offer the nearest Chinese section, without redirecting existing readers.
+  function addEditionSwitch() {
+    var path = location.pathname.replace(/(?:index)?\.html$/, '').replace(/\/$/, '');
+    if (/^\/(zh|za)(\/|$)/.test(path)) return;
+    var section = path.split('/')[1];
+    var directories = ['schools', 'mining', 'property', 'fx'];
+    var target = directories.indexOf(section) >= 0 ? '/zh/' + section + '/' : '/zh/';
+    if (path === '/economy') target = '/zh/business/';
+    var link = document.createElement('a');
+    link.href = target;
+    link.hreflang = link.lang = 'zh-Hans';
+    link.className = 'edition-link notranslate';
+    link.textContent = '中文版';
+    link.style.cssText = 'color:#a81c17;display:inline-block;padding:5px 3px;font:600 13px/1.4 system-ui,sans-serif';
+    var heading = document.querySelector('.sd-section-eyebrow,.mn-section-eyebrow,.sd-detail-eyebrow,.mn-detail-eyebrow');
+    var subtitle = document.querySelector('.title-link > .sub');
+    if ((directories.indexOf(section) >= 0 || path === '/articles' || path === '/economy') && !document.querySelector('.edition-link')) {
+      if (!heading && subtitle) {
+        // Keep the switch outside the masthead's home anchor.
+        subtitle.parentNode.insertAdjacentElement('afterend', subtitle);
+        heading = subtitle;
+      }
+      if (heading) heading.append('　·　', link);
+    }
+    var drawer = document.querySelector('.nav-drawer-main');
+    if (drawer && !drawer.querySelector('.edition-link')) {
+      var item = link.cloneNode(true);
+      item.removeAttribute('style');
+      item.textContent = '中文 · 穆塔帕时报';
+      drawer.prepend(item);
+    }
+  }
+  addEditionSwitch();
+
   // ── Hamburger drawer ──────────────────────────────────────────
   // Multiple buttons can open the drawer: the masthead .nav-hamburger
   // AND the sticky topbar [data-open-drawer] button. Both share state.

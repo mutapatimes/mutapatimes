@@ -1,0 +1,27 @@
+/* The newspaper owns page layout. Only Chinese typesetting and guide controls here. */
+.article-longform-title,.article-body-longform :is(p,h2,h3,li) {font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;line-break:strict}
+.article-longform-title {text-wrap:balance;line-height:1.24}
+.article-longform-tag a {color:inherit}
+.article-body-longform p {line-height:1.9;overflow-wrap:anywhere}
+.article-body-longform .links a {display:inline-block;margin-right:1em}
+#cost,.share {border-block:1px solid #ccc;padding:1em 0;margin:1.5em 0}
+.costs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.costs input {box-sizing:border-box;width:100%;padding:.5em;border:1px solid #888}
+#total {display:block;margin-top:1em}
+[data-copy] {background:transparent;border:1px solid currentColor;padding:.5em 1em;cursor:pointer}
+#notice:not(:empty) {position:fixed;bottom:2em;left:50%;transform:translateX(-50%);padding:1em;background:black;color:white;z-index:999}
+#topbar {background:#fff}
+#topbar .topbar-cta,.article-body-longform a {color:#a81c17}
+.article-body-longform :is(section,label,li,input,output) {color:#1a1a1a}
+.article-body-longform :is(label,input,button) {font-size:1rem}
+.article-body-longform section {background:inherit}
+.article-body-longform input {background:#fff}
+@media(max-width:640px){.article-longform-title {font-size:clamp(24px,7.5vw,42px)}}
+.atlantic-foot .atlantic-foot-copy {color:#aaa}
+@media(max-width:640px){
+  .article-longform-hero-inner {padding:24px 24px calc(100px + env(safe-area-inset-bottom))}
+  .article-longform-meta {gap:10px}
+}
+#topbar .topbar-brand b {font:700 .82em "Songti SC",serif;color:#a81c17}
+@media(max-width:540px){#topbar .topbar-brand {font-size:16px;white-space:nowrap}}
+@media(max-width:360px){#topbar .topbar-brand {font-size:13px}}

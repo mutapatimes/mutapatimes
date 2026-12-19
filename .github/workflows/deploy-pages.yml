@@ -58,8 +58,17 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - name: Index published Chinese-edition stories
+        run: python3 scripts/build_zh_news.py --collect "$RUNNER_TEMP/zh.json"
+
       - name: Trim to what the site serves
         run: python3 scripts/trim_pages_artifact.py
+
+      - name: Resolve article destinations after trimming
+        run: python3 scripts/build_zh_news.py --finish "$RUNNER_TEMP/zh.json"
+
+      - name: Render Chinese edition
+        run: python3 scripts/build_zh_pages.py
 
       - uses: actions/configure-pages@v5
 

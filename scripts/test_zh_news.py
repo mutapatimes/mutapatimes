@@ -1,0 +1,28 @@
+"""Run with python3 scripts/test_zh_news.py."""
+import json,tempfile,unittest
+from pathlib import Path
+from build_zh_news import classify,parse,finish
+
+class TestNews(unittest.TestCase):
+    def test_matching(self):
+        for term in ['ChINESE','China','Taiwanese','Taipei','中津','Hong Kong','澳门','Huayou','Sino-Zimbabwean']:
+            self.assertTrue(classify(term),term)
+        self.assertFalse(classify('machination and platinum'))
+    def test_body_and_navigation(self):
+        page='<article class="article-full"><div class="article-body"><p>{}</p></div><div class="article-share">Taiwan</div></article>'
+        meta={'title':'Investment update','date':'2026-12-15T09:11:00Z'}
+        story=lambda value:parse('articles/test.html',page.format(value),meta,0)
+        self.assertEqual(story('China')['tags'],['中国'])
+        self.assertEqual(story('local business')['tags'],[])
+    def test_trim(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'titles.json').write_text('{}')
+            (root/'local.html').write_text('test')
+            item=dict(t='China',d=100,tags=['中国'],external='https://example.org/story')
+            rows=[dict(item,u='/gone.html'),dict(item,u='/local.html',d=90),
+                  dict(item,t='Taiwan',u='/other.html'),dict(item,t='Removed',u='/removed',external='')]
+            finish(rows,root,root,False)
+            found=json.loads((root/'news.json').read_text())['items']
+            self.assertEqual({r['u'] for r in found},{'/local.html','https://example.org/story'})
+if __name__=='__main__':unittest.main()

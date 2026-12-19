@@ -12,6 +12,7 @@
   "use strict";
   if (document.getElementById("mt-ticker")) return;
 
+  var slot = document.getElementById("zh-market");
   var dataDir = window.MT_DATA_DIR ? "/" + window.MT_DATA_DIR : "/data";
   var mtUrl = window.mtUrl || function (p) { return p; };
 
@@ -69,7 +70,7 @@
     var ch = (changePct === "" || changePct == null) ? "" :
       '<span class="mt-tk-ch ' + cls(changePct) + '">' + arr(changePct) + " " + esc(pctTxt(changePct)) + "</span>";
     var vl = value == null ? "" : '<span class="mt-tk-vl">' + esc(value) + "</span>";
-    return '<a class="mt-tk-item" href="' + mtUrl("/zse") + '">' +
+    return '<a class="mt-tk-item" href="' + (slot ? "/zse/" : mtUrl("/zse")) + '">' +
       '<span class="mt-tk-nm">' + esc(name) + "</span>" + vl + ch + "</a>";
   }
 
@@ -101,8 +102,24 @@
     style();
     var seq = items.join("");
     var track = '<div class="mt-tk-view"><div class="mt-tk-track">' + seq + seq + "</div></div>";
-    var tag = '<a class="mt-tk-tag" href="' + mtUrl("/zse") + '" title="ZSE at the close' +
+    var tag = '<a class="mt-tk-tag" href="' + (slot ? "/zse/" : mtUrl("/zse")) + '" title="ZSE at the close' +
       (asOf ? " · " + esc(asOf) + " · end of day" : "") + '">ZSE</a>';
+    if (slot) {
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? asOf : "";
+      tag = '<a class="mt-tk-tag" href="/zse/">ZSE 收盘 · ZWG ' + date + '</a>';
+      track = '<div class="mt-tk-view"><div class="mt-tk-track">' + seq +
+        '<span class="zh-repeat" aria-hidden="true" inert>' + seq + '</span></div></div>';
+      slot.innerHTML = '<div id="mt-ticker">' + tag + track +
+        '<button type="button" aria-label="暂停行情滚动">暂停</button></div>';
+      var pause = slot.querySelector("button");
+      function updatePause() {
+        pause.textContent = slot.classList.contains("paused") ? "继续" : "暂停";
+        pause.setAttribute("aria-label", pause.textContent + "行情滚动");
+      }
+      updatePause();
+      pause.onclick = function () { slot.classList.toggle("paused"); updatePause(); };
+      return;
+    }
     var bar = document.getElementById("mt-ticker");
     if (bar) {
       bar.innerHTML = tag + track;   // refresh in place

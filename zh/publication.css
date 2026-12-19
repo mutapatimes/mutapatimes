@@ -1,0 +1,64 @@
+/* Edition navigation and closing-price tape */
+.mini .subscribe-jump {margin-left:auto;font-weight:700;color:#a81c17}
+.mini .counterpart {margin-left:0}
+#zh-market:empty {display:none}
+#zh-market .zh-repeat {display:flex}
+#zh-market #mt-ticker .mt-tk-tag {font-size:12px;background:#a8181b;white-space:nowrap}
+#zh-market button {padding:0 12px;height:34px;font:600 13px system-ui;background:#242424;color:#fff;border:none;cursor:pointer}
+#zh-market.paused .mt-tk-track,#zh-market .mt-tk-view:focus-within .mt-tk-track {animation-play-state:paused}
+#zh-market .mt-tk-view:focus-within {overflow:auto}
+#zh-market .mt-tk-view:focus-within .mt-tk-track {animation:none}
+@media(prefers-reduced-motion:reduce){#zh-market button,#zh-market .zh-repeat {display:none}}
+@media(max-width:1100px){header>nav .wrap{gap:0}header>nav .wrap a{padding-inline:11px}}
+@media(max-width:850px){
+ header>nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:0 8px;gap:0}
+ header>nav .wrap a{font-size:14px;text-align:center;padding:8px 2px;margin:0;grid-column:auto}
+}
+@media(max-width:415px){.mini #date{display:none}}
+/* Match the English Essential newsletter and Atlantic footer, without importing
+   the rest of main.css into the Chinese news layout. */
+.zh-signup,.zh-foot {font:16px/1.6 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;box-sizing:border-box;text-align:left}
+.zh-signup *,.zh-foot *{box-sizing:border-box}
+.zh-signup {background:#0c1a14;color:#fff;scroll-margin-top:60px}
+.zh-signup>img {width:100%;height:clamp(94px,13vw,185px);object-fit:cover;object-position:50% 47%;display:block}
+.signup-grid {display:grid;grid-template-columns:1.12fr 1fr;gap:44px;align-items:center;max-width:1240px;padding:46px 28px 50px;margin:auto}
+.zh-signup p,.zh-foot p{margin:0}
+.zh-signup .signup-label{font:bold 12px/1.4 Georgia,serif;letter-spacing:.11em;color:#e9d7af}
+.zh-signup h2{font:700 clamp(23px,2.4vw,34px)/1.4 'Songti SC','Noto Serif CJK SC',serif;margin:10px 0;color:#fff}
+.zh-signup form{width:100%;display:block;margin:0}
+.zh-signup label {display:block;font-size:14px;margin-bottom:6px}
+.zh-signup form div {display:flex}
+.zh-signup input[type=email] {width:0;flex:1;min-width:0;padding:13px;border:0;border-radius:2px 0 0 2px;background:#fff;color:#111;font:16px/1.5 system-ui}
+.zh-signup button{background:#b7161c;border:none;border-radius:0 2px 2px 0;color:white;font:600 15px system-ui;padding:0 18px;cursor:pointer}
+.zh-signup button:hover{background:#901217;color:white}
+.zh-signup .policy{font-size:13px;margin-top:9px;color:#c4d1ca}
+.zh-signup .policy a{color:inherit;text-decoration:underline}
+.zh-signup :focus-visible,.zh-foot :focus-visible{outline:3px solid #f5cf79;outline-offset:3px}
+.zh-foot.atlantic-foot {margin:0;background:#0d0d0d;color:#d9d6cf}
+.zh-foot .atlantic-foot-inner {max-width:1240px;margin:auto;padding:40px 28px}
+.zh-foot .signature{display:block;font:bold 30px/1.25 Georgia,serif;color:#fff;text-decoration:none}
+.zh-foot .signature span{font:700 19px 'Songti SC',serif;color:#f5e8c8}
+.zh-foot .signature+p{margin:8px 0 30px;font-size:14px}
+.zh-foot .atlantic-foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.zh-foot .atlantic-foot-col details{border:0}
+.zh-foot .atlantic-foot-col summary{font-size:15px;font-weight:bold;color:white;display:flex;justify-content:space-between;cursor:pointer;pointer-events:auto;padding:0 0 12px}
+.zh-foot summary::-webkit-details-marker{display:none}
+.zh-foot .atlantic-foot-col details summary:after{content:'+'}
+.zh-foot .atlantic-foot-col details[open] summary:after{content:'−'}
+.zh-foot ul{padding:0;margin:0;list-style:none}
+.zh-foot li{padding:5px 0}
+.zh-foot a{color:#d9d6cf;text-decoration:none;font-size:14px}
+.zh-foot a:hover{color:#fff;text-decoration:underline}
+.zh-foot .atlantic-foot-fine {border-top:1px solid #363636;padding-top:19px;margin-top:28px;display:flex;gap:7px 20px;flex-wrap:wrap}
+.zh-foot .atlantic-foot-copy {color:#aaa;font-size:13px;margin:12px 0 0}
+@media(max-width:760px){
+ .signup-grid,.zh-foot .atlantic-foot-grid{grid-template-columns:1fr}
+ .signup-grid{padding:30px 18px;gap:21px}
+ .zh-foot .atlantic-foot-inner{padding:30px 18px 90px}
+ .zh-foot .signature{font-size:23px}.zh-foot .signature span{font-size:16px}
+ .zh-foot .atlantic-foot-grid{gap:0}
+ .zh-foot .atlantic-foot-col details{border-top:1px solid #353535}
+ .zh-foot .atlantic-foot-col summary{padding:14px 0}
+ .zh-foot ul{padding-bottom:12px}
+ .zh-signup button{padding-inline:10px}
+}
