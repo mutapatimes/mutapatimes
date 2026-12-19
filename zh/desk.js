@@ -136,8 +136,8 @@ const minerals={Lithium:'锂',Gold:'黄金',Asbestos:'石棉',Coal:'煤',Diamond
 const types={Boarding:'寄宿',Day:'走读','Weekly boarding · Day':'周寄宿或走读',Senior:'中学',Primary:'小学',Girls:'女校',Boys:'男校',Harare:'哈拉雷',Bulawayo:'布拉瓦约'};
 const usd=r=>Number(String(r.price).replace(/^USD\s*|,/g,''))||0;
 function price(v,c){return v?c+' '+format(v*(c==='USD'?1:rates[c]),0):'—'}
-function listing(r,c='USD'){
- return '<a class="house" href="'+url(r.url)+'" rel="noopener" target="_blank"><div class="photo">'+(r.image?'<img src="'+url(r.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><div class="details"><b>'+esc(usd(r)?price(usd(r),c):r.price)+'</b>'+
+function listing(r,c='USD',rent=false){
+ return '<a class="house" href="'+url(r.url)+'" rel="noopener" target="_blank"><div class="photo">'+(r.image?'<img src="'+url(r.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</div><div class="details"><b>'+(rent?'月租 ':'售价 ')+esc(usd(r)?price(usd(r),c):r.price||'面议')+'</b>'+
  '<h3>'+esc(r.location||r.title)+'</h3><span>'+[r.beds?r.beds+' 卧':'',r.baths?r.baths+' 卫':''].filter(Boolean).map(esc).join(' · ')+'　查看房源 ↗</span><p lang="en">'+esc(r.title)+'</p></div></a>';
 }
 document.addEventListener('error',e=>{if(e.target.matches?.('.photo img'))e.target.parentElement.textContent='暂无图片'},true);
@@ -161,17 +161,32 @@ async function houses(){
   const source=await data('data/property-listings'),homes=source.listings;
   if(!homes.length)throw Error();
   if(page!=='property')return html('#picks',homes.slice(0,3).map(r=>listing(r)).join(''));
-  txt('#source','Property.co.zw · '+stamp(source.fetched_at)+(stale(source.fetched_at,24)?' · 待更新':''));
+  let rent=new URLSearchParams(location.search).get('type')==='rent';
+  const rentals=source.rentals||[];
+  function choose(value){
+   rent=value;
+   const link=new URL(location.href);
+   link.searchParams.set('type',rent?'rent':'sale');
+   history.replaceState(null,'',link);
+   render();
+  }
+  $('#sale').onclick=()=>choose(false);
+  $('#rent').onclick=()=>choose(true);
   html('#filters',input+select('currency','价格币种',rates?currencyOptions():[['USD','USD 美元']],'USD')+
    select('beds','卧室数量',[['0','不限卧室'],['2','至少 2 卧'],['3','至少 3 卧'],['4','至少 4 卧'],['5','至少 5 卧']])+
    select('sort','排序',[['0','最新收录'],['1','价格从低到高'],['-1','价格从高到低']]));
   historyTable();
   function render(){
    const q=$('#find').value.trim().toLowerCase().replace('哈拉雷','harare').replace('布拉瓦约','bulawayo');
-   const list=homes.filter(r=>(r.title+' '+r.location).toLowerCase().includes(q)&&(!+$('#beds').value||+r.beds>=+$('#beds').value));
-   list.sort((a,b)=>(usd(a)-usd(b))*Number($('#sort').value));
-   txt('#count',list.length+' 套在售房源 · 点击查看原始报价及联系方式，价格与房源状态以发布方为准。');
-   html('#results',list.map(r=>listing(r,$('#currency').value)).join('')||'没有符合条件的房源。');
+   $('#sale').setAttribute('aria-pressed',String(!rent));
+   $('#rent').setAttribute('aria-pressed',String(rent));
+   const when=rent?source.rentals_fetched_at:source.fetched_at;
+   txt('#source','Property.co.zw'+(when?' · '+stamp(when)+(stale(when,24)?' · 待更新':''):''));
+   const list=(rent?rentals:homes).filter(r=>(r.title+' '+r.location).toLowerCase().includes(q)&&(!+$('#beds').value||+r.beds>=+$('#beds').value));
+   const order=Number($('#sort').value);
+   if(order)list.sort((a,b)=>!usd(a)-!usd(b)||(usd(a)-usd(b))*order);
+   txt('#count',list.length+(rent?' 套出租房源':' 套在售房源')+' · 点击查看原始报价及联系方式，价格与房源状态以发布方为准。');
+   html('#results',list.map(r=>listing(r,$('#currency').value,rent)).join('')||(rent&&!rentals.length?'暂无出租房源。<a href="https://www.property.co.zw/houses-for-rent">查看原始租房列表 →</a>':'没有符合条件的房源。'));
    $('#region')?.onchange();
   }
   $('#filters').oninput=render;render();

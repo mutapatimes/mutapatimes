@@ -5,7 +5,7 @@ import json
 
 root=Path('zh')
 pages={'':'首页','business':'商业财经','china':'中国相关','property':'房产','fx':'汇率换算','mining':'矿山名录','schools':'ATS 学校'}
-labels={'business':'津巴布韦商业财经新闻','':'津巴布韦新闻与生活服务','china':'中国相关报道','property':'津巴布韦在售房源','fx':'货币换算与参考汇率','mining':'津巴布韦矿山名录','schools':'津巴布韦 ATS 独立学校名录'}
+labels={'business':'津巴布韦商业财经新闻','':'津巴布韦新闻与生活服务','china':'中国相关报道','property':'津巴布韦买房与租房','fx':'货币换算与参考汇率','mining':'津巴布韦矿山名录','schools':'津巴布韦 ATS 独立学校名录'}
 import re
 from datetime import datetime,timezone
 from html import unescape
@@ -116,10 +116,10 @@ for key,name in pages.items():
       'fx':'津巴布韦汇率换算：美元、人民币与津巴布韦金元｜穆塔帕时报 Mutapa Times',
     }.get(key,labels[key]+'｜穆塔帕时报 Mutapa Times')
     description={
-      '':'阅读津巴布韦商业与投资新闻，查询汇率、在售房源、矿山和 ATS 学校，了解哈拉雷生活。',
+      '':'阅读津巴布韦商业与投资新闻，查询汇率、买房与租房、矿山和 ATS 学校，了解哈拉雷生活。',
       'business':'按发布时间浏览津巴布韦企业、金融市场、矿业能源和经济贸易报道。',
       'china':'检索津巴布韦版和南非版的中国相关报道，按发布时间查看涉及中资企业、台湾、香港和澳门的新闻。',
-      'property':'浏览津巴布韦在售房屋，按地区、卧室和价格筛选，以美元或人民币查看报价，对比历年租金与售价。',
+      'property':'浏览津巴布韦出售及出租房屋，按地区、卧室和价格筛选，以美元或人民币查看报价，对比历年租金与售价。',
       'fx':'查询津巴布韦金元、人民币、美元及南非兰特的参考汇率，输入金额即可双向换算。',
       'mining':'按矿种和名称检索津巴布韦矿山，查阅锂矿、金矿、铂族金属及其他矿区资料。',
       'schools':'查询津巴布韦 ATS 独立学校，按省份、学段、寄宿或走读条件查找学校和入学指南。'
@@ -146,6 +146,8 @@ for key,name in pages.items():
         body+='''<div class="layout fx"><section><div id="convert">读取汇率…</div><div id="table"></div></section><aside><h2>如何换算</h2><p>以美元为基准，先将原币种折算为美元，再换成目标币种。人民币、津巴布韦金元和南非兰特可双向换算。</p><p>结果仅供参考，不含银行费用或买卖价差。实际成交价请以交易机构为准。</p><a href="/fx.html">英文汇率页 →</a></aside></div>'''
     else:
         note={'property':'<a href="/zh/renting/">租房指南与首月预算 →</a>','schools':'<a href="/zh/admissions/">入学指南与英文询问信 →</a>','mining':'<a href="/mining/">英文矿山名录 →</a>'}[key]
+        if key=='property':
+            body+='<div id="tabs" role="group" aria-label="交易类型"><button id="sale" aria-pressed="true">买房</button><button id="rent" aria-pressed="false">租房</button></div>'
         body+=f'''<div class="subline">{note}<span id="source"></span></div><div id="filters"></div><p role="status" id="count">读取目录…</p><h2 class="sr">{title}查询结果</h2><div id="results" class="grid"></div>'''
         if key=='property':body+='<section id="history"><h2>历年房产价格</h2><div id="market"></div></section>'
     (path/'index.html').write_text(f'''<!doctype html>
@@ -157,7 +159,7 @@ for key,name in pages.items():
 <meta property="og:image" content="https://mutapatimes.com/img/harare-palms.jpg">
 <link rel="canonical" href="https://mutapatimes.com/{path}/"><link rel="icon" href="/img/brand/mark-favicon-256.png">
 <link rel="stylesheet" href="/zh/desk.css">{'<script defer src="/js/property-data.js"></script>' if key=='property' else ''}
-<script defer src="/zh/desk.js?v=20261219b"></script>{common}</head>
+<script defer src="/zh/desk.js?v=20261219rent"></script>{common}</head>
 <body data-page="{key}"><a class="sr" href="#main">跳到正文</a>
 <header><div class="wrap"><div class="mini"><span id="date">津巴布韦</span><span id="clock"></span><a class="subscribe-jump" href="#subscribe">订阅</a><a class="counterpart" hreflang="en" lang="en" href="{english[0]}">English · {english[1]}</a></div>
 <div class="mast"><div class="identity"><a href="/zh/" class="brand"><span lang="en">THE MUTAPA TIMES</span><b>穆塔帕时报</b></a><p>{tagline}</p></div>

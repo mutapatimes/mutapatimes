@@ -193,6 +193,23 @@ def main():
         "listings": listings,
     }
 
+    rental_url = "https://www.property.co.zw/houses-for-rent"
+    try:
+        rentals = [r for r in extract_listings(fetch_html(rental_url))
+                   if r["url"].startswith("https://www.property.co.zw/for-rent/")]
+        if not rentals:
+            raise ValueError("No rentals found")
+        output["rentals"] = rentals[:MAX_LISTINGS]
+        output["rentals_fetched_at"] = datetime.now(timezone.utc).isoformat()
+    except (OSError, ValueError) as exc:
+        print(f"Rental refresh failed: {exc}")
+        if os.path.exists(OUTPUT_FILE):
+            with open(OUTPUT_FILE) as old:
+                previous = json.load(old)
+            for key in ("rentals", "rentals_fetched_at"):
+                if key in previous:
+                    output[key] = previous[key]
+    output["rentals_source"] = rental_url
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
