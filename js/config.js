@@ -343,10 +343,18 @@ function recentMainStory(article) {
   return age >= 0 && age < FEED_MAX_AGE_MS;
 }
 
+function isOriginalStory(article) {
+  return article.isCmsArticle === true;
+}
+
+function isVerifiedStory(article) {
+  return isOriginalStory(article) || !!isReputableSource(article.source);
+}
+
 function sortArticles(articles) {
   articles.sort(function(a, b) {
     if (_activeSort === "verified") {
-      var priority = Number(!!isReputableSource(b.source)) - Number(!!isReputableSource(a.source));
+      var priority = Number(isVerifiedStory(b)) - Number(isVerifiedStory(a));
       if (priority) return priority;
     }
     return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
@@ -359,16 +367,15 @@ function filterByCategory(category) {
 
   var sidebarFiltered = _allSidebarArticles;
   if (category === "_verified") {
-    sidebarFiltered = _allSidebarArticles.filter(function(a) { return isReputableSource(a.source); });
+    sidebarFiltered = _allSidebarArticles.filter(isVerifiedStory);
   } else if (category === "_local") {
     sidebarFiltered = _allSidebarArticles.filter(function(a) { return a.isLocal || isLocalZimSource(a.source); });
-  } else if (category !== "all") {
+  } else if (category !== "all" && category !== "_original") {
     sidebarFiltered = _allSidebarArticles.filter(function(a) {
       return inferCategory(a.title) === category;
     });
   }
   renderSidebarStories(sidebarFiltered);
-  // Originals always show the full pool, regardless of category filter
 }
 
 // ============================================================
@@ -1380,14 +1387,17 @@ function renderMainStories(articles) {
     return;
   }
 
-  // Filter out articles already shown in spotlight
+  // Keep originals discoverable in both explicit filters even when spotlighted.
   var filtered = articles.filter(function(a) {
+    if (isOriginalStory(a) && (_activeCategory === "_original" || _activeCategory === "_verified")) return true;
     return !a.url || !_spotlightUrls[a.url];
   });
 
   // Apply category filter
   if (_activeCategory === "_verified") {
-    filtered = filtered.filter(function(a) { return isReputableSource(a.source); });
+    filtered = filtered.filter(isVerifiedStory);
+  } else if (_activeCategory === "_original") {
+    filtered = filtered.filter(isOriginalStory);
   } else if (_activeCategory === "_local") {
     filtered = filtered.filter(function(a) { return a.isLocal || isLocalZimSource(a.source); });
   } else if (_activeCategory !== "all") {
@@ -1432,7 +1442,7 @@ function renderMainStories(articles) {
     var meta = $('<p class="main-article-meta">');
     if (a.source) {
       meta.append($('<span>').text(a.source));
-      if (isReputableSource(a.source)) {
+      if (isVerifiedStory(a)) {
         meta.append($('<span class="verified-badge" title="Verified source">').html('&#10003;'));
       }
     }

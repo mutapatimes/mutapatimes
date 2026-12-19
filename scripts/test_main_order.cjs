@@ -12,3 +12,14 @@ const items = [story(week,true), story(week,false), story(3000,false), story(200
   story(-1,true), story(1000,false), {publishedAt:'invalid'}].filter(context.recentMainStory);
 context.sortArticles(items);
 assert.deepEqual(items.map(x => x.isCmsArticle), [false,true,false]);
+context.isReputableSource = source => source === 'Verified publisher';
+const wire = {...story(4000,false),source:'Verified publisher'};
+const mixed = [...items, wire];
+assert.deepEqual(mixed.filter(context.isOriginalStory),[items[1]]);
+assert.deepEqual(mixed.filter(context.isVerifiedStory),[items[1],wire]);
+context._activeSort = 'verified';
+context.sortArticles(mixed);
+assert.deepEqual(mixed,[items[1],wire,items[0],items[2]]);
+context._activeSort = 'newest';
+context.sortArticles(mixed);
+assert.deepEqual(mixed,[...items,wire]);
