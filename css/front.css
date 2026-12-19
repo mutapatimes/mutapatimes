@@ -57,3 +57,26 @@
 @media(max-width:600px){
  .paper :is(.editorial-landscape-wrap,.mobile-newsletter,.spotlight-section,.lower-section){width:100%;margin-inline:0}
 }
+
+.newsroom { margin:24px 20px; border-top:2px solid var(--ink); color:var(--ink); text-align:left }
+.newsroom header { display:flex; align-items:center; justify-content:space-between; padding:12px 0; gap:8px }
+.newsroom h2 { font:700 22px/1.1 Georgia,serif; margin:0; letter-spacing:-.03em; text-transform:none }
+.newsroom a { color:inherit; text-decoration:none }
+.newsroom header a,.newsroom .partner-link { font:600 12px/1.5 Arial,sans-serif; white-space:nowrap }
+.newsroom .partner-link { display:inline-block; margin-top:5px; color:#655534 }
+.newsroom-grid { display:grid; grid-template-columns:1fr 1fr .9fr; gap:22px }
+.newsroom-pick { display:block; font:700 21px/1.12 Georgia,serif; letter-spacing:-.025em }
+.newsroom-pick img { width:100%; display:block; aspect-ratio:2.45; object-fit:cover; object-position:50% 35% }
+.newsroom small { display:block; margin:9px 0 5px; font:600 11px/1.35 Arial,sans-serif; color:#705b36; letter-spacing:.015em }
+.newsroom-list { border-left:1px solid var(--rule); padding-left:20px; font:700 17px/1.16 Georgia,serif }
+.newsroom-list a { display:block; padding:11px 0; border-top:1px solid var(--rule) }
+.newsroom-list a:first-child { border:0; padding-top:0 }
+.newsroom a:hover { text-decoration:underline; text-underline-offset:3px }
+@media(max-width:760px){
+ .newsroom { margin:18px 12px }
+ .newsroom-grid { grid-template-columns:1fr 1fr; gap:12px }
+ .newsroom-list { grid-column:1/-1; border:0; padding:0; font-size:16px }
+ .newsroom-pick { font-size:17px }
+ .newsroom-pick img { aspect-ratio:1.6 }
+ .newsroom h2 { font-size:18px }
+}

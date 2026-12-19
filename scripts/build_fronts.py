@@ -96,13 +96,46 @@ def front(za,items):
       <section class="front-side"><h2>More headlines</h2>{side}</section>{markets(za)}</section>'''
 
 
+def originals():
+    feature = read('data/feature-story.json')
+    educators = '2026-12-17-zimbabwes-new-generation-of-financial-educators'
+    pinned = {educators, feature['slug']}
+    links = []
+    for row in sorted(read('content/articles/index.json'), key=lambda r:r.get('date') or '', reverse=True):
+        if row.get('source_type') != 'original' or row.get('draft') or row['slug'] in pinned:
+            continue
+        path = Path('articles',row['slug']+'.html')
+        if not path.is_file() or (row.get('date') or '')[:10] > NOW.date().isoformat():
+            continue
+        links.append(f'<a href="/{h(str(path))}">{h(unescape(row["title"]))}</a>')
+        if len(links)==3:
+            break
+    credit = 'In partnership with '+feature['partner'] if feature.get('partner') else 'Featured reporting'
+    partner = ''
+    if feature.get('partner_url'):
+        partner = f'<a class="partner-link" href="{h(feature["partner_url"])}" rel="sponsored noopener">Visit the hotel ↗</a>'
+    return f"""
+    <section class="newsroom" aria-label="Mutapa Times Originals">
+      <header><h2>Mutapa Times Originals</h2><a href="/originals">All Originals →</a></header>
+      <div class="newsroom-grid">
+        <a class="newsroom-pick" href="/articles/{educators}.html">
+          <img src="/img/uploads/new-generation/three-educators.jpg" alt="">
+          <small>Personal finance</small>Zimbabwe’s New Generation of Financial Educators</a>
+        <div><a class="newsroom-pick" href="{h(feature['url'])}">
+          <img src="{h(feature['image'])}" alt="">
+          <small>{h(credit)}</small>{h(feature['title'])}</a>{partner}</div>
+        <div class="newsroom-list">{''.join(links)}</div>
+      </div>
+    </section>"""
+
+
 def publish():
     for za in (False,True):
         path = Path('za/index.html' if za else 'index.html')
         items = list(islice(stories(za),12))
         doc = path.read_text()
         start,end = '<!-- editorial-start -->','<!-- editorial-end -->'
-        doc = doc.split(start)[0]+start+front(za,items)+end+doc.split(end)[1]
+        doc = doc.split(start)[0]+start+front(za,items)+("" if za else originals())+end+doc.split(end)[1]
         path.write_text(doc)
     if not get_region('za').get('public_hubs'):
         return

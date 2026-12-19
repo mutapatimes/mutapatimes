@@ -94,11 +94,44 @@
     inner.appendChild(a);
 
     strip.appendChild(inner);
-    firePixel(strip, s.impression_pixel);
+    strip.pixelUrl = s.impression_pixel;
     return strip;
   }
 
+  function dismissible(ad, sponsor) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sponsor-dismiss';
+    button.setAttribute('aria-label', 'Close advertisement from ' + sponsor.name);
+    button.textContent = '×';
+    button.addEventListener('click', function () {
+      try { localStorage.setItem('mt-hide-sponsored-until', String(Date.now() + 86400000)); } catch (e) {}
+      if (ad.feedObserver) ad.feedObserver.disconnect();
+      ad.remove();
+    });
+    ad.appendChild(button);
+    return ad;
+  }
+
   function placeStrip(strip) {
+    var feed = document.getElementById('main-stories');
+    if (feed) {
+      // Filtering and sorting rebuild the list. Keep the same ad and impression.
+      function position() {
+        var fourth = feed.querySelectorAll('.main-article')[3];
+        if (!fourth) { strip.remove(); return; }
+        if (fourth.nextElementSibling !== strip) fourth.after(strip);
+        if (strip.pixelUrl) {
+          firePixel(strip, strip.pixelUrl);
+          strip.pixelUrl = null;
+        }
+      }
+      strip.feedObserver = new MutationObserver(position);
+      strip.feedObserver.observe(feed, {childList:true});
+      position();
+      return;
+    }
+    firePixel(strip, strip.pixelUrl);
     var host = document.getElementById('sponsorSlot');
     if (host) { host.appendChild(strip); return; }
     var paper = document.querySelector('.paper');
@@ -334,6 +367,9 @@
       var page = detectPage();
       var now = Date.now();
       d.sponsors = d.sponsors.filter(function (s) {
+        try {
+          if (+localStorage.getItem('mt-hide-sponsored-until') > now) return false;
+        } catch (e) {}
         return (!s.end_date || Date.parse(s.end_date) > now)
             && (!s.start_date || Date.parse(s.start_date) <= now);
       });
@@ -346,13 +382,21 @@
             && (s.creative_url || s.creative_iframe_src);
       });
 
-      if (stripMatches.length) placeStrip(buildStrip(pickWeighted(stripMatches)));
-      if (cardMatches.length)  placeCard(buildCard(pickWeighted(cardMatches)));
-      var railMatches = d.sponsors.filter(function (s) {
-        return (s.rail_placements || []).indexOf(page) !== -1
-            && (s.rail || s.rail_right || s.rail_left);
-      });
-      if (railMatches.length) placeRail(pickWeighted(railMatches), page);
+      // Use one placement per page. A text campaign takes precedence over
+      // its poster and media variants, including on wide article pages.
+      var chosen;
+      if (stripMatches.length) {
+        chosen = pickWeighted(stripMatches);
+        placeStrip(dismissible(buildStrip(chosen), chosen));
+      } else if (cardMatches.length) {
+        chosen = pickWeighted(cardMatches);
+        placeCard(dismissible(buildCard(chosen), chosen));
+      } else {
+        var rails = d.sponsors.filter(function (s) {
+          return (s.rail_placements || []).indexOf(page) !== -1 && (s.rail || s.rail_right || s.rail_left);
+        });
+        if (rails.length) placeRail(pickWeighted(rails), page);
+      }
     })
     .catch(function () {});
 })();
