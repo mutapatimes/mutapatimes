@@ -52,6 +52,11 @@ def valid(url, name):
     domains = [urlsplit(u).hostname.removeprefix('www.') for u in SOURCES[name]]
     return url.startswith(('https://','http://')) and any(host==d or host.endswith('.'+d) for d in domains)
 
+def relevant(name,title):
+    if name == LOCAL[0]:
+        return bool(COUNTRY.search(title) or '周鼎大使' in title)
+    return bool(COUNTRY.search(title) and CHINA.search(title))
+
 def extract(name, base, page, fetch=read):
     links = Links()
     links.feed(page)
@@ -62,11 +67,8 @@ def extract(name, base, page, fetch=read):
         title = re.sub(r'[（(]?20\d\d[-./年]\d{1,2}[-./月]\d{1,2}日?[）)]?', '', title).strip()
         if len(title)<8 or not valid(url,name) or not re.search(r'\.s?html?(?:\?|$)',url):
             continue
-        if name in LOCAL:
-            if not (COUNTRY.search(title) or '大使' in title or '津巴布韦' in visible): continue
-            if name==LOCAL[1] and '/jmdt/' not in url: continue
-        elif not COUNTRY.search(title) or not CHINA.search(title):
-            continue
+        if not relevant(name,title): continue
+        if name==LOCAL[1] and '/jmdt/' not in url: continue
         date = DATE.search(url) or DATE.search(visible)
         if not date and remaining:
             remaining -= 1
@@ -103,7 +105,7 @@ def main():
     try:
         previous = json.loads(read('https://mutapatimes.com/zh/news.json'))['items']
         fresh.extend(r for r in previous if r.get('officialSource') and r['s'] in SOURCES
-                     and valid(r['u'],r['s']) and NOW-180*86400<=r['d']<=NOW)
+                     and relevant(r['s'],r['t']) and valid(r['u'],r['s']) and NOW-180*86400<=r['d']<=NOW)
     except Exception as exc:
         print('Previous feed unavailable',exc)
     seen = set()
