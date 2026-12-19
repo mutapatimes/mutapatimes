@@ -257,23 +257,16 @@
     markets:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="3.6" height="7" rx="1"/><rect x="15.4" y="10" width="3.6" height="7" rx="1"/><path d="M6.8 4v4M6.8 15v5M17.2 4v6M17.2 17v3"/></svg>',
     more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>'
   };
-  // Most tabs are news-feed category filters (they set the homepage filter via
-  // a #cat=… hash); Originals and Markets are sections; More opens the drawer.
-  var TABS = [
-    { label:'Originals',   href:'/originals', match:['/originals'], icon:I.originals },
-    { label:'Verified',    cat:'_verified',                         icon:I.verified },
-    { label:'Local',       cat:'_local',                            icon:I.local },
-    { label:'Business',    cat:'Business',                          icon:I.business },
-    { label:'Tech',        cat:'Tech',                              icon:I.tech },
-    { label:'Health',      cat:'Health',                            icon:I.health },
-    { label:'Sport',       href:'/sport',     match:['/sport'],     icon:I.sport },
-    { label:'Culture',     cat:'Culture',                           icon:I.culture },
-    { label:'Environment', cat:'Environment',                       icon:I.environment },
-    { label:'Education',   cat:'Education',                          icon:I.education },
-    { label:'Markets',     href:'/markets',   match:['/markets'],   icon:I.markets },
-    { label:'More',        more:true,                               icon:I.more }
+  const edition = location.pathname.startsWith('/za/') ? '/za' : '';
+  const TABS = [
+    { label:'Home', href:edition+'/', match:[edition+'/'], icon:I.news },
+    { label:'Latest', href:edition+'/#latest', match:[edition+'/articles'], icon:I.articles },
+    edition ? {label:'Business', href:'/za/business/', match:['/za/business/'], icon:I.business}
+            : {label:'Markets', href:'/markets', match:['/markets','/companies/','/zse/','/vfex/'], icon:I.markets},
+    edition ? {label:'Cities', href:'/za/cities/', match:['/za/cities/'], icon:I.originals}
+            : {label:'Originals', href:'/originals', match:['/originals'], icon:I.originals},
+    { label:'Menu', more:true, icon:I.more }
   ];
-
   var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   var onHome = (path === '/');
   function curCat() {
@@ -281,10 +274,12 @@
     return m ? decodeURIComponent(m[1]) : (onHome ? 'all' : null);
   }
   function isActive(t) {
+    if (t.label==='Home') return path===edition+'/' && !location.hash;
+    if (t.label==='Latest' && location.hash==='#latest') return true;
     if (t.cat) return onHome && curCat() === t.cat;
     if (t.match) {
       for (var i=0;i<t.match.length;i++){ var x=t.match[i];
-        if (x==='/') { if (path==='/' && !curCat()) return true; }
+        if (x==='/') { if (path==='/' && curCat()==='all') return true; }
         else if (path===x || path.indexOf(x+'/')===0) return true; }
     }
     return false;
@@ -295,7 +290,7 @@
   function applyCatFromHash() {
     if (!onHome) return;
     var m = (location.hash || '').match(/^#cat=(.+)$/);
-    if (!m && (location.hash || !document.body.classList.contains('section-view'))) return;
+    if (!m && ((location.hash && location.hash!=='#latest') || !document.body.classList.contains('section-view'))) return;
     var cat = m ? decodeURIComponent(m[1]) : 'all';
     var chip = document.querySelector('.category-chip[data-category="' + cat + '"]');
     if (chip) { chip.click(); var feed = document.querySelector('.feed-label, .category-filter'); if (feed) feed.scrollIntoView({ block: 'start' }); }
@@ -313,7 +308,7 @@
     if (t.more) {
       el.addEventListener('click', function () {
         var d = document.querySelector('[data-open-drawer]');
-        if (d) d.click(); else location.href = '/articles';
+        if (d) d.click(); else location.href = edition + '/articles';
       });
     } else if (t.cat && onHome) {
       // Already home: filter in place instead of a no-op hash navigation.

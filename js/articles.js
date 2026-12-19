@@ -354,7 +354,7 @@
         ? '<span class="article-card-category">' + escapeHtml(a.category) + '</span>'
         : '';
       var cardCls = 'article-card article-card--text' + (a.longform ? ' is-longform' : '');
-      html += '<a href="' + mtUrl('/articles/' + encodeURIComponent(a.slug)) + '" class="' + cardCls + '">';
+      html += '<a href="' + mtUrl('/articles/' + encodeURIComponent(a.slug) + ".html") + '" class="' + cardCls + '">';
       if (document.body.dataset.section && !isWire && /^\/img\//.test(a.image || '')) {
         html += '<img class="archive-photo" alt="" loading="lazy" src="' + escapeHtml(a.image) + '">';
       }

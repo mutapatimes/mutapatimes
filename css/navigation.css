@@ -1,0 +1,65 @@
+/* One navigation scale for the newspaper, data pages and directories. */
+body nav.mt-primary,body nav.mt-secondary,body nav.mt-path {
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;position:static;
+ width:auto;max-width:1120px;margin:0 auto;padding:0 12px;gap:0 22px;
+ background:none;box-shadow:none;border:0;overflow:visible;line-height:1.3;
+}
+body nav.mt-primary {border-bottom:1px solid #272720}
+body nav.mt-secondary {gap:0 18px;border-bottom:1px solid #c9c7bb}
+body nav.mt-path {justify-content:flex-start;padding:0;gap:0;margin:0 0 10px}
+body nav:is(.mt-primary,.mt-secondary,.mt-path) :is(a,button) {
+ display:inline-block;font:600 14px/1.35 Arial,sans-serif;letter-spacing:normal;text-transform:none;
+ color:#23231f;background:none;border:0;border-radius:0;box-shadow:none;padding:12px 0 10px;
+ border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer
+}
+body nav.mt-primary [aria-current],body nav.mt-primary :is(a,button):hover {border-color:currentColor}
+body nav:is(.mt-secondary,.mt-path) a {font:normal 14px/1.35 Georgia,serif;color:#48473e;padding:9px 0}
+body nav.mt-path a+a:before {content:"/";margin:0 10px;color:#99968a}
+body nav:is(.mt-secondary,.mt-path) a:hover,.desk a:hover {text-decoration:underline;text-underline-offset:3px}
+body .nav-drawer-main {display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+body .nav-drawer-main a {font:600 15px/1.25 Georgia,serif;text-align:left;letter-spacing:normal;text-transform:none;white-space:normal;padding:9px 0}
+body .nav-drawer-section {letter-spacing:normal;text-transform:none}
+body .desk {width:min(100% - 36px,980px);margin:20px auto 56px;text-align:left;color:#20201c;font:17px/1.5 Georgia,serif}
+.desk a {color:inherit;text-decoration:none}
+.desk>h1 {font:700 clamp(34px,5vw,58px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:0 0 18px;text-transform:none}
+.desk>h2 {font:bold 24px/1.2 Georgia,serif;margin:30px 0 10px}
+.desk :is(.desk-credit,.desk-symbol,#desk-count,.desk-stories p,.desk-table small,.desk-facts dt,.desk-quote dt) {
+ font:13px/1.45 Arial,sans-serif;color:#57564e;text-transform:none;letter-spacing:normal;margin:6px 0 12px
+}
+.desk .desk-credit a,.desk-facts a,.desk>a {text-decoration:underline;text-underline-offset:3px}
+.desk .desk-symbol {font-weight:600;font-size:15px}
+.desk-filter {display:flex;gap:12px;margin:20px 0 10px}
+.desk-filter :is(input,select) {font:16px Arial,sans-serif;background:transparent;color:inherit;border:1px solid #aba99f;border-radius:0;padding:10px;min-width:0}
+.desk-filter input {flex:1}
+.desk-table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.desk-table tr[hidden] {display:none}
+.desk-table :is(td,th) {text-align:right;padding:12px 0 12px 10px;border:0;border-bottom:1px solid #cecdc4;background:none;vertical-align:top}
+.desk-table :is(td,th):first-child {text-align:left;padding-left:0}
+.desk-table th {font:600 14px Arial,sans-serif;border-bottom:2px solid}
+.desk-table a {font-weight:bold}
+.desk .desk-table small {display:block;margin:2px 0 0}
+.desk dl {margin:22px 0;border-top:2px solid}
+.desk-quote {display:flex;flex-wrap:wrap;gap:12px 48px;border-bottom:1px solid #cecdc4;padding:10px 0 18px}
+.desk-quote dd {font:700 clamp(23px,3vw,32px)/1.1 Georgia,serif;margin:0}
+.desk-facts div {display:grid;grid-template-columns:26% 1fr;gap:10px;align-items:baseline;border-bottom:1px solid #cecdc4;padding:9px 0}
+.desk .desk-facts dt,.desk-facts dd {margin:0}
+.desk-stories,.desk-cities {border-top:2px solid;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-bottom:24px}
+.desk-stories article,.desk-cities a {border-bottom:1px solid #cecdc4;padding:16px 0 6px}
+.desk-stories h2,.desk-cities a {font:700 23px/1.16 Georgia,serif;letter-spacing:-.023em;margin:0;text-transform:none}
+.desk-stories article:first-child {grid-column:1/-1;padding:22px 0 16px}
+.desk-stories article:first-child h2 {font-size:clamp(28px,3vw,40px);max-width:38ch}
+@media(max-width:820px) {
+ body nav.mt-primary,body nav.mt-secondary {justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:16px;box-sizing:border-box;max-width:100%}
+ body nav.mt-primary :is(a,button) {font-size:13px}
+ body .mt-tabbar>a,body .mt-tabbar>button {min-width:0;flex:1 1 20%;padding-inline:0}
+ .desk-stories,.desk-cities {grid-template-columns:1fr}
+ .desk-filter {flex-wrap:wrap}
+ .desk-filter input {flex-basis:190px}
+ .desk-table {font-size:14px}
+ .desk-table td:not(:first-child) {white-space:nowrap}
+ .desk .desk-table small {font-size:11px}
+ .desk-quote {gap:14px 24px}
+}
+body .nav-drawer nav.nav-drawer-main {display:grid}
+body .nav-drawer nav.nav-drawer-main a {font:600 16px/1.25 Georgia,serif;text-align:left;padding:10px 0}
+body .article-body nav.mt-path {margin:0 0 16px}

@@ -1,0 +1,640 @@
+{
+  "AFDS.ZW": {
+    "slug": "african-distillers",
+    "aliases": [
+      "Afdis"
+    ],
+    "name": "African Distillers Limited",
+    "exchange": "ZSE",
+    "website": "https://www.africandistillers.co.zw",
+    "wp_industry": "Distillery, winery",
+    "wp_founded": "1944",
+    "wp_products": "Alcoholic beverages",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/African_Distillers"
+  },
+  "ARTD.ZW": {
+    "slug": "amalgamated-regional-trading-art-holdings",
+    "aliases": [],
+    "name": "Amalgamated Regional Trading (ART) Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.artcorp.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ARIS.ZW": {
+    "slug": "ariston-holdings",
+    "aliases": [],
+    "name": "Ariston Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.ariston.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "AXIA.VX": {
+    "slug": "axia-corporation",
+    "aliases": [],
+    "name": "Axia Corporation Limited",
+    "exchange": "VFEX",
+    "website": "https://axiacorpltd.com/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "BIND.VX": {
+    "slug": "bindura-nickel-corporation",
+    "aliases": [
+      "Bindura Nickel"
+    ],
+    "name": "Bindura Nickel Corporation Limited",
+    "exchange": "VFEX",
+    "website": "https://binduranickel.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Bindura_Nickel_Corporation"
+  },
+  "BAT.ZW": {
+    "slug": "british-american-tobacco-zimbabwe",
+    "aliases": [],
+    "name": "British American Tobacco Zimbabwe Limited",
+    "exchange": "ZSE",
+    "website": "http://www.batzimbabwe.com/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "CAFCA.ZW": {
+    "slug": "cafca",
+    "aliases": [],
+    "name": "Cafca Limited",
+    "exchange": "ZSE",
+    "website": "https://www.cafca.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/CAFCA"
+  },
+  "CMCL.VX": {
+    "slug": "caledonia-mining-corporation",
+    "aliases": [
+      "Caledonia Mining"
+    ],
+    "name": "Caledonia Mining Corporation Limited",
+    "exchange": "VFEX",
+    "website": "http://caledoniamining.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "CBZ.ZW": {
+    "slug": "cbz-holdings",
+    "aliases": [
+      "CBZ"
+    ],
+    "name": "CBZ Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.cbz.co.zw",
+    "wp_industry": "Financial services",
+    "wp_founded": "",
+    "wp_products": "Debit cards, credit cards, mortgages, wealth management, properties",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/CBZ_Holdings"
+  },
+  "CFI.ZW": {
+    "slug": "cfi-holdings",
+    "aliases": [],
+    "name": "CFI Holdings Limited",
+    "exchange": "ZSE",
+    "website": "http://www.cfigroup.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "COTT.ZW": {
+    "slug": "cottco-holdings",
+    "aliases": [],
+    "name": "Cottco Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.cottco.co.zw",
+    "wp_industry": "Cotton",
+    "wp_founded": "1994",
+    "wp_products": "Cotton lint, cottonseed",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Cotton_Company_of_Zimbabwe"
+  },
+  "DZL.ZW": {
+    "slug": "dairibord-holdings",
+    "aliases": [
+      "Dairibord"
+    ],
+    "name": "Dairibord Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.dairibord.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "DLTA.ZW": {
+    "slug": "delta-corporation",
+    "aliases": [
+      "Delta Corporation",
+      "Delta Corp"
+    ],
+    "name": "Delta Corporation Limited",
+    "exchange": "ZSE",
+    "website": "https://www.delta.co.zw",
+    "wp_industry": "Beverages",
+    "wp_founded": "1946",
+    "wp_products": "Beer, soft drinks",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Delta_Corporation"
+  },
+  "INFR.VX": {
+    "slug": "econet-infraco",
+    "aliases": [
+      "Econet InfraCo"
+    ],
+    "name": "Distributed Power Africa Limited t/a Econet InfraCo",
+    "exchange": "VFEX",
+    "website": "https://econetinfraco.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "EDGR.VX": {
+    "slug": "edgars-stores",
+    "aliases": [],
+    "name": "Edgars Stores Limited",
+    "exchange": "VFEX",
+    "website": "https://edgars.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "FBC.ZW": {
+    "slug": "fbc-holdings",
+    "aliases": [],
+    "name": "FBC Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.fbc.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "FIDL.ZW": {
+    "slug": "fidelity-life-assurance",
+    "aliases": [],
+    "name": "Fidelity Life Assurance Limited",
+    "exchange": "ZSE",
+    "website": "https://www.fidelitylife.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "FCA.VX": {
+    "slug": "first-capital-bank",
+    "aliases": [],
+    "name": "First Capital Bank Limited",
+    "exchange": "VFEX",
+    "website": "https://firstcapitalbank.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "FML.ZW": {
+    "slug": "first-mutual-holdings",
+    "aliases": [],
+    "name": "First Mutual Holdings Limited",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "GBH.ZW": {
+    "slug": "general-beltings-holdings",
+    "aliases": [],
+    "name": "General Beltings Holdings Limited",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "HIPO.ZW": {
+    "slug": "hippo-valley-estates",
+    "aliases": [
+      "Hippo Valley Estates"
+    ],
+    "name": "Hippo Valley Estates Limited",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Hippo_Valley_Estates"
+  },
+  "HCCL.ZW": {
+    "slug": "hwange-colliery-company",
+    "aliases": [
+      "Hwange Colliery"
+    ],
+    "name": "Hwange Colliery Company Limited",
+    "exchange": "ZSE",
+    "website": "https://www.hwangecolliery.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "INN.VX": {
+    "slug": "innscor-africa",
+    "aliases": [
+      "Innscor"
+    ],
+    "name": "Innscor Africa Limited",
+    "exchange": "VFEX",
+    "website": "http://innscorafrica.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "INV.VX": {
+    "slug": "invictus-energy",
+    "aliases": [],
+    "name": "Invictus Energy Limited",
+    "exchange": "VFEX",
+    "website": "https://invictusenergy.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "KAV.VX": {
+    "slug": "kavango-resources",
+    "aliases": [],
+    "name": "Kavango Resources PLC",
+    "exchange": "VFEX",
+    "website": "https://www.kavangoresources.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "MASH.ZW": {
+    "slug": "mashonaland-holdings",
+    "aliases": [],
+    "name": "Mashonaland Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.masholdings.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "MSHL.ZW": {
+    "slug": "masimba-holdings",
+    "aliases": [],
+    "name": "Masimba Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.masimbagroup.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "MEIK.ZW": {
+    "slug": "meikles",
+    "aliases": [],
+    "name": "Meikles Limited",
+    "exchange": "ZSE",
+    "website": "https://www.meiklesltd.com",
+    "wp_industry": "Retail",
+    "wp_founded": "November 15, 1915 in Harare, Zimbabwe",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Meikles_Limited"
+  },
+  "NPKZ.ZW": {
+    "slug": "nampak-zimbabwe",
+    "aliases": [],
+    "name": "Nampak Zimbabwe Limited",
+    "exchange": "ZSE",
+    "website": "https://www.nampak.com/zimbabwe.aspx",
+    "wp_industry": "Packaging",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Nampak"
+  },
+  "NED.VX": {
+    "slug": "nedbank-group",
+    "aliases": [],
+    "name": "Nedbank Group Limited",
+    "exchange": "VFEX",
+    "website": "https://www.corpserveregistrars.com",
+    "wp_industry": "Financial services",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Nedbank_Group"
+  },
+  "NMBZ.ZW": {
+    "slug": "nmbz-holdings",
+    "aliases": [
+      "NMB Bank"
+    ],
+    "name": "NMBZ Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://nmbz.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "OKZ.ZW": {
+    "slug": "ok-zimbabwe",
+    "aliases": [],
+    "name": "OK Zimbabwe Limited",
+    "exchange": "ZSE",
+    "website": "https://www.okziminvestor.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "OMU.VX": {
+    "slug": "old-mutual",
+    "aliases": [],
+    "name": "Old Mutual Limited",
+    "exchange": "VFEX",
+    "website": "https://www.oldmutual.com/",
+    "wp_industry": "Financial services",
+    "wp_founded": "(Cape Town, Cape Colony)",
+    "wp_products": "Life insurance; Savings and investment; Asset management; Banking; Short-term insurance",
+    "wp_wikipedia_url": "https://en.wikipedia.org/wiki/Old_Mutual"
+  },
+  "PHL.VX": {
+    "slug": "padenga-holdings",
+    "aliases": [
+      "Padenga"
+    ],
+    "name": "Padenga Holdings Limited",
+    "exchange": "VFEX",
+    "website": "https://padenga.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "PPC.ZW": {
+    "slug": "pretoria-portland-cement",
+    "aliases": [],
+    "name": "Pretoria Portland Cement Limited",
+    "exchange": "ZSE",
+    "website": "https://www.ppc.co.za/corporate",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "PROL.ZW": {
+    "slug": "proplastics",
+    "aliases": [],
+    "name": "Proplastics Limited",
+    "exchange": "ZSE",
+    "website": "https://www.proplastics.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "RTG.ZW": {
+    "slug": "rainbow-tourism-group",
+    "aliases": [
+      "Rainbow Tourism"
+    ],
+    "name": "Rainbow Tourism Group Limited",
+    "exchange": "ZSE",
+    "website": "https://www.rtgafrica.com/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "RIOZ.ZW": {
+    "slug": "riozim",
+    "aliases": [],
+    "name": "RioZim Limited",
+    "exchange": "ZSE",
+    "website": "https://www.riozim.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "SCIL.VX": {
+    "slug": "seed-co-international",
+    "aliases": [],
+    "name": "Seed Co International Limited",
+    "exchange": "VFEX",
+    "website": "https://seedcogroup.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "SEED.ZW": {
+    "slug": "seed-co",
+    "aliases": [],
+    "name": "Seed Co Limited",
+    "exchange": "ZSE",
+    "website": "https://seedcogroup.com/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "SIM.VX": {
+    "slug": "simbisa-brands",
+    "aliases": [
+      "Simbisa"
+    ],
+    "name": "Simbisa Brands Limited",
+    "exchange": "VFEX",
+    "website": "http://simbisabrands.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "SACL.ZW": {
+    "slug": "star-africa-corporation",
+    "aliases": [],
+    "name": "Star Africa Corporation Limited",
+    "exchange": "ZSE",
+    "website": "https://www.starafricacorporation.com/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "TANG.ZW": {
+    "slug": "tanganda",
+    "aliases": [],
+    "name": "Tanganda Limited",
+    "exchange": "ZSE",
+    "website": "https://www.tangandatea.com",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "TNCI.ZW": {
+    "slug": "tn-cybertech-investments-holdings",
+    "aliases": [],
+    "name": "TN CyberTech Investments Holdings Limited",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "TSL.VX": {
+    "slug": "tsl",
+    "aliases": [],
+    "name": "TSL Limited",
+    "exchange": "VFEX",
+    "website": "https://tsl.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "TURN.ZW": {
+    "slug": "turnall-holdings",
+    "aliases": [],
+    "name": "Turnall Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.turnall.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "UNIF.ZW": {
+    "slug": "unifreight-africa",
+    "aliases": [],
+    "name": "Unifreight Africa Limited",
+    "exchange": "ZSE",
+    "website": "https://www.swift.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "WPHL.VX": {
+    "slug": "west-properties-holdings",
+    "aliases": [
+      "WestProp"
+    ],
+    "name": "West Properties Holdings Limited",
+    "exchange": "VFEX",
+    "website": "https://westproperty.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "WILD.ZW": {
+    "slug": "willdale",
+    "aliases": [],
+    "name": "Willdale Limited",
+    "exchange": "ZSE",
+    "website": "https://willdale.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZBFH.ZW": {
+    "slug": "zb-financial-holdings",
+    "aliases": [],
+    "name": "ZB Financial Holdings Limited",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZECO.ZW": {
+    "slug": "zeco-holdings",
+    "aliases": [],
+    "name": "Zeco Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.zecoholdings.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZIMP.ZW": {
+    "slug": "zimbabwe-newspapers-1980",
+    "aliases": [
+      "Zimpapers"
+    ],
+    "name": "Zimbabwe Newspapers (1980) Limited",
+    "exchange": "ZSE",
+    "website": "https://www.zimpapers.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZSEH.ZW": {
+    "slug": "zimbabwe-stock-exchange-holdings",
+    "aliases": [],
+    "name": "Zimbabwe Stock Exchange Holdings",
+    "exchange": "ZSE",
+    "website": "",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZIMW.VX": {
+    "slug": "zimplow-holdings",
+    "aliases": [],
+    "name": "Zimplow Holdings Limited",
+    "exchange": "VFEX",
+    "website": "https://zimplow.co.zw/",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  },
+  "ZIMR.ZW": {
+    "slug": "zimre-holdings",
+    "aliases": [],
+    "name": "Zimre Holdings Limited",
+    "exchange": "ZSE",
+    "website": "https://www.zhl.co.zw",
+    "wp_industry": "",
+    "wp_founded": "",
+    "wp_products": "",
+    "wp_wikipedia_url": ""
+  }
+}

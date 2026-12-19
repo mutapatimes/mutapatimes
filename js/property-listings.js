@@ -68,7 +68,8 @@
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () { select(tab.dataset.list); });
     });
-    select(data.listings && data.listings.length ? 'listings' : 'rentals');
+    var rental = new URLSearchParams(location.search).get('listing') === 'rent';
+    select(!rental && data.listings && data.listings.length ? 'listings' : 'rentals');
     if (meta && data.fetched_at) {
       meta.textContent = relativeAge(data.fetched_at);
     }
