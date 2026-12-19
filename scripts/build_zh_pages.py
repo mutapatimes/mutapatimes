@@ -267,12 +267,7 @@ for key in sections:
     if key in pairs:
         filename, en = pairs[key]
         peer = Path(filename)
-        english_doc = language_links(peer.read_text(),origin+en,canonical)
-        if key and 'id="zh-section-link"' not in english_doc:
-            marker = '<div class="atlantic-foot-fine">'
-            link = f'<a id="zh-section-link" lang="zh-Hans" href="/zh/{key}/">{labels[key]}</a><span class="sep"> · </span>'
-            english_doc = english_doc.replace(marker,marker+link,1)
-        peer.write_text(english_doc)
+        peer.write_text(language_links(peer.read_text(),origin+en,canonical))
         doc = language_links(doc,origin+en,canonical)
     if key in ('schools','mining','property','fx'):
         target = '<div id="table">' if key=='fx' else '<div id="results" class="grid">'

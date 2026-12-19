@@ -27,6 +27,7 @@ class ChineseSearch(unittest.TestCase):
                          ('mining','mining/index.html'),('schools','schools/index.html')]:
             def links(file):
                 return re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"',file.read_text())
+            self.assertNotRegex(Path(peer).read_text(), r"""(?i)<a\b[^>]*href=["'](?:https://mutapatimes\.com)?/zh/""")
             pair = links(Path('zh',key,'index.html'))
             self.assertEqual(len(pair),3)
             self.assertEqual(pair,links(Path(peer)))
