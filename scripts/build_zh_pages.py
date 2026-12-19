@@ -263,6 +263,9 @@ sections = [*pages,*topics,'renting','admissions','settle']
 for key in sections:
     file = root/key/'index.html'
     doc = file.read_text()
+    tracking = '<script defer src="/zh/analytics.js"></script>'
+    if tracking not in doc:
+        doc = doc.replace('</head>', tracking + '</head>', 1)
     canonical = origin+'/'+str(file.parent)+'/'
     if key in pairs:
         filename, en = pairs[key]

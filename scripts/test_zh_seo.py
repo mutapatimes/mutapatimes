@@ -13,6 +13,7 @@ class ChineseSearch(unittest.TestCase):
             html = page.read_text()
             url = 'https://mutapatimes.com/'+str(page.parent)+'/'
             self.assertEqual(re.findall(r'rel="canonical" href="([^"]+)"',html),[url])
+            self.assertEqual(html.count('src="/zh/analytics.js"'),1)
             self.assertEqual(html.count('id="zh-schema"'),1)
             data = json.loads(re.search(r'id="zh-schema"[^>]*>(.*?)</script>',html)[1])
             self.assertEqual(data['url'],url)

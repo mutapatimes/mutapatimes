@@ -18,6 +18,7 @@ Disallow: /preview/
 
 Sitemap: https://mutapatimes.com/sitemap.xml
 Sitemap: https://mutapatimes.com/news-sitemap.xml
+Sitemap: https://mutapatimes.com/zh/sitemap.xml
 
 # AI crawlers - welcome to index our content
 User-agent: GPTBot

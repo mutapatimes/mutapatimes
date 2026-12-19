@@ -30,6 +30,7 @@ def sitemap_block():
         pfx = region_path_prefix(code)
         lines.append(f"Sitemap: {BASE_URL}{pfx}/sitemap.xml")
         lines.append(f"Sitemap: {BASE_URL}{pfx}/news-sitemap.xml")
+    lines.append(f"Sitemap: {BASE_URL}/zh/sitemap.xml")
     return "\n".join(lines)
 
 
