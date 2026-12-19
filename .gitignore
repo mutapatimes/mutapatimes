@@ -27,3 +27,7 @@ android/local.properties
 android/app/release/
 *.keystore
 *.jks
+
+# Image library: unreviewed candidates and the local review sheet
+img/library/candidates/
+library/

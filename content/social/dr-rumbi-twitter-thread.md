@@ -9,7 +9,7 @@ Post as a single thread. No em dashes, house style.
 
 **1/** Meet Dr Rumbi.
 
-A Zimbabwean-British doctor who wants to take what the West knows about medicine and carry it home to the women who need it. We spent a cool July afternoon with her at the Wellcome Collection. 🧵
+A Zimbabwean-British doctor who wants to take what the West knows about medicine and carry it home to the women who need it. We spent an afternoon with her at the Wellcome Collection. 🧵
 [attach: feed-1.png cover]
 
 **2/** She is a practising NHS doctor working in general practice, an educator, and the founder and CEO of Glacie Health, a women's-health venture built to close the gap between good intentions and the care women actually receive.
