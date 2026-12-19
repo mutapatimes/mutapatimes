@@ -2,79 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mutapatimes.com/za/</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/articles</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/economy</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/fx</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/markets</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/weather</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/property</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/jobs</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/johannesburg-news</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/cape-town-news</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/durban-news</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/pretoria-news</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mutapatimes.com/za/gqeberha-news</loc>
-    <lastmod>2026-12-19T09:17:54+00:00</lastmod>
+    <lastmod>2026-12-19T15:05:04+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -8905,6 +8905,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-17-south-africa-to-impose-import-control-on-steel-products.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/articles/2026-12-17-south-africa-v-england-asa-tribe-seizes-his-opportunity-in-j.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -9463,7 +9469,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-19-england-tighten-their-grip-as-proteas-crumble-at-the-wandere.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/articles/2026-12-19-gates-of-hell-are-open-sa-cyberattack-crisis-is-just-startin.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-19-kapp-urges-proteas-to-raise-their-game-at-newlands.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -9499,7 +9517,25 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-19-the-new-guggenheim-abu-dhabi-is-filled-with-trophies.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-19-what-links-pretoria-juba-and-seoul-the-saturday-quiz.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/articles/2026-12-19-who-should-run-south-africas-passenger-trains.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/articles/2026-12-19-why-investors-must-think-beyond-traditional-markets-lessons.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -17029,6 +17065,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-inside-the-20-year-effort-to-restore-south-africa-s-eastern-kalahari-16ce66</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/news/2026-12-19-kagiso-rabada-v-joe-root-headlines-five-key-battles-for-south-africa-against-9d2b9c</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -17149,6 +17191,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-s-ai-policy-faces-march-2027-cabinet-deadline-3ba35c</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-s-artisanal-mining-debate-shifts-towards-legal-recognition-a14f68</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-s-cell-c-quietly-acquires-melon-mobile-a-virtual-operator-built-on-c5a319</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -17162,6 +17216,12 @@
   </url>
   <url>
     <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-s-inflation-nears-three-year-high-0b4e9d</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-s-mining-sector-needs-more-than-power-e5cde5</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -17185,6 +17245,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-surpasses-1-million-tourist-arrivals-in-october-2903fc</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mutapatimes.com/za/news/2026-12-19-south-africa-wins-wanderlust-award-for-world-s-most-desirable-nature-and-1e6b81</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -17198,6 +17264,12 @@
   </url>
   <url>
     <loc>https://mutapatimes.com/za/news/2026-12-19-south-african-billionaire-patrice-motsepe-s-harmony-gold-faces-us-investor-law-502721</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mutapatimes.com/za/news/2026-12-19-south-african-cinema-in-search-of-an-audience-4aa2d1</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
