@@ -337,33 +337,20 @@ function fetchNews() {
   });
 }
 
-// Sort articles based on active sort mode
-// Featured CMS articles with a headline_position are always pinned to the top
+// All sources use the same publication window and chronology.
+function recentMainStory(article) {
+  var age = Date.now() - Date.parse(article.publishedAt);
+  return age >= 0 && age < FEED_MAX_AGE_MS;
+}
+
 function sortArticles(articles) {
-  if (_activeSort === "verified") {
-    articles.sort(function(a, b) {
-      // Featured articles always first
-      var aPin = a.featured ? (a.headlinePosition || 999) : Infinity;
-      var bPin = b.featured ? (b.headlinePosition || 999) : Infinity;
-      if (aPin !== bPin) return aPin - bPin;
-      var aVerified = isReputableSource(a.source) ? 1 : 0;
-      var bVerified = isReputableSource(b.source) ? 1 : 0;
-      if (bVerified !== aVerified) return bVerified - aVerified;
-      var dateA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-      var dateB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-      return dateB - dateA;
-    });
-  } else {
-    // Default: newest first, but featured articles pinned to top
-    articles.sort(function(a, b) {
-      var aPin = a.featured ? (a.headlinePosition || 999) : Infinity;
-      var bPin = b.featured ? (b.headlinePosition || 999) : Infinity;
-      if (aPin !== bPin) return aPin - bPin;
-      var dateA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-      var dateB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-      return dateB - dateA;
-    });
-  }
+  articles.sort(function(a, b) {
+    if (_activeSort === "verified") {
+      var priority = Number(!!isReputableSource(b.source)) - Number(!!isReputableSource(a.source));
+      if (priority) return priority;
+    }
+    return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+  });
 }
 
 function filterByCategory(category) {
@@ -521,11 +508,12 @@ function parseCmsFrontmatter(raw) {
 // MAIN STORIES — multiple RSS feeds combined, sorted by newest
 // ============================================================
 function loadMainStories() {
-  var cacheKey = "main_all_v5" + (window.MT_BASE ? "_" + window.MT_REGION : ""); // v3: Zimbabwe-relevance filter applied at normalize time
+  var cacheKey = "main_all_v6" + (window.MT_BASE ? "_" + window.MT_REGION : ""); // v3: Zimbabwe-relevance filter applied at normalize time
   var cached = getCache(cacheKey);
   if (cached) {
-    _allMainArticles = cached;
-    renderMainStories(cached);
+    _allMainArticles = cached.filter(recentMainStory);
+    sortArticles(_allMainArticles);
+    renderMainStories(_allMainArticles);
     return;
   }
 
@@ -546,12 +534,7 @@ function loadMainStories() {
   function finalizeMainStories() {
     if (!rssComplete || !archiveLoaded || !cmsLoaded) return;
     clearTimeout(_mainTimeout);
-    allArticles = deduplicateArticles(allArticles);
-    allArticles = allArticles.filter(function(a) {
-      // CMS/featured articles bypass age filter — they are editorially managed
-      if (a.isCmsArticle || a.featured) return true;
-      return isValidArticle(a.publishedAt);
-    });
+    allArticles = deduplicateArticles(allArticles.filter(recentMainStory));
     allArticles = deduplicateByTopic(allArticles, 0.4);
     sortArticles(allArticles);
     setCache(cacheKey, allArticles);

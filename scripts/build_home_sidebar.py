@@ -74,10 +74,16 @@ def build():
         if not Path('articles',slug+'.html').is_file():
             continue
         original = row.get('source_type') == 'original'
-        if not original and row.get('date','')[:10] < (NOW-timedelta(days=30)).date().isoformat():
+        try:
+            published = datetime.fromisoformat((row.get('date') or '').replace('Z', '+00:00'))
+        except ValueError:
+            continue
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        if not NOW - timedelta(days=7) < published <= NOW:
             continue
         articles.append(dict(title=row['title'], url='/articles/'+slug+'.html',
-            description=row.get('summary') or '', publishedAt=row.get('date') or '',
+            description=row.get('summary') or '', publishedAt=published.isoformat(),
             source='The Mutapa Times' if original else row.get('author') or 'Wire',
             isCmsArticle=original, hasCmsPage=True, isLocal=False,
             featured=False))
