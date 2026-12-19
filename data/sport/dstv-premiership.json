@@ -49,6 +49,19 @@
   },
   {
    "rank": 4,
+   "team": "Kaizer Chiefs",
+   "badge": "https://r2.thesportsdb.com/images/media/team/badge/akwtlr1583614121.png/tiny",
+   "played": 13,
+   "win": 4,
+   "draw": 7,
+   "loss": 2,
+   "gf": 17,
+   "ga": 13,
+   "gd": 4,
+   "points": 19
+  },
+  {
+   "rank": 5,
    "team": "Milford",
    "badge": "https://r2.thesportsdb.com/images/media/team/badge/mhng2d1784744401.png/tiny",
    "played": 13,
@@ -59,37 +72,24 @@
    "ga": 10,
    "gd": 2,
    "points": 19
-  },
-  {
-   "rank": 5,
-   "team": "Kaizer Chiefs",
-   "badge": "https://r2.thesportsdb.com/images/media/team/badge/akwtlr1583614121.png/tiny",
-   "played": 12,
-   "win": 4,
-   "draw": 6,
-   "loss": 2,
-   "gf": 17,
-   "ga": 13,
-   "gd": 4,
-   "points": 18
   }
  ],
  "results": [
   {
    "date": "2026-12-19",
-   "home": "Amazulu",
-   "away": "Kruger United",
+   "home": "Orlando Pirates",
+   "away": "Polokwane City",
    "hs": null,
    "as": null
   }
  ],
  "fixtures": [
   {
-   "date": "2026-12-19",
-   "time": "18:15",
-   "home": "Orlando Pirates",
-   "away": "Polokwane City"
+   "date": "2026-12-20",
+   "time": "13:30",
+   "home": "TS Galaxy",
+   "away": "Milford"
   }
  ],
- "updated": "2026-12-19T17:08:35+00:00"
+ "updated": "2026-12-19T21:23:17+00:00"
 }
