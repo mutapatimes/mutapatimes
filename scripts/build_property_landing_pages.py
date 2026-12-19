@@ -24,7 +24,7 @@ def _md5_12(s):
     return hashlib.md5((s or "").encode("utf-8")).hexdigest()[:12]
 
 
-def collect_items(include_rentals=False):
+def collect_items():
     items = []
     p = os.path.join(ROOT, "data", "property-listings.json")
     if not os.path.exists(p):
@@ -34,10 +34,7 @@ def collect_items(include_rentals=False):
     except (json.JSONDecodeError, OSError):
         return items
 
-    rows = list(data.get("listings") or data.get("items") or [])
-    if include_rentals:
-        rows.extend(data.get("rentals") or [])
-    for li in rows:
+    for li in (data.get("listings") or data.get("items") or []):
         url = (li.get("url") or "").strip()
         title = (li.get("title") or "").strip()
         if not url or not title:
@@ -50,12 +47,9 @@ def collect_items(include_rentals=False):
         agent = li.get("agent") or li.get("agency") or ""
         source = (li.get("source") or "property.co.zw").strip()
 
-        rental = "/for-rent/" in url
-        if rental:
-            ptype = "To rent"
         spec_parts = []
         if price:
-            spec_parts.append(str(price) + (" / month" if rental else ""))
+            spec_parts.append(str(price))
         if beds:
             spec_parts.append(f"{beds} bed")
         if baths:
@@ -67,15 +61,11 @@ def collect_items(include_rentals=False):
         desc = (li.get("description") or li.get("summary") or "").strip()
         body = desc or spec or "Zimbabwe property listing"
 
-        card = f"/img/cards/properties/{_md5_12(url)}.png"
-        if include_rentals and not os.path.isfile(os.path.join(ROOT, card.lstrip("/"))):
-            photo = li.get("image") or ""
-            card = photo if photo.startswith("https://") else "/img/harare-palms.jpg"
         items.append({
             "title": title,
             "description": body[:280],
             "kind_label": ptype.upper() if isinstance(ptype, str) else "PROPERTY",
-            "card_path": card,
+            "card_path": f"/img/cards/properties/{_md5_12(url)}.png",
             "destination": url,
             "spec": spec,
             "key": url,
@@ -180,9 +170,7 @@ TEMPLATE = """<!doctype html>
 def build_one(item, out_dir):
     h = _md5_12(item["key"])
     canonical = f"{BASE_URL}/property-landing/{h}.html"
-    card_url = item["card_path"]
-    if card_url.startswith("/"):
-        card_url = BASE_URL + card_url
+    card_url = f"{BASE_URL}{item['card_path']}"
     spec_html = (
         f'<p class="spec">{escape(item["spec"])}</p>'
         if item.get("spec") else ""
@@ -191,8 +179,8 @@ def build_one(item, out_dir):
         title_esc=escape(item["title"]),
         desc_esc=escape((item.get("description") or "")[:280]),
         canonical=canonical,
-        card_url=escape(card_url),
-        card_path=escape(item["card_path"]),
+        card_url=card_url,
+        card_path=item["card_path"],
         kind_label_esc=escape(item.get("kind_label") or "Property"),
         spec_html=spec_html,
         destination_esc=escape(item["destination"]),
@@ -202,12 +190,6 @@ def build_one(item, out_dir):
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
     return h
-
-
-def site_listing_links():
-    """Build all English click destinations without pruning older shared links."""
-    return {item["key"]: "/property-landing/" + build_one(item, OUT_DIR) + ".html"
-            for item in collect_items(include_rentals=True)}
 
 
 def prune_stale(active_hashes, out_dir):

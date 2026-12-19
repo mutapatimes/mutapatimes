@@ -1,9 +1,9 @@
 /**
- * Live property listings — renders /data/home-properties.json
+ * Live property listings — renders data/property-listings.json
  * (scraped from property.co.zw every 6h by GitHub Actions).
  */
 (function () {
-  var DATA_URL = '/data/home-properties.json';
+  var DATA_URL = 'data/property-listings.json';
   var DISPLAY_COUNT = 12;
   var grid = document.getElementById('listingsGrid');
   var meta = document.getElementById('listingsMeta');
@@ -42,8 +42,8 @@
       : '<div class="prop-listing-image"></div>';
 
     return (
-      '<a class="prop-listing-card" href="' + escapeHtml(l.detail_url) +
-      '">' +
+      '<a class="prop-listing-card" href="' + escapeHtml(l.url) +
+      '" target="_blank" rel="noopener">' +
         img +
         '<div class="prop-listing-body">' +
           (l.price ? '<p class="prop-listing-price">' + escapeHtml(l.price) + '</p>' : '') +
@@ -75,7 +75,7 @@
     })
     .then(render)
     .catch(function (err) {
-      grid.innerHTML = '<p class="prop-listings-error">Listings unavailable. Please try again later.</p>';
+      grid.innerHTML = '<p class="prop-listings-error">Listings unavailable. <a href="https://www.property.co.zw/houses-for-sale" target="_blank" rel="noopener">View on property.co.zw</a></p>';
       if (window.console) console.warn('Property listings fetch failed:', err);
     });
 })();
