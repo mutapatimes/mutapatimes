@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from build_property_landing_pages import site_listing_links
 
 ROOT = Path('index.html')
 NOW = datetime.now(timezone(timedelta(hours=2)))
@@ -30,7 +31,7 @@ def house(r, rental):
     if rental and r.get('price'):
         price += ' / month'
     beds = escape(str(r.get('beds') or ''))
-    return (f'<a class="rail-house" href="{escape(r["url"])}" target="_blank" rel="noopener noreferrer">'
+    return (f'<a class="rail-house" href="{escape(r["detail_url"])}">'
             f'{photo}<strong>{price}</strong><span>{escape(r.get("location") or r["title"])}</span>'
             + (f'<small>{beds} bed</small>' if beds else '') + '</a>')
 
@@ -49,6 +50,11 @@ def open_jobs(rows):
 
 def build():
     listings = json.loads(Path('data/property-listings.json').read_text())
+    links = site_listing_links()
+    for field in ('listings', 'rentals'):
+        for row in listings.get(field, []):
+            row['detail_url'] = links.get(row['url'], '/property')
+    Path('data/home-properties.json').write_text(json.dumps(listings, ensure_ascii=False))
     jobs = json.loads(Path('data/jobs.json').read_text())['jobs']
     rail = ['<section class="market-rail" aria-label="Property and jobs">',
             '<h3>Property <a href="/property">All properties →</a></h3>']
