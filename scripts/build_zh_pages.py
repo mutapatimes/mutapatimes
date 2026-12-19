@@ -288,3 +288,49 @@ urls = [origin+'/'+str(root/key)+'/' for key in sections]
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls) + '</urlset>\n')
+
+# Only these newsroom-authored guides are cleared for full-text syndication.
+# The general news feed contains links to third-party reporting.
+def publish_originals():
+    from email.utils import format_datetime
+    from xml.dom.minidom import Document
+
+    doc = Document()
+    def element(parent, name, value=None, cdata=False):
+        node = parent.appendChild(doc.createElement(name))
+        if value is not None:
+            node.appendChild(doc.createCDATASection(value) if cdata else doc.createTextNode(value))
+        return node
+
+    rss = element(doc,'rss')
+    rss.setAttribute('version','2.0')
+    channel = element(rss,'channel')
+    element(channel,'title','穆塔帕时报 · 中文原创')
+    element(channel,'link',origin+'/zh/')
+    element(channel,'description','津巴布韦商业和生活指南')
+    element(channel,'language','zh-CN')
+    for slug in ('settle','renting','admissions'):
+        page = (root/slug/'index.html').read_text()
+        title = re.search(r'<h1[^>]*>(.*?)</h1>',page,re.S)[1]
+        day = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})"',page)[1]
+        body = page.split('class="article-body article-body-longform">',1)[1].split('<hr>',1)[0]
+        body = re.split(r'<section[^>]*><h2>(?:查询短住价格|访校期间的住宿|哈拉雷英文资讯)',body)[0]
+        body = re.sub(r'<(form|button|script|style)\b.*?</\1>', '',body,flags=re.S)
+        parts = []
+        for tag, fragment in re.findall(r'<(h2|h3|p|li|blockquote)\b[^>]*>(.*?)</\1>',body,re.S):
+            fragment = re.sub(r'<br\s*/?>','\n',fragment)
+            for line in fragment.splitlines():
+                text = unescape(re.sub('<[^>]*>','',line)).strip()
+                if text and '→' not in text and '↗' not in text:
+                    parts.append('<p>'+h(text)+'</p>')
+        if not parts:
+            continue
+        item = element(channel,'item')
+        element(item,'title',unescape(re.sub('<[^>]*>','',title)),True)
+        element(item,'link',origin+'/zh/'+slug+'/')
+        element(item,'description',''.join(parts),True)
+        element(item,'source','穆塔帕时报')
+        element(item,'pubDate',format_datetime(datetime.fromisoformat(day).replace(tzinfo=timezone.utc),usegmt=True))
+    (root/'originals.xml').write_bytes(doc.toxml(encoding='utf-8'))
+
+publish_originals()

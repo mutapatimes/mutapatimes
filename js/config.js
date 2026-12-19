@@ -725,7 +725,13 @@ var ZIM_RELEVANT_TERMS = [
   "sables", "lady chevrons", "chevrons",
   "great zimbabwe", "great dyke", "shona", "ndebele"
 ];
+// Also apply the import policy to cached stories and browser RSS fallbacks.
+function allowedWireHeadline(article) {
+  return article && !/\b(?:rape[ds]?|raping|rapists?|gang[- ]?rape[ds]?|sexual(?:ly)?[- ](?:assault(?:ed|s|ing)?|abuse[ds]?|abusing|offen[cs]es?)|molest(?:ed|ing|ation|s)?|child (?:abuse|defilement)|defil(?:ed|ement|ing)|incest|domestic violence|wife[- ]beating|murder(?:ed|s|ing)?|homicide|manslaughter|armed robbery|kidnapp(?:ed|ing))\b/i.test(article.title || "");
+}
+
 function isZimRelevant(article) {
+  if (!allowedWireHeadline(article)) return false;
   if (!article) return false;
   // Other editions (e.g. /za) cover their own country, not Zimbabwe: their
   // regional feeds are already scoped, so skip the Zimbabwe keyword filter.
@@ -1379,6 +1385,7 @@ function createShareGroup(title, url, articleData) {
 // RENDER: Main stories — single column layout
 // ============================================================
 function renderMainStories(articles) {
+  articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#main-stories");
   if (!container.length) return;
   container.empty();
@@ -1907,6 +1914,7 @@ function makeSpotlightPlaceholder(source) {
 }
 
 function renderSpotlightStories(articles) {
+  articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#spotlight-stories");
   if (!container.length) return;
   container.empty();
@@ -2206,6 +2214,7 @@ function appendCmsSpotlightItems(container, articles) {
 // RENDER: GNews More — secondary articles below spotlight
 // ============================================================
 function renderGnewsMore(articles) {
+  articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#gnews-more");
   if (!container.length) return;
   container.empty();
@@ -2275,6 +2284,7 @@ function renderGnewsMore(articles) {
 // RENDER: Sidebar — text-only stacked headlines
 // ============================================================
 function renderSidebarStories(articles) {
+  articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#sidebar-stories");
   if (!container.length) return;
   container.empty();

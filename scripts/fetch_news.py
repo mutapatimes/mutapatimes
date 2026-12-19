@@ -312,14 +312,17 @@ _JUNK_TITLE_PATTERNS = [
 ]
 
 
+# Reject personal crime headlines before syndication, regardless of feed category.
+PERSONAL_CRIME = re.compile(r"\b(?:rape[ds]?|raping|rapists?|gang[- ]?rape[ds]?|sexual(?:ly)?[- ](?:assault(?:ed|s|ing)?|abuse[ds]?|abusing|offen[cs]es?)|molest(?:ed|ing|ation|s)?|child (?:abuse|defilement)|defil(?:ed|ement|ing)|incest|domestic violence|wife[- ]beating|murder(?:ed|s|ing)?|homicide|manslaughter|armed robbery|kidnapp(?:ed|ing))\b", re.I)
+
+
 def is_zw_relevant(article):
     """Check if an article is a real Zimbabwe story published within the last 30 days."""
     from datetime import datetime, timezone
 
     title = (article.get("title", "") or "").strip()
 
-    # Reject empty titles
-    if not title:
+    if not title or PERSONAL_CRIME.search(title):
         return False
 
     # Reject homepage/landing-page titles (not real articles)
@@ -1201,6 +1204,8 @@ def update_archive(new_articles):
 
     added = 0
     for a in new_articles:
+        if PERSONAL_CRIME.search(a.get("title") or ""):
+            continue
         url = a.get("url", "")
         title = a.get("title", "")
         if not url or url in seen_urls:
@@ -1262,6 +1267,8 @@ _CMS_CATEGORY_RULES = [
 def _is_banned_topic(title, description=""):
     """True when an article looks like Crime or Politics. Used to skip
     imports — those beats are off the editorial menu."""
+    if PERSONAL_CRIME.search(title or ""):
+        return True
     t = " " + (title or "").lower() + " " + (description or "").lower() + " "
     for words in _BANNED_CATEGORY_KEYWORDS.values():
         if any(w in t for w in words):
