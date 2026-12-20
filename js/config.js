@@ -317,7 +317,7 @@ function fetchNews() {
   loadAiDescriptions(function() {
     loadMainStories();
     loadSpotlightStories();
-    loadSidebarStories();
+    if (document.getElementById("sidebar-stories")) loadSidebarStories();
   });
 
   // Category filter chip clicks
