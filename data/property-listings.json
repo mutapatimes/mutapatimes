@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T12:09:57.152887+00:00",
+  "fetched_at": "2026-12-20T17:19:03.152068+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -357,15 +357,6 @@
       "baths": "2"
     },
     {
-      "title": "Zengeza 1 -Nhembe Road",
-      "url": "https://www.property.co.zw/for-rent/houses-tsk261755",
-      "price": "USD 350",
-      "location": "Zengeza, Chitungwiza",
-      "image": "https://www.property.co.zw/uploadedfiles/79/8c/7a/798c7a19-9670-4afd-ab01-3e0e9cd9b22f_thumbnail591.webp",
-      "beds": "3",
-      "baths": "2"
-    },
-    {
       "title": "Double-Storey Executive Home | Mount Pleasant Heights | US$1,400/month",
       "url": "https://www.property.co.zw/for-rent/houses-oas1039",
       "price": "USD 1,400",
@@ -391,8 +382,17 @@
       "image": "https://www.property.co.zw/uploadedfiles/7e/25/64/7e256441-f36d-41a3-9c22-c1560ebf2c92_thumbnail591.webp",
       "beds": "4",
       "baths": "4"
+    },
+    {
+      "title": "Avonlea house for rent",
+      "url": "https://www.property.co.zw/for-rent/houses-kha246671",
+      "price": "USD 1,000",
+      "location": "Avonlea, Harare West",
+      "image": "https://www.property.co.zw/uploadedfiles/91/3d/d0/913dd05e-1f9b-4ac4-83d3-b7cfcb6da773_thumbnail591.webp",
+      "beds": "3",
+      "baths": "1"
     }
   ],
-  "rentals_fetched_at": "2026-12-20T12:09:57.922041+00:00",
+  "rentals_fetched_at": "2026-12-20T17:19:03.926516+00:00",
   "rentals_source": "https://www.property.co.zw/houses-for-rent"
 }
