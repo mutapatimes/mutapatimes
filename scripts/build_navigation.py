@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 import urllib.request
+import services
 
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
@@ -25,6 +26,7 @@ PAGES = {}
 ARTICLE_LINKS = defaultdict(list)
 ARTICLE_PARENTS = {}
 ARTICLE_TITLES = {}
+LINK_COMPANIES = None
 
 
 def breadcrumb_schema(entries):
@@ -58,7 +60,7 @@ def api(path):
         req = urllib.request.Request(MOSI+'/api/v1/'+path, headers={'User-Agent':'MutapaTimes/1.0'})
         with urllib.request.urlopen(req,timeout=12) as res:
             data = json.load(res)
-            if isinstance(data,dict):
+            if isinstance(data,dict) or (path.startswith("corporate-actions?") and isinstance(data,list)):
                 return data
     except (OSError,ValueError) as exc:
         print('Mosi Market unavailable:',path,exc)
@@ -184,10 +186,11 @@ def number(value):
     return isinstance(value,(float,int)) and math.isfinite(value)
 
 
-def quotes():
+def quotes(history):
     results = {}
     for ex,unit in [('ZSE','ZWG c'),('VFEX','US$')]:
         snap = api('market/snapshot?exchange='+ex)
+        services.update_closes(history,ex,snap)
         if snap.get('price_unit')!=unit or snap.get('exchange')!=ex or not snap.get('as_of'):
             continue
         for row in snap.get('stocks') or []:
@@ -212,7 +215,10 @@ def companies(rows):
             for key in ('name','website','wp_industry','wp_founded','wp_products','wp_wikipedia_url'):
                 if isinstance(record.get(key),str) and record[key]:
                     profile[key]=record[key]
-    data = quotes()
+    global LINK_COMPANIES
+    LINK_COMPANIES = services.article_linker(registry)
+    extra = services.Services(registry,rows,api,page)
+    data = quotes(extra.history)
     table = []
     source = link('Mosi Market',MOSI+'/markets/companies')
     for ticker,info in sorted(registry.items(),key=lambda item:item[1]['name']):
@@ -240,6 +246,7 @@ def companies(rows):
             facts.append(('Background',link('Wikipedia ↗',info['wp_wikipedia_url'])))
         if facts:
             body += '<dl class="desk-facts">'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in facts)+'</dl>'
+        body += extra.profile(ticker,info,price,change,day,volume)
         if related:
             body += '<h2>In the news</h2>'+story_list(related[:10])
         body += link('Research '+ticker+' on Mosi Market ↗',detail)
@@ -247,6 +254,7 @@ def companies(rows):
              [('Markets','/markets'),('Companies','/companies/')],bool(related or len(facts)>=2))
         table.append(f'<tr data-market="{ex}"><td>{link(short,url)}<small>{ticker} · {ex}</small></td><td>{price}<small>{h(day)}</small></td><td>{change}</td></tr>')
     directory = f"""<p class="desk-credit">ZSE and VFEX company profiles and closing prices from {source} ↗</p>
+    {extra.comparison()}
     <form class="desk-filter" role="search"><input type="search" aria-label="Company or ticker" placeholder="Search companies or tickers">
     <select aria-label="Exchange"><option value="">Both exchanges</option><option>ZSE</option><option>VFEX</option></select></form>
     <p id="desk-count" aria-live="polite">{len(table)} companies</p>
@@ -275,7 +283,7 @@ def render(template,url,title,description,body,index):
 
 
 FINANCE = [('Markets','/markets'),('Companies','/companies/'),('ZSE','/zse/'),('VFEX','/vfex/'),
-           ('Currencies','/fx'),('Commodities','/markets#commodities'),('Economy','/economy')]
+           ('Currencies','/fx'),('Commodities','/markets#commodities'),('Dividends','/dividends/'),('Indicators','/indicators/'),('Economy','/economy')]
 DIRECTORIES = [('Property','/property','Homes for sale and rent, with regional price trends.'),
                ('Jobs','/jobs','Search vacancies by role, location and contract type.'),
                ('Schools','/schools/','Find independent schools by town, age group and boarding options.'),
@@ -362,7 +370,7 @@ def decorate(path,menu):
         active = prefix+'/news/'
     if not prefix and (url in ('/jobs','/cities/') or url.startswith('/schools/')):
         active = '/directories/'
-    if '/companies/' in url or url.startswith(('/zse/','/vfex/')):
+    if url in ('/dividends/','/indicators/') or '/companies/' in url or url.startswith(('/zse/','/vfex/')):
         active = '/markets'
     elif '/business/' in url:
         active = prefix+'/business/'
@@ -398,6 +406,8 @@ def decorate(path,menu):
         if 'section-title-group' in doc:
             doc = re.sub(r'(<div class="section-title-group">.*?</nav><div>.*?</div>)',r'\1</div>',doc,count=1,flags=re.S)
     if parent:
+        if not prefix and LINK_COMPANIES:
+            doc = LINK_COMPANIES(doc)
         trail = [('South Africa' if prefix else 'Zimbabwe',prefix+'/'),parent]
         doc = replace_trail(doc,trail+[(ARTICLE_TITLES[raw],raw)])
         trail += ARTICLE_LINKS[raw]
@@ -407,10 +417,10 @@ def decorate(path,menu):
         doc = re.sub(r'<nav class="article-breadcrumb"[^>]*>.*?</nav>',lambda _:crumbs(trail) if trail else "",doc,count=1,flags=re.S)
     if path.stem.endswith('-news') and 'class="city-page"' in doc:
         doc = doc.replace('<header class="section-heading">',crumbs([('Cities',prefix+'/cities/')])+'<header class="section-heading">',1)
-    doc = re.sub(r'((?:src|href)="[^"]*?/js/(?:nav|property-listings|articles)\.js|src="js/(?:nav|property-listings|articles)\.js)(?:\?v=[\w-]+)?"',r'\1?v=phase3"',doc)
+    doc = re.sub(r'((?:src|href)="[^"]*?/js/(?:nav|jobs|property-listings|articles)\.js|src="js/(?:nav|jobs|property-listings|articles)\.js)(?:\?v=[\w-]+)?"',r'\1?v=services1"',doc)
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=phase3">\n</head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)
     path.write_text(doc)
 
 
@@ -419,7 +429,7 @@ def publish():
     rows = build_desks('')
     publish_products(rows)
     companies(rows)
-    build_desks('/za')
+    services.south_africa(build_desks('/za'))
     for url,parts in PAGES.items():
         render(archive['/za' if url.startswith('/za/') else ''],url,*parts)
     for prefix in ('','/za'):

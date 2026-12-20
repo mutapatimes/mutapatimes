@@ -60,7 +60,7 @@ jobs:
 
       - name: Index published Chinese-edition stories
         run: |
-          cp scripts/build_navigation.py scripts/standardise_za_analytics.py scripts/collect_zh_sources.py scripts/build_zh_news.py scripts/build_zh_pages.py "$RUNNER_TEMP/"
+          cp scripts/services.py scripts/build_navigation.py scripts/standardise_za_analytics.py scripts/collect_zh_sources.py scripts/build_zh_news.py scripts/build_zh_pages.py "$RUNNER_TEMP/"
           python3 "$RUNNER_TEMP/build_zh_news.py" --collect "$RUNNER_TEMP/zh.json"
 
       - name: Build English homepage listings and news index

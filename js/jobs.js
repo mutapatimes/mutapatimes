@@ -192,6 +192,7 @@
     var metaLine = [];
     if (j.location) metaLine.push('<span class="job-card-pill job-card-pill--loc">' + escapeHtml(j.location) + '</span>');
     if (j.type) metaLine.push('<span class="job-card-pill">' + escapeHtml(j.type) + '</span>');
+    if (j.industry) metaLine.push('<span class="job-card-pill">' + escapeHtml(j.industry) + '</span>');
     if (j.salary) metaLine.push('<span class="job-card-pill job-card-pill--pay">' + escapeHtml(j.salary) + '</span>');
     if (j.expires) metaLine.push('<span class="job-card-pill job-card-pill--time">Closes ' + escapeHtml(j.expires) + '</span>');
 
@@ -286,12 +287,33 @@
     }
   }
 
+  var params = new URLSearchParams(location.search);
+  var controls = document.createElement('div');
+  controls.className = 'service-controls';
+  controls.innerHTML = '<select aria-label="Industry"><option value="">All industries</option></select>' +
+    '<select aria-label="Employer"><option value="">All employers</option></select>' +
+    '<select aria-label="Vacancy order"><option value="">Latest listings</option><option value="close">Closing soonest</option></select>' +
+    '<label><input type="checkbox"> Salary shown</label><button type="button">Clear filters</button>';
+  var industry = controls.children[0], employer = controls.children[1], order = controls.children[2], paid = controls.querySelector('input');
+  var stats = document.createElement('p');
+  stats.className = 'service-result';
+  stats.setAttribute('aria-live','polite');
+  grid.before(controls,stats);
+  controls.addEventListener('change',applyFilters);
+  controls.querySelector('button').onclick = function () {
+    [industry,employer,order,locationEl,typeEl,searchEl].forEach(function (el) { el.value = ''; });
+    paid.checked = false;
+    applyFilters();
+  };
   function applyFilters() {
     var q = (searchEl && searchEl.value || '').toLowerCase().trim();
     var loc = locationEl && locationEl.value || '';
     var typ = typeEl && typeEl.value || '';
 
     var filtered = _allJobs.filter(function (j) {
+      if (industry.value && j.industry !== industry.value) return false;
+      if (employer.value && j.company !== employer.value) return false;
+      if (paid.checked && !/\d/.test(j.salary || '')) return false;
       if (loc && j.location !== loc) return false;
       if (typ && j.type !== typ) return false;
       if (q) {
@@ -306,6 +328,18 @@
       return true;
     });
 
+    if (order.value) filtered.sort(function (a,b) {
+      return (a.deadline || '9999').localeCompare(b.deadline || '9999');
+    });
+    var selected = {city:loc, employer:employer.value, industry:industry.value, q:q, type:typ, order:order.value, salary:paid.checked?'1':''};
+    Object.keys(selected).forEach(function (key) {
+      if (selected[key]) params.set(key,selected[key]); else params.delete(key);
+    });
+    history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+    stats.textContent = (employer.value ? employer.value + ' · ' : '') + filtered.length + (filtered.length===1?' vacancy':' vacancies');
+    if (employer.value && filtered.length) {
+      stats.textContent += ' · ' + Array.from(new Set(filtered.map(function (j) {return j.location;}).filter(Boolean))).join(', ');
+    }
     _filtered = filtered;
     _shown = PAGE_SIZE;
     renderList();
@@ -350,6 +384,8 @@
     // Mix the first-party internships in with the scraped vacancies.
     // They appear at the top so they don't get lost on the second
     // page, but use exactly the same card layout as everything else.
+    var today = new Date(Date.now() + 7200000).toISOString().slice(0,10);
+    scraped = scraped.filter(function (job) {return !job.deadline || job.deadline >= today;});
     _allJobs = INTERNAL_INTERNSHIPS.concat(scraped);
     if (!_allJobs.length) {
       grid.innerHTML = '<p class="jobs-empty">No vacancies available right now. Check back soon.</p>';
@@ -357,6 +393,20 @@
       return;
     }
     populateFilters(_allJobs);
+    [[employer,'company'],[industry,'industry']].forEach(function (pair) {
+      Array.from(new Set(_allJobs.map(function (j) { return j[pair[1]]; }).filter(Boolean))).sort().forEach(function (v) {
+        pair[0].add(new Option(v,v));
+      });
+    });
+    [[locationEl,'city'],[typeEl,'type'],[industry,'industry'],[employer,'employer'],[order,'order']].forEach(function (pair) {
+      var requested = params.get(pair[1]) || '';
+      if (requested && pair[0] !== order && !Array.from(pair[0].options).some(function (o) {return o.value === requested;})) {
+        pair[0].add(new Option(requested,requested));
+      }
+      pair[0].value = requested;
+    });
+    searchEl.value = params.get('q') || '';
+    paid.checked = params.get('salary')==='1';
     applyFilters();
     if (meta) {
       var sources = (data && data.sources || []).join(' + ');

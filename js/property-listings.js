@@ -4,7 +4,6 @@
  */
 (function () {
   var DATA_URL = 'data/property-listings.json';
-  var DISPLAY_COUNT = 12;
   var grid = document.getElementById('listingsGrid');
   var meta = document.getElementById('listingsMeta');
   if (!grid) return;
@@ -56,23 +55,46 @@
   }
 
   function render(data) {
+    var query = new URLSearchParams(location.search);
     var tabs = document.querySelectorAll('.listing-tabs button');
-    function select(key) {
-      var rows = data[key] || [];
-      tabs.forEach(function (tab) {
-        tab.setAttribute('aria-pressed', String(tab.dataset.list === key));
+    var current = query.get('listing') === 'rent' ? 'rentals' : 'listings';
+    var filter = document.createElement('div');
+    filter.className = 'service-controls';
+    filter.innerHTML = '<input type="search" aria-label="Suburb or city" placeholder="Suburb or city">' +
+      '<select aria-label="Minimum bedrooms"><option value="0">Any bedrooms</option><option value="1">1+ bedrooms</option><option value="2">2+ bedrooms</option><option value="3">3+ bedrooms</option><option value="4">4+ bedrooms</option></select>' +
+      '<button type="button">Clear filters</button>';
+    grid.before(filter);
+    var area = filter.querySelector('input'), beds = filter.querySelector('select');
+    area.value = query.get('area') || '';
+    if (/^[1-4]$/.test(query.get('beds'))) beds.value = query.get('beds');
+    function select() {
+      var term = area.value.trim().toLowerCase();
+      var rows = (data[current] || []).filter(function (row) {
+        return (row.location || '').toLowerCase().includes(term) &&
+          (!Number(beds.value) || Number(row.beds) >= Number(beds.value));
       });
-      grid.innerHTML = rows.length ? rows.slice(0, DISPLAY_COUNT).map(renderCard).join('') :
-        '<p class="prop-listings-error">No listings available in this category.</p>';
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-pressed', String(tab.dataset.list === current));
+      });
+      grid.innerHTML = rows.length ? rows.map(renderCard).join('') :
+        '<p class="prop-listings-error">No listings match these filters.</p>';
+      var date = current === 'rentals' ? data.rentals_fetched_at : data.fetched_at;
+      if (meta) meta.textContent = rows.length + ' listings' + (date ? ' · ' + relativeAge(date) : '');
+    }
+    function update() {
+      query.set('listing', current === 'rentals' ? 'rent' : 'sale');
+      if (area.value) query.set('area', area.value); else query.delete('area');
+      if (+beds.value) query.set('beds', beds.value); else query.delete('beds');
+      history.replaceState(history.state, '', '?' + query + location.hash);
+      select();
     }
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { select(tab.dataset.list); });
+      tab.addEventListener('click', function () { current = tab.dataset.list; update(); });
     });
-    var rental = new URLSearchParams(location.search).get('listing') === 'rent';
-    select(!rental && data.listings && data.listings.length ? 'listings' : 'rentals');
-    if (meta && data.fetched_at) {
-      meta.textContent = relativeAge(data.fetched_at);
-    }
+    area.addEventListener('input', update);
+    beds.addEventListener('change', update);
+    filter.querySelector('button').onclick = function () { area.value = ''; beds.value = '0'; update(); };
+    select();
   }
 
   fetch(DATA_URL, { cache: 'no-cache' })
