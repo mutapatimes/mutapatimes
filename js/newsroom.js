@@ -11,6 +11,45 @@
   let lastCheck = 0, pending = [], snapshot, previous;
   try { previous = JSON.parse(localStorage.getItem(storageKey)); } catch {}
 
+  const zone = 'Africa/Harare';
+  const format = options => new Intl.DateTimeFormat('en-GB',{timeZone:zone,...options});
+  const date = format({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const clock = format({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const shortDate = format({day:'numeric',month:'short'});
+  const isoDay = new Intl.DateTimeFormat('sv-SE',{timeZone:zone});
+  let latest = 0;
+  function masthead() {
+    const now = new Date();
+    const day = byId('paper-date');
+    if (!day) return;
+    day.dateTime = isoDay.format(now);
+    day.textContent = date.format(now);
+    const time = byId('paper-clock');
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now)+' CAT';
+    if (!latest) return;
+    const update = byId('paper-update');
+    const stamp = update.querySelector('time');
+    stamp.dateTime = new Date(latest).toISOString();
+    stamp.textContent = (isoDay.format(latest) === day.dateTime ? '' : shortDate.format(latest)+', ')+clock.format(latest);
+    stamp.title = 'Newest story published '+date.format(latest)+' at '+clock.format(latest)+' CAT';
+    update.hidden = false;
+  }
+  function updateEdition() {
+    latest = _allMainArticles.reduce((max,a) => {
+      const t = Date.parse(a.publishedAt);
+      return t > max && t <= Date.now() && (visible(a) || _spotlightUrls[a.url]) ? t : max;
+    },0);
+    masthead();
+  }
+  function tick() {
+    masthead();
+    setTimeout(tick,60000-Date.now()%60000);
+  }
+  tick();
+  document.addEventListener('visibilitychange',masthead);
+  document.addEventListener('mt:feed-ready',updateEdition);
+
   async function get(url) {
     const res = await fetch(url, {...options, signal:AbortSignal.timeout(10000)});
     if (!res.ok) throw Error(res.status);
@@ -79,6 +118,7 @@
     _allMainArticles.push(...pending);
     pending = [];
     sortArticles(_allMainArticles);
+    updateEdition();
     button.hidden = true;
   }
   button.onclick = () => {

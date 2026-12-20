@@ -188,6 +188,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/css/home-rail.css">
+<link rel="stylesheet" href="/css/edition-line.css">
 <link rel="stylesheet" href="/css/front.css?v=6">
 </head>
 
@@ -203,6 +204,10 @@
       <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
     <![endif]-->
    <div class="paper">
+  <div class="edition-line" role="group" aria-label="Zimbabwe edition">
+    <span><a href="#latest">Today’s paper</a> <time id="paper-date"></time></span>
+    <span><span>Harare <time id="paper-clock"></time></span><span id="paper-update" hidden>Last updated <time></time></span></span>
+  </div>
   <div class="folio">
   <a href="/" class="title-link">
     <div class="titleDiv">
@@ -691,7 +696,7 @@ function googleTranslateElementInit() {new google.translate.TranslateElement({pa
   <script defer src="js/plugins.js"></script>
   <script defer src="/js/region.js?v=ec2db694"></script>
   <script defer src="js/config.js?v=22"></script>
-  <script defer src="/js/newsroom.js?v=2"></script>
+  <script defer src="/js/newsroom.js?v=3"></script>
   <script defer src="js/main.js"></script>
 
   <script defer src="/js/ticker-tape.js?v=2"></script>
