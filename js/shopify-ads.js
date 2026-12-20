@@ -11,7 +11,8 @@
  *   article      → leaderboard before .more-to-read,
  *                  hero before the cross-site rail
  *   hub          → hero pre-footer
- *   list / home  → leaderboard after the 8th / 16th / 24th card,
+ *   home         → dismissible placements inside the live news feed
+ *   list         → leaderboard after the 8th / 16th / 24th card,
  *                  hero pre-footer
  *   city         → leaderboard below the weather strip, hero pre-footer
  *
@@ -88,8 +89,8 @@
   }
 
   // ─── Build ─────────────────────────────────────────────────────────
-  function build(format, ix) {
-    var c = pick(format);
+  function build(format, ix, creative) {
+    var c = creative || pick(format);
     if (!c) return null;
 
     var card = document.createElement('aside');
@@ -136,7 +137,42 @@
     px.style.visibility = 'hidden';
     px.style.width = '0';
     px.style.height = '0';
-    px.src = 'https://imp.pxf.io/i/7333540/' + c.id + '/13624';
+    var pixel = 'https://imp.pxf.io/i/7333540/' + c.id + '/13624';
+    if (creative) {
+      // Count a homepage impression once, after the banner loads in view.
+      var loaded = false, visible = false, observer;
+      function count() {
+        if (!loaded || !visible || !card.isConnected || px.hasAttribute('src')) return;
+        if (observer) observer.disconnect();
+        px.src = pixel;
+      }
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          count();
+        });
+        observer.observe(card);
+      } else visible = true;
+      img.onload = function () { loaded = true; count(); };
+      img.onerror = function () {
+        if (observer) observer.disconnect();
+        card.remove();
+        card.failed = true;
+      };
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Dismiss Shopify advertisement');
+      close.textContent = '×';
+      close.onclick = function () {
+        if (observer) observer.disconnect();
+        card.dismissed = true;
+        try { sessionStorage.setItem('mt-shopify-' + ix, 'closed'); } catch (_) {}
+        card.remove();
+      };
+      card.className = 'shopify-inline';
+      eyebrow.textContent = 'Advertisement · Shopify';
+      card.appendChild(close);
+    } else px.src = pixel;
     card.appendChild(px);
 
     return card;
@@ -189,7 +225,34 @@
       return;
     }
 
-    if (type === 'list' || type === 'home') {
+    if (type === 'home') {
+      var feed = document.getElementById('main-stories');
+      if (!feed) return;
+      var slots = [];
+      function place() {
+        var stories = feed.querySelectorAll('.main-article');
+        [8, 16].forEach(function (rank, i) {
+          var slot = slots[i];
+          if (stories.length <= rank) {
+            if (slot && slot.isConnected) slot.remove();
+            return;
+          }
+          if (!slot) {
+            try { if (sessionStorage.getItem('mt-shopify-' + i) === 'closed') return; } catch (_) {}
+            var pool = INVENTORY.leaderboard[isMobile() ? 'mobile' : 'desktop'];
+            slot = slots[i] = build('leaderboard', i, pool[i * 2]);
+          }
+          if (slot.dismissed || slot.failed) return;
+          var story = stories[rank - 1];
+          if (story.nextElementSibling !== slot) story.after(slot);
+        });
+      }
+      new MutationObserver(place).observe(feed, {childList:true});
+      place();
+      return;
+    }
+
+    if (type === 'list') {
       var cards = document.querySelectorAll(
         '.article-card, .more-card, .news-card, .card, .post-summary'
       );

@@ -96,3 +96,12 @@
 
 .brief-card:not(:has(img)) {border-top:1px solid var(--rule);padding-top:12px}
 .brief-card:not(:has(img)) strong {display:block;overflow:visible;font-size:clamp(18px,1.5vw,22px);line-height:1.14;letter-spacing:-.02em}
+
+/* The feed supplies the top rule. Let the paid placement replace a photo break. */
+#main-stories .shopify-inline {position:relative;margin:0;padding:14px 0 20px;border-bottom:1px solid var(--rule);text-align:center}
+#main-stories .shopify-inline + .break-section {display:none}
+#main-stories .shopify-inline p {margin:0 36px 12px;font:13px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+#main-stories .shopify-inline button {position:absolute;right:0;top:2px;width:40px;height:40px;background:none;border:0;color:inherit;font:22px/1 Arial;cursor:pointer}
+#main-stories .shopify-inline a {display:block;max-width:var(--ad-natural-width);margin:auto}
+#main-stories .shopify-inline a img {display:block;width:100%;height:auto}
+#main-stories .shopify-inline :focus-visible {outline:2px solid var(--wine);outline-offset:2px}

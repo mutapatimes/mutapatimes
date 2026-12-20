@@ -12,7 +12,7 @@ import services
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
 PRIMARY = [('News','/news/'),('Business','/business/'),('Markets','/markets'),('Economy','/economy'),
-           ('Mining','/mining/'),('Property','/property'),('Originals','/originals'),('Directories','/directories/')]
+           ('Mining','/mining/'),('Property','/property'),('Embassy news','/topics/embassies/'),('Originals','/originals'),('Directories','/directories/')]
 CATEGORIES = {'Business':'business','Tech':'technology','Policy':'policy','Sport':'sport-news',
               'Health':'health','Education':'education','Environment':'environment','Culture':'culture'}
 BEATS = {'banking':('Banking',r'bank(s|ing)?|lenders?|cbz|rbz'),
@@ -391,7 +391,7 @@ def menus(prefix):
         drawer = group_menu('South Africa',[('Home','/za/')]+primary+[p for p in topics if p not in primary]+[('Archive','/za/articles'),('Zimbabwe','/')])
     else:
         primary = available(PRIMARY)
-        newsroom = [('Home','/'),('Latest news','/news/'),('Originals','/originals')]+topics
+        newsroom = [('Home','/'),('Latest news','/news/'),('Embassy news','/topics/embassies/'),('Originals','/originals')]+topics
         newsroom += available([('Topics','/topics/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
         drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
         drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)
@@ -403,6 +403,7 @@ def menus(prefix):
 FRONT_PHOTOS = {}
 
 COVER_ICONS = {
+    'Embassy news': 'M5 27V3m0 2c7-6 13 6 21 0v13c-8 6-14-6-21 0M2 27h7',
     'News': 'M4 7h23v18H5q-3 0-3-4V10h2m1 0v12M8 11h16M9 14h6v7H9zM18 14h6m-6 3h6m-6 3h6',
     'Business': 'M3 26h25M6 25V10l11-6v21M9 12v2m4-4v2m-4 5v2m4-4v2m-4 5v2m4-4v2m4-11h8v14m-5-11h2m-2 4h2m-2 4h2',
     'Markets': 'M4 4v22h24M7 16l6-8 5 4 9-8M8 21v2m5-9v9m5-6v6m5-12v12m3-14v14',
