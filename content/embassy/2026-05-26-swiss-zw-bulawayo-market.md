@@ -3,8 +3,8 @@ title: "Switzerland commits $200,000 to safer markets for Bulawayo traders"
 date: 2026-05-26T08:23:00.000Z
 author: Embassy of Switzerland in Zimbabwe
 category: Business
-image: /img/switzerland-zimbabwe/bulawayo-market.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/bulawayo-market.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "Switzerland is contributing $200,000 to the Safe Markets initiative in Bulawayo, where informal traders stand to gain better lighting, sanitation and access to water."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/supporting-safer-and-more-dignified-trading-spaces-for-informal-traders-in-bulawayo"
 source_type: wire
@@ -20,5 +20,3 @@ The proposed upgrades include more accessible trading spaces. The project places
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/supporting-safer-and-more-dignified-trading-spaces-for-informal-traders-in-bulawayo)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

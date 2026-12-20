@@ -155,7 +155,7 @@ def build_desks(prefix):
             ('france-zimbabwe', 'France', 'https://zw.diplomatie.gouv.fr/en/actualites',
              'Images courtesy of the embassy.', 'trade, investment, agriculture, education and cooperation'),
             ('switzerland-zimbabwe', 'Switzerland', 'https://www.schweiz-simbabwe.eda.admin.ch/en/overview/news',
-             'Illustrations by The Mutapa Times. Each brief links to the original photographs.',
+             'Each brief links to the original report and photographs.',
              'trade, agriculture, health, education and culture'),
         ]:
             embassy = [r for r in rows if r.get('collection') == collection]
@@ -168,8 +168,9 @@ def build_desks(prefix):
             cards = []
             for row in embassy:
                 ARTICLE_PARENTS[row['url']] = (title,url)
+                picture = f'<img loading="lazy" width="1200" height="675" src="{h(row["image"])}" alt="">' if row.get('image') else ''
                 cards.append(f'<article><a href="{h(row["url"])}">'
-                             f'<img loading="lazy" width="1200" height="675" src="{h(row["image"])}" alt="">'
+                             f'{picture}'
                              f'<h2>{h(row["title"])}</h2></a>'
                              f'<p>{h(row["summary"])}</p>'
                              f'<small>{h(row["category"])} · {row["date"][:10]}</small></article>')

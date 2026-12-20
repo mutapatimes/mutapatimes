@@ -3,8 +3,8 @@ title: "Zimbabwe by Bus brings the country’s everyday journeys to a Harare exh
 date: 2026-05-28T07:54:00.000Z
 author: Embassy of Switzerland in Zimbabwe
 category: Culture
-image: /img/switzerland-zimbabwe/zimbabwe-by-bus.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/zimbabwe-by-bus.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "A book and exhibition at Friendship Bench in Harare brought together writers, artists and photographers to tell the stories of Zimbabweans who share the country’s buses."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/switzerland-supports-zimbabwe-by-bus-exhibition"
 source_type: wire
@@ -20,5 +20,3 @@ Irene Staunton and Isabella Matambanadzo coordinated the project with support fr
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/switzerland-supports-zimbabwe-by-bus-exhibition)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

@@ -3,8 +3,8 @@ title: "Swiss programme in Zimbabwe links violence prevention to women’s earni
 date: 2026-11-25T09:27:43.120Z
 author: Embassy of Switzerland in Zimbabwe
 category: Policy
-image: /img/switzerland-zimbabwe/women-work.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/women-work.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "Switzerland is backing efforts in Zimbabwe to involve men and boys in preventing gender-based violence alongside programmes that give women more control over their income."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/the-invisible-architecture-of-change-switzerlands-fight-against-gender-based-violence-in-zimbabwe"
 source_type: wire
@@ -20,5 +20,3 @@ At the National Men’s Conference in Harare, Switzerland pledged to work with g
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/the-invisible-architecture-of-change-switzerlands-fight-against-gender-based-violence-in-zimbabwe)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

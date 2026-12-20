@@ -3,8 +3,8 @@ title: "Zimbabwean farmers earn nearly US$2,000 in a day at seed market"
 date: 2026-11-24T12:40:27.751Z
 author: Embassy of Switzerland in Zimbabwe
 category: Business
-image: /img/switzerland-zimbabwe/chimanimani-seeds.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/chimanimani-seeds.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "Thirty farmers in eastern Zimbabwe earned nearly US$2,000 between them on one market day, about three times their takings at comparable events, according to the Swiss Embassy."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/the-seeds-that-remember-how-to-survive"
 source_type: wire
@@ -20,5 +20,3 @@ The embassy described how farmers in Chimanimani kept different seed varieties i
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/the-seeds-that-remember-how-to-survive)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

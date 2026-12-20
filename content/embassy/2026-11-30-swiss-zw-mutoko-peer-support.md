@@ -3,8 +3,8 @@ title: "In Mutoko, young HIV peer supporters train for careers beyond the clinic
 date: 2026-11-30T12:11:00.000Z
 author: Embassy of Switzerland in Zimbabwe
 category: Health
-image: /img/switzerland-zimbabwe/mutoko-peer-support.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/mutoko-peer-support.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "Six young women who support their peers through Zimbabwe’s Zvandiri programme have completed nurse aide courses in Mutoko district, the Swiss Embassy reports."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/beyond-the-diagnosis-how-switzerland-is-helping-zimbabwes-young-people-turn-the-tide-on-hiv"
 source_type: wire
@@ -20,5 +20,3 @@ Their response included vocational training and support for small businesses. On
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/beyond-the-diagnosis-how-switzerland-is-helping-zimbabwes-young-people-turn-the-tide-on-hiv)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

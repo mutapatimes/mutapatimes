@@ -3,8 +3,8 @@ title: "University of Zimbabwe students call for confidential reporting of campu
 date: 2026-12-11T08:00:51.030Z
 author: Embassy of Switzerland in Zimbabwe
 category: Education
-image: /img/switzerland-zimbabwe/campus-safety.jpg
-og_image: https://mutapatimes.com/img/switzerland-zimbabwe/campus-safety.jpg
+image: ""
+og_image: https://mutapatimes.com/img/brand/og-share.png
 summary: "Students at the University of Zimbabwe called for a confidential way to report gender-based violence and better support for survivors at a 3 December meeting in Harare."
 source_url: "https://www.schweiz-simbabwe.eda.admin.ch/en/switzerland-and-partners-supports-efforts-to-make-zimbabwean-universities-safer-for-all"
 source_type: wire
@@ -20,5 +20,3 @@ The event also marked the launch of Echoes of Violence, a documentary by Univers
 [Read the Swiss Embassy report and see the photographs](https://www.schweiz-simbabwe.eda.admin.ch/en/switzerland-and-partners-supports-efforts-to-make-zimbabwean-universities-safer-for-all)
 
 [More Switzerland–Zimbabwe coverage](/topics/switzerland-zimbabwe/)
-
-Illustration by The Mutapa Times.

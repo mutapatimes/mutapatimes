@@ -13,21 +13,25 @@ def embassy_briefs():
         'swiss': ('switzerland-zimbabwe', 'https://www.schweiz-simbabwe.eda.admin.ch/en/'),
     }
     paths = sorted(path for key in sources
-                   for path in Path('content/wires').glob(f'????-??-??-{key}-zw-*.md'))
+                   for path in Path('content/embassy' if key == 'swiss' else 'content/wires').glob(f'????-??-??-{key}-zw-*.md'))
     records = []
+    selected = []
     for path in paths:
         meta, _ = parse_frontmatter(path.read_text())
         if meta.get('draft') == 'true':
             continue
         collection, origin = sources[path.stem.split('-')[3]]
         if not (meta['source_url'].startswith(origin)
-                and meta['image'].startswith(f'/img/{collection}/')
-                and Path(meta['image'][1:]).is_file() and meta['source_type'] == 'wire'):
+                and ((collection == 'switzerland-zimbabwe' and not meta.get('image'))
+                     or (meta['image'].startswith(f'/img/{collection}/')
+                and Path(meta['image'][1:]).is_file()))
+                and meta['source_type'] == 'wire'):
             raise ValueError(f'Invalid embassy brief {path}')
         row = {k:meta[k] for k in ('title','date','category','author','summary','source_type','image','source_url')}
+        selected.append(str(path))
         records.append(dict(row,slug=path.stem,collection=collection))
     if records:
-        build_articles(md_files=[str(Path('content/wires',r['slug']+'.md')) for r in records])
+        build_articles(md_files=selected)
     return records
 
 
