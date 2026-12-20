@@ -649,7 +649,6 @@ def render_head(title, description, canonical_path):
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png?v=2">
     <meta name="theme-color" content="#1a1a1a">
-    <link rel="alternate" type="application/rss+xml" title="The Mutapa Times" href="{BASE_URL}/feed.xml">
     <link rel="alternate" hreflang="en" href="{esc(canonical_url)}">
     <link rel="alternate" hreflang="x-default" href="{esc(canonical_url)}">
 <script type="application/ld+json">{json.dumps(schema_article, ensure_ascii=False)}</script>

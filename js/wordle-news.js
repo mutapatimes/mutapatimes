@@ -1,12 +1,11 @@
 /*
  * Wordle page retention: fills a scrolling headline ticker at the top and
  * a "More from The Mutapa Times" list below the puzzle, both from the main
- * RSS feed. Goal is simple: once a player lands on the Wordle, give them
+ * article index. Goal is simple: once a player lands on the Wordle, give them
  * somewhere on the site to go next. No-ops if the feed can't be reached.
  */
 (function () {
   'use strict';
-  var mtUrl = window.mtUrl || function (p) { return p; };
 
   var tickerWrap = document.getElementById('sw-ticker');
   var tickerTrack = document.getElementById('sw-ticker-track');
@@ -16,17 +15,12 @@
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-  fetch(mtUrl('/feed.xml'), { cache: 'no-cache' })
-    .then(function (r) { return r.text(); })
-    .then(function (xml) {
-      var doc = new DOMParser().parseFromString(xml, 'application/xml');
-      var items = Array.prototype.slice.call(doc.querySelectorAll('item'))
-        .map(function (it) {
-          var t = it.querySelector('title');
-          var l = it.querySelector('link');
-          return { title: t ? t.textContent.trim() : '', link: l ? l.textContent.trim() : '' };
-        })
-        .filter(function (x) { return x.title && x.link; });
+  fetch('/' + (window.MT_CONTENT_DIR || 'content') + '/articles/index.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (rows) {
+      var items = rows.filter(function (a) {
+        return a.title && /^\/(za\/)?articles\/[\w.-]+\.html$/.test(a.url);
+      }).map(function (a) { return {title:a.title, link:a.url}; });
       if (!items.length) return;
 
       // ── Ticker: a duplicated headline strip for a seamless marquee ──

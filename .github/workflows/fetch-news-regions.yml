@@ -68,10 +68,9 @@ jobs:
       - name: Build city news pages
         run: python3 scripts/build_city_pages.py --region ${{ matrix.region }}
 
-      - name: Generate sitemap and RSS feeds
+      - name: Generate sitemap
         run: |
           python3 scripts/generate_sitemap.py --region ${{ matrix.region }}
-          python3 scripts/generate_rss.py --region ${{ matrix.region }}
 
       - name: Stamp cache-busting asset versions (nav.js / main.css)
         run: python3 scripts/stamp_assets.py

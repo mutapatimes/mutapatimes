@@ -34,18 +34,13 @@ jobs:
           python3 scripts/build_property_landing_pages.py
           python3 scripts/build_story_landing_pages.py
 
-      - name: Regenerate feeds so properties-feed.xml + stories-feed.xml pick up new listings
-        run: python3 scripts/generate_rss.py
-
-      - name: Commit updated listings + cards + feeds
+      - name: Commit updated listings + cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/property-listings.json img/cards/properties/ img/cards/stories/ stories/ property-landing/ \
-                  properties-feed.xml stories-feed.xml feed.xml fx-feed.xml weather-feed.xml \
-                  economy-feed.xml business-feed.xml jobs-feed.xml *.rss
+          git add data/property-listings.json img/cards/properties/ img/cards/stories/ stories/ property-landing/
           if ! git diff --cached --quiet; then
-            git commit -m "Update property listings + cards + feeds [automated]"
+            git commit -m "Update property listings + cards [automated]"
             for i in 1 2 3 4 5; do
               if git push; then
                 echo "Pushed on attempt $i"

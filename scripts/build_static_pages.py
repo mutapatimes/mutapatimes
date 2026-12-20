@@ -240,7 +240,6 @@ def page_head(title, description, canonical_url, og_type, og_image, depth=1, rob
 <meta name="msapplication-TileColor" content="#ffffff">
 <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
 <meta name="theme-color" content="#1a1a1a">
-<link rel="alternate" type="application/rss+xml" title="The Mutapa Times" href="https://mutapatimes.com{pfx}/feed.xml">
 <link rel="alternate" hreflang="en" href="{esc(canonical_url)}">
 <link rel="alternate" hreflang="x-default" href="{esc(canonical_url)}">"""
 
@@ -559,7 +558,6 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
             <li><a href="/advertising">Advertising &amp; partnerships</a></li>
             <li><a href="mailto:news@mutapatimes.com">Press &amp; media</a></li>
             <li><a href="/subscribe">Newsletter</a></li>
-            <li><a href="{pfx}/feed.xml">RSS feed</a></li>
           </ul>
         </details>
       </div>
@@ -591,7 +589,6 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
             </a>
           </div>
           <ul>
-            <li><a href="{pfx}/feed.xml">RSS feed</a></li>
           </ul>
         </details>
       </div>

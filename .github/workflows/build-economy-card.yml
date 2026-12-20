@@ -22,18 +22,13 @@ jobs:
       - name: Render today's economy card (day-of-week rotation)
         run: python3 scripts/build_economy_card.py
 
-      - name: Regenerate feeds so the autolist picks up today's economy item
-        run: python3 scripts/generate_rss.py
-
-      - name: Commit updated economy card + feeds
+      - name: Commit updated economy card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add img/cards/economy-snapshot.png feed.xml economy-feed.xml \
-                  fx-feed.xml weather-feed.xml business-feed.xml \
-                  jobs-feed.xml properties-feed.xml *.rss
+          git add img/cards/economy-snapshot.png
           if ! git diff --cached --quiet; then
-            git commit -m "Update economy card + feed [automated]"
+            git commit -m "Update economy card [automated]"
             for i in 1 2 3 4 5; do
               if git push; then
                 echo "Pushed on attempt $i"

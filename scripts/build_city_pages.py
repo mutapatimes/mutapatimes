@@ -336,7 +336,6 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{BASE_URL}/img/brand/og-share.png">
-<link rel="alternate" type="application/rss+xml" title="The Mutapa Times" href="{BASE_URL}{pfx}/feed.xml">
 <link rel="alternate" hreflang="en" href="{esc(canonical)}">
 <link rel="alternate" hreflang="x-default" href="{esc(canonical)}">
 
@@ -540,7 +539,6 @@ if ('serviceWorker' in navigator) {{
             <li><a href="/advertising">Advertising &amp; partnerships</a></li>
             <li><a href="mailto:news@mutapatimes.com">Press &amp; media</a></li>
             <li><a href="/subscribe">Newsletter</a></li>
-            <li><a href="{pfx}/feed.xml">RSS feed</a></li>
           </ul>
         </details>
       </div>
@@ -572,7 +570,6 @@ if ('serviceWorker' in navigator) {{
             </a>
           </div>
           <ul>
-            <li><a href="{pfx}/feed.xml">RSS feed</a></li>
           </ul>
         </details>
       </div>

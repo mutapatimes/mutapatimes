@@ -29,14 +29,11 @@ jobs:
       - name: Render daily FX snapshot card
         run: python3 scripts/build_fx_snapshot_card.py
 
-      - name: Regenerate feed.xml so the autolist picks up today's snapshot
-        run: python3 scripts/generate_rss.py
-
-      - name: Commit updated FX rates + snapshot card + feeds
+      - name: Commit updated FX rates + snapshot card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/mosi-closes.json data/fx-chart.json data/fx-rates.json img/cards/fx-snapshot.png feed.xml fx-feed.xml business-feed.xml jobs-feed.xml properties-feed.xml *.rss
+          git add data/mosi-closes.json data/fx-chart.json data/fx-rates.json img/cards/fx-snapshot.png
           if ! git diff --cached --quiet; then
             git commit -m "Update FX rates + snapshot card [automated]"
             for i in 1 2 3 4 5; do
