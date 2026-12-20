@@ -121,3 +121,25 @@ body .nf-title {font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
   .embassy-home img {float:right;width:30%;aspect-ratio:4/3;margin:0 0 4px 12px}
   .main-article .embassy-thumb {width:26%;margin-top:16px}
 }
+
+/* Embassy directory and mission links */
+.desk :is(.mission-tools,.mission-news-tools) {display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;padding:16px 0;border-top:1px solid var(--rule);font:14px/1.5 Arial,sans-serif}
+.desk .mission-news-tools {justify-content:space-between}
+.desk :is(.mission-tools,.mission-news-tools) label {margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.desk :is(.mission-tools,.mission-news-tools) :is(input[type=search],select,button) {font:16px/1.3 Arial,sans-serif;color:inherit;background:transparent;border:1px solid #9f9890;border-radius:4px;padding:9px 12px;max-width:100%}
+.desk .mission-tools button {cursor:pointer}
+.desk .mission-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;border-top:2px solid var(--wine)}
+.desk .mission-list article {border-bottom:1px solid #c9c7bb;padding:20px 0;scroll-margin-top:96px;overflow-wrap:anywhere}
+.desk .mission-list article:target {background:#f7eee5;box-shadow:0 0 0 8px #f7eee5}
+.desk .mission-list h2 {font:400 30px/1.1 var(--roman);letter-spacing:-.03em;margin:0 0 8px;text-transform:none}
+.desk .mission-list p {font:18px/1.4 var(--roman);margin:0 0 12px}
+.desk .mission-contact {display:flex;flex-wrap:wrap;gap:8px 16px}
+.desk :is(.mission-list small,.mission-contact,.mission-link,.mission-reports>a,.mission-reports time) {font:14px/1.5 Arial,sans-serif}
+.desk .mission-list small {display:block;margin-top:8px}
+.desk :is(.mission-contact a,.mission-link,.mission-news-tools a,.mission-reports>a,.desk-credit a,.mission-tools+p a) {color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.desk .mission-reports h3 {color:var(--wine);font:600 15px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:0;margin:20px 0 8px}
+.desk .mission-reports ul {list-style:none;margin:0;padding:0}
+.desk .mission-reports li {font:18px/1.25 var(--roman);margin-bottom:12px}
+.desk .mission-reports time {color:#605e59;white-space:nowrap}
+.desk [hidden] {display:none!important}
+@media(max-width:720px){.desk .mission-list{grid-template-columns:minmax(0,1fr)}.desk .mission-tools label:first-child,.desk .mission-tools input[type=search]{width:100%}}

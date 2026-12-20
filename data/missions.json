@@ -1,0 +1,240 @@
+[
+  {
+    "id": "algeria",
+    "name": "Algeria",
+    "address": "8 Pascoe Avenue, Belgravia"
+  },
+  {
+    "id": "australia",
+    "name": "Australia",
+    "address": "1 Green Close, Borrowdale",
+    "website": "https://zimbabwe.embassy.gov.au/hare/contact-us.html",
+    "phone": "+263 861 200 2100"
+  },
+  {
+    "id": "botswana",
+    "name": "Botswana",
+    "address": "22 Phillips Avenue, Belgravia",
+    "website": "https://mir.gov.bw/harare",
+    "email": "botzim@gov.bw"
+  },
+  {
+    "id": "canada",
+    "name": "Canada",
+    "address": "45 Baines Avenue",
+    "website": "https://www.international.gc.ca/country-pays/zimbabwe/harare.aspx?lang=eng",
+    "phone": "+263 86 7700 8600"
+  },
+  {
+    "id": "china",
+    "name": "China",
+    "address": "58 Golden Stairs Road, Mount Pleasant",
+    "website": "https://zw.china-embassy.gov.cn/eng/",
+    "email": "harare@csm.mfa.gov.cn",
+    "note": "Consular email."
+  },
+  {
+    "id": "drc",
+    "name": "Democratic Republic of the Congo",
+    "address": "5 Pevensey Road, Highlands"
+  },
+  {
+    "id": "egypt",
+    "name": "Egypt",
+    "address": "7 Aberdeen Road"
+  },
+  {
+    "id": "ethiopia",
+    "name": "Ethiopia",
+    "address": "14 Lanark Road, Belgravia"
+  },
+  {
+    "id": "eu",
+    "name": "European Union",
+    "address": "EU House, 1 Norfolk Road, Mount Pleasant",
+    "website": "https://www.eeas.europa.eu/delegations/zimbabwe_en",
+    "phone": "+263 242 338158"
+  },
+  {
+    "id": "france",
+    "name": "France",
+    "address": "3 Princess Drive, Newlands",
+    "website": "https://www.diplomatie.gouv.fr/fr/services/annuaire-et-contacts/representations-fran%C3%A7aises/ambassade-de-france-au-zimbabwe",
+    "phone": "+263 242 709 753"
+  },
+  {
+    "id": "germany",
+    "name": "Germany",
+    "address": "30 Ceres Road, Avondale",
+    "website": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/simbabwe-node/zimbabwe-209388",
+    "phone": "+263 242 308 655"
+  },
+  {
+    "id": "ghana",
+    "name": "Ghana",
+    "address": "",
+    "website": "https://harare.mfa.gov.gh/"
+  },
+  {
+    "id": "greece",
+    "name": "Greece",
+    "address": "8 Deary Avenue, Belgravia",
+    "website": "https://www.mfa.gr/en/missions/zimbabwe/",
+    "phone": "+263 242 764417"
+  },
+  {
+    "id": "india",
+    "name": "India",
+    "address": "12 Natal Road, Belgravia",
+    "website": "https://igod.gov.in/int/242/missions_abroad",
+    "email": "cons.harare@mea.gov.in",
+    "note": "Consular email."
+  },
+  {
+    "id": "indonesia",
+    "name": "Indonesia",
+    "address": "3 Duthie Avenue, Belgravia",
+    "website": "https://www.kemlu.go.id/id/harare/kontak"
+  },
+  {
+    "id": "iran",
+    "name": "Iran",
+    "address": "8 Allan Wilson Avenue, Ballantyne Park"
+  },
+  {
+    "id": "italy",
+    "name": "Italy",
+    "address": "1 Woburn Road",
+    "website": "https://ambharare.esteri.it/en/chi-siamo/gli-uffici/",
+    "phone": "+263 242 498190"
+  },
+  {
+    "id": "japan",
+    "name": "Japan",
+    "address": "4th floor, Social Security Centre, Julius Nyerere Way and Sam Nujoma Street",
+    "website": "https://www.zw.emb-japan.go.jp/itprtop_en/",
+    "phone": "+263 242 250025",
+    "email": "info.emb-japan@hz.mofa.go.jp"
+  },
+  {
+    "id": "kenya",
+    "name": "Kenya",
+    "address": "95 Park Lane"
+  },
+  {
+    "id": "malawi",
+    "name": "Malawi",
+    "address": "11 Duthie Road, Alexandra Park"
+  },
+  {
+    "id": "malaysia",
+    "name": "Malaysia",
+    "address": "40 Downie Avenue, Avondale",
+    "website": "https://www.kln.gov.my/web/zwe_harare/home",
+    "phone": "+263 242 334413"
+  },
+  {
+    "id": "netherlands",
+    "name": "Netherlands",
+    "address": "2 Arden Road",
+    "website": "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/zimbabwe/embassy-harare"
+  },
+  {
+    "id": "nigeria",
+    "name": "Nigeria",
+    "address": "36 Samora Machel Avenue"
+  },
+  {
+    "id": "pakistan",
+    "name": "Pakistan",
+    "address": "11 Van Praagh Avenue, Milton Park",
+    "website": "https://mofa.gov.pk/harare-about-us",
+    "phone": "+263 242 762018"
+  },
+  {
+    "id": "portugal",
+    "name": "Portugal",
+    "address": "5 Wadham Lane, Borrowdale"
+  },
+  {
+    "id": "rwanda",
+    "name": "Rwanda",
+    "address": "22 Cambridge Road, Avondale"
+  },
+  {
+    "id": "serbia",
+    "name": "Serbia",
+    "address": "1 Borrowdale Lane, corner of Kingsmead Road, Borrowdale",
+    "website": "https://mfa.gov.rs/en/foreign-policy/bilateral-cooperation/zimbabve/embassies-consulates"
+  },
+  {
+    "id": "south-africa",
+    "name": "South Africa",
+    "address": "7 Elcombe Road, Belgravia",
+    "website": "https://dirco.gov.za/south-african-representation-abroad-z/",
+    "phone": "+263 242 251843",
+    "email": "harare.consular@dirco.gov.za",
+    "note": "Consular email."
+  },
+  {
+    "id": "south-korea",
+    "name": "South Korea",
+    "address": "1 Phillips Avenue, Belgravia",
+    "website": "https://www.mofa.go.kr/zw-en/wpge/m_11929/contents.do",
+    "phone": "+263 242 756542"
+  },
+  {
+    "id": "spain",
+    "name": "Spain",
+    "address": "16 Phillips Avenue, Belgravia",
+    "website": "https://www.exteriores.gob.es/Embajadas/harare/en/Paginas/index.aspx"
+  },
+  {
+    "id": "switzerland",
+    "name": "Switzerland",
+    "address": "9 Lanark Road, Belgravia",
+    "website": "https://www.schweiz-simbabwe.eda.admin.ch/en/embassy-of-switzerland",
+    "phone": "+263 24 2703 997",
+    "note": "For consular matters, contact the Swiss embassy in Pretoria."
+  },
+  {
+    "id": "tanzania",
+    "name": "Tanzania",
+    "address": "Ujamaa House, 23 Baines Avenue",
+    "website": "https://www.zw.tzembassy.go.tz/contacts",
+    "email": "harare@nje.go.tz"
+  },
+  {
+    "id": "turkey",
+    "name": "Türkiye",
+    "address": "15 Maasdorp Avenue, Alexandra Park",
+    "website": "https://harare-emb.mfa.gov.tr/Mission/Contact",
+    "phone": "+263 24 279 97 61"
+  },
+  {
+    "id": "uae",
+    "name": "United Arab Emirates",
+    "address": "",
+    "website": "https://www.mofa.gov.ae/en/missions/harare",
+    "email": "HarareEMB@mofa.gov.ae"
+  },
+  {
+    "id": "uk",
+    "name": "United Kingdom",
+    "address": "3 Norfolk Road, Mount Pleasant",
+    "website": "https://www.gov.uk/world/organisations/british-embassy-harare/office/british-embassy-harare",
+    "note": "Visits by appointment only."
+  },
+  {
+    "id": "us",
+    "name": "United States",
+    "address": "2 Lorraine Drive, Bluffhill",
+    "website": "https://zw.usembassy.gov/contact/",
+    "phone": "+263 867 701 1000"
+  },
+  {
+    "id": "zambia",
+    "name": "Zambia",
+    "address": "48 Kwame Nkrumah Avenue"
+  }
+]

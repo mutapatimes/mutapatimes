@@ -86,7 +86,8 @@ def story_list(rows, photos=False):
         credit = 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
         picture = (f'<img class="embassy-thumb" loading="lazy" referrerpolicy="no-referrer" src="{h(row["image"])}" alt="" onerror="this.remove()">'
                    if photos and row.get('image') else '')
-        result.append(f'<article><a href="{h(row["url"])}">{picture}<h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}</p></article>')
+        contact = f' · <a class="mission-link" href="{h(row["mission"])}">Mission contacts</a>' if photos and row.get('mission') else ''
+        result.append(f'<article><a href="{h(row["url"])}">{picture}<h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}{contact}</p></article>')
     return '<div class="desk-stories">'+''.join(result)+'</div>'
 
 
@@ -97,6 +98,73 @@ def page(url,title,description,body,parents=(),index=True):
     content = f'<main class="desk">{crumbs(trail)}<h1>{h(title)}</h1>{body}</main>'
     content += breadcrumb_schema(trail+[(title,url)])
     PAGES[url] = (title,description,content,index)
+
+
+def mission_directory(stories):
+    """Connect publisher collections to stable directory anchors."""
+    from urllib.parse import quote_plus
+
+    missions = json.loads(Path('data/missions.json').read_text())
+    grouped = defaultdict(list)
+    keys = {m['id'] for m in missions}
+    assert len(keys) == len(missions)
+    for story in stories:
+        key = story['collection'].removesuffix('-zimbabwe')
+        if key not in keys:
+            continue
+        grouped[key].append(story)
+        story['mission'] = '/embassies/#'+key
+        if story['url'].startswith('/articles/'):
+            ARTICLE_LINKS[story['url']].append(('Mission contacts', story['mission']))
+
+    cards = []
+    aliases = {'uk':'Britain British UK London', 'us':'America USA US American',
+               'eu':'EU delegation Brussels', 'uae':'UAE Emirates', 'drc':'DR Congo Kinshasa',
+               'turkey':'Turkey', 'south-korea':'Republic of Korea', 'netherlands':'Dutch'}
+    for m in missions:
+        key = m['id']
+        name = h(m['name'])
+        address = m['address']
+        contacts = []
+        if m.get('website'):
+            contacts.append(f'<a href="{h(m["website"])}">Official website</a>')
+        if address:
+            query = quote_plus(address+', Harare, Zimbabwe')
+            contacts.append(f'<a href="https://www.google.com/maps/search/?api=1&amp;query={query}">Map</a>')
+        if m.get('phone'):
+            contacts.append(f'<a href="tel:{m["phone"].replace(" ","")}">{h(m["phone"])}</a>')
+        if m.get('email'):
+            contacts.append(f'<a href="mailto:{h(m["email"])}">{h(m["email"])}</a>')
+        items = grouped[key]
+        coverage = ''
+        if items:
+            headlines = ''.join(f'<li><a href="{h(r["url"])}">{h(r["title"])}</a> <time>{h(r["date"][:10])}</time></li>'
+                                for r in items[:2])
+            coverage = (f'<div class="mission-reports"><h3>Latest coverage</h3><ul>{headlines}</ul>'
+                        f'<a href="/topics/embassies/?mission={key}">All coverage ({len(items)})</a></div>')
+        kind = 'Delegation' if key == 'eu' else 'Embassy'
+        place = h(address)+', Harare' if address else 'Harare'
+        note = f'<small>{h(m["note"])}</small>' if m.get('note') else ''
+        cards.append(f'<article id="{key}" data-alias="{aliases.get(key,"")}" data-news="{len(items)}">'
+                     f'<h2><a href="#{key}">{name}</a></h2><p>{kind} · {place}</p>'
+                     f'<div class="mission-contact">{"".join(contacts)}</div>{note}{coverage}</article>')
+    body = f"""<p>Embassies and delegations in Harare. Confirm the address and appointment requirements with the mission before you travel.</p>
+    <div class="mission-tools" hidden>
+      <label>Find a mission <input id="mission-query" type="search" placeholder="Country, abbreviation or suburb"></label>
+      <label><input type="checkbox" id="mission-news"> With coverage</label>
+      <button type="button" id="mission-reset">Clear filters</button>
+      <span id="mission-count" role="status"></span>
+    </div>
+    <p><a href="/topics/embassies/">Read embassy news</a></p>
+    <div class="mission-list">{''.join(cards)}</div>
+    <p class="desk-credit">Sources include individual missions and the <a href="https://www.zimfa.gov.zw/index.php/contact/foreign-embassies-in-zimbabwe">Ministry of Foreign Affairs and International Trade</a>. Compiled in December 2026.</p>
+    <script defer src="/js/missions.js"></script>"""
+    page('/embassies/', 'Embassies in Zimbabwe', 'Find Harare embassy addresses, contact details and diplomatic coverage.',
+         body, [('Directories','/directories/')])
+    choices = ''.join(f'<option value="{m["id"]}">{h(m["name"])}</option>' for m in missions if grouped[m['id']])
+    return f"""<div class="mission-news-tools"><a href="/embassies/">Embassy directory</a>
+        <label hidden>Coverage by mission <select id="mission-filter"><option value="">All missions</option>{choices}</select></label>
+        </div><script defer src="/js/missions.js"></script>"""
 
 
 def build_desks(prefix):
@@ -163,9 +231,10 @@ def build_desks(prefix):
         photos = json.loads(Path('data/embassy-images.json').read_text())
         for r in diplomatic:
             r['image'] = r.get('image') or photos.get(r.get('source_url') or r['url'], '')
+        tools = mission_directory(diplomatic)
         page('/topics/embassies/', 'Embassy news',
              'Zimbabwe news from France, Switzerland, China, the EU, the UK and the US.',
-             ''.join(story_list(diplomatic[i:i+30], photos=True) for i in range(0,len(diplomatic),30)),
+             tools+''.join(story_list(diplomatic[i:i+30], photos=True) for i in range(0,len(diplomatic),30)),
              [('Topics','/topics/')])
         for collection, country, source, credit, subjects in [
             ('france-zimbabwe', 'France', 'https://zw.diplomatie.gouv.fr/en/actualites',
@@ -193,7 +262,7 @@ def build_desks(prefix):
             note = (f'<p>Briefs on Zimbabwe from the <a href="{source}">Embassy of {country} in Harare</a>. '
                     f'Dates refer to the original reports. {credit}</p>')
             page(url,title,f'{country}–Zimbabwe {subjects}.',
-                 note+'<div class="embassy-briefs">'+''.join(cards)+'</div>',[('Topics','/topics/')])
+                 note+link('Mission contacts',embassy[0]['mission'])+'<div class="embassy-briefs">'+''.join(cards)+'</div>',[('Topics','/topics/')])
         for key,label,pattern in [
             ('reserve-bank-of-zimbabwe','Reserve Bank of Zimbabwe',r'\b(?:RBZ|Reserve Bank of Zimbabwe)\b'),
             ('zig','Zimbabwe Gold (ZiG)',r'\b(?:ZiG|ZWG)\b'),
@@ -333,6 +402,7 @@ FINANCE = [('Markets','/markets'),('Companies','/companies/'),('ZSE','/zse/'),('
 DIRECTORIES = [('Property','/property','Homes for sale and rent, with regional price trends.'),
                ('Jobs','/jobs','Search vacancies by role, location and contract type.'),
                ('Schools','/schools/','Find independent schools by town, age group and boarding options.'),
+               ('Embassies','/embassies/','Diplomatic missions in Harare, contact details and embassy news.'),
                ('Mines','/mining/','Find mines by operator, location or commodity.'),
                ('Cities','/cities/','Local headlines, weather and city guides.'),
                ('Flights','/flights/','Flight routes and airport information.')]
@@ -435,7 +505,7 @@ def cover_icon(label):
 
 def house_style(doc, raw):
     """Use one masthead across both newspaper templates and the directories."""
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=3">\n</head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=4">\n</head>', 1)
     if 'class="folio"' in doc or '<article class="article-full' in doc:
         return doc
     brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)
@@ -494,7 +564,7 @@ def decorate(path,menu):
         doc = doc.replace('class="markets-band markets-commodities"', 'id="commodities" class="markets-band markets-commodities"')
     if url in ('/','/za/'):
         active = prefix+'/news/'
-    if not prefix and (url in ('/jobs','/cities/') or url.startswith('/schools/')):
+    if not prefix and (url in ('/jobs','/cities/','/embassies/') or url.startswith('/schools/')):
         active = '/directories/'
     if url in ('/dividends/','/indicators/') or '/companies/' in url or url.startswith(('/zse/','/vfex/')):
         active = '/markets'
