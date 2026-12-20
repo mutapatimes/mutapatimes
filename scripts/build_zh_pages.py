@@ -57,7 +57,7 @@ columns=''
 for title,links in groups:
     entries=''.join(f'<li><a href="{h(url)}">{h(name)}</a></li>' for name,url in links)
     columns+=f'<div class="atlantic-foot-col"><details open><summary>{title}</summary><ul>{entries}</ul></details></div>'
-common='<link rel="stylesheet" href="/zh/publication.css"><script defer src="/js/ticker-tape.js?v=3"></script>'
+common='<link rel="stylesheet" href="/zh/publication.css"><link rel="stylesheet" href="/css/chinese-house.css?v=1"><script defer src="/js/ticker-tape.js?v=3"></script>'
 ticker='<div id="zh-market" role="region" aria-label="津巴布韦证券交易所收盘行情"></div>'
 foot=f'''<section id="subscribe" class="zh-signup" aria-labelledby="subscribe-heading">
 <img src="/img/harare-palms.jpg" alt="" loading="lazy">
@@ -216,7 +216,7 @@ for key,name in {**pages,**topics}.items():
 <script defer src="/zh/desk.js?v=20261219rent"></script>{common}</head>
 <body data-page="{key}"><a class="sr" href="#main">跳到正文</a>
 <header><div class="wrap"><div class="mini"><span id="date">津巴布韦</span><span id="clock"></span><a class="subscribe-jump" href="#subscribe">订阅</a><a class="counterpart" hreflang="en" lang="en" href="{english[0]}">English · {english[1]}</a></div>
-<div class="mast"><div class="identity"><a href="/zh/" class="brand"><span lang="en">THE MUTAPA TIMES</span><b>穆塔帕时报</b></a><p>{tagline}</p></div>
+<div class="mast"><div class="identity"><a href="/zh/" class="brand"><span lang="en">The Mutapa Times</span><b>穆塔帕时报</b></a><p>{tagline}</p></div>
 <form role="search" action="/zh/#feed"><input type="search" name="q" aria-label="搜索新闻" placeholder="搜索新闻 · Search news" maxlength="100"><button aria-label="搜索">搜索</button></form></div></div>
 <nav aria-label="中文版"><div class="wrap">{nav}<a href="/zh/settle/">生活指南</a><a href="/" class="english-home" lang="en" hreflang="en">English</a></div></nav></header>{ticker}
 <div class="strip" role="region" aria-label="哈拉雷天气和汇率"><div class="wrap" id="rates"><span id="weather"></span><span id="quotes"></span></div></div>

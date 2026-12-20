@@ -371,22 +371,47 @@ COVER_ICONS = {
 }
 
 
+COVER_ICONS.update({
+    'Policy': COVER_ICONS['Economy'],
+    'Technology': 'M3 5h24v16H3zM10 26h10m-5-5v5M12 9l-4 4 4 4m6-8 4 4-4 4',
+    'Cities': 'M2 26h26M4 26V12h7v14m0-15V4h9v22m0-11h6v11M14 8h3m-3 4h3m-3 4h3m-3 4h3',
+    'FX': 'M3 10h23l-6-6m7 16H4l6 6M8 14v2m7-2v2m7-2v2',
+    'Weather': 'M7 24a5 5 0 0 1 0-10 7 7 0 0 1 14 1 5 5 0 1 1 1 9zM20 10a4 4 0 1 1 5 4M23 2v2m5 1-1 1',
+})
+
+
 def cover_icon(label):
     path = COVER_ICONS.get(label)
     if not path:
         return ''
-    return (f'<svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" '
+    return (f'<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" '
             f'stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="{path}"/></svg>')
 
 
 
+def house_style(doc, raw):
+    """Use one masthead across both newspaper templates and the directories."""
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=1">\n</head>', 1)
+    if 'class="folio"' in doc or '<article class="article-full' in doc:
+        return doc
+    brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)
+    if not brand:
+        return doc
+    end = doc.index('</nav>',brand.end()) + len('</nav>')
+    country = '<span class="edition-name">South Africa</span>' if raw.startswith('/za/') else ''
+    logo = brand[0].replace('THE MUTAPA TIMES','The Mutapa Times')
+    logo = logo.replace('</a>',country+'</a>',1)
+    return doc[:brand.start()]+'<div class="folio">'+logo+doc[brand.end():end]+'</div>'+doc[end:]
+
+
 def reading_edition(doc, raw):
     home = raw in ('/index.html','/za/index.html')
+    doc = house_style(doc, raw)
     if not home and '<article class="article-full' not in doc:
         return doc
     css = '<link rel="stylesheet" href="/css/edition.css?v=1">'
     if raw=='/index.html':
-        css += '<link rel="stylesheet" href="/css/cover.css?v=1">'
+        css += '<link rel="stylesheet" href="/css/cover.css?v=2">'
     doc = doc.replace('</head>',css+'\n</head>',1)
     if home:
         return doc
@@ -401,14 +426,19 @@ def reading_edition(doc, raw):
         credit = re.search(r'<p class="article-longform-credit">.*?</p>',doc,re.S)
         if credit:
             doc = doc.replace(credit[0],'',1).replace('</header>',credit[0]+'</header>',1)
-        doc = doc.replace('</body>','<script defer src="/js/edition.js?v=1"></script></body>',1)
+        doc = doc.replace('</body>','<script defer src="/js/edition.js?v=2"></script></body>',1)
         doc = re.sub(r'<script defer src="/js/article-parallax.js[^"]*"></script>','',doc)
     return doc
 
 
 def decorate(path,menu):
     doc = path.read_text()
-    if 'id="navDrawer"' not in doc or 'mt-primary' in doc:
+    if 'mt-primary' in doc:
+        return
+    if 'id="navDrawer"' not in doc:
+        if 'class="titleDiv"' in doc or str(path) in ('404.html','offline.html','pitch.html'):
+            doc = doc.replace('<h1 class="title">THE MUTAPA TIMES</h1>', '<h1 class="title">The Mutapa Times</h1>')
+            path.write_text(house_style(doc, '/'+str(path)))
         return
     raw = '/'+str(path)
     url = raw.removesuffix('index.html') if path.name=='index.html' else raw.removesuffix('.html')
@@ -430,7 +460,8 @@ def decorate(path,menu):
         active = '/mining/'
     if not any(v==active for _,v in primary):
         active = ''
-    items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+(cover_icon(k) if raw=='/index.html' else '')+k+'</a>' for k,v in primary)
+    illustrated = '<article class="article-full' not in doc and ('class="title-link"' in doc or 'class="section-brand"' in doc)
+    items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+(cover_icon(k) if illustrated else '')+k+'</a>' for k,v in primary)
     nav = f'''<nav class="mt-primary" id="mainNav" aria-label="Main sections">{items}
       <button type="button" data-open-drawer aria-controls="navDrawer" aria-expanded="false">More ▾</button>
       <a href="{prefix}/articles#articles-search">Search</a></nav>'''

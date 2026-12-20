@@ -1,0 +1,92 @@
+.folio{display:flex;align-items:center;justify-content:space-between;min-height:92px;gap:24px}
+.folio .titleDiv,.folio .title-link{margin:0;padding:0;border:none;display:block}
+.folio .sub,.folio :before,.folio :after,body .folio ~ .nav-hamburger{display:none!important}
+body .folio .titleDiv h1.title{font:normal bold clamp(26px,2.6vw,42px)/1 Georgia,serif!important;text-transform:none!important;letter-spacing:-.065em!important;white-space:nowrap;color:var(--wine);margin:0;padding:0}
+body .folio #mainNav{display:flex;border:none;gap:clamp(10px,1.6vw,32px);padding:0;margin:0;align-items:center}
+body .folio #mainNav :is(a,button){display:grid;gap:4px;justify-items:center;border:none;font:500 13px/1.2 Arial; padding:0;color:#241f1f}
+.folio svg{width:30px;height:30px}
+body .folio #mainNav a:hover{color:var(--wine)}
+body .folio #mainNav a:last-child{background:var(--wine);color:white;padding:10px 16px;border-radius:4px}
+@media(max-width:1100px){
+.folio{flex-direction:column;gap:12px;padding:12px 0}
+body .folio #mainNav{width:100%;justify-content:space-between;overflow:auto;flex-wrap:nowrap}
+}
+@media(max-width:800px){
+body .paper .folio h1.title{font-size:28px!important}
+.folio{min-height:0;gap:8px}
+.folio svg{width:23px;height:23px}
+body .folio #mainNav{gap:18px}
+body .folio #mainNav :is(a,button){font-size:12px}
+}
+
+/* Shared palette and typography. Keep the special series palette intact. */
+body:not(.series-page) {
+ --paper:#fffcf7;--bg:var(--paper);--sheet:var(--paper);--ink:#201c1c;--print:var(--ink);
+ --wine:#ae101d;--press:var(--wine);--accent:var(--wine);--section-ink:var(--ink);
+ --rule:#d8cec4;--section-rule:var(--rule);--roman:Georgia,"Times New Roman",serif;
+ background:var(--paper);color:var(--ink)
+}
+body:not(.series-page) .paper {background:var(--paper);border:0;box-shadow:none}
+body .folio {width:min(1240px,94%);margin:auto;box-sizing:border-box}
+body:not(:has(.cover)) .folio {border-bottom:1px solid var(--wine)}
+body .folio .section-brand {font:bold clamp(26px,2.6vw,42px)/1 Georgia,serif;letter-spacing:-.065em;text-transform:none;white-space:nowrap;color:var(--wine);margin:0;padding:0}
+body .folio :is(.section-brand,.title-link) {text-decoration:none;text-align:center}
+body .folio .edition-name {display:block;font:600 13px/1.25 Arial,sans-serif;color:var(--ink);margin-top:6px;letter-spacing:0}
+body .folio #mainNav {flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+body .folio #mainNav :is(a,button) {flex:none}
+body .folio #mainNav a[aria-current] {color:var(--wine)}
+body .paper:has(>.folio)>.aboutTitle:has(>.date:empty),body .paper>.aboutTitle:has(+.folio) {display:none}
+body:not(.series-page) #topbar .topbar-brand,body:not(.series-page) #topbar .topbar-brand em {
+ color:#ae101d;font-family:Georgia,serif;font-style:normal!important;font-weight:700;letter-spacing:-.055em;text-transform:none
+}
+body:not(.series-page) #topbar {background:#fffcf7}
+body:not(.series-page) #topbar .topbar-menu span {background:#201c1c}
+body:not(.series-page) :is(main,.desk,.paper,footer) :is(h1,h2,h3,h4) {
+ font-family:var(--roman);text-transform:none
+}
+body:not(.series-page) :is(.desk>h1,.section-heading h1,.sport-head h1,.mn-detail-title,.sd-detail-title,.page-hero-title,.author-name) {
+ font:400 clamp(38px,5vw,66px)/1.03 var(--roman);letter-spacing:-.045em;color:var(--ink);text-wrap:balance
+}
+body[data-section] .section-heading {border-top:none;border-bottom:1px solid var(--wine);margin-top:0;padding-block:20px 24px}
+body .section-heading p {font:400 18px/1.36 var(--roman)}
+body .desk>h1 {padding-bottom:20px;border-bottom:1px solid var(--wine)}
+body:not(.series-page) :is(.desk>h2,.city-section-heading,.markets-section-h,.prop-section-title,.feed-label,.article-body h2,.desk .service-panel h2,.sd-detail h2,.mn-detail h2) {
+ color:var(--wine);font:400 clamp(25px,2.4vw,34px)/1.1 var(--roman);letter-spacing:-.035em;text-transform:none
+}
+body:not(.series-page) :is(.desk-stories h2,.desk-stories h3,.desk-cities a,.job-card-title,.mn-card-name,.sd-card-name,.article-card-title,.city-article-title,.prop-listing-price,.main-article-title,.original-picks h3,.front-side h3,.rr-card-title) {
+ font:400 clamp(21px,1.85vw,28px)/1.13 var(--roman);letter-spacing:-.028em;text-transform:none
+}
+body:not(.series-page) :is(.main-article-title,.city-article-title,.article-card-title) a {font:inherit;letter-spacing:inherit}
+body .desk :is(.desk-stories,.desk-cities) {border-top:1px solid var(--wine)}
+body :is(.desk-stories p,.article-author,.job-card-company,.article-card-category,.city-article-cat,.mn-card-com,.sd-card-loc,.article-longform-author) {color:var(--wine);text-transform:none;letter-spacing:0}
+body .desk .desk-stories p {color:var(--wine)}
+body .desk :is(.desk-filter,.desk-credit,.desk-table,.desk-facts,.desk-quote) {font-family:Arial,sans-serif}
+body :is(.desk,.folio,.article-full,.section-heading) :focus-visible {outline:2px solid #456277;outline-offset:2px}
+body :is(.nav-drawer-main,.nav-drawer-info,.nav-drawer-cities) a {font-family:Georgia,serif;font-weight:400}
+body .nav-drawer-section {color:var(--wine);font:400 22px/1.15 Georgia,serif;letter-spacing:-.025em;text-transform:none}
+@media(max-width:800px) {
+ body .folio #mainNav {justify-content:flex-start;padding:0 0 4px}
+ body .folio #mainNav :is(a,button){min-height:42px;align-content:center}
+ body .folio .section-brand {font-size:28px}
+}
+body .desk>h1:has(+.desk-stories,+.desk-cities) {border-bottom:none;margin-bottom:0}
+body .desk .desk-stories article:first-child h2 {font-size:clamp(28px,3vw,42px);letter-spacing:-.04em}
+body .desk .desk-stories article p,body .original-picks small {color:#98202a}
+body :is(.original-picks,.directory-index) h2 {font-weight:400;letter-spacing:-.035em;line-height:1.12}
+body .directory-index h2 {color:var(--wine)}
+body .paper .front-lead h2 {font-weight:400}
+body .paper .front-side h2,body .paper .front-markets h2 {font:400 26px/1.12 var(--roman);color:var(--wine);letter-spacing:-.035em}
+body .paper .front-markets {background:none}
+body .paper .front {border-top-color:var(--wine)}
+body:not(.series-page) :is(.main-article,.desk-stories article,.article-card,.city-article) a:hover {color:var(--wine)}
+body .paper .article-longform-title,body .paper .article-title {font-family:Georgia,serif}
+body .folio .titleDiv .title {font-style:normal}
+body .folio #mainNav a:focus-visible {outline-offset:-2px}
+@media(max-width:640px){
+ body .folio #mainNav {gap:16px}
+ body .folio #mainNav :is(a,button){font-size:12px}
+}
+body:not(.series-page) .paper>.titleDiv .title,body .offline-card h1 {
+ font:700 clamp(26px,3.4vw,44px)/1 Georgia,serif;letter-spacing:-.055em;color:var(--wine);text-transform:none
+}
+body .nf-title {font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}

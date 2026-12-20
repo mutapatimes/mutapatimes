@@ -28,7 +28,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#262635';
-      ctx.font = 'italic bold 56px Georgia,serif';
+      ctx.font = 'bold 56px Georgia,serif';
       ctx.fillText('The Mutapa Times',540,66);
       ctx.fillStyle = '#b31a20';
       ctx.fillRect(48,119,984,4);
