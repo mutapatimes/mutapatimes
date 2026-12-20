@@ -79,6 +79,22 @@ def candidate(key, entry, now):
                 source_type='wire', embassy=True)
 
 
+def source_photos(key, raw):
+    """Keep publisher-supplied thumbnail URLs only, never generic site artwork."""
+    if key == 'switzerland':
+        for item in json.loads(raw):
+            photo = item.get('image') or ''
+            if photo.startswith('https://prod-chzweeda-hcms-sdweb.imgix.net/'):
+                yield urljoin(SOURCES[key][1], '/en/'+item['slug']), photo
+    elif key == 'france':
+        base = SOURCES[key][1]
+        for card in BeautifulSoup(raw, 'html.parser').select('.fr-card'):
+            link = card.select_one('a.fr-card__link[href]')
+            img = card.select_one('img[src^="/files/zw/"]')
+            if link and img:
+                yield urljoin(base, link['href']), urljoin(base, img['src'])
+
+
 def collect():
     now = datetime.now(timezone.utc)
     rows = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else []
@@ -87,13 +103,16 @@ def collect():
         for path in Path(folder).glob('*-zw-*.md'):
             urls.update(re.findall(r'^source_url: "?([^"\s]+)', path.read_text(), re.M))
     titles = {' '.join(r['title'].casefold().split()) for r in rows}
+    photo_file = OUTPUT.with_name('embassy-images.json')
+    photos = json.loads(photo_file.read_text()) if photo_file.exists() else {}
     healthy = 0
     for key, (_, url) in SOURCES.items():
         if not url.startswith('https:'):
             url = 'https://news.google.com/rss/search?q=site:'+url+'+Zimbabwe&hl=en&gl=US&ceid=US:en'
         try:
             with urlopen(Request(url, headers={'User-Agent':'MutapaTimes/1.0 (+https://mutapatimes.com)'}), timeout=20) as response:
-                entries = list(parse(key, response.read(4000000)))
+                raw = response.read(4000000)
+                entries = list(parse(key, raw))
             if not entries:
                 raise ValueError('no source entries')
             healthy += 1
@@ -109,11 +128,13 @@ def collect():
                 titles.add(row['title'].casefold())
                 rows.append(row)
                 count += 1
+            photos.update((url, img) for url, img in source_photos(key, raw) if url in urls)
             print(key, len(entries), 'checked,', count, 'new')
         except Exception as exc:
             print(f'::warning::{key} collection failed: {exc}')
     if not healthy:
         raise SystemExit('All sources failed')
+    photo_file.write_text(json.dumps(photos, sort_keys=True, indent=2)+'\n')
     rows.sort(key=lambda r:r['date'], reverse=True)
     OUTPUT.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n')
 

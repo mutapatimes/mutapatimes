@@ -90,13 +90,12 @@ def front(za,items):
     desk = '' if za else '<h2 class="deskname">Business</h2>'
     label = '<span>South Africa · Business</span>' if za else ''
     photo = '/img/za/break-1.jpg' if za else '/img/break-1.jpg'
-    more = '' if za else '<a href="/topics/embassies/"><small>Embassy news</small></a>'
     side = ''.join(f'<a href="{u}"><h3>{t}</h3><small>{s} · {d}</small></a>' for t,u,s,d in items[1:4])
     return f'''<section class="front" aria-label="Business briefing">
       <article class="front-lead">{desk}<a href="{url}"><img src="{photo}" alt="" fetchpriority="high">
       {label}<h2>{title}</h2></a>
       <small>{source} · {stamp} {'SAST' if za else 'CAT'} · File photo</small></article>
-      <section class="front-side"><h2>{'More headlines' if za else 'Latest news'}</h2>{side}{more}</section>{markets(za)}</section>'''
+      <section class="front-side"><h2>{'More headlines' if za else 'Latest news'}</h2>{side}</section>{markets(za)}</section>'''
 
 
 EDUCATORS = '2026-12-17-zimbabwes-new-generation-of-financial-educators'
@@ -150,27 +149,47 @@ def embassy_feed():
              ('france-zimbabwe', 'switzerland-zimbabwe')]
     reviewed = {r['source_url'] for r in local}
     rows = local + [r for r in read('data/embassies.json') if r['url'] not in reviewed]
+    photos = read('data/embassy-images.json')
+    for row in rows:
+        row['image'] = row.get('image') or photos.get(row.get('source_url') or row['url'], '')
     archive = read('data/archive.json')
     fresh = []
     for r in rows:
         dt = datetime.fromisoformat(r['date'].replace('Z','+00:00'))
         if NOW-timedelta(days=7) <= dt <= NOW:
             fresh.append(dict(title=r['title'], publishedAt=r['date'], source=r['author'],
-                              description=r.get('summary', ''), url=r['url'], embassy=True))
+                              description=r.get('summary', ''), url=r['url'], image=r['image'], embassy=True))
     urls = reviewed | {r['url'] for r in fresh}
     archive['articles'] = fresh + [r for r in archive['articles']
                                     if not r.get('embassy') and r.get('url') not in urls]
     Path('data/archive.json').write_text(json.dumps(archive, ensure_ascii=False))
 
 
+    return sorted(rows, key=lambda r:r['date'], reverse=True)
+
+
+def embassy_section(rows):
+    if not rows:
+        return ''
+    cards = []
+    for r in rows[:3]:
+        photo = (f'<img loading="lazy" referrerpolicy="no-referrer" src="{h(r["image"])}" alt="" onerror="this.remove()">'
+                 if r.get('image') else '')
+        cards.append(f'<article><a href="{h(r["url"])}">{photo}<h3>{h(r["title"])}</h3></a>'
+                     f'<small>{h(r["author"])} · {date.fromisoformat(r["date"][:10]):%d %b %Y}</small></article>')
+    return ('<section class="embassy-home"><header><h2>Embassy news</h2>'
+            '<a href="/topics/embassies/">All embassy news</a></header>'
+            '<div>'+''.join(cards)+'</div></section>')
+
+
 def publish():
-    embassy_feed()
+    diplomatic = embassy_section(embassy_feed())
     for za in (False,True):
         path = Path('za/index.html' if za else 'index.html')
         items = list(islice(stories(za),12))
         doc = path.read_text()
         start,end = '<!-- editorial-start -->','<!-- editorial-end -->'
-        doc = doc.split(start)[0]+start+("" if za else cover())+front(za,items)+("" if za else originals())+end+doc.split(end)[1]
+        doc = doc.split(start)[0]+start+("" if za else cover())+front(za,items)+("" if za else originals()+diplomatic)+end+doc.split(end)[1]
         path.write_text(doc)
     if not get_region('za').get('public_hubs'):
         return

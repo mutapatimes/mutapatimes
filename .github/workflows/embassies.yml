@@ -19,11 +19,12 @@ jobs:
             /content/embassy/
             /content/wires/*-zw-*.md
             /data/embassies.json
+            /data/embassy-images.json
       - run: python3 -m pip install --quiet beautifulsoup4==4.13.5
       - run: python3 scripts/collect_embassies.py
       - name: Save new headlines for the regular Pages build
         run: |
-          git add data/embassies.json
+          git add data/embassies.json data/embassy-images.json
           git diff --cached --quiet && exit 0
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

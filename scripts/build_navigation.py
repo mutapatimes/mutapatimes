@@ -79,12 +79,14 @@ def crumbs(entries):
     return '<nav class="mt-path" aria-label="Breadcrumb">'+links(entries)+'</nav>'
 
 
-def story_list(rows):
+def story_list(rows, photos=False):
     result = []
     for row in rows[:30]:
         title = h(unescape(row['title']))
         credit = 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
-        result.append(f'<article><a href="{h(row["url"])}"><h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}</p></article>')
+        picture = (f'<img class="embassy-thumb" loading="lazy" referrerpolicy="no-referrer" src="{h(row["image"])}" alt="" onerror="this.remove()">'
+                   if photos and row.get('image') else '')
+        result.append(f'<article><a href="{h(row["url"])}">{picture}<h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}</p></article>')
     return '<div class="desk-stories">'+''.join(result)+'</div>'
 
 
@@ -158,9 +160,12 @@ def build_desks(prefix):
         topics = [('Embassy news','/topics/embassies/')]
         diplomatic = [a for a in rows if a.get('embassy') or a.get('collection') in
                       ('france-zimbabwe','switzerland-zimbabwe')]
+        photos = json.loads(Path('data/embassy-images.json').read_text())
+        for r in diplomatic:
+            r['image'] = r.get('image') or photos.get(r.get('source_url') or r['url'], '')
         page('/topics/embassies/', 'Embassy news',
              'Zimbabwe news from France, Switzerland, China, the EU, the UK and the US.',
-             ''.join(story_list(diplomatic[i:i+30]) for i in range(0,len(diplomatic),30)),
+             ''.join(story_list(diplomatic[i:i+30], photos=True) for i in range(0,len(diplomatic),30)),
              [('Topics','/topics/')])
         for collection, country, source, credit, subjects in [
             ('france-zimbabwe', 'France', 'https://zw.diplomatie.gouv.fr/en/actualites',
@@ -179,7 +184,7 @@ def build_desks(prefix):
             cards = []
             for row in embassy:
                 ARTICLE_PARENTS[row['url']] = (title,url)
-                picture = f'<img loading="lazy" width="1200" height="675" src="{h(row["image"])}" alt="">' if row.get('image') else ''
+                picture = f'<img loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" width="1200" height="675" src="{h(row["image"])}" alt="">' if row.get('image') else ''
                 cards.append(f'<article><a href="{h(row["url"])}">'
                              f'{picture}'
                              f'<h2>{h(row["title"])}</h2></a>'
@@ -429,7 +434,7 @@ def cover_icon(label):
 
 def house_style(doc, raw):
     """Use one masthead across both newspaper templates and the directories."""
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=2">\n</head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=3">\n</head>', 1)
     if 'class="folio"' in doc or '<article class="article-full' in doc:
         return doc
     brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)

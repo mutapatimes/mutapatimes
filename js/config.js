@@ -531,7 +531,7 @@ function parseCmsFrontmatter(raw) {
 // MAIN STORIES — multiple RSS feeds combined, sorted by newest
 // ============================================================
 function loadMainStories() {
-  var cacheKey = "main_all_v6" + (window.MT_BASE ? "_" + window.MT_REGION : ""); // v3: Zimbabwe-relevance filter applied at normalize time
+  var cacheKey = "main_all_v7" + (window.MT_BASE ? "_" + window.MT_REGION : ""); // v3: Zimbabwe-relevance filter applied at normalize time
   var cached = getCache(cacheKey);
   if (cached) {
     _allMainArticles = cached.filter(recentMainStory);
@@ -585,6 +585,8 @@ function loadMainStories() {
             description: a.description || '',
             publishedAt: a.publishedAt || '',
             source: srcName,
+            image: a.embassy ? a.image : '',
+            embassy: !!a.embassy,
             isLocal: isLocalZimSource(srcName)
           };
         });
@@ -1506,6 +1508,10 @@ function renderMainStories(articles) {
     textCol.append(tagRow);
     if (desc) textCol.append($('<p class="main-article-desc">').text(desc));
 
+    if (a.embassy && a.image) {
+      link.append($('<img class="embassy-thumb" alt="" loading="lazy" referrerpolicy="no-referrer">')
+        .one('error', function() { $(this).remove(); }).attr('src', a.image));
+    }
     link.append(textCol);
     card.append(link);
     container.append(card);
