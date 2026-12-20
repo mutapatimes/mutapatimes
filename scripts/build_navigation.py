@@ -357,6 +357,33 @@ def menus(prefix):
     return primary,drawer
 
 
+FRONT_PHOTOS = {}
+
+
+def reading_edition(doc, raw):
+    home = raw in ('/index.html','/za/index.html')
+    if not home and '<article class="article-full' not in doc:
+        return doc
+    css = '<link rel="stylesheet" href="/css/edition.css?v=1">'
+    doc = doc.replace('</head>',css+'\n</head>',1)
+    if home:
+        return doc
+    if raw in FRONT_PHOTOS and 'class="article-hero-img"' not in doc and 'article-longform' not in doc:
+        photo = FRONT_PHOTOS[raw]
+        figure = f'<figure class="edition-file"><img class="article-hero-img" src="{photo}" alt="" fetchpriority="high"><figcaption>File photo</figcaption></figure>'
+        doc = doc.replace('<div class="article-body">',figure+'<div class="article-body">',1)
+    if 'id="sponsorSlot"' not in doc:
+        doc = doc.replace('</article>','</article><div id="sponsorSlot"></div>',1)
+    if 'class="article-longform-hero"' in doc:
+        doc = doc.replace('<source media="(max-width: 640px)" srcset="/img/uploads/new-generation/three-educators-mobile.jpg">','')
+        credit = re.search(r'<p class="article-longform-credit">.*?</p>',doc,re.S)
+        if credit:
+            doc = doc.replace(credit[0],'',1).replace('</header>',credit[0]+'</header>',1)
+        doc = doc.replace('</body>','<script defer src="/js/edition.js?v=1"></script></body>',1)
+        doc = re.sub(r'<script defer src="/js/article-parallax.js[^"]*"></script>','',doc)
+    return doc
+
+
 def decorate(path,menu):
     doc = path.read_text()
     if 'id="navDrawer"' not in doc or 'mt-primary' in doc:
@@ -424,7 +451,7 @@ def decorate(path,menu):
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)
-    path.write_text(doc)
+    path.write_text(reading_edition(doc, raw))
 
 
 def publish():
@@ -443,7 +470,12 @@ def publish():
         assert '</urlset>' in xml
         sitemap.write_text(xml.replace('</urlset>',''.join(additions)+'</urlset>'))
     menu = {p:menus(p) for p in ('','/za')}
-    folders = ['','za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',
+    for front in (Path('index.html'),Path('za/index.html')):
+        if front.is_file():
+            lead = re.search(r'<article class="front-lead"><a href="([^"]+)"><img src="(/img/[^"]+)"',front.read_text())
+            if lead:
+                FRONT_PHOTOS[lead[1]] = lead[2]
+    folders = ['', 'za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',
                'fx','flights','airports','sport','moving-to-zimbabwe','cooking','news','za/news']
     for folder in folders:
         for path in Path(folder).glob('*.html'):
