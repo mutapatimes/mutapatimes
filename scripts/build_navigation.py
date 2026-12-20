@@ -529,6 +529,8 @@ def reading_edition(doc, raw):
     doc = doc.replace('</head>',css+'\n</head>',1)
     if home:
         return doc
+    if raw.startswith('/articles/') and '/js/engaged-read.js' not in doc:
+        doc = doc.replace('</body>', '<script defer src="/js/engaged-read.js"></script></body>', 1)
     if raw in FRONT_PHOTOS and 'class="article-hero-img"' not in doc and 'article-longform' not in doc:
         photo = FRONT_PHOTOS[raw]
         figure = f'<figure class="edition-file"><img class="article-hero-img" src="{photo}" alt="" fetchpriority="high"><figcaption>File photo</figcaption></figure>'

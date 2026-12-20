@@ -537,6 +537,7 @@ function loadMainStories() {
     _allMainArticles = cached.filter(recentMainStory);
     sortArticles(_allMainArticles);
     renderMainStories(_allMainArticles);
+    document.dispatchEvent(new Event("mt:feed-ready"));
     return;
   }
 
@@ -564,6 +565,7 @@ function loadMainStories() {
     _allMainArticles = allArticles;
     _currentPage = 1;
     renderMainStories(allArticles);
+    document.dispatchEvent(new Event("mt:feed-ready"));
   }
 
   // Load archived articles from data/archive.json

@@ -188,7 +188,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/css/home-rail.css">
-<link rel="stylesheet" href="/css/front.css?v=5">
+<link rel="stylesheet" href="/css/front.css?v=6">
 </head>
 
   <body>
@@ -301,6 +301,8 @@
   <!-- editorial-end -->
   <div id="stories-rail" aria-label="Story highlights"></div>
   <h2 class="feed-label">Latest news</h2>
+  <div id="since-visit" hidden></div>
+  <button id="fresh-news" type="button" aria-live="polite" hidden></button>
   <div class="content-layout">
     <div class="main-column">
       <div class="category-filter" role="navigation" aria-label="Filter news by category">
@@ -333,9 +335,12 @@
       </div>
     </div>
     <div class="sidebar">
+      <section id="popular" class="desk-list" hidden></section>
+      <section id="coverage" class="desk-list" hidden></section>
       <!-- home-rail -->
       <a href="/property">Property</a> · <a href="/jobs">Jobs</a>
       <!-- /home-rail -->
+      <section id="activity" class="desk-list" hidden></section>
       <!-- Sidebar newsletter signup (desktop) -->
       <div class="sidebar-newsletter" id="newsletterBanner">
         <h4 class="sidebar-newsletter-title">Stay informed on Zimbabwe</h4>
@@ -684,7 +689,8 @@ function googleTranslateElementInit() {new google.translate.TranslateElement({pa
   <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.4.1.min.js"><\/script>')</script>
   <script defer src="js/plugins.js"></script>
   <script defer src="/js/region.js?v=ec2db694"></script>
-  <script defer src="js/config.js?v=21"></script>
+  <script defer src="js/config.js?v=22"></script>
+  <script defer src="/js/newsroom.js"></script>
   <script defer src="js/main.js"></script>
 
   <script defer src="/js/ticker-tape.js?v=2"></script>

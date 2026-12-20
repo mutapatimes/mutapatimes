@@ -17,7 +17,7 @@ HEADINGS = {
 
 
 def stamp(page):
-    return re.sub(r'((?:css/(?:front|main)\.css|js/(?:config|nav|sponsors|shopify-ads)\.js))(?:\?v=[\w-]+)?"',r'\1?v=sections2"',page)
+    return re.sub(r'((?:css/(?:front|main)\.css|js/(?:config|nav|sponsors|shopify-ads)\.js))(?:\?v=[\w-]+)?"',r'\1?v=sections3"',page)
 
 
 def section(path):

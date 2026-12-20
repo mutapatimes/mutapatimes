@@ -1,0 +1,34 @@
+name: Refresh newsroom
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: newsroom
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/newsroom.py
+            /scripts/fetch_news.py
+            /scripts/regions.py
+            /data/newsroom.json
+            /data/jobs.json
+            /data/property-listings.json
+            /data/fx-rates.json
+            /data/embassies.json
+      - run: python3 scripts/newsroom.py
+      - run: |
+          git add data/newsroom.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh headlines and cross-publication coverage'
+          git pull --rebase origin main
+          git push origin HEAD:main
