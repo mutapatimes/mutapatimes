@@ -65,6 +65,7 @@ jobs:
 
       - name: Build English homepage listings and news index
         run: |
+          python3 -m pip install --quiet Pillow
           python3 scripts/complete_originals.py
           python3 scripts/build_home_sidebar.py
 
