@@ -84,7 +84,7 @@ def story_list(rows):
     for row in rows[:30]:
         title = h(unescape(row['title']))
         credit = 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
-        result.append(f'<article><a href="{row["url"]}"><h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}</p></article>')
+        result.append(f'<article><a href="{h(row["url"])}"><h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}</p></article>')
     return '<div class="desk-stories">'+''.join(result)+'</div>'
 
 
@@ -116,6 +116,11 @@ def build_desks(prefix):
             continue
         rows.append(a)
     index_path.write_text(json.dumps(published,ensure_ascii=False,separators=(',',':')))
+    if not prefix:
+        reviewed = {a.get('source_url') for a in rows}
+        rows.extend(a for a in json.loads(Path('data/embassies.json').read_text())
+                    if a['url'] not in reviewed and not EXCLUDE.search(a['title']))
+        rows.sort(key=lambda a:a['date'], reverse=True)
     for a in rows:
         ARTICLE_PARENTS[a['url']] = ('News',prefix+'/news/')
     page(prefix+'/news/','Latest news','Latest headlines and analysis from The Mutapa Times.',
@@ -150,12 +155,18 @@ def build_desks(prefix):
         section = story_list(picks)+link('Search the full archive',prefix+'/articles')
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
-        topics = []
+        topics = [('Embassy news','/topics/embassies/')]
+        diplomatic = [a for a in rows if a.get('embassy') or a.get('collection') in
+                      ('france-zimbabwe','switzerland-zimbabwe')]
+        page('/topics/embassies/', 'Embassy news',
+             'Zimbabwe news from France, Switzerland, China, the EU, the UK and the US.',
+             ''.join(story_list(diplomatic[i:i+30]) for i in range(0,len(diplomatic),30)),
+             [('Topics','/topics/')])
         for collection, country, source, credit, subjects in [
             ('france-zimbabwe', 'France', 'https://zw.diplomatie.gouv.fr/en/actualites',
-             'Images courtesy of the embassy.', 'trade, investment, agriculture, education and cooperation'),
+             'Photographs on local briefs courtesy of the embassy.', 'trade, investment, agriculture, education and cooperation'),
             ('switzerland-zimbabwe', 'Switzerland', 'https://www.schweiz-simbabwe.eda.admin.ch/en/overview/news',
-             'Each brief links to the original report and photographs.',
+             'Follow the links for the original reports and photographs.',
              'trade, agriculture, health, education and culture'),
         ]:
             embassy = [r for r in rows if r.get('collection') == collection]
@@ -172,7 +183,7 @@ def build_desks(prefix):
                 cards.append(f'<article><a href="{h(row["url"])}">'
                              f'{picture}'
                              f'<h2>{h(row["title"])}</h2></a>'
-                             f'<p>{h(row["summary"])}</p>'
+                             f'<p>{h(row.get("summary", ""))}</p>'
                              f'<small>{h(row["category"])} · {row["date"][:10]}</small></article>')
             note = (f'<p>Briefs on Zimbabwe from the <a href="{source}">Embassy of {country} in Harare</a>. '
                     f'Dates refer to the original reports. {credit}</p>')
@@ -202,7 +213,7 @@ def build_desks(prefix):
         for row in rows:
             if row.get('source_type')=='original':
                 ARTICLE_PARENTS[row['url']] = ('Originals','/originals')
-    return rows
+    return [r for r in rows if not r.get('embassy')]
 
 
 def safe_external(value):
