@@ -10,12 +10,8 @@ import urllib.request
 
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
-PRIMARY = [('News','/'),('Business','/business/'),('Markets','/markets'),('Economy','/economy'),
-           ('Mining','/mining/'),('Property','/property'),('Originals','/originals')]
-TOOLS = [('Companies','/companies/'),('Jobs','/jobs'),('Schools','/schools/'),('Cities','/cities/'),
-         ('ZSE','/zse/'),('VFEX','/vfex/'),('Exchange rates','/fx'),('Authors','/authors/'),
-         ('Diaspora','/diaspora/'),('Archive','/articles'),('Weather','/weather'),('Flights','/flights/'),
-         ('Academy','/academy/'),('Moving to Zimbabwe','/moving-to-zimbabwe/'),('Sport','/sport')]
+PRIMARY = [('News','/news/'),('Business','/business/'),('Markets','/markets'),('Economy','/economy'),
+           ('Mining','/mining/'),('Property','/property'),('Originals','/originals'),('Directories','/directories/')]
 CATEGORIES = {'Business':'business','Tech':'technology','Policy':'policy','Sport':'sport-news',
               'Health':'health','Education':'education','Environment':'environment','Culture':'culture'}
 BEATS = {'banking':('Banking',r'bank(s|ing)?|lenders?|cbz|rbz'),
@@ -28,6 +24,28 @@ GROUPS = {'/markets':[('ZSE','/zse/'),('VFEX','/vfex/'),('Companies','/companies
 PAGES = {}
 ARTICLE_LINKS = defaultdict(list)
 ARTICLE_PARENTS = {}
+ARTICLE_TITLES = {}
+
+
+def breadcrumb_schema(entries):
+    listing = [{'@type':'ListItem','position':i,'name':unescape(label),'item':ROOT+url}
+               for i,(label,url) in enumerate(entries,1)]
+    data = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':listing}
+    return '<script type="application/ld+json">'+json.dumps(data).replace('<',r'\u003c')+'</script>'
+
+
+def replace_trail(doc,entries):
+    schema = breadcrumb_schema(entries)
+    def keep_other(match):
+        try:
+            data = json.loads(match[1])
+        except ValueError:
+            return match[0]
+        if isinstance(data,dict) and data.get('@type')=='BreadcrumbList':
+            return ''
+        return match[0]
+    doc = re.sub(r'<script type="application/ld\+json">(.*?)</script>',keep_other,doc,flags=re.S)
+    return doc.replace('</head>',schema+'\n</head>',1)
 # The upstream Business bucket doubles as a catch-all. Require positive
 # evidence before promoting a wire headline on the dedicated business desk.
 BUSINESS = re.compile(r'\b(?:banks?|banking|lenders?|cbz|rbz|commodities|companies|company|corporate|invest\w*|financ\w*|funds?|markets?|inflation|econom\w*|trade|exports?|imports?|revenue|profit\w*|retail\w*|agriculture|farmers?|tariffs?|mining|mines?|lithium|currency|zse|vfex|jse|eskom|transnet|oil|interest rates?|shares|electricity|tax\w*|wages|manufactur\w*|tourism|insurance|dividend\w*|earnings|bonds?|business\w*|entrepreneurs?|stock\w*|merger|acquisition|ceo|ipo|rand|remittances)\b', re.I)
@@ -73,21 +91,33 @@ def page(url,title,description,body,parents=(),index=True):
     prefix = '/za' if url.startswith('/za/') else ''
     trail = [('South Africa' if prefix else 'Zimbabwe',prefix+'/'),*parents]
     content = f'<main class="desk">{crumbs(trail)}<h1>{h(title)}</h1>{body}</main>'
+    content += breadcrumb_schema(trail+[(title,url)])
     PAGES[url] = (title,description,content,index)
 
 
 def build_desks(prefix):
     rows = []
-    for a in json.loads(Path('content'+prefix+'/articles/index.json').read_text()):
+    index_path = Path('content'+prefix+'/articles/index.json')
+    published = []
+    for a in json.loads(index_path.read_text()):
         slug = a.get('slug','')
         if a.get('draft') or not a.get('title') or not re.fullmatch(r'[\w.-]+',slug):
             continue
         path = Path(prefix.lstrip('/'),'articles',slug+'.html')
         if not path.is_file() or not a.get('date') or a['date'][:10]>date.today().isoformat():
             continue
-        if EXCLUDE.search(a['title']):
+        if a['url']!='/'+str(path):
+            raise ValueError('Unexpected article destination '+slug)
+        published.append(a)
+        ARTICLE_TITLES[a['url']] = a['title']
+        if a.get('source_type')!='original' and EXCLUDE.search(a['title']):
             continue
-        rows.append(dict(a,url='/'+str(path)))
+        rows.append(a)
+    index_path.write_text(json.dumps(published,ensure_ascii=False,separators=(',',':')))
+    for a in rows:
+        ARTICLE_PARENTS[a['url']] = ('News',prefix+'/news/')
+    page(prefix+'/news/','Latest news','Latest headlines and analysis from The Mutapa Times.',
+         story_list(rows)+link('Search the archive →',prefix+'/articles'))
     rows.sort(key=lambda a:a['date'],reverse=True)
     sub = []
     for key,(label,pattern) in BEATS.items():
@@ -131,7 +161,6 @@ def build_desks(prefix):
                 page(url,label,label+' reporting and analysis.',story_list(stories),[('Topics','/topics/')])
         if topics:
             page('/topics/','Topics','Follow reporting by subject.','<div class="desk-cities">'+links(topics)+'</div>')
-            TOOLS.append(('Topics','/topics/'))
             GROUPS['/economy'] = topics
     city_links = []
     for p in sorted(Path(prefix.lstrip('/')).glob('*-news.html')):
@@ -229,9 +258,10 @@ def companies(rows):
 
 def render(template,url,title,description,body,index):
     label = h(title)+' | The Mutapa Times'
-    doc = re.sub(r'<main>.*?</main>',lambda _:body,template,count=1,flags=re.S)
+    doc = template
     doc = re.sub(r'<title>.*?</title>',lambda _:'<title>'+label+'</title>',doc,count=1)
     doc = re.sub(r'<script type="application/ld\+json">.*?</script>|<link rel="alternate" hreflang=[^>]+>','',doc,flags=re.S)
+    doc = re.sub(r'<main>.*?</main>',lambda _:body,doc,count=1,flags=re.S)
     doc = re.sub(r'<script[^>]+src="[^"]*js/(articles|feature-story|series|stories|harare-hotels)\.js[^"]*"></script>','',doc)
     doc = re.sub(r'((?:src|href)=")(?=(?:js/|css/|img/|icon\.png|site\.webmanifest))',r'\1/',doc)
     doc = re.sub(r'<link rel="canonical"[^>]+>',f'<link rel="canonical" href="{ROOT+url}">',doc)
@@ -244,16 +274,75 @@ def render(template,url,title,description,body,index):
     dest.write_text(doc)
 
 
+FINANCE = [('Markets','/markets'),('Companies','/companies/'),('ZSE','/zse/'),('VFEX','/vfex/'),
+           ('Currencies','/fx'),('Commodities','/markets#commodities'),('Economy','/economy')]
+DIRECTORIES = [('Property','/property','Homes for sale and rent, with regional price trends.'),
+               ('Jobs','/jobs','Search vacancies by role, location and contract type.'),
+               ('Schools','/schools/','Find independent schools by town, age group and boarding options.'),
+               ('Mines','/mining/','Find mines by operator, location or commodity.'),
+               ('Cities','/cities/','Local headlines, weather and city guides.'),
+               ('Flights','/flights/','Flight routes and airport information.')]
+DIRECTORY_LINKS = [(name,url) for name,url,_ in DIRECTORIES]
+GROUPS['/markets'] = FINANCE[1:]
+GROUPS['/directories/'] = DIRECTORY_LINKS
+
+
+def publish_products(rows):
+    body = '<div class="directory-index">'+''.join(
+        f'<a href="{url}"><h2>{name}</h2><p>{description}</p></a>'
+        for name,url,description in DIRECTORIES)+'</div>'
+    page('/directories/','Directories','Zimbabwe property, jobs, schools, mines and local information.',body)
+    originals = [row for row in rows if row.get('source_type')=='original']
+    Path('content/articles/originals.json').write_text(json.dumps(originals,ensure_ascii=False,separators=(',',':')))
+    # Featured placement is independent of chronological archive order.
+    by_slug = {a['slug']:a for a in originals}
+    featured = json.loads(Path('data/feature-story.json').read_text())
+    picks = ['2026-12-17-zimbabwes-new-generation-of-financial-educators',featured['slug']]
+    features = []
+    for slug in dict.fromkeys(picks):
+        if slug not in by_slug:
+            continue
+        row = by_slug[slug]
+        image = row.get('image') or ''
+        photo = f'<img src="{h(image)}" alt="">' if image.startswith('/img/') else ''
+        credit = 'In partnership with '+row['partner'] if row.get('partner') else row['format']
+        features.append(f'<a href="{h(row["url"])}">{photo}<h2>{h(row["title"])}</h2><small>{h(credit)}</small></a>')
+    path = Path('originals.html')
+    doc = path.read_text()
+    cats = sorted({a['category'] for a in originals if a.get('category')})
+    chips = '<button class="articles-chip active" data-cat="all">All</button>'+''.join(
+        f'<button class="articles-chip" data-cat="{h(k)}">{h(k)}</button>' for k in cats)
+    doc = re.sub(r'(<div class="articles-category-chips"[^>]*>).*?</div>',lambda m:m[1]+chips+'</div>',doc,flags=re.S)
+    formats = sorted({a['format'] for a in originals})
+    options = ''.join(f'<option>{h(k)}</option>' for k in formats)
+    doc = doc.replace('<select id="articles-sort"',f'<select id="original-format" class="articles-sort" aria-label="Reporting format"><option value="">All formats</option>{options}</select><select id="articles-sort"')
+    doc = doc.replace('<div class="articles-toolbar">','<section class="original-picks" aria-label="Featured Originals">'+''.join(features)+'</section><div class="articles-toolbar">')
+    # Plain links remain usable by readers without JS and by crawlers.
+    doc = re.sub(r'(<div id="articles-list" data-source="original">).*?</div>',
+                 lambda m:m[1]+'<ul class="original-index">'+''.join('<li>'+link(a['title'],a['url'])+'</li>' for a in originals)+'</ul></div>',doc,flags=re.S)
+    path.write_text(doc)
+
+
+def group_menu(label,entries):
+    return f'<span class="nav-drawer-section">{label}</span><nav class="nav-drawer-main" aria-label="{label}">'+links(entries)+'</nav>'
+
+
 def menus(prefix):
-    primary = PRIMARY if not prefix else [('News','/za/'),('Business','/za/business/'),('Policy','/za/policy/'),
-              ('Technology','/za/technology/'),('Cities','/za/cities/'),('FX','/za/fx'),('Weather','/za/weather')]
-    more = [('Archive','/za/articles')] if prefix else TOOLS
-    topics = [('Technology' if k=='Tech' else 'Sport news' if k=='Sport' else k,prefix+'/'+v+'/') for k,v in CATEGORIES.items()]
-    available = lambda items: [(k,v) for k,v in items if not v.endswith('/') or v in PAGES or Path(v.strip('/'),'index.html').exists()]
-    primary = available(primary)
-    more = available(more)+[pair for pair in available(topics) if pair not in primary]
-    extra = ('Zimbabwe','/') if prefix else ('South Africa','/za/')
-    drawer = '<nav class="nav-drawer-main" aria-label="Sections">'+links(primary+more+[extra])+'</nav>'
+    def available(items):
+        return [(k,v) for k,v in items if not v.endswith('/') or v in PAGES or Path(v.strip('/'),'index.html').exists()]
+    topics = available([('Technology' if k=='Tech' else 'Sport news' if k=='Sport' else k,prefix+'/'+v+'/') for k,v in CATEGORIES.items()])
+    if prefix:
+        primary = available([('News','/za/news/'),('Business','/za/business/'),('Policy','/za/policy/'),
+              ('Technology','/za/technology/'),('Cities','/za/cities/'),('FX','/za/fx'),('Weather','/za/weather')])
+        drawer = group_menu('South Africa',[('Home','/za/')]+primary+[p for p in topics if p not in primary]+[('Archive','/za/articles'),('Zimbabwe','/')])
+    else:
+        primary = available(PRIMARY)
+        newsroom = [('Home','/'),('Latest news','/news/'),('Originals','/originals')]+topics
+        newsroom += available([('Topics','/topics/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
+        drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
+        drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)
+        drawer += group_menu('More',available([('Weather','/weather'),('Academy','/academy/'),('Moving to Zimbabwe','/moving-to-zimbabwe/'),('South Africa','/za/')]))
+    GROUPS[prefix+'/news/'] = topics
     return primary,drawer
 
 
@@ -267,6 +356,12 @@ def decorate(path,menu):
     primary,drawer = menu[prefix]
     parent = ARTICLE_PARENTS.get(raw)
     active = parent[1] if parent else url
+    if url=='/markets':
+        doc = doc.replace('class="markets-band markets-commodities"', 'id="commodities" class="markets-band markets-commodities"')
+    if url in ('/','/za/'):
+        active = prefix+'/news/'
+    if not prefix and (url in ('/jobs','/cities/') or url.startswith('/schools/')):
+        active = '/directories/'
     if '/companies/' in url or url.startswith(('/zse/','/vfex/')):
         active = '/markets'
     elif '/business/' in url:
@@ -280,7 +375,7 @@ def decorate(path,menu):
       <button type="button" data-open-drawer aria-controls="navDrawer" aria-expanded="false">More ▾</button>
       <a href="{prefix}/articles#articles-search">Search</a></nav>'''
     group = GROUPS.get(url) or (GROUPS.get(active) if not parent else None)
-    if group and url != active and '/companies/' in url:
+    if group and (url in ('/','/za/') or (url != active and '/companies/' in url)):
         group = None
     if group:
         nav += '<nav class="mt-secondary" aria-label="In this section">'+links(group)+'</nav>'
@@ -296,24 +391,34 @@ def decorate(path,menu):
     if prefix:
         doc = doc.replace('href="/" class="title-link"','href="/za/" class="title-link"')
         doc = doc.replace('action="/articles"','action="/za/articles"')
+    if not prefix and url in ('/jobs','/property','/mining/','/schools/','/originals','/articles','/markets','/economy','/fx'):
+        start = '<header class="section-heading">'
+        parent_link = ('The newspaper','/news/') if url in ('/originals','/articles') else ('Markets','/markets') if url in ('/economy','/fx') else ('Zimbabwe','/') if url=='/markets' else ('Directories','/directories/')
+        doc = doc.replace(start,start+'<div class="section-title-group">'+crumbs([parent_link]),1)
+        if 'section-title-group' in doc:
+            doc = re.sub(r'(<div class="section-title-group">.*?</nav><div>.*?</div>)',r'\1</div>',doc,count=1,flags=re.S)
     if parent:
-        trail = [('South Africa' if prefix else 'Zimbabwe',prefix+'/'),parent]+ARTICLE_LINKS[raw]
+        trail = [('South Africa' if prefix else 'Zimbabwe',prefix+'/'),parent]
+        doc = replace_trail(doc,trail+[(ARTICLE_TITLES[raw],raw)])
+        trail += ARTICLE_LINKS[raw]
         if 'class="article-body article-body-longform"' in doc:
             doc = doc.replace('<div class="article-body article-body-longform">','<div class="article-body article-body-longform">'+crumbs(trail),1)
             trail = []
         doc = re.sub(r'<nav class="article-breadcrumb"[^>]*>.*?</nav>',lambda _:crumbs(trail) if trail else "",doc,count=1,flags=re.S)
     if path.stem.endswith('-news') and 'class="city-page"' in doc:
         doc = doc.replace('<header class="section-heading">',crumbs([('Cities',prefix+'/cities/')])+'<header class="section-heading">',1)
-    doc = re.sub(r'((?:src|href)="[^"]*?/js/(?:nav|property-listings|articles)\.js|src="js/(?:nav|property-listings|articles)\.js)(?:\?v=[\w-]+)?"',r'\1?v=desk1"',doc)
+    doc = re.sub(r'((?:src|href)="[^"]*?/js/(?:nav|property-listings|articles)\.js|src="js/(?:nav|property-listings|articles)\.js)(?:\?v=[\w-]+)?"',r'\1?v=phase3"',doc)
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=1">\n</head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=phase3">\n</head>',1)
     path.write_text(doc)
 
 
 def publish():
     archive = {p:Path(p.strip('/'),'articles.html').read_text() for p in ('','/za')}
-    companies(build_desks(''))
+    rows = build_desks('')
+    publish_products(rows)
+    companies(rows)
     build_desks('/za')
     for url,parts in PAGES.items():
         render(archive['/za' if url.startswith('/za/') else ''],url,*parts)
@@ -344,6 +449,13 @@ def publish():
                 target = target.with_suffix('.html')
             if not target.is_file():
                 raise ValueError(f'Missing destination {href} on {url}')
+    archive_rows = json.loads(Path('content/articles/originals.json').read_text())
+    original_html = Path('originals.html').read_text()
+    assert len({r['id'] for r in archive_rows}) == len(archive_rows) > 0
+    for row in archive_rows:
+        if row['url']!='/articles/'+row['slug']+'.html' or row['url'] not in original_html:
+            raise ValueError('Missing Original or changed permalink: '+row['slug'])
+    print('Verified',len(archive_rows),'Originals')
     print('Built',len(PAGES),'section and company pages')
 
 

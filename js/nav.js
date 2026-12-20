@@ -260,7 +260,7 @@
   const edition = location.pathname.startsWith('/za/') ? '/za' : '';
   const TABS = [
     { label:'Home', href:edition+'/', match:[edition+'/'], icon:I.news },
-    { label:'Latest', href:edition+'/#latest', match:[edition+'/articles'], icon:I.articles },
+    { label:'Latest', href:edition+'/news/', match:[edition+'/news/',edition+'/articles'], icon:I.articles },
     edition ? {label:'Business', href:'/za/business/', match:['/za/business/'], icon:I.business}
             : {label:'Markets', href:'/markets', match:['/markets','/companies/','/zse/','/vfex/'], icon:I.markets},
     edition ? {label:'Cities', href:'/za/cities/', match:['/za/cities/'], icon:I.originals}

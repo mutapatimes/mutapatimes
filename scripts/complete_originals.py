@@ -36,12 +36,79 @@ def missing(known):
                 continue
 
 
+def editorial_fields(row, header, featured):
+    """Use explicit editorial metadata before conservative format defaults."""
+    def field(key):
+        match = re.search(r'^'+key+r':[ \t]*(.*)$',header,re.M)
+        return match[1].strip().strip('"').strip("'") if match else ''
+    label = field('hero_eyebrow').lower()
+    kind = field('article_type') or field('format')
+    if not kind:
+        if 'in conversation' in label or 'interview' in label:
+            kind = 'Interview'
+        elif 'analysis' in label:
+            kind = 'Analysis'
+        elif 'explainer' in label:
+            kind = 'Explainer'
+        elif row.get('category')=='Opinion':
+            kind = 'Opinion'
+        elif row['title'].lower().endswith(' review'):
+            kind = 'Review'
+        elif 'where to stay' in label or 'city-by-city guide' in row['title'].lower():
+            kind = 'Guide'
+        elif field('longform')=='true' or row.get('longform'):
+            kind = 'Feature'
+        else:
+            kind = 'Reporting'
+    row['format'] = kind.capitalize()
+    row['longform'] = field('longform')=='true' or bool(row.get('longform'))
+    if field('read_minutes').isdigit():
+        row['read_minutes'] = int(field('read_minutes'))
+    if row['slug']==featured['slug'] and featured.get('partner'):
+        row['partner'] = featured['partner']
+
+
+def normalize(prefix, rows, featured):
+    records = {}
+    now = datetime.now(timezone.utc)
+    for row in rows:
+        slug = row.get('slug','')
+        if row.get('draft') or not row.get('title') or not re.fullmatch(r'[\w.-]+',slug):
+            continue
+        path = Path(prefix,'articles',slug+'.html')
+        if not path.is_file():
+            continue
+        try:
+            published = datetime.fromisoformat(row['date'].replace('Z','+00:00'))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        if not published.tzinfo:
+            published = published.replace(tzinfo=timezone.utc)
+        if published>now:
+            continue
+        original = row.get('source_type')=='original'
+        if slug in records and not original:
+            continue
+        if original:
+            source = Path('content',prefix,'articles',slug+'.md')
+            header = source.read_text().split('\n---',1)[0] if source.exists() else ''
+            if re.search(r'^draft: true$',header,re.M):
+                continue
+            editorial_fields(row,header,featured)
+        row.update(id=(prefix or 'zw')+':'+slug, url='/'+path.as_posix())
+        records[slug] = row
+    return sorted(records.values(),key=lambda row:row['date'],reverse=True)
+
+
 if __name__=='__main__':
-    path = Path('content/articles/index.json')
-    rows = json.loads(path.read_text())
-    extra = list(missing({row['slug'] for row in rows}))
-    if extra:
-        rows.extend(extra)
-        rows.sort(key=lambda row:row.get('date') or '',reverse=True)
-        path.write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')))
-    print('Added published Originals:',[r['slug'] for r in extra])
+    featured = json.loads(Path('data/feature-story.json').read_text())
+    for prefix in ('','za'):
+        path = Path('content',prefix,'articles/index.json')
+        rows = json.loads(path.read_text())
+        if not prefix:
+            rows.extend(missing({row['slug'] for row in rows}))
+        records = normalize(prefix,rows,featured)
+        if not records:
+            raise ValueError(f'Empty published archive {path}')
+        path.write_text(json.dumps(records,ensure_ascii=False,separators=(',',':')))
+        print(path,len(records),'published articles')

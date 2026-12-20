@@ -147,8 +147,11 @@
   // extra XHRs — that was the bug behind "no articles found" on slow
   // connections (concurrency-capped XHRs would silently fail).
   function fetchLocalArticles(container) {
-    fetchJSON("/" + mtContentDir + "/articles/index.json", function (err, data) {
+    var originals = container.dataset.source === "original";
+    var feed = originals ? "/content/articles/originals.json" : "/" + mtContentDir + "/articles/index.json";
+    fetchJSON(feed, function (err, data) {
       if (err || !data || !data.length) {
+        if (container.querySelector('.original-index')) return;
         container.innerHTML = '<p class="articles-empty">No articles yet. Check back soon.</p>';
         return;
       }
@@ -192,6 +195,13 @@
   }
 
   function initArticlesControls(container) {
+    var format = document.getElementById("original-format");
+    if (format) {
+      format.addEventListener("change", function () {
+        _articlesPage = 1;
+        applyArticlesFilters(container);
+      });
+    }
     // Category chips
     var chips = document.querySelectorAll(".articles-chip");
     for (var i = 0; i < chips.length; i++) {
@@ -257,10 +267,17 @@
       });
     }
 
+    var format = document.getElementById("original-format");
+    if (format && format.value) {
+      filtered = filtered.filter(function (a) { return a.format === format.value; });
+    }
+    var featured = document.querySelector(".original-picks");
+    if (featured) featured.hidden = Boolean(_articlesSearch || _articlesCat !== "all" ||
+      (format && format.value) || _articlesPage > 1 || _articlesSort !== "newest");
     // Search filter
     if (_articlesSearch) {
       filtered = filtered.filter(function (a) {
-        var haystack = ((a.title || "") + " " + (a.summary || "") + " " + (a.author || "") + " " + (a.category || "")).toLowerCase();
+        var haystack = ((a.title || "") + " " + (a.summary || "") + " " + (a.author || "") + " " + (a.category || "") + " " + (a.format || "")).toLowerCase();
         return haystack.indexOf(_articlesSearch) !== -1;
       });
     }
@@ -354,18 +371,21 @@
         ? '<span class="article-card-category">' + escapeHtml(a.category) + '</span>'
         : '';
       var cardCls = 'article-card article-card--text' + (a.longform ? ' is-longform' : '');
-      html += '<a href="' + mtUrl('/articles/' + encodeURIComponent(a.slug) + ".html") + '" class="' + cardCls + '">';
+      var path = /^\/(za\/)?articles\/[\w.-]+\.html$/.test(a.url || "") ?
+        a.url : mtUrl('/articles/' + encodeURIComponent(a.slug) + ".html");
+      html += '<a href="' + escapeHtml(path) + '" class="' + cardCls + '">';
       if (document.body.dataset.section && !isWire && /^\/img\//.test(a.image || '')) {
         html += '<img class="archive-photo" alt="" loading="lazy" src="' + escapeHtml(a.image) + '">';
       }
       html += '<div class="article-card-body">';
-      if (a.longform) {
-        html += '<span class="long-read-badge">Long Read</span>';
+      if (a.format || a.longform) {
+        html += '<span class="long-read-badge">' + escapeHtml(a.format || "Long read") + '</span>';
       }
       html += categoryHtml;
       html += '<h3 class="article-card-title">' + escapeHtml(a.title || "Untitled") + '</h3>';
       html += '<p class="article-card-summary">' + escapeHtml(a.summary || "") + '</p>';
       html += '<div class="article-card-meta">';
+      if (a.partner) html += '<span>In partnership with ' + escapeHtml(a.partner) + '</span>';
       if (a.author) html += '<span>' + escapeHtml(a.author) + '</span>';
       if (dateStr) html += '<span>' + dateStr + '</span>';
       if (a.longform && a.read_minutes) html += '<span>' + a.read_minutes + ' min read</span>';

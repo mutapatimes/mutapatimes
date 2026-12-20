@@ -63,3 +63,38 @@ body .desk {width:min(100% - 36px,980px);margin:20px auto 56px;text-align:left;c
 body .nav-drawer nav.nav-drawer-main {display:grid}
 body .nav-drawer nav.nav-drawer-main a {font:600 16px/1.25 Georgia,serif;text-align:left;padding:10px 0}
 body .article-body nav.mt-path {margin:0 0 16px}
+
+/* Shared product directory and newsroom selections. */
+body .nav-drawer .nav-drawer-section {display:block;color:#24231f;font:700 19px/1.3 Georgia,serif;letter-spacing:normal;text-transform:none;border-top:1px solid #99968a;padding-top:12px;margin:14px 0 4px}
+body .nav-drawer nav.nav-drawer-main {margin-bottom:16px}
+body .nav-drawer nav.nav-drawer-main a {font:normal 15px/1.3 Arial,sans-serif;padding:8px 0}
+.directory-index,.original-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.directory-index>a {border-top:1px solid #aba99f;padding:20px 0;color:inherit}
+.directory-index h2,.original-picks h2 {font:700 26px/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px;text-transform:none;color:#201f1c}
+.directory-index p {font:16px/1.45 Georgia,serif;margin:0}
+.directory-index h2:after {content:' →';font-weight:400}
+.desk .directory-index a:hover {text-decoration:none}
+.directory-index a:hover h2,.original-picks a:hover h2 {text-decoration:underline;text-underline-offset:3px}
+.original-picks {padding:18px 0;border-bottom:1px solid #aba99f}
+.original-picks[hidden] {display:none}
+.original-picks img {display:block;width:100%;aspect-ratio:2.1;object-fit:cover;object-position:50% 35%;margin-bottom:12px}
+.original-picks a {text-decoration:none;color:#46453e}
+.original-picks small {font:13px/1.3 Arial,sans-serif}
+[data-section=originals] .articles-controls {flex-wrap:wrap;gap:10px}
+[data-section=originals] .articles-category-chips {flex:1 1 auto}
+.original-index {padding-left:20px;line-height:1.7}
+.section-title-group .mt-path a {font:14px/1.2 Georgia,serif;padding:0;color:#535147}
+.section-title-group .mt-path a:before {content:'← '}
+#commodities {scroll-margin-top:75px}
+@media(max-width:680px){
+ .directory-index {grid-template-columns:1fr}
+ .original-picks {gap:12px}
+ .original-picks h2 {font-size:18px}
+ .original-picks img {aspect-ratio:1.55}
+ .original-picks small {font-size:12px}
+}
+@media(max-width:680px) {
+ [data-section=originals] .articles-controls {flex-direction:row}
+ [data-section=originals] .articles-category-chips {flex-basis:100%}
+ [data-section=originals] .articles-sort {flex:1;min-width:0}
+}
