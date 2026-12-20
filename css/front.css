@@ -131,8 +131,10 @@
 }
 
 /* Reader and newsroom sections on the Zimbabwe front */
-.desk-list {border-top:2px solid currentColor;padding:12px 0 24px}
-.sidebar .desk-list h3 {font:normal 28px/1.06 Georgia,serif;letter-spacing:-.035em;text-transform:none;margin:0 0 4px}
+.sidebar .desk-list {margin:0 18px;border-top:2px solid currentColor;padding:12px 0 16px;overflow-wrap:anywhere}
+.sidebar #coverage {padding-bottom:4px}
+.sidebar .desk-list ol {margin-bottom:0}
+.sidebar .desk-list h3 {font:normal 24px/1.12 Georgia,serif;letter-spacing:-.035em;text-transform:none;margin:0 0 4px}
 .desk-list :is(small,time,details),#since-visit {font:13px/1.45 system-ui,sans-serif}
 .desk-list ol {list-style:none;margin:4px 0;padding:0}
 .desk-list li {border-bottom:1px solid #8885;padding:12px 0;font:18px/1.23 Georgia,serif}
