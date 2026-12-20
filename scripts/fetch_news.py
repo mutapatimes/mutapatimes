@@ -262,7 +262,7 @@ _ZW_KEYWORDS = [
     "chitungwiza", "kwekwe", "kadoma", "chegutu", "chinhoyi", "bindura",
     "mnangagwa", "zanu", "zanupf", "mdc", "chamisa", "chiwenga",
     "mugabe",
-    "zim", "zimra", "rbz", "zimdollar", "zig", "ziggold",
+    "zim", "zimra", "potraz", "rbz", "zimdollar", "zig", "ziggold",
     "sadc", "southern africa",
     "nyamandlovu", "hwange", "kariba", "victoria falls", "great zimbabwe",
     "mthuli ncube", "mushayavanhu",
@@ -418,6 +418,42 @@ def generate_description(title, content=""):
     except Exception as e:
         print(f"    Gemini error: {e}")
     return ""
+
+
+def diplomat_articles(raw):
+    """Read The Diplomat's WordPress feed without copying full articles."""
+    from datetime import datetime, timezone
+    from html import unescape
+
+    if not raw:
+        return []
+    try:
+        items = ET.fromstring(raw).findall("./channel/item")
+    except ET.ParseError as exc:
+        print(f"Skipping The Diplomat News: {exc}")
+        return []
+    articles = []
+    seen = set()
+    for item in items:
+        url = item.findtext("link", "").strip()
+        title = " ".join(item.findtext("title", "").split())
+        dt = _parse_date(item.findtext("pubDate", ""))
+        if not dt or not dt.tzinfo or dt > datetime.now(timezone.utc):
+            continue
+        if not re.fullmatch(r"https://thediplomat\.co\.zw/[a-zA-Z0-9_-]+/?", url) or url in seen:
+            continue
+        intro = item.findtext("description", "").split("The post <a")[0]
+        intro = unescape(re.sub(r"<[^>]+>", " ", intro))
+        row = dict(title=title, url=url, description=intro,
+                   publishedAt=dt.astimezone(timezone.utc).isoformat(),
+                   source={"name": "The Diplomat News", "url": "https://thediplomat.co.zw/"})
+        if not is_zw_relevant(row) or _is_banned_topic(title):
+            continue
+        words = intro.split()
+        row["description"] = " ".join(words[:20]) + ("…" if len(words) > 20 else "")
+        seen.add(url)
+        articles.append(row)
+    return articles
 
 
 def fetch_category(name, feed_urls):
@@ -1582,6 +1618,8 @@ def main(region=None):
 
     # Fetch category articles from Google News RSS
     all_new = []
+    if region == "zw":
+        all_new.extend(diplomat_articles(fetch_url("https://thediplomat.co.zw/feed/")))
     # Categories come from Google News and feed both data/{cat}.json (used by
     # the homepage feed) AND content/articles/ (used by /articles.html).
     # Map fetch_news category labels to the category buckets shown in the
