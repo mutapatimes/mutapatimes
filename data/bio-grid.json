@@ -1,69 +1,29 @@
 {
-  "fetched_at": "2026-12-19T16:26:39+00:00",
+  "fetched_at": "2026-12-19T23:42:38+00:00",
   "count": 60,
   "tiles": [
     {
-      "kind": "news",
-      "title": "Zimbabwe, Eswatini to join US aviation agreement: State Department",
-      "link": "https://mutapatimes.com/articles/2026-12-19-zimbabwe-eswatini-to-join-us-aviation-agreement-state-depart",
-      "image": "https://mutapatimes.com/img/cards/news/9be79daf1a58.png",
-      "pubDate": "2026-12-19T03:59:17+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe, Eswatini to join US aviation agreement: State Department",
-      "link": "https://mutapatimes.com/news/2026-12-19-zimbabwe-eswatini-to-join-us-aviation-agreement-state-department-d1fa1c",
-      "image": "https://mutapatimes.com/img/cards/news/99c7e557f536.png",
-      "pubDate": "2026-12-19T03:59:17+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe launches Gold and Commodities Exchange to boost transparency",
-      "link": "https://mutapatimes.com/news/2026-12-19-zimbabwe-launches-gold-and-commodities-exchange-to-boost-transparency-6f5e72",
-      "image": "https://mutapatimes.com/img/cards/news/8c044686556c.png",
-      "pubDate": "2026-12-19T03:57:15+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "news",
-      "title": "Festive shopping rush grips Harare",
-      "link": "https://mutapatimes.com/articles/2026-12-19-festive-shopping-rush-grips-harare",
-      "image": "https://mutapatimes.com/img/cards/news/3dfded5537b0.png",
-      "pubDate": "2026-12-19T03:57:11+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe's US$98 million gift hamper tender raises questions",
-      "link": "https://mutapatimes.com/news/2026-12-18-zimbabwe-s-us-98-million-gift-hamper-tender-raises-questions-22ad19",
-      "image": "https://mutapatimes.com/img/cards/news/38424abd52bc.png",
-      "pubDate": "2026-12-18T22:33:36+00:00",
-      "category": "News"
-    },
-    {
       "kind": "economy",
-      "title": "Zim manufacturing has moved +6.6% since the 2024 rebase — now $2.8B per quarter.",
-      "link": "https://mutapatimes.com/economy?d=2026-12-19",
-      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-19",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "title": "Zim current account 2025 Q4: $821M. Trailing four quarters: $1.9B.",
+      "link": "https://mutapatimes.com/economy?d=2026-12-20",
+      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-20",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Economy"
     },
     {
       "kind": "fx",
-      "title": "Zim FX snapshot 19 Dec 2026: 1 USD = 26.35 ZWG · best from UK £100 → $124.79 via Wise",
-      "link": "https://mutapatimes.com/fx?d=2026-12-19",
-      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-19",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "title": "Zim FX snapshot 20 Dec 2026: 1 USD = 26.35 ZWG · best from UK £100 → $124.79 via Wise",
+      "link": "https://mutapatimes.com/fx?d=2026-12-20",
+      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-20",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "FX"
     },
     {
       "kind": "weather",
-      "title": "Zim weather 19 Dec: Harare overcast · high 32° / low 18°",
-      "link": "https://mutapatimes.com/weather?d=2026-12-19",
-      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-19",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "title": "Zim weather 20 Dec: Harare overcast · high 32° / low 18°",
+      "link": "https://mutapatimes.com/weather?d=2026-12-20",
+      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-20",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Weather"
     },
     {
@@ -71,7 +31,7 @@
       "title": "Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-social-media-assistant",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-social-media-assistant.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -79,7 +39,7 @@
       "title": "Junior Editorial Coordinator — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-editorial-coordinator",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-editorial-coordinator.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -87,7 +47,7 @@
       "title": "Junior Data Analyst — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#junior-data-analyst",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-data-analyst.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -95,7 +55,7 @@
       "title": "Business Development Associate — The Mutapa Times (Remote · 3 days/week · 3 months)",
       "link": "https://mutapatimes.com/jobs#business-development-associate",
       "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Internship"
     },
     {
@@ -103,7 +63,7 @@
       "title": "CeSHHAR Zimbabwe — Field Research Officer",
       "link": "https://vacancymail.co.zw/jobs/field-research-officer-70659/",
       "image": "https://mutapatimes.com/img/cards/jobs/c47f6e135c52.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -111,7 +71,7 @@
       "title": "CeSHHAR Zimbabwe — Clinical Research Assistant- Data Collection",
       "link": "https://vacancymail.co.zw/jobs/clinical-research-assistant-data-collection-70658/",
       "image": "https://mutapatimes.com/img/cards/jobs/5d6c90583153.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -119,7 +79,7 @@
       "title": "CeSHHAR Zimbabwe — Clinical Research Coordinator",
       "link": "https://vacancymail.co.zw/jobs/clinical-research-coordinator-70657/",
       "image": "https://mutapatimes.com/img/cards/jobs/fd03a2d126f1.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -127,7 +87,7 @@
       "title": "CeSHHAR Zimbabwe — Research Nurse- Midwife x7",
       "link": "https://vacancymail.co.zw/jobs/research-nurse-midwife-x7-70656/",
       "image": "https://mutapatimes.com/img/cards/jobs/68fef5e5f812.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -135,7 +95,7 @@
       "title": "Loans Clerk",
       "link": "https://vacancymail.co.zw/jobs/loans-clerk-70655/",
       "image": "https://mutapatimes.com/img/cards/jobs/9195ed92c0e4.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -143,7 +103,7 @@
       "title": "Laptop Repair, Refurbishment & Quality Control Technician",
       "link": "https://vacancymail.co.zw/jobs/laptop-repair-refurbishment-quality-control-technician-70654/",
       "image": "https://mutapatimes.com/img/cards/jobs/9cce51f8a698.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -151,7 +111,7 @@
       "title": "Associated Belts and Bearings — Systems Administrator-Junior / Middle-Level",
       "link": "https://vacancymail.co.zw/jobs/systems-administrator-junior-middle-level-70653/",
       "image": "https://mutapatimes.com/img/cards/jobs/e327c48d5f08.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -159,7 +119,7 @@
       "title": "Royal Villah Lodge — Bartender",
       "link": "https://vacancymail.co.zw/jobs/bartender-70652/",
       "image": "https://mutapatimes.com/img/cards/jobs/b8da541ebc1f.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -167,7 +127,7 @@
       "title": "Adult RApe Clinic — Media and Communications Officer",
       "link": "https://vacancymail.co.zw/jobs/media-and-communications-officer-70651/",
       "image": "https://mutapatimes.com/img/cards/jobs/4e177f31cfa9.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -175,7 +135,7 @@
       "title": "Maranatha Preparatory Schools — Grade 6 & 7 Teacher (Zimsec & Cambridge)",
       "link": "https://vacancymail.co.zw/jobs/grade-6-7-teacher-zimsec-cambridge-70650/",
       "image": "https://mutapatimes.com/img/cards/jobs/fb219840ec6a.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -183,7 +143,7 @@
       "title": "Development Aid from People to People Zimbabwe(DAPP) — INVITATION TO TENDER (ITT) SUPPLY AND DELIVERY OF ONE (1) GOODS TRANSPORT VAN / BOX VAN",
       "link": "https://vacancymail.co.zw/jobs/invitation-to-tender-itt-supply-and-delivery-of-one-1-goods-transport-van-box-van-70649/",
       "image": "https://mutapatimes.com/img/cards/jobs/c78fefa3f0e3.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -191,7 +151,7 @@
       "title": "BOOST Fellowship — Career Opportunity for Recent Graduates - Enactus Zimbabwe Alumni (Psychology, Sociology and Business Management)",
       "link": "https://vacancymail.co.zw/jobs/career-opportunity-for-recent-graduates-enactus-zimbabwe-alumni-psychology-sociology-and-business-management-70648/",
       "image": "https://mutapatimes.com/img/cards/jobs/420eade788c0.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -199,7 +159,7 @@
       "title": "Cake Fairy ~~ 0 — Cake Decorator (Cake Fairy Byo)",
       "link": "https://vacancymail.co.zw/jobs/cake-decorator-cake-fairy-byo-70647/",
       "image": "https://mutapatimes.com/img/cards/jobs/c8213f4251b5.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -207,7 +167,7 @@
       "title": "Cresta Hotels — Culinary Arts Graduate Trainee",
       "link": "https://vacancymail.co.zw/jobs/culinary-arts-graduate-trainee-70646/",
       "image": "https://mutapatimes.com/img/cards/jobs/732403082897.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -215,7 +175,7 @@
       "title": "Cresta Hotels — Quality Assurance Graduate Trainee",
       "link": "https://vacancymail.co.zw/jobs/quality-assurance-graduate-trainee-70645/",
       "image": "https://mutapatimes.com/img/cards/jobs/66e5c7ea0b02.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -223,7 +183,7 @@
       "title": "Green Fuel — PARKS, GARDENS AND AMENITIES MANAGER",
       "link": "https://vacancymail.co.zw/jobs/parks-gardens-and-amenities-manager-70644/",
       "image": "https://mutapatimes.com/img/cards/jobs/e3ab30bb5ae0.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -231,7 +191,7 @@
       "title": "Green Fuel — BOILERMAKERS & WELDERS",
       "link": "https://vacancymail.co.zw/jobs/boilermakers-welders-70643/",
       "image": "https://mutapatimes.com/img/cards/jobs/7eeeefaddc39.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -239,7 +199,7 @@
       "title": "Sales & Marketing Executives",
       "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70642/",
       "image": "https://mutapatimes.com/img/cards/jobs/2d1dbed8aacf.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -247,7 +207,7 @@
       "title": "Sales & Marketing Executives",
       "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70641/",
       "image": "https://mutapatimes.com/img/cards/jobs/5b306268060c.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -255,7 +215,7 @@
       "title": "Accounting Graduate Trainee",
       "link": "https://vacancymail.co.zw/jobs/accounting-graduate-trainee-70640/",
       "image": "https://mutapatimes.com/img/cards/jobs/65099ec9cdb4.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -263,7 +223,7 @@
       "title": "Operations Supervisor",
       "link": "https://vacancymail.co.zw/jobs/operations-supervisor-70639/",
       "image": "https://mutapatimes.com/img/cards/jobs/7cbfb3b6d24d.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -271,7 +231,7 @@
       "title": "Khayah Cement Limited — Human Resources Officer",
       "link": "https://vacancymail.co.zw/jobs/human-resources-officer-70638/",
       "image": "https://mutapatimes.com/img/cards/jobs/070266729fd3.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -279,7 +239,7 @@
       "title": "ZIMOCO — Assistant Operations Manager",
       "link": "https://vacancymail.co.zw/jobs/assistant-operations-manager-70637/",
       "image": "https://mutapatimes.com/img/cards/jobs/4d34e2cc18ec.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -287,7 +247,7 @@
       "title": "CIMAS — Information System Audit Manager",
       "link": "https://vacancymail.co.zw/jobs/information-system-audit-manager-70636/",
       "image": "https://mutapatimes.com/img/cards/jobs/c3bf8c6967c2.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -295,7 +255,7 @@
       "title": "CIMAS — Forensic Officer - Analytics",
       "link": "https://vacancymail.co.zw/jobs/forensic-officer-analytics-70635/",
       "image": "https://mutapatimes.com/img/cards/jobs/5b7423a887f0.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -303,7 +263,7 @@
       "title": "Tongaat Hulett — Operations Engineer (Front-End)",
       "link": "https://vacancymail.co.zw/jobs/operations-engineer-front-end-70634/",
       "image": "https://mutapatimes.com/img/cards/jobs/45dd95f752df.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -311,7 +271,7 @@
       "title": "CHARTERED INSTITUTE OF CUSTOMER MANAGEMENT ~~ 0 — Creative marketing specialist / Graphic designer",
       "link": "https://vacancymail.co.zw/jobs/creative-marketing-specialist-graphic-designer-70633/",
       "image": "https://mutapatimes.com/img/cards/jobs/e1d27b0a7389.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -319,7 +279,7 @@
       "title": "Driver",
       "link": "https://vacancymail.co.zw/jobs/driver-70632/",
       "image": "https://mutapatimes.com/img/cards/jobs/e551706615b3.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -327,7 +287,7 @@
       "title": "Personal Assistant",
       "link": "https://vacancymail.co.zw/jobs/personal-assistant-70631/",
       "image": "https://mutapatimes.com/img/cards/jobs/a4927c105c90.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -335,7 +295,7 @@
       "title": "Cake Fairy ~~ 0 — Shop Assistants and Merchandiser (Cake Fairy Byo)",
       "link": "https://vacancymail.co.zw/jobs/shop-assistants-and-merchandiser-cake-fairy-byo-70630/",
       "image": "https://mutapatimes.com/img/cards/jobs/d56fe20b5983.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -343,7 +303,7 @@
       "title": "Corporate 24 Hospital Group — General Manager",
       "link": "https://vacancymail.co.zw/jobs/general-manager-70629/",
       "image": "https://mutapatimes.com/img/cards/jobs/db3fa39761ab.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -351,7 +311,7 @@
       "title": "Social Media Manager",
       "link": "https://vacancymail.co.zw/jobs/social-media-manager-70628/",
       "image": "https://mutapatimes.com/img/cards/jobs/4415abc46d67.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -359,7 +319,7 @@
       "title": "Club Promoters",
       "link": "https://vacancymail.co.zw/jobs/club-promoters-70627/",
       "image": "https://mutapatimes.com/img/cards/jobs/6270815f1bcf.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -367,7 +327,7 @@
       "title": "Sandvik — Foreman - Mechanical",
       "link": "https://vacancymail.co.zw/jobs/foreman-mechanical-70626/",
       "image": "https://mutapatimes.com/img/cards/jobs/e73566598cda.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -375,7 +335,7 @@
       "title": "UNOPS - United Nations Office for Project Services — Driver",
       "link": "https://vacancymail.co.zw/jobs/driver-70625/",
       "image": "https://mutapatimes.com/img/cards/jobs/0c595b0101c0.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -383,7 +343,7 @@
       "title": "ZB Financial Holdings Limited — TOPP Graduates",
       "link": "https://vacancymail.co.zw/jobs/topp-graduates-70624/",
       "image": "https://mutapatimes.com/img/cards/jobs/36a0111e1ffc.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -391,7 +351,7 @@
       "title": "Peace Security — SHEQ Officer",
       "link": "https://vacancymail.co.zw/jobs/sheq-officer-70623/",
       "image": "https://mutapatimes.com/img/cards/jobs/108da8967b68.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -399,7 +359,7 @@
       "title": "Blackshark Protection Services — SECURITY OFFICER",
       "link": "https://vacancymail.co.zw/jobs/security-officer-70622/",
       "image": "https://mutapatimes.com/img/cards/jobs/73ce12a65578.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -407,7 +367,7 @@
       "title": "Accountant",
       "link": "https://vacancymail.co.zw/jobs/accountant-70621/",
       "image": "https://mutapatimes.com/img/cards/jobs/1c29bb5fda74.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -415,7 +375,7 @@
       "title": "Mother Touch Group of Schools — Heritage and English Literature Teacher (Victoria Falls Branch)",
       "link": "https://vacancymail.co.zw/jobs/heritage-and-english-literature-teacher-victoria-falls-branch-70620/",
       "image": "https://mutapatimes.com/img/cards/jobs/4ee66092af96.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -423,7 +383,7 @@
       "title": "Blackshark Protection Services — CCTV OPERATOR",
       "link": "https://vacancymail.co.zw/jobs/cctv-operator-70619/",
       "image": "https://mutapatimes.com/img/cards/jobs/a79f64791202.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -431,7 +391,7 @@
       "title": "Mother Touch Group of Schools — Biology Teacher (Victoria Falls Branch)",
       "link": "https://vacancymail.co.zw/jobs/biology-teacher-victoria-falls-branch-70618/",
       "image": "https://mutapatimes.com/img/cards/jobs/a78071ac8bc2.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -439,7 +399,7 @@
       "title": "Mother Touch Group of Schools — Accounts and Business Studies Teacher (Victoria Falls Branch)",
       "link": "https://vacancymail.co.zw/jobs/accounts-and-business-studies-teacher-victoria-falls-branch-70617/",
       "image": "https://mutapatimes.com/img/cards/jobs/026ff9008b40.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -447,7 +407,7 @@
       "title": "Mother Touch Group of Schools — Mathematics Teacher (Victoria Falls Branch)",
       "link": "https://vacancymail.co.zw/jobs/mathematics-teacher-victoria-falls-branch-70616/",
       "image": "https://mutapatimes.com/img/cards/jobs/fc8f26866cee.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -455,7 +415,7 @@
       "title": "Midlands State University MSU — Chefs (2 Posts) – Holy Cross Lodges, Chirumanzu",
       "link": "https://vacancymail.co.zw/jobs/chefs-2-posts-holy-cross-lodges-chirumanzu-70611/",
       "image": "https://mutapatimes.com/img/cards/jobs/1cea1bb30a66.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -463,7 +423,7 @@
       "title": "CAFOD — Programme Support Officer – Urban Economic Opportunities",
       "link": "https://vacancymail.co.zw/jobs/programme-support-officer-urban-economic-opportunities-70610/",
       "image": "https://mutapatimes.com/img/cards/jobs/f0bbaf84f0e0.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -471,7 +431,7 @@
       "title": "Midlands State University MSU — Bartenders (2 Posts) – Holy Cross Lodges, Chirumanzu",
       "link": "https://vacancymail.co.zw/jobs/bartenders-2-posts-holy-cross-lodges-chirumanzu-70609/",
       "image": "https://mutapatimes.com/img/cards/jobs/44d4e30cda5f.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     },
     {
@@ -479,7 +439,47 @@
       "title": "Midlands State University MSU — Bedroom Hands (2 Posts) – Holy Cross Lodges, Chirumanzu",
       "link": "https://vacancymail.co.zw/jobs/bedroom-hands-2-posts-holy-cross-lodges-chirumanzu-70608/",
       "image": "https://mutapatimes.com/img/cards/jobs/9d2c70f9aa45.png",
-      "pubDate": "2026-12-18T22:00:00+00:00",
+      "pubDate": "2026-12-19T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Midlands State University MSU — Waiter/Waitress (3 Posts) – Holy Cross Lodges, Chirumanzu",
+      "link": "https://vacancymail.co.zw/jobs/waiterwaitress-3-posts-holy-cross-lodges-chirumanzu-70607/",
+      "image": "https://mutapatimes.com/img/cards/jobs/23b2c5ea5e96.png",
+      "pubDate": "2026-12-19T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Midlands State University MSU — Receptionist (1 Post) – Holy Cross Lodges, Chirumanzu",
+      "link": "https://vacancymail.co.zw/jobs/receptionist-1-post-holy-cross-lodges-chirumanzu-70606/",
+      "image": "https://mutapatimes.com/img/cards/jobs/efba4fb5e9a0.png",
+      "pubDate": "2026-12-19T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Midlands State University MSU — Housekeeper (1 Post) – Holy Cross Lodges, Chirumanzu",
+      "link": "https://vacancymail.co.zw/jobs/housekeeper-1-post-holy-cross-lodges-chirumanzu-70605/",
+      "image": "https://mutapatimes.com/img/cards/jobs/02f65cfdbeb6.png",
+      "pubDate": "2026-12-19T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Midlands State University MSU — Cooks (3 Posts) – Holy Cross Lodges, Chirumanzu",
+      "link": "https://vacancymail.co.zw/jobs/cooks-3-posts-holy-cross-lodges-chirumanzu-70604/",
+      "image": "https://mutapatimes.com/img/cards/jobs/1edce066d6e8.png",
+      "pubDate": "2026-12-19T22:00:00+00:00",
+      "category": "Jobs"
+    },
+    {
+      "kind": "jobs",
+      "title": "Midlands State University MSU — Cashier (1 Post) – Holy Cross Lodges, Chirumanzu",
+      "link": "https://vacancymail.co.zw/jobs/cashier-1-post-holy-cross-lodges-chirumanzu-70603/",
+      "image": "https://mutapatimes.com/img/cards/jobs/64ac59593e94.png",
+      "pubDate": "2026-12-19T22:00:00+00:00",
       "category": "Jobs"
     }
   ]
