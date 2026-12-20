@@ -151,6 +151,25 @@ def build_desks(prefix):
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
         topics = []
+        embassy = [r for r in rows if r.get('collection') == 'france-zimbabwe']
+        if embassy:
+            url = '/topics/france-zimbabwe/'
+            title = 'France and Zimbabwe'
+            topics.append((title,url))
+            GROUPS['/business/'].append((title,url))
+            cards = []
+            for row in embassy:
+                ARTICLE_PARENTS[row['url']] = (title,url)
+                cards.append(f'<article><a href="{h(row["url"])}">'
+                             f'<img loading="lazy" width="1200" height="675" src="{h(row["image"])}" alt="">'
+                             f'<h2>{h(row["title"])}</h2></a>'
+                             f'<p>{h(row["summary"])}</p>'
+                             f'<small>{h(row["category"])} · {row["date"][:10]}</small></article>')
+            note = ('<p>Briefs on Zimbabwe from the '
+                    '<a href="https://zw.diplomatie.gouv.fr/en/actualites">Embassy of France in Harare</a>. '
+                    'Dates refer to the original reports. Images courtesy of the embassy.</p>')
+            page(url,title,'France–Zimbabwe trade, investment, agriculture, education and cooperation.',
+                 note+'<div class="embassy-briefs">'+''.join(cards)+'</div>',[('Topics','/topics/')])
         for key,label,pattern in [
             ('reserve-bank-of-zimbabwe','Reserve Bank of Zimbabwe',r'\b(?:RBZ|Reserve Bank of Zimbabwe)\b'),
             ('zig','Zimbabwe Gold (ZiG)',r'\b(?:ZiG|ZWG)\b'),
@@ -391,7 +410,7 @@ def cover_icon(label):
 
 def house_style(doc, raw):
     """Use one masthead across both newspaper templates and the directories."""
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=1">\n</head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=2">\n</head>', 1)
     if 'class="folio"' in doc or '<article class="article-full' in doc:
         return doc
     brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)
@@ -504,6 +523,7 @@ def decorate(path,menu):
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)
+    doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs1')
     path.write_text(reading_edition(doc, raw))
 
 

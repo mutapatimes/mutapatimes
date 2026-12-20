@@ -162,7 +162,7 @@
         // scripts/trim_pages_artifact.py), so don't link to them.
         var wireCutoff = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
         _allArticlesMeta = data.filter(function (a) {
-          return a.source_type !== "wire" || String(a.date || "").slice(0, 10) >= wireCutoff;
+          return a.collection === "france-zimbabwe" || a.source_type !== "wire" || String(a.date || "").slice(0, 10) >= wireCutoff;
         });
         initArticlesControls(container);
         applyArticlesFilters(container);
@@ -374,7 +374,7 @@
       var path = /^\/(za\/)?articles\/[\w.-]+\.html$/.test(a.url || "") ?
         a.url : mtUrl('/articles/' + encodeURIComponent(a.slug) + ".html");
       html += '<a href="' + escapeHtml(path) + '" class="' + cardCls + '">';
-      if (document.body.dataset.section && !isWire && /^\/img\//.test(a.image || '')) {
+      if (document.body.dataset.section && (!isWire || a.collection === "france-zimbabwe") && /^\/img\//.test(a.image || '')) {
         html += '<img class="archive-photo" alt="" loading="lazy" src="' + escapeHtml(a.image) + '">';
       }
       html += '<div class="article-card-body">';

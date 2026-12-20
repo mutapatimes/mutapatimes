@@ -84,6 +84,7 @@ def build():
             continue
         articles.append(dict(title=row['title'], url='/articles/'+slug+'.html',
             description=row.get('summary') or '', publishedAt=published.isoformat(),
+            image=row.get('image') or '',
             source='The Mutapa Times' if original else row.get('author') or 'Wire',
             isCmsArticle=original, hasCmsPage=True, isLocal=False,
             featured=False))

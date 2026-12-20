@@ -818,14 +818,15 @@ def _byline_html(author, author_map, depth=1):
     return f"By {esc(author)}"
 
 
-def build_articles(region="zw"):
+def build_articles(region="zw", *, md_files=None):
     # Zimbabwe writes articles/ at the root (depth 1); other editions write
     # <region>/articles/ (depth 2) and prefix all in-edition URLs with /<cc>.
     pfx = "" if region == "zw" else f"/{region}"
     depth = 1 if region == "zw" else 2
     out_dir = ARTICLES_OUT if region == "zw" else os.path.join(ROOT_DIR, region, "articles")
     os.makedirs(out_dir, exist_ok=True)
-    md_files = all_article_md_paths(region)
+    if md_files is None:
+        md_files = all_article_md_paths(region)
     related_index = _load_related_index()
     author_map = _load_author_map()
     count = 0

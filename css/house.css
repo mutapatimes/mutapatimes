@@ -90,3 +90,12 @@ body:not(.series-page) .paper>.titleDiv .title,body .offline-card h1 {
  font:700 clamp(26px,3.4vw,44px)/1 Georgia,serif;letter-spacing:-.055em;color:var(--wine);text-transform:none
 }
 body .nf-title {font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+
+/* Illustrated country coverage */
+.desk .embassy-briefs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
+.desk .embassy-briefs article {border-top:1px solid var(--wine);padding-top:16px}
+.desk .embassy-briefs img {display:block;width:100%;height:auto;margin-bottom:14px}
+.desk .embassy-briefs h2 {font:400 clamp(24px,2.4vw,32px)/1.09 var(--roman);letter-spacing:-.035em;margin:0}
+.desk .embassy-briefs p {font:17px/1.36 var(--roman);margin:10px 0}
+.desk .embassy-briefs small {color:var(--wine);font:13px/1.4 Arial,sans-serif}
+@media(max-width:640px){.desk .embassy-briefs {grid-template-columns:1fr;gap:20px}}
