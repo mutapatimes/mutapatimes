@@ -405,7 +405,7 @@
   }
 
   // ---- Rail rendering ----
-  // Keep the same highlight viewer, progress state and keyboard behaviour.
+  // Homepage briefing cards link to the headline shown. Highlight chips elsewhere open the viewer.
   function photoRail(rail, highlights) {
     var strip = el("div", {class: "brief-strip"});
     var used = new Set(Array.from(document.querySelectorAll(".front a[href]"), function (a) {
@@ -433,12 +433,11 @@
       var image = el("img", {alt:"", loading:"lazy", referrerpolicy:"no-referrer"});
       image.onerror = function () { image.onerror = null; image.src = fallback; };
       image.src = /^(https:\/\/|\/(?!\/))/.test(src) ? src : fallback;
-      var seen = isHighlightFullyViewed(h);
-      var button = el("button", {
-        type:"button", class:"brief-card" + (seen ? " seen" : ""), "data-highlight":h.key,
-        onclick:function () { openViewer(highlights, index, h.items.indexOf(story)); }
+      var link = el("a", {
+        class:"brief-card", "data-highlight":h.key,
+        href:withHtml(mtUrl("/articles/" + encodeURIComponent(story.slug)))
       }, [image, el("span", {text:h.label}), el("strong", {text:story.title || h.label})]);
-      strip.appendChild(button);
+      strip.appendChild(link);
     });
     var label = el("h2", {text:"The briefing"});
     var controls = el("div", {class:"brief-controls"}, [label]);
