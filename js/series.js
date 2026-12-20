@@ -116,6 +116,17 @@
       '</section>';
 
     slot.innerHTML = html;
+    if (slot.id === "scene-report") {
+      var heading = slot.querySelector(".series-carousel-head");
+      var controls = slot.querySelector(".series-carousel-nav");
+      controls.removeAttribute("aria-hidden");
+      heading.appendChild(controls);
+      slot.querySelector(".series-carousel-eyebrow").remove();
+      slot.querySelector(".series-carousel-cta").remove();
+      slot.querySelector(".series-carousel-title").textContent = manifest.eyebrow;
+      slot.querySelector(".series-carousel-rail").setAttribute("aria-label", manifest.name);
+      slot.querySelectorAll(".series-card-label,.series-card-num").forEach(function (label) { label.remove(); });
+    }
     wireCarouselControls(slot, arts.length);
   }
 

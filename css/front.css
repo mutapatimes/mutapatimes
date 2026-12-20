@@ -105,3 +105,27 @@
 #main-stories .shopify-inline a {display:block;max-width:var(--ad-natural-width);margin:auto}
 #main-stories .shopify-inline a img {display:block;width:100%;height:auto}
 #main-stories .shopify-inline :focus-visible {outline:2px solid var(--wine);outline-offset:2px}
+
+/* Scene Report, between stories in Latest news */
+#scene-home, #scene-report:empty {display:none}
+#scene-report {min-width:0;max-width:100%;margin:20px 0 24px}
+#scene-report .series-carousel {padding:20px 0 24px;background:var(--series-bg);color:var(--series-fg)}
+#scene-report .series-carousel-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 20px 16px}
+#scene-report .series-carousel-title {font:400 clamp(26px,3vw,34px)/1.1 var(--roman);color:inherit;letter-spacing:-.035em;text-transform:none;margin:0}
+#scene-report .series-carousel-tagline {font:15px/1.35 var(--roman);color:inherit;margin:6px 0 0;opacity:.85}
+#scene-report .series-carousel-nav {display:flex;gap:8px;flex:none;padding:0;margin:0}
+#scene-report .series-carousel-nav button {width:36px;height:36px;border:1px solid #f4ede077;border-radius:50%;background:none;color:inherit;font:20px Georgia;cursor:pointer}
+#scene-report .series-carousel-nav button:hover {background:#ffffff24}
+#scene-report :focus-visible {outline:2px solid #f4ede0;outline-offset:-2px}
+#scene-report .series-carousel-dots,#scene-report .series-card-shade {display:none}
+#scene-report .series-carousel-rail {gap:18px;padding:0 20px;scroll-padding:20px}
+#scene-report .series-card {display:block;flex:0 0 clamp(180px,30%,244px);min-width:0;background:none;color:inherit;border:0;border-radius:0;transform:none}
+#scene-report .series-card-imgwrap {aspect-ratio:1.6}
+#scene-report .series-card-body {padding:10px 0 0}
+#scene-report .series-card-title {font:400 19px/1.14 var(--roman);letter-spacing:-.02em;color:inherit;text-transform:none}
+#scene-report .series-card:hover h3 {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  #scene-report .series-carousel-head {align-items:flex-start;padding-inline:16px}
+  #scene-report .series-carousel-rail {padding-inline:16px;scroll-padding:16px}
+  #scene-report .series-card {flex-basis:65%}
+}

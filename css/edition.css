@@ -95,3 +95,12 @@ body:has(.article-full):not(:has(#topbar)) .paper>.title-link {display:block!imp
 @media(min-width:768px){
   body:has(.article-full) #mainNav {display:flex!important}
 }
+
+/* Keep the Venice reading palette when the shared article template loads. */
+body.series-venice-biennale-2026:has(.article-full) {
+  --sheet:#0c1410; --print:#f4ede0; --hair:#536057; --press:#b3d9c4;
+  --wine:#b3d9c4;
+}
+body.series-venice-biennale-2026 .article-full :is(.article-longform-deck,.article-longform-meta,.article-meta,.article-longform-credit) {color:#d6d6ca}
+body.series-venice-biennale-2026 .article-full .article-body p a {color:#b3d9c4}
+body.series-venice-biennale-2026 .edition-tools button:hover {color:#0c1410}

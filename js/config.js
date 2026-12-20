@@ -1398,6 +1398,9 @@ function renderMainStories(articles) {
   articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#main-stories");
   if (!container.length) return;
+  // Preserve the carousel and its scroll position across feed rebuilds.
+  var scene = document.getElementById("scene-report");
+  if (scene) document.getElementById("scene-home").appendChild(scene);
   container.empty();
 
   if (!articles || articles.length === 0) {
@@ -1515,6 +1518,10 @@ function renderMainStories(articles) {
     link.append(textCol);
     card.append(link);
     container.append(card);
+
+    if (scene && _currentPage === 1 && _activeCategory === "all" && rank === Math.min(6, pageArticles.length)) {
+      container.append(scene);
+    }
 
     // Insert break image with caption after every 4 articles (page 1 only)
     if (_currentPage === 1 && rank % 4 === 0 && rank < 16) {

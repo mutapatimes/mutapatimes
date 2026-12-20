@@ -412,6 +412,7 @@
       return a.pathname.split("/").pop().replace(/\.html$/, "");
     }));
     highlights.forEach(function (h) {
+      if (h.key === "_series_venice-biennale-2026" && document.getElementById("scene-report")) return;
       var candidates = h.items.filter(function (s) {
         return s.slug && !used.has(s.slug) && !s._isFeatureAd && !s._isShopifyAd && !s._isSubscribeAd &&
           !/\b(rape|raping|raped|murder|sexual assault|kidnapping)\b/i.test(s.title);

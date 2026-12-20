@@ -523,7 +523,7 @@ def reading_edition(doc, raw):
     doc = house_style(doc, raw)
     if not home and '<article class="article-full' not in doc:
         return doc
-    css = '<link rel="stylesheet" href="/css/edition.css?v=1">'
+    css = '<link rel="stylesheet" href="/css/edition.css?v=2">'
     if raw=='/index.html':
         css += '<link rel="stylesheet" href="/css/cover.css?v=2">'
     doc = doc.replace('</head>',css+'\n</head>',1)
