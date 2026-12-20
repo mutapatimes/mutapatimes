@@ -40,43 +40,43 @@
     leaderboard: {
       // Wide screens: 728×90 stripe.
       desktop: [
-        { id: 3797165, w: 728, h: 90, label: 'Starting a store is easier than you think', cta: 'Start free trial →' },
-        { id: 3797169, w: 728, h: 90, label: 'Starting a store is easier than you think', cta: 'Start free trial →' },
-        { id: 3323854, w: 728, h: 90, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323861, w: 728, h: 90, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' }
+        { id: 3797165, w: 728, h: 90, label: 'Starting a store is easier than you think', cta: 'Start free trial' },
+        { id: 3797169, w: 728, h: 90, label: 'Starting a store is easier than you think', cta: 'Start free trial' },
+        { id: 3323854, w: 728, h: 90, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323861, w: 728, h: 90, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' }
       ],
       // Mobile: 320×50 — same proportions but legible at phone width.
       mobile: [
-        { id: 3797158, w: 320, h: 50, label: 'Build a store in seconds', cta: 'Start free →' },
-        { id: 3797159, w: 300, h: 50, label: 'Build a store in seconds', cta: 'Start free →' },
-        { id: 3323852, w: 320, h: 50, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323859, w: 320, h: 50, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' }
+        { id: 3797158, w: 320, h: 50, label: 'Build a store in seconds', cta: 'Start free' },
+        { id: 3797159, w: 300, h: 50, label: 'Build a store in seconds', cta: 'Start free' },
+        { id: 3323852, w: 320, h: 50, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323859, w: 320, h: 50, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' }
       ]
     },
     hero: {
       // Wide screens: 1200×628 / 2400×1256 landscape hero.
       desktop: [
-        { id: 3797168, w: 2400, h: 1256, label: 'Starting a store is easier than you think', cta: 'Start free trial →' },
-        { id: 3323855, w: 1200, h: 628, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' },
-        { id: 3323848, w: 1200, h: 628, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323841, w: 1200, h: 628, label: 'Change your life', cta: 'Try Shopify for $1 →' }
+        { id: 3797168, w: 2400, h: 1256, label: 'Starting a store is easier than you think', cta: 'Start free trial' },
+        { id: 3323855, w: 1200, h: 628, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' },
+        { id: 3323848, w: 1200, h: 628, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323841, w: 1200, h: 628, label: 'Change your life', cta: 'Try Shopify for $1' }
       ],
       // Mobile: 320×480 portrait — fills more of the scroll, stays legible.
       mobile: [
-        { id: 3323851, w: 320, h: 480, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323858, w: 320, h: 480, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' }
+        { id: 3323851, w: 320, h: 480, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323858, w: 320, h: 480, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' }
       ]
     },
     rectangle: {
       // 300×250 reads on both. Keep the same pool for both viewports.
       desktop: [
-        { id: 3323850, w: 300, h: 250, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323857, w: 300, h: 250, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' },
-        { id: 3323860, w: 336, h: 280, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' }
+        { id: 3323850, w: 300, h: 250, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323857, w: 300, h: 250, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' },
+        { id: 3323860, w: 336, h: 280, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' }
       ],
       mobile: [
-        { id: 3323850, w: 300, h: 250, label: 'From daydream to dream job', cta: 'Try Shopify for $1 →' },
-        { id: 3323857, w: 300, h: 250, label: 'Turn your idea into your business', cta: 'Try Shopify for $1 →' }
+        { id: 3323850, w: 300, h: 250, label: 'From daydream to dream job', cta: 'Try Shopify for $1' },
+        { id: 3323857, w: 300, h: 250, label: 'Turn your idea into your business', cta: 'Try Shopify for $1' }
       ]
     }
   };

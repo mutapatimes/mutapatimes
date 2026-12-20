@@ -619,7 +619,7 @@
           ? (snap.eyebrow || "The Mutapa Times")
           : "Feature Story of the Week";
       var ctaText = isShopifyAd
-        ? (snap.ctaText || "Visit Shopify") + " →"
+        ? (snap.ctaText || "Visit Shopify")
         : isSubscribeAd
           ? "Subscribe — it’s free"
           : "Read the full feature";
@@ -704,7 +704,7 @@
         el("a", {
           class: "story-bottom-cta",
           href: mtUrl("/articles/" + encodeURIComponent(snap.slug)),
-          text: "Read the full briefing →",
+          text: "Read the full briefing",
         }),
       ]);
       v.overlay.style.background = viewerColorForH(h);

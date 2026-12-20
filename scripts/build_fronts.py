@@ -113,10 +113,10 @@ def originals():
     credit = 'In partnership with '+feature['partner'] if feature.get('partner') else 'Featured reporting'
     partner = ''
     if feature.get('partner_url'):
-        partner = f'<a class="partner-link" href="{h(feature["partner_url"])}" rel="sponsored noopener">Visit the hotel ↗</a>'
+        partner = f'<a class="partner-link" href="{h(feature["partner_url"])}" rel="sponsored noopener">Visit the hotel</a>'
     return f"""
     <section class="newsroom" aria-label="Mutapa Times Originals">
-      <header><h2>Mutapa Times Originals</h2><a href="/originals">All Originals →</a></header>
+      <header><h2>Mutapa Times Originals</h2><a href="/originals">All Originals</a></header>
       <div class="newsroom-grid">
         <a class="newsroom-pick" href="/articles/{educators}.html">
           <img src="/img/uploads/new-generation/three-educators.jpg" alt="">

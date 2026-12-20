@@ -119,7 +119,7 @@ def build_desks(prefix):
     for a in rows:
         ARTICLE_PARENTS[a['url']] = ('News',prefix+'/news/')
     page(prefix+'/news/','Latest news','Latest headlines and analysis from The Mutapa Times.',
-         story_list(rows)+link('Search the archive →',prefix+'/articles'))
+         story_list(rows)+link('Search the archive',prefix+'/articles'))
     rows.sort(key=lambda a:a['date'],reverse=True)
     sub = []
     for key,(label,pattern) in BEATS.items():
@@ -147,7 +147,7 @@ def build_desks(prefix):
             for row in rows:
                 if row.get('category')=='Business':
                     ARTICLE_PARENTS.setdefault(row['url'],('Archive', prefix+'/articles'))
-        section = story_list(picks)+link('Search the full archive →',prefix+'/articles')
+        section = story_list(picks)+link('Search the full archive',prefix+'/articles')
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
         topics = []
@@ -238,22 +238,25 @@ def companies(rows):
             if number(volume):
                 terms.append(('Shares traded',f'{volume:,.0f}'))
             body += '<dl class="desk-quote">'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in terms)+'</dl>'
-        body += '<p class="desk-credit">Company information'+(' and closing prices for '+h(day) if day else '')+' from '+link('Mosi Market ↗',detail)+'</p>'
+        body += '<p class="desk-credit">Company information'+(' and closing prices for '+h(day) if day else '')+' from '+link('Mosi Market',detail)+'</p>'
         facts = [(label,h(info[field])) for label,field in [('Industry','wp_industry'),('Founded','wp_founded'),('Products','wp_products')] if info.get(field)]
         if safe_external(info['website']):
-            facts.append(('Website',link('Company website ↗',info['website'])))
+            facts.append(('Website',link('Company website',info['website'])))
         if safe_external(info['wp_wikipedia_url']):
-            facts.append(('Background',link('Wikipedia ↗',info['wp_wikipedia_url'])))
+            facts.append(('Background',link('Wikipedia',info['wp_wikipedia_url'])))
         if facts:
             body += '<dl class="desk-facts">'+''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in facts)+'</dl>'
         body += extra.profile(ticker,info,price,change,day,volume)
         if related:
             body += '<h2>In the news</h2>'+story_list(related[:10])
-        body += link('Research '+ticker+' on Mosi Market ↗',detail)
+        body += (f'<a href="{h(detail)}">Research {h(ticker)} on Mosi Market'
+                 '<svg aria-hidden="true" width=".75em" height=".75em" viewBox="0 0 12 12" fill="none" '
+                 'stroke="currentColor" stroke-width="1.25" style="margin-left:.25em">'
+                 '<path d="M2 10 10 2M2 2h8v8"/></svg></a>')
         page(url,name,f'{name} ({ticker}) on the {ex}. Company information and coverage.',body,
              [('Markets','/markets'),('Companies','/companies/')],bool(related or len(facts)>=2))
         table.append(f'<tr data-market="{ex}"><td>{link(short,url)}<small>{ticker} · {ex}</small></td><td>{price}<small>{h(day)}</small></td><td>{change}</td></tr>')
-    directory = f"""<p class="desk-credit">ZSE and VFEX company profiles and closing prices from {source} ↗</p>
+    directory = f"""<p class="desk-credit">ZSE and VFEX company profiles and closing prices from {source}</p>
     {extra.comparison()}
     <form class="desk-filter" role="search"><input type="search" aria-label="Company or ticker" placeholder="Search companies or tickers">
     <select aria-label="Exchange"><option value="">Both exchanges</option><option>ZSE</option><option>VFEX</option></select></form>

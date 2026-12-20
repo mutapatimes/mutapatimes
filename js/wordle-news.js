@@ -46,7 +46,7 @@
         newsList.innerHTML = items.slice(0, 8).map(function (a) {
           return '<a class="sw-news-card" href="' + a.link + '">' +
             '<span class="sw-news-title">' + esc(a.title) + '</span>' +
-            '<span class="sw-news-cta">Read &rarr;</span></a>';
+            '<span class="sw-news-cta">Read</span></a>';
         }).join('');
         newsWrap.hidden = false;
       }

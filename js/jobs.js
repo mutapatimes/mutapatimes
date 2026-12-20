@@ -221,7 +221,7 @@
           '<ul class="job-card-bullets">' + listHtml(detail.whatYouDo) + '</ul>' +
           '<p class="job-card-expanded-label">Who we’re looking for</p>' +
           '<ul class="job-card-bullets">' + listHtml(detail.whoWeWant) + '</ul>' +
-          '<a class="job-card-apply" href="' + escapeHtml(j.url) + '">Apply by email →</a>' +
+          '<a class="job-card-apply" href="' + escapeHtml(j.url) + '">Apply by email</a>' +
         '</div>';
       return (
         '<div class="job-card job-card--intern" data-intern="1" tabindex="0" role="button" aria-expanded="false">' +

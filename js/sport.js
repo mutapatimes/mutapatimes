@@ -134,7 +134,7 @@
         body.appendChild(el("p", "sport-loading", "Loading…"));
         card.appendChild(body);
         var foot = el("a", "sport-card-more"); foot.href = "/sport/" + lg.slug;
-        foot.textContent = "Full table, results & fixtures →";
+        foot.textContent = "Full table, results & fixtures";
         card.appendChild(foot);
         grid.appendChild(card);
 

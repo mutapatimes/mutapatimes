@@ -103,7 +103,7 @@
             '<h2 class="series-carousel-title">' + esc(manifest.name || "") + '</h2>' +
             (manifest.tagline ? '<p class="series-carousel-tagline">' + esc(manifest.tagline) + '</p>' : '') +
           '</div>' +
-          '<a class="series-carousel-cta" href="' + esc(landing) + '">Enter the series &rarr;</a>' +
+          '<a class="series-carousel-cta" href="' + esc(landing) + '">Enter the series</a>' +
         '</div>' +
         '<div class="series-carousel-rail" tabindex="0">' +
           cards +

@@ -51,14 +51,14 @@ def build():
     listings = json.loads(Path('data/property-listings.json').read_text())
     jobs = json.loads(Path('data/jobs.json').read_text())['jobs']
     rail = ['<section class="market-rail" aria-label="Property and jobs">',
-            '<h3>Property <a href="/property">All properties →</a></h3>']
+            '<h3>Property <a href="/property">All properties</a></h3>']
     for key, kind, label in [('listings','sale','For sale'),('rentals','rent','To rent')]:
         homes = pick(listings.get(key, []), 'https://www.property.co.zw/for-'+kind+'/', SLOT*4)
         if homes:
             rail.append(f'<h4>{label}</h4><div class="rail-homes" data-kind="{kind}">')
             rail.extend(house(r,kind=='rent') for r in homes)
             rail.append('</div>')
-    rail.append('<h3>Jobs <a href="/jobs">All jobs →</a></h3>')
+    rail.append('<h3>Jobs <a href="/jobs">All jobs</a></h3>')
     for job in pick(open_jobs(jobs), 'https://'):
         detail = ' · '.join(filter(None,[job.get('company'),job.get('location')]))
         rail.append(f'<a class="rail-job" href="/jobs">'

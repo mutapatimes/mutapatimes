@@ -10,7 +10,7 @@ import re
 
 NOW = datetime.now(timezone(timedelta(hours=2)))
 MOSI = 'https://mosimarket.com'
-CREDIT = '<a href="https://mosimarket.com/markets/companies">Mosi Market ↗</a>'
+CREDIT = '<a href="https://mosimarket.com/markets/companies">Mosi Market</a>'
 SECTORS = {
     'Mining':r'min(e|ing|er|eral)s?|metallurg\w*|colliery|geolog\w*|quarry',
     'Health':r'nurs\w+|health|medical|hospital|pharmac\w+|clinic\w*|hiv|doctor|cheshar|ceshhar',
@@ -107,12 +107,12 @@ def schools():
         profiles.append(dict(name=s['name'],url='/'+str(path),city=s['city'],section=s['section'],
                              boarding=s['boarding'],intake=s['gender'] or facts.get('Intake',''),
                              grades=facts.get('Grades',''),curriculum=facts.get('Curriculum','')))
-        add(path,'<aside class="sd-cta"', '<div class="service-panel"><p>'+a('Compare with another school','/schools/?compare='+s['slug'])+' · '+a('School contacts and admissions enquiries ↗','https://atszim.org/school-directory/')+'</p></div>')
+        add(path,'<aside class="sd-cta"', '<div class="service-panel"><p>'+a('Compare with another school','/schools/?compare='+s['slug'])+' · '+a('School contacts and admissions enquiries','https://atszim.org/school-directory/')+'</p></div>')
     Path('data/school-comparison.json').write_text(json.dumps(profiles,ensure_ascii=False))
     add('schools/index.html','<div class="sd-filterbar">','''<details class="service-panel" id="school-compare">
       <summary>Compare schools</summary><div class="service-controls"></div><div class="service-comparison"></div>
       <p>Confirm current fees, levies, curriculum and availability with the school.
-      <a href="https://atszim.org/school-directory/">Find school contacts ↗</a></p></details>''')
+      <a href="https://atszim.org/school-directory/">Find school contacts</a></p></details>''')
     return profiles
 
 
@@ -132,14 +132,14 @@ def city_pages(jobs,schools,stories):
             homes = [x for x in housing.get(k,[]) if local(x.get('location'))]
             dest = '/property?listing='+tab+'&area='+place
             if homes:
-                blocks.append(listblock(title,[a((x.get('price') or 'Enquire')+' · '+x['location'],dest) for x in homes[:3]]+[a('All '+str(len(homes))+' listings →',dest)]))
+                blocks.append(listblock(title,[a((x.get('price') or 'Enquire')+' · '+x['location'],dest) for x in homes[:3]]+[a('All '+str(len(homes))+' listings',dest)]))
         roles = [j for j in jobs if (j.get('location') or '').lower()==city.lower()]
         if roles:
             dest = '/jobs?city='+place
-            blocks.append(listblock('Jobs',[a(x['title'],dest) for x in roles[:3]]+[a('All '+str(len(roles))+' vacancies →',dest)]))
+            blocks.append(listblock('Jobs',[a(x['title'],dest) for x in roles[:3]]+[a('All '+str(len(roles))+' vacancies',dest)]))
         nearby = [s for s in schools if s['city']==city]
         if nearby:
-            blocks.append(listblock('Schools',[a(s['name'],s['url']) for s in nearby[:3]]+[a('Compare schools →','/schools/?city='+place)]))
+            blocks.append(listblock('Schools',[a(s['name'],s['url']) for s in nearby[:3]]+[a('Compare schools','/schools/?city='+place)]))
         guides = [a(x['title'],x['url']) for x in stories if x.get('source_type')=='original' and local(x['title']) and x.get('category')=='Travel']
         if Path('flights',slug+'-airport','index.html').is_file():
             guides.append(a('Airport and flights','/flights/'+slug+'-airport/'))
@@ -231,7 +231,7 @@ def documents(api, page):
             title = item.get('title') or 'Exchange filing'
             if item.get('withdrawal'):
                 title = 'Withdrawal · '+title
-            entry = f'<time>{stamp}</time> '+a(title+' ↗',url)
+            entry = f'<time>{stamp}</time> '+a(title,url)
             if item.get('kind')=='annual_report' or re.search(r'financial (statements|results)|interim results|abridged results|audited results',title,re.I):
                 reports[ticker].append((stamp,entry))
             else:

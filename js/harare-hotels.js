@@ -164,7 +164,7 @@
         el('div', { class: 'hh-card-body' }, [
           el('p', { class: 'hh-card-area', text: h.area || '' }),
           el('h3', { class: 'hh-card-name', text: h.name }),
-          el('p', { class: 'hh-card-cta', text: 'Book on Hotels.com →' })
+          el('p', { class: 'hh-card-cta', text: 'Book on Hotels.com' })
         ])
       ]));
     });

@@ -72,7 +72,6 @@ body .nav-drawer nav.nav-drawer-main a {font:normal 15px/1.3 Arial,sans-serif;pa
 .directory-index>a {border-top:1px solid #aba99f;padding:20px 0;color:inherit}
 .directory-index h2,.original-picks h2 {font:700 26px/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px;text-transform:none;color:#201f1c}
 .directory-index p {font:16px/1.45 Georgia,serif;margin:0}
-.directory-index h2:after {content:' →';font-weight:400}
 .desk .directory-index a:hover {text-decoration:none}
 .directory-index a:hover h2,.original-picks a:hover h2 {text-decoration:underline;text-underline-offset:3px}
 .original-picks {padding:18px 0;border-bottom:1px solid #aba99f}
