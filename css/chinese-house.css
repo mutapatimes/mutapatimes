@@ -3,6 +3,6 @@ body,body header,body .mast,body main.wrap {background:var(--paper);color:var(--
 body .brand span[lang=en] {color:var(--red);font-family:Georgia,serif;font-weight:700;font-style:normal;letter-spacing:-.055em;text-transform:none}
 body .brand b {color:var(--red)}
 body main :is(h1,h2,h3) {font-family:"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;line-height:1.28}
-body main h2 {color:var(--red)}
+body main .section h2 {color:var(--red)}
 body header nav {background:var(--ink);color:#fff}
 body header nav .wrap {background:transparent;color:inherit}

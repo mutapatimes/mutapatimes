@@ -57,7 +57,7 @@ columns=''
 for title,links in groups:
     entries=''.join(f'<li><a href="{h(url)}">{h(name)}</a></li>' for name,url in links)
     columns+=f'<div class="atlantic-foot-col"><details open><summary>{title}</summary><ul>{entries}</ul></details></div>'
-common='<link rel="stylesheet" href="/zh/publication.css"><link rel="stylesheet" href="/css/chinese-house.css?v=1"><script defer src="/js/ticker-tape.js?v=3"></script>'
+common='<link rel="stylesheet" href="/zh/publication.css"><link rel="stylesheet" href="/css/chinese-house.css?v=2"><script defer src="/js/ticker-tape.js?v=3"></script>'
 ticker='<div id="zh-market" role="region" aria-label="津巴布韦证券交易所收盘行情"></div>'
 foot=f'''<section id="subscribe" class="zh-signup" aria-labelledby="subscribe-heading">
 <img src="/img/harare-palms.jpg" alt="" loading="lazy">
