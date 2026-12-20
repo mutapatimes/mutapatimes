@@ -411,9 +411,7 @@
     var used = new Set(Array.from(document.querySelectorAll(".front a[href]"), function (a) {
       return a.pathname.split("/").pop().replace(/\.html$/, "");
     }));
-    var photos = ["busy-newsroom", "investigative-data", "interview-microphone",
-      "generic-typing-keyboard", "checking-story", "archive-library-research"];
-    highlights.forEach(function (h, index) {
+    highlights.forEach(function (h) {
       var candidates = h.items.filter(function (s) {
         return s.slug && !used.has(s.slug) && !s._isFeatureAd && !s._isShopifyAd && !s._isSubscribeAd &&
           !/\b(rape|raping|raped|murder|sexual assault|kidnapping)\b/i.test(s.title);
@@ -426,13 +424,14 @@
       }
       if (!story) return;
       used.add(story.slug);
-      var fallback = "/img/uploads/image_bank_academy/" + photos[index % photos.length] + ".jpg";
-      if (h.key === "Business") fallback = mtContentDir === "content" ? "/img/zse/_hero.jpg" : "/img/za/break-2.jpg";
-      if (h.key === "Environment") fallback = "/img/break-2.jpg";
-      var src = h.chipImage || story.image || fallback;
-      var image = el("img", {alt:"", loading:"lazy", referrerpolicy:"no-referrer"});
-      image.onerror = function () { image.onerror = null; image.src = fallback; };
-      image.src = /^(https:\/\/|\/(?!\/))/.test(src) ? src : fallback;
+      // A category or series illustration can misrepresent the selected article.
+      var src = (story.image || "").trim();
+      var image = null;
+      if (/^(https:\/\/|\/(?!\/))/.test(src) && !/\/img\/(uploads\/image_bank_academy|cards)\//i.test(src)) {
+        image = el("img", {alt:"", loading:"lazy", referrerpolicy:"no-referrer"});
+        image.onerror = function () { this.remove(); };
+        image.src = src;
+      }
       var link = el("a", {
         class:"brief-card", "data-highlight":h.key,
         href:withHtml(mtUrl("/articles/" + encodeURIComponent(story.slug)))
