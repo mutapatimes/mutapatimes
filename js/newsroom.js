@@ -90,12 +90,25 @@
   async function refresh() {
     if (document.hidden || Date.now()-lastCheck < 180000) return;
     lastCheck = Date.now();
-    get('https://mosimarket.com/api/v1/mutapa/most-read').then(rows => {
+    get('https://mosimarket.com/api/v1/mutapa/most-read?include=countries').then(result => {
+      const rows = Array.isArray(result) ? result : result.popular;
       section('popular','Most read',rows.map(a => {
         const li = node('li');
         li.append(link(a.title,a.url));
         return li;
       }),'Past seven days');
+      const panel = byId('geography');
+      if (!panel || !Intl.DisplayNames) return;
+      const regions = new Intl.DisplayNames('en', {type:'region', fallback:'none'});
+      const names = (result.countries || []).filter(code => /^[A-Z]{2}$/.test(code))
+        .map(code => regions.of(code)).filter(Boolean);
+      panel.hidden = names.length < 2;
+      if (!panel.hidden) {
+        const list = new Intl.ListFormat('en').format(names);
+        panel.replaceChildren(node('h3','Where we’re read'),
+          node('small','Past seven days'), node('p',list),
+          node('small','Based on approximate locations of engaged reads.'));
+      }
     }).catch(() => {});
     const [data,cms] = await Promise.all([
       get(snapshotUrl).catch(() => get('/data/newsroom.json')).catch(() => snapshot),
