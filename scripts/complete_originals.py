@@ -8,18 +8,24 @@ import re
 def embassy_briefs():
     """Build reviewed local summaries separately from temporary wire reposts."""
     from build_static_pages import build_articles, parse_frontmatter
-    paths = sorted(Path('content/wires').glob('????-??-??-france-zw-*.md'))
+    sources = {
+        'france': ('france-zimbabwe', 'https://zw.diplomatie.gouv.fr/en/'),
+        'swiss': ('switzerland-zimbabwe', 'https://www.schweiz-simbabwe.eda.admin.ch/en/'),
+    }
+    paths = sorted(path for key in sources
+                   for path in Path('content/wires').glob(f'????-??-??-{key}-zw-*.md'))
     records = []
     for path in paths:
         meta, _ = parse_frontmatter(path.read_text())
         if meta.get('draft') == 'true':
             continue
-        if not (meta['source_url'].startswith('https://zw.diplomatie.gouv.fr/en/')
-                and meta['image'].startswith('/img/france-zimbabwe/')
+        collection, origin = sources[path.stem.split('-')[3]]
+        if not (meta['source_url'].startswith(origin)
+                and meta['image'].startswith(f'/img/{collection}/')
                 and Path(meta['image'][1:]).is_file() and meta['source_type'] == 'wire'):
             raise ValueError(f'Invalid embassy brief {path}')
         row = {k:meta[k] for k in ('title','date','category','author','summary','source_type','image','source_url')}
-        records.append(dict(row,slug=path.stem,collection='france-zimbabwe'))
+        records.append(dict(row,slug=path.stem,collection=collection))
     if records:
         build_articles(md_files=[str(Path('content/wires',r['slug']+'.md')) for r in records])
     return records

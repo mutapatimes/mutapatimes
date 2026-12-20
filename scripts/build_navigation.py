@@ -151,10 +151,18 @@ def build_desks(prefix):
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
         topics = []
-        embassy = [r for r in rows if r.get('collection') == 'france-zimbabwe']
-        if embassy:
-            url = '/topics/france-zimbabwe/'
-            title = 'France and Zimbabwe'
+        for collection, country, source, credit, subjects in [
+            ('france-zimbabwe', 'France', 'https://zw.diplomatie.gouv.fr/en/actualites',
+             'Images courtesy of the embassy.', 'trade, investment, agriculture, education and cooperation'),
+            ('switzerland-zimbabwe', 'Switzerland', 'https://www.schweiz-simbabwe.eda.admin.ch/en/overview/news',
+             'Illustrations by The Mutapa Times. Each brief links to the original photographs.',
+             'trade, agriculture, health, education and culture'),
+        ]:
+            embassy = [r for r in rows if r.get('collection') == collection]
+            if not embassy:
+                continue
+            url = f'/topics/{collection}/'
+            title = country+' and Zimbabwe'
             topics.append((title,url))
             GROUPS['/business/'].append((title,url))
             cards = []
@@ -165,10 +173,9 @@ def build_desks(prefix):
                              f'<h2>{h(row["title"])}</h2></a>'
                              f'<p>{h(row["summary"])}</p>'
                              f'<small>{h(row["category"])} · {row["date"][:10]}</small></article>')
-            note = ('<p>Briefs on Zimbabwe from the '
-                    '<a href="https://zw.diplomatie.gouv.fr/en/actualites">Embassy of France in Harare</a>. '
-                    'Dates refer to the original reports. Images courtesy of the embassy.</p>')
-            page(url,title,'France–Zimbabwe trade, investment, agriculture, education and cooperation.',
+            note = (f'<p>Briefs on Zimbabwe from the <a href="{source}">Embassy of {country} in Harare</a>. '
+                    f'Dates refer to the original reports. {credit}</p>')
+            page(url,title,f'{country}–Zimbabwe {subjects}.',
                  note+'<div class="embassy-briefs">'+''.join(cards)+'</div>',[('Topics','/topics/')])
         for key,label,pattern in [
             ('reserve-bank-of-zimbabwe','Reserve Bank of Zimbabwe',r'\b(?:RBZ|Reserve Bank of Zimbabwe)\b'),
@@ -523,7 +530,7 @@ def decorate(path,menu):
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)
-    doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs1')
+    doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs2')
     path.write_text(reading_edition(doc, raw))
 
 
