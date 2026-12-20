@@ -1,0 +1,16 @@
+---
+title: "Editor’s Note: A year of contrasts for South African mining"
+date: 2026-12-15T13:13:58.000Z
+author: Mining Review Africa
+category: Business
+image: 
+summary: "Editor’s Note: A year of contrasts for South African mining"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1FPaVdwWUVnNTJpNkVfdTJ0YV84cl8tdnk2TzZoVkxhZEV0bVZpcTNrQlhkMnFDUGlCTEprOG53WlZOTFNQNFhpckNUbkxqWG1EUXpnb2xiTHljU29GbFE5NkxUaTJac1FmUkJsVG1lTTNnTGZhN0Y0cHFlNU9ENFc4OEtuMDI1bEJUT0h5bUR0WktUNVFR0gGfAUFVX3lxTE9WQ1JRaXVadGtDSVlmTGFsVkUzZC1tTHpFcUVUUDdVaUVnb0pJMWxxUTF2ejhPNmJkSXFBdFdtZE9RTEV4LVNEdHgwUmJua1NqSXBQOU5pQW1fQlozNVJJOE9MSWJrS2N3bU43Yi1CQnRWYl8tLWdUTEY0SVNlWC1PWE5LWVdhdjVKa21aR0tSNkczeWMwZnVRQWIwdFhaZw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Mining Review Africa.*
+[Read original article](https://news.google.com/rss/articles/CBMilwFBVV95cUxQN1FPaVdwWUVnNTJpNkVfdTJ0YV84cl8tdnk2TzZoVkxhZEV0bVZpcTNrQlhkMnFDUGlCTEprOG53WlZOTFNQNFhpckNUbkxqWG1EUXpnb2xiTHljU29GbFE5NkxUaTJac1FmUkJsVG1lTTNnTGZhN0Y0cHFlNU9ENFc4OEtuMDI1bEJUT0h5bUR0WktUNVFR0gGfAUFVX3lxTE9WQ1JRaXVadGtDSVlmTGFsVkUzZC1tTHpFcUVUUDdVaUVnb0pJMWxxUTF2ejhPNmJkSXFBdFdtZE9RTEV4LVNEdHgwUmJua1NqSXBQOU5pQW1fQlozNVJJOE9MSWJrS2N3bU43Yi1CQnRWYl8tLWdUTEY0SVNlWC1PWE5LWVdhdjVKa21aR0tSNkczeWMwZnVRQWIwdFhaZw?oc=5)
