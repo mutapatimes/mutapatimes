@@ -359,12 +359,34 @@ def menus(prefix):
 
 FRONT_PHOTOS = {}
 
+COVER_ICONS = {
+    'News': 'M4 7h23v18H5q-3 0-3-4V10h2m1 0v12M8 11h16M9 14h6v7H9zM18 14h6m-6 3h6m-6 3h6',
+    'Business': 'M3 26h25M6 25V10l11-6v21M9 12v2m4-4v2m-4 5v2m4-4v2m-4 5v2m4-4v2m4-11h8v14m-5-11h2m-2 4h2m-2 4h2',
+    'Markets': 'M4 4v22h24M7 16l6-8 5 4 9-8M8 21v2m5-9v9m5-6v6m5-12v12m3-14v14',
+    'Economy': 'M2 11L15 4l13 7H2zm3 3h20M6 15v8m3-8v8m5-8v8m3-8v8m5-8v8m3-8v8M4 24h23M2 27h27',
+    'Mining': 'M6 5Q18 5 27 19L17 13 6 27l-3-2 11-14zM9 22l-3 4m13-4 5-2 4 6H17z',
+    'Property': 'M3 14L15 4l13 10M6 13v13h18V13M12 26V16h6v10M8 17v3m14-3v3M20 8V5h3v6',
+    'Originals': 'M4 27L22 5q9-5 5 4L14 22l-7 2 1-6 12-14M12 16l6-3m-3-1 2-4M9 27h17',
+    'Directories': 'M6 6h20v20H6zM3 9v15m6-21h14M10 10h12m-12 5h12m-12 5h12M6 6v20',
+}
+
+
+def cover_icon(label):
+    path = COVER_ICONS.get(label)
+    if not path:
+        return ''
+    return (f'<svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" '
+            f'stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="{path}"/></svg>')
+
+
 
 def reading_edition(doc, raw):
     home = raw in ('/index.html','/za/index.html')
     if not home and '<article class="article-full' not in doc:
         return doc
     css = '<link rel="stylesheet" href="/css/edition.css?v=1">'
+    if raw=='/index.html':
+        css += '<link rel="stylesheet" href="/css/cover.css?v=1">'
     doc = doc.replace('</head>',css+'\n</head>',1)
     if home:
         return doc
@@ -408,7 +430,7 @@ def decorate(path,menu):
         active = '/mining/'
     if not any(v==active for _,v in primary):
         active = ''
-    items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+k+'</a>' for k,v in primary)
+    items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+(cover_icon(k) if raw=='/index.html' else '')+k+'</a>' for k,v in primary)
     nav = f'''<nav class="mt-primary" id="mainNav" aria-label="Main sections">{items}
       <button type="button" data-open-drawer aria-controls="navDrawer" aria-expanded="false">More ▾</button>
       <a href="{prefix}/articles#articles-search">Search</a></nav>'''
@@ -472,7 +494,7 @@ def publish():
     menu = {p:menus(p) for p in ('','/za')}
     for front in (Path('index.html'),Path('za/index.html')):
         if front.is_file():
-            lead = re.search(r'<article class="front-lead"><a href="([^"]+)"><img src="(/img/[^"]+)"',front.read_text())
+            lead = re.search(r'<article class="front-lead">(?:<h2 class="deskname">Business</h2>)?<a href="([^"]+)"><img src="(/img/[^"]+)"',front.read_text())
             if lead:
                 FRONT_PHOTOS[lead[1]] = lead[2]
     folders = ['', 'za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',

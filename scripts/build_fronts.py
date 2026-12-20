@@ -87,19 +87,36 @@ def front(za,items):
     if not items:
         return markets(za)
     title,url,source,stamp = items[0]
+    desk = '' if za else '<h2 class="deskname">Business</h2>'
+    label = '<span>South Africa · Business</span>' if za else ''
     photo = '/img/za/break-1.jpg' if za else '/img/break-1.jpg'
     side = ''.join(f'<a href="{u}"><h3>{t}</h3><small>{s} · {d}</small></a>' for t,u,s,d in items[1:4])
     return f'''<section class="front" aria-label="Business briefing">
-      <article class="front-lead"><a href="{url}"><img src="{photo}" alt="" fetchpriority="high">
-      <span>{'South Africa' if za else 'Zimbabwe'} · Business</span><h2>{title}</h2></a>
+      <article class="front-lead">{desk}<a href="{url}"><img src="{photo}" alt="" fetchpriority="high">
+      {label}<h2>{title}</h2></a>
       <small>{source} · {stamp} {'SAST' if za else 'CAT'} · File photo</small></article>
-      <section class="front-side"><h2>More headlines</h2>{side}</section>{markets(za)}</section>'''
+      <section class="front-side"><h2>{'More headlines' if za else 'Latest news'}</h2>{side}</section>{markets(za)}</section>'''
+
+
+EDUCATORS = '2026-12-17-zimbabwes-new-generation-of-financial-educators'
+
+
+def cover():
+    return f"""<section class="cover" aria-label="Featured reporting">
+      <a href="/articles/{EDUCATORS}.html">
+        <div>
+          <h2>Zimbabwe’s New Generation of Financial Educators</h2>
+          <strong>By Mutapa Times Staff</strong>
+          <p>Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga are teaching young Zimbabweans how money works, from saving and debt to investing, on their phones and in their own words.</p>
+        </div>
+        <img src="/img/uploads/new-generation/three-educators.jpg" alt="Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga" fetchpriority="high">
+      </a>
+    </section>"""
 
 
 def originals():
     feature = read('data/feature-story.json')
-    educators = '2026-12-17-zimbabwes-new-generation-of-financial-educators'
-    pinned = {educators, feature['slug']}
+    pinned = {EDUCATORS, feature['slug']}
     links = []
     for row in sorted(read('content/articles/index.json'), key=lambda r:r.get('date') or '', reverse=True):
         if row.get('source_type') != 'original' or row.get('draft') or row['slug'] in pinned:
@@ -116,11 +133,8 @@ def originals():
         partner = f'<a class="partner-link" href="{h(feature["partner_url"])}" rel="sponsored noopener">Visit the hotel</a>'
     return f"""
     <section class="newsroom" aria-label="Mutapa Times Originals">
-      <header><h2>Mutapa Times Originals</h2><a href="/originals">All Originals</a></header>
+      <header><h2>More Originals</h2><a href="/originals">All Originals</a></header>
       <div class="newsroom-grid">
-        <a class="newsroom-pick" href="/articles/{educators}.html">
-          <img src="/img/uploads/new-generation/three-educators.jpg" alt="">
-          <small>Personal finance</small>Zimbabwe’s New Generation of Financial Educators</a>
         <div><a class="newsroom-pick" href="{h(feature['url'])}">
           <img src="{h(feature['image'])}" alt="">
           <small>{h(credit)}</small>{h(feature['title'])}</a>{partner}</div>
@@ -135,7 +149,7 @@ def publish():
         items = list(islice(stories(za),12))
         doc = path.read_text()
         start,end = '<!-- editorial-start -->','<!-- editorial-end -->'
-        doc = doc.split(start)[0]+start+front(za,items)+("" if za else originals())+end+doc.split(end)[1]
+        doc = doc.split(start)[0]+start+("" if za else cover())+front(za,items)+("" if za else originals())+end+doc.split(end)[1]
         path.write_text(doc)
     if not get_region('za').get('public_hubs'):
         return

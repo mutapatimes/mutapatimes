@@ -1,0 +1,54 @@
+body:has(.front),body:has(.front) .paper{--wine:#ae101d;--print:#201c1c;background:#fffcf7;max-width:none}
+.folio,.cover>a,body .paper main .front,body .paper main .newsroom{width:min(1240px,92%);margin:auto}
+.folio{display:flex;align-items:center;justify-content:space-between;min-height:92px;gap:24px}
+.folio .titleDiv,.folio .title-link{margin:0;padding:0;border:none;display:block}
+.folio .sub,.folio :before,.folio :after,body .paper>.nav-hamburger{display:none!important}
+body .folio .titleDiv h1.title{font:normal bold clamp(26px,2.6vw,42px)/1 Georgia,serif!important;text-transform:none!important;letter-spacing:-.065em!important;white-space:nowrap;color:var(--wine);margin:0;padding:0}
+body .folio #mainNav{display:flex;border:none;gap:clamp(10px,1.6vw,32px);padding:0;margin:0;align-items:center}
+body .folio #mainNav :is(a,button){display:grid;gap:4px;justify-items:center;border:none;font:500 13px/1.2 Arial; padding:0;color:#241f1f}
+.folio svg{width:30px;height:30px}
+body .folio #mainNav a:hover{color:var(--wine)}
+body .folio #mainNav a:last-child{background:var(--wine);color:white;padding:10px 16px;border-radius:4px}
+.cover{background:#aa101c;color:#fff9f0;text-align:left}
+.cover>a{display:grid;grid-template-columns:44fr 56fr;align-items:center;gap:4%;color:inherit;text-decoration:none;padding:36px 0}
+.cover img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:center 33%}
+.cover h2{font:400 clamp(42px,4.9vw,70px)/.99 Georgia,serif;letter-spacing:-.052em;color:inherit;text-transform:none;margin:0 0 24px;text-wrap:balance}
+.cover p,.cover strong{font:400 clamp(16px,1.3vw,19px)/1.35 Arial,sans-serif;letter-spacing:0;color:inherit;margin:16px 0 0;text-transform:none;text-align:left;max-width:490px}
+.cover strong{font:italic 20px/1.2 Georgia,serif}
+.cover a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+body .paper main .front{grid-template-columns:1.2fr 1fr .9fr;border:none;padding:0;gap:36px;margin:36px auto}
+body main .front :is(.front-lead,.front-side,.front-markets){grid-area:auto;border:none;text-align:left;background:none;padding:0;display:block}
+body main .front :is(.deskname,.front-side h2,.front-markets h2){font:400 28px/1 Georgia,serif;letter-spacing:-.035em;color:var(--wine);padding-bottom:12px;border-bottom:1px solid var(--wine);margin:0 0 16px}
+body main .front .front-lead img{order:0;margin:0 0 12px;aspect-ratio:2.2}
+body main .front .front-lead a h2{font-size:32px;margin:0 0 8px;text-wrap:pretty}
+body .front-side a:first-of-type{border:0;padding-top:0}
+body main .front small{color:var(--wine)}
+body .newsroom-grid{grid-template-columns:1fr 1fr}
+body .newsroom-list,body .newsroom-pick{font:400 24px/1.16 Georgia,serif}
+body .paper main .newsroom{margin-bottom:32px}
+@media(max-width:1100px){
+.folio{flex-direction:column;gap:12px;padding:12px 0}
+body .folio #mainNav{width:100%;justify-content:space-between;overflow:auto;flex-wrap:nowrap}
+}
+@media(max-width:800px){
+body:has(.front) .paper .folio h1.title{font-size:28px!important}
+.folio{min-height:0;gap:8px}
+.folio svg{width:23px;height:23px}
+body .folio #mainNav{gap:18px}
+body .folio #mainNav :is(a,button){font-size:12px}
+.cover>a{display:flex;flex-direction:column;gap:16px;padding:24px 0 16px;width:90%}
+.cover h2{font-size:clamp(34px,9.6vw,52px);margin-bottom:12px}
+.cover strong{font-size:17px}
+.cover p{font-size:15px;margin:8px 0 0;max-width:none}
+body .paper main .front,body .newsroom-grid{display:grid;grid-template-columns:1fr;margin:24px auto;gap:24px}
+body .paper main .front{width:90%}
+body main .front .front-lead a h2{font-size:26px}
+}
+.cover{box-shadow:0 0 0 100vw #aa101c;clip-path:inset(0 -100vw)}
+@media(max-width:640px){
+body .folio #mainNav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;mask-image:none;-webkit-mask-image:none}
+body .folio #mainNav :is(a,button){font-size:clamp(10px,2.85vw,13px)}
+body .folio #mainNav a:nth-child(n+7),body .folio #mainNav button{display:none}
+.folio{width:98%}
+}
+@media(max-width:640px){body .folio nav#mainNav.mt-primary{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important;justify-content:stretch!important}body .folio nav#mainNav a{width:100%!important}}
