@@ -103,6 +103,13 @@ A secure connection is only the beginning. Once a diplomat connects to a ministr
 
 This is where enterprise network security becomes relevant to diplomacy. <a href="https://nordlayer.com/industries/government/" target="_blank" rel="sponsored noopener">NordLayer's government cybersecurity platform</a>, for example, markets secure remote access, Zero Trust Network Access (ZTNA), identity and access management, network access control, threat prevention and monitoring specifically to government institutions. These are distinct but complementary safeguards, not a guarantee that any commercial service is suitable for classified information.
 
+<figure class="mtf-video" style="margin:32px 0;font-family:Inter,system-ui,sans-serif">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 8px;border-top:1px solid #e4e1da;font-size:.72rem;color:#8a8a8a"><span>Partner</span><span>Presented by <span style="color:#2a2a2a;font-weight:500">NordLayer</span></span></div>
+  <div style="position:relative;aspect-ratio:16/9;background:#111">
+    <iframe src="https://www.youtube-nocookie.com/embed/w2P2kQXQ-LY?rel=0" title="NordLayer, Your Solution to Cybersecurity Nightmares" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</figure>
+
 ## Zero Trust: verifying every request
 
 Zero Trust challenges the assumption that a person or device should be trusted because it has connected to an embassy network. An access request can be assessed against the user's identity, the condition of the device and the sensitivity of the resource being requested. This is consistent with the [UK National Cyber Security Centre's Zero Trust guidance](https://www.ncsc.gov.uk/collection/zero-trust-architecture).
