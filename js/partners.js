@@ -28,7 +28,7 @@
   var vw = function () { return W.innerWidth || D.documentElement.clientWidth || 0; };
 
   var article = D.querySelector('article.article-full .article-body');
-  var isHome = /^\/(za\/|uk\/|us\/)?$/.test(path) && D.querySelector('.home-feature-lead');
+  var isHome = /^\/(za\/|uk\/|us\/)?$/.test(path) && D.getElementById('main-stories');
   var travelFront = /^\/(flights|airports|diaspora|victoria-falls-news)/.test(path);
   if (!article && !isHome && !travelFront) return;
 
@@ -72,6 +72,11 @@
     if (sensitive && p.ctx && (p.ctx.indexOf('travel') > -1 || p.ctx.indexOf('family') > -1)) return false;
     return true;
   }
+  // Same as brandAllowed, but a brand may appear twice.
+  function brandAllowed2(key) {
+    var p = DATA.partners[key];
+    return !(sensitive && p.ctx && (p.ctx.indexOf('travel') > -1 || p.ctx.indexOf('family') > -1));
+  }
   function brandWeight(key) {
     var p = DATA.partners[key], w = 1;
     (p.ctx || []).forEach(function (c) { if (ctx[c]) w = 4; });
@@ -85,11 +90,13 @@
     return list[list.length - 1];
   }
   // slots: ordered preference, e.g. ['halfpage','skyscraper']
+  var usedUnit = {};
   function pick(slots, opts) {
     opts = opts || {};
     for (var s = 0; s < slots.length; s++) {
       var pool = DATA.units.filter(function (u) {
-        return u.slot === slots[s] && brandAllowed(u.p) &&
+        return u.slot === slots[s] && !usedUnit[u.id] &&
+          (opts.repeat ? (DATA.partners[u.p] && brandAllowed2(u.p)) : brandAllowed(u.p)) &&
           (!opts.brands || opts.brands.indexOf(u.p) > -1);
       });
       if (!pool.length) continue;
@@ -98,6 +105,7 @@
       var key = pickWeighted(Object.keys(brands), brandWeight);
       var unit = pickWeighted(brands[key], function (u) { return u.wt || 1; });
       used[key] = true;
+      usedUnit[unit.id] = true;
       return unit;
     }
     return null;
@@ -345,6 +353,21 @@
     tick();
   }
 
+  function feedBlock(u, slot) {
+    var box = el('aside', 'mtp mtp--feed');
+    box.setAttribute('aria-label', 'Partner: ' + DATA.partners[u.p].name);
+    var head = el('div', 'mtp-feed-head');
+    head.appendChild(el('span', 'mtp-feed-label', 'Partner'));
+    head.appendChild(byline(u));
+    var link = creative(u, slot, 4000);
+    box.appendChild(head);
+    box.appendChild(link);
+    link.firstChild.addEventListener('error', function () { box.remove(); });
+    box.__unit = u; box.__slot = slot;
+    if (viewObs) viewObs.observe(box);
+    return box;
+  }
+
   function layoutHome() {
     var wide = vw() >= 900;
     var lead = D.querySelector('.home-feature-lead');
@@ -352,15 +375,45 @@
       var bu = wide ? pick(['billboard', 'panorama']) : pick(['card', 'mrec']);
       if (bu) insertAfter(interlude(bu, 'billboard', wide ? 970 : 340), lead);
     }
+
+    // Latest news: four full-width banners, new picks on every load.
+    var feed = D.getElementById('main-stories');
+    if (feed) {
+      var RANKS = [2, 7, 12, 17];
+      var wideSlots = ['panorama', 'billboard', 'leaderboard'];
+      var narrowSlots = ['panorama', 'card', 'mobile', 'leaderboard'];
+      var feedAds = RANKS.map(function (r, i) {
+        var slots = wide ? wideSlots : narrowSlots;
+        var u = pick(slots) || pick(slots, { repeat: true });
+        return u ? feedBlock(u, 'feed' + (i + 1)) : null;
+      });
+      var place = function () {
+        var stories = feed.querySelectorAll('.main-article');
+        RANKS.forEach(function (rank, i) {
+          var ad = feedAds[i];
+          if (!ad) return;
+          var story = stories[rank - 1];
+          if (!story) { if (ad.isConnected) ad.remove(); return; }
+          if (story.nextElementSibling !== ad) story.after(ad);
+        });
+      };
+      new MutationObserver(place).observe(feed, { childList: true });
+      place();
+    }
+
+    // Sidebar: skyscraper under the newsletter signup.
     var side = D.querySelector('.sidebar');
     if (side && wide) {
-      var su = pick(['halfpage', 'mrec']);
+      var su = pick(['skyscraper', 'halfpage']) || pick(['skyscraper', 'halfpage'], { repeat: true });
       if (su) {
         var nl = side.querySelector('.sidebar-newsletter');
-        var box = unitBlock(su, 'sidebar', 'mtp--side', 300);
+        var maxW = su.slot === 'halfpage' ? 300 : 160;
+        var box = unitBlock(su, 'skyscraper', 'mtp--sky', maxW);
+        box.style.width = Math.min(maxW, su.w) + 'px';
         if (nl) insertAfter(box, nl); else side.appendChild(box);
       }
     }
+
     var foot = D.querySelector('section.essential-subscribe, footer');
     if (foot) {
       var fu = wide ? pick(['leaderboard']) : pick(['mobile', 'card']);
