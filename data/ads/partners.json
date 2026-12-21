@@ -100,7 +100,7 @@
       ]
     }
   },
-  "_creatives_note": "Creatives supplied directly by a partner and hosted by us. slot 'lifestyle' = home feed story card: photo, headline, one line; 'tower' = tall sidebar unit. until = last day shown (YYYY-MM-DD).",
+  "_creatives_note": "Creatives supplied directly by a partner and hosted by us. slot 'lifestyle' = home feed story card: photo, headline, one line; 'tower' = tall sidebar unit. until = last day shown (YYYY-MM-DD). geo: copy for readers in Zimbabwe (zw) and elsewhere (abroad); {place} = reader's city, else country.",
   "creatives": [
     {
       "id": "nv-life-home",
@@ -112,7 +112,16 @@
       "href": "https://www.tkqlhce.com/click-101759706-15640654",
       "line": "One NordVPN account covers up to 10 devices.",
       "focus": "center 30%",
-      "headline": "Keeping a household's browsing private, from phones to laptops"
+      "headline": "Keeping a household's browsing private, from phones to laptops",
+      "geo": {
+        "zw": {
+          "headline": "Keeping {place} households' browsing private, from phones to laptops"
+        },
+        "abroad": {
+          "headline": "Banking and sending money home from {place}, on an encrypted connection",
+          "line": "NordVPN encrypts the connection on home and public Wi-Fi alike."
+        }
+      }
     },
     {
       "id": "nv-life-city",
@@ -124,7 +133,15 @@
       "href": "https://www.tkqlhce.com/click-101759706-15640654",
       "line": "NordVPN can switch on by itself when a phone joins an unfamiliar network.",
       "focus": "center 15%",
-      "headline": "Public Wi-Fi in cafés and airports, on an encrypted connection"
+      "headline": "Public Wi-Fi in cafés and airports, on an encrypted connection",
+      "geo": {
+        "zw": {
+          "headline": "Browsing in {place} cafés, on an encrypted connection"
+        },
+        "abroad": {
+          "headline": "From a café in {place} to family in Harare, on an encrypted connection"
+        }
+      }
     },
     {
       "id": "nv-life-work",
@@ -136,7 +153,15 @@
       "href": "https://www.tkqlhce.com/click-101759706-15640654",
       "line": "NordVPN encrypts the traffic between a laptop and the server it connects to.",
       "focus": "center 25%",
-      "headline": "Remote work across borders, with company files kept private"
+      "headline": "Remote work across borders, with company files kept private",
+      "geo": {
+        "zw": {
+          "headline": "Working from {place} with company files kept private"
+        },
+        "abroad": {
+          "headline": "Working between {place} and Harare, with company files kept private"
+        }
+      }
     },
     {
       "id": "nv-shaq-holiday",

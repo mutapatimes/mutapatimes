@@ -373,6 +373,54 @@
     tick();
   }
 
+  // ── Reader location (for partner copy) ─────────────────────────────
+  // City and country, cached for a day. ipapi.co first (the site already
+  // uses it), then Cloudflare's own trace for the country alone.
+  var GEO_KEY = 'mutapa_partner_geo';
+  var COUNTRY = { GB: 'the UK', US: 'the US', IE: 'Ireland', ZA: 'South Africa', SE: 'Sweden',
+    DE: 'Germany', AU: 'Australia', CA: 'Canada', NZ: 'New Zealand', NL: 'the Netherlands',
+    AE: 'the UAE', BW: 'Botswana', ZM: 'Zambia', NA: 'Namibia', MZ: 'Mozambique' };
+  var geoReady = (function () {
+    try {
+      var c = JSON.parse(localStorage.getItem(GEO_KEY) || 'null');
+      if (c && c.cc && Date.now() - c.t < 864e5) return Promise.resolve(c);
+    } catch (e) {}
+    function save(g) {
+      if (g && g.cc) { g.t = Date.now(); try { localStorage.setItem(GEO_KEY, JSON.stringify(g)); } catch (e) {} }
+      return g;
+    }
+    function trace() {
+      return fetch('/cdn-cgi/trace').then(function (r) { return r.text(); }).then(function (t) {
+        var m = /\bloc=([A-Z]{2})/.exec(t);
+        return m ? { cc: m[1], city: '' } : null;
+      });
+    }
+    return fetch('https://ipapi.co/json/', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || d.error || !d.country_code) return trace();
+        var city = String(d.city || '').replace(/^City of /, '').replace(/\s*\(.*$/, '');
+        return { cc: d.country_code, city: city.length <= 24 ? city : '' };
+      })
+      .catch(trace)
+      .then(save)
+      .catch(function () { return null; });
+  })();
+  function countryName(cc) {
+    if (COUNTRY[cc]) return COUNTRY[cc];
+    try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc); } catch (e) { return ''; }
+  }
+  // Copy variant for the reader: geo.zw / geo.abroad templates with {place}.
+  function geoCopy(u, g) {
+    if (!u.geo || !g || !g.cc) return null;
+    var zw = g.cc === 'ZW';
+    var v = u.geo[zw ? 'zw' : 'abroad'];
+    var place = g.city || (zw ? 'Harare' : countryName(g.cc));
+    if (!v || !place) return null;
+    var fill = function (t) { return t && t.replace(/\{place\}/g, place); };
+    return { key: zw ? 'zw' : 'abroad', headline: fill(v.headline), line: fill(v.line) };
+  }
+
   // Partner story card: looks like a feed story, labelled as partner content.
   function storyBlock(u, slot) {
     var box = el('aside', 'mtp mtp--story');
@@ -406,6 +454,15 @@
     a.appendChild(fig);
     a.appendChild(text);
     box.appendChild(a);
+    // Swap in copy for the reader's city once the location is known.
+    geoReady.then(function (g) {
+      var c = geoCopy(u, g);
+      if (!c) return;
+      if (c.headline) h.textContent = c.headline;
+      var d = text.querySelector('.mtp-story-desc');
+      if (c.line && d) d.firstChild.nodeValue = c.line + ' ';
+      a.href = withSid(u.href, slot + '-' + c.key);
+    });
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);
     return box;
