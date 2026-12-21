@@ -84,18 +84,6 @@
       li.append(link(group[0].title,group[0].url),details);
       return li;
     }), 'Past 72 hours');
-    const events = data.events.concat(_allMainArticles.filter(isOriginalStory).slice(0,2)
-      .map(a => ({label:a.title,url:a.url,at:a.publishedAt})));
-    section('activity','Around the newsroom',events.filter(e => Date.now()-Date.parse(e.at)<168*hour)
-      .sort((a,b) => Date.parse(b.at)-Date.parse(a.at)).slice(0,6).map(e => {
-        const li = node('li');
-        const time = node('time',new Date(e.at).toLocaleString('en-GB',{
-          day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Harare'
-        }));
-        time.dateTime = e.at;
-        li.append(time,link(e.label,e.url));
-        return li;
-      }), 'Harare time');
   }
   function visit(data) {
     const now = Date.now();
