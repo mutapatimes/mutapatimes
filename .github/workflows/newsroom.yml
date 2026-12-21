@@ -16,6 +16,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/newsroom.py
+            /scripts/property_selection.py
             /scripts/fetch_news.py
             /scripts/regions.py
             /data/newsroom.json

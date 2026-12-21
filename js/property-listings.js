@@ -1,9 +1,9 @@
 /**
- * Live property listings — renders data/property-listings.json
+ * Live property listings — renders data/property-selection.json
  * (scraped from property.co.zw every 6h by GitHub Actions).
  */
 (function () {
-  var DATA_URL = 'data/property-listings.json';
+  var DATA_URL = 'data/property-selection.json';
   var grid = document.getElementById('listingsGrid');
   var meta = document.getElementById('listingsMeta');
   if (!grid) return;
@@ -68,6 +68,8 @@
     area.value = query.get('area') || '';
     if (/^[1-4]$/.test(query.get('beds'))) beds.value = query.get('beds');
     function select() {
+      var heading = document.querySelector('.prop-listings-header .prop-section-title');
+      if (heading) heading.textContent = current === 'rentals' ? 'Monthly rentals' : 'For sale above US$300,000';
       var term = area.value.trim().toLowerCase();
       var rows = (data[current] || []).filter(function (row) {
         return (row.location || '').toLowerCase().includes(term) &&
@@ -79,7 +81,7 @@
       grid.innerHTML = rows.length ? rows.map(renderCard).join('') :
         '<p class="prop-listings-error">No listings match these filters.</p>';
       var date = current === 'rentals' ? data.rentals_fetched_at : data.fetched_at;
-      if (meta) meta.textContent = rows.length + ' listings' + (date ? ' · ' + relativeAge(date) : '');
+      if (meta) meta.textContent = rows.length + ' listings · Highest price first' + (date ? ' · ' + relativeAge(date) : '');
     }
     function update() {
       query.set('listing', current === 'rentals' ? 'rent' : 'sale');

@@ -4,21 +4,21 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from property_selection import selection
 
 ROOT = Path('index.html')
 NOW = datetime.now(timezone(timedelta(hours=2)))
-SLOT = int(NOW.timestamp() // (6 * 3600))
 
 
-def pick(rows, prefix, offset=0):
+
+def pick(rows, prefix):
     unique = {}
     for r in rows:
         url = r.get('url', '')
         if url.startswith(prefix) and r.get('title'):
             unique.setdefault(url, r)
     items = list(unique.values())
-    start = offset % max(1, len(items))
-    return (items[start:] + items[:start])[:4]
+    return items[:4]
 
 
 def house(r, rental):
@@ -48,12 +48,13 @@ def open_jobs(rows):
 
 
 def build():
-    listings = json.loads(Path('data/property-listings.json').read_text())
+    listings = selection(json.loads(Path('data/property-listings.json').read_text()))
+    Path('data/property-selection.json').write_text(json.dumps(listings, ensure_ascii=False))
     jobs = json.loads(Path('data/jobs.json').read_text())['jobs']
     rail = ['<section class="market-rail" aria-label="Property and jobs">',
             '<h3>Property <a href="/property">All properties</a></h3>']
     for key, kind, label in [('listings','sale','For sale'),('rentals','rent','To rent')]:
-        homes = pick(listings.get(key, []), 'https://www.property.co.zw/for-'+kind+'/', SLOT*4)
+        homes = listings[key][:4]
         if homes:
             rail.append(f'<h4>{label}</h4><div class="rail-homes" data-kind="{kind}">')
             rail.extend(house(r,kind=='rent') for r in homes)

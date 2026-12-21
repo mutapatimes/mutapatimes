@@ -719,6 +719,7 @@ def decorate(path,menu):
     if path.stem.endswith('-news') and 'class="city-page"' in doc:
         doc = doc.replace('<header class="section-heading">',crumbs([('Cities',prefix+'/cities/')])+'<header class="section-heading">',1)
     doc = re.sub(r'((?:src|href)="[^"]*?/js/(?:nav|jobs|property-listings|articles)\.js|src="js/(?:nav|jobs|property-listings|articles)\.js)(?:\?v=[\w-]+)?"',r'\1?v=services1"',doc)
+    doc = doc.replace('js/property-listings.js?v=services1', 'js/property-listings.js?v=prices2')
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)

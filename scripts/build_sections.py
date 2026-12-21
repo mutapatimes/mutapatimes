@@ -5,7 +5,7 @@ from html import escape
 
 HEADINGS = {
     'jobs': ('Jobs', 'Vacancies across Zimbabwe and internships at The Mutapa Times.'),
-    'property': ('Property', 'Homes for sale and rent in Zimbabwe. Regional price data covers 2015–2025.'),
+    'property': ('Property', 'Homes above US$300,000 and monthly rentals in Zimbabwe. Regional price data covers 2015–2025.'),
     'originals': ('Originals', 'Reporting, investigations and opinion by The Mutapa Times.'),
     'articles': ('News archive', 'Reporting, analysis and dispatches from our news partners.'),
     'economy': ('Zimbabwe’s economy', 'Trade, remittances, production and financial markets.'),
@@ -71,7 +71,7 @@ def section(path):
         page = re.sub(r'<div id="stories-rail"[^>]*></div>', '', page)
         page = page.replace('</main>', '<details class="section-stories"><summary>Browse visual stories</summary><div id="stories-rail"></div></details></main>',1)
     if key=='property':
-        page = page.replace('Latest Houses for Sale','Latest listings').replace('<div class="prop-listings-grid"', '''<div class="listing-tabs" role="group" aria-label="Listing type">
+        page = page.replace('Latest Houses for Sale','Property listings').replace('<div class="prop-listings-grid"', '''<div class="listing-tabs" role="group" aria-label="Listing type">
         <button type="button" data-list="listings" aria-pressed="true">For sale</button>
         <button type="button" data-list="rentals" aria-pressed="false">To rent</button>
       </div>

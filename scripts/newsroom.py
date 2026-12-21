@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 import json
 import re
 
+from property_selection import selection
 from fetch_news import (CATEGORIES, diplomat_articles, fetch_url, is_zw_relevant,
                         parse_rss_feed, _parse_date, _is_banned_topic)
 
@@ -82,7 +83,7 @@ def snapshot(incoming, previous):
     rows.sort(key=lambda r:r['publishedAt'], reverse=True)
     trends = clusters(rows)
     jobs = read('jobs')
-    homes = read('property-listings')
+    homes = selection(read('property-listings'))
     fx = read('fx-rates')
     events = []
     def event(stamp, label, url):
