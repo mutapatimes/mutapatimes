@@ -411,14 +411,27 @@
     try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc); } catch (e) { return ''; }
   }
   // Copy variant for the reader: geo.zw / geo.abroad templates with {place}.
-  function geoCopy(u, g) {
+  function geoCopy(u, g, site) {
     if (!u.geo || !g || !g.cc) return null;
     var zw = g.cc === 'ZW';
     var v = u.geo[zw ? 'zw' : 'abroad'];
     var place = g.city || (zw ? 'Harare' : countryName(g.cc));
     if (!v || !place) return null;
-    var fill = function (t) { return t && t.replace(/\{place\}/g, place); };
-    return { key: zw ? 'zw' : 'abroad', headline: fill(v.headline), line: fill(v.line) };
+    var fill = function (t) { return t && fillSite(t, site).replace(/\{place\}/g, place); };
+    return { key: zw ? 'zw' : 'abroad', headline: fill(v.headline || u.headline), line: fill(v.line || u.line) };
+  }
+  // {site} templates, e.g. Domboshava near Harare, the Matobo Hills near Bulawayo.
+  function fillSite(t, site) { return site ? t.replace(/\{site\}/g, site) : t; }
+  var NEAR_FIRST = /^(harare|chitungwiza|epworth|ruwa|norton|domboshava)$/i;
+  var NEAR_SECOND = /^(bulawayo|matobo|esigodini)$/i;
+  function siteIndex(u, g, fallback) {
+    if (!u.sites || !g || g.cc !== 'ZW' || !g.city) return fallback;
+    if (NEAR_FIRST.test(g.city)) return 0;
+    if (NEAR_SECOND.test(g.city) && u.sites.length > 1) return 1;
+    return fallback;
+  }
+  function siteSlug(site) {
+    return String(site || '').replace(/^(at|in) (the )?/i, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
   }
 
   // Muted, looping partner video: plays only in view; poster only for
@@ -488,8 +501,10 @@
     meta.appendChild(el('span', 'mtp-story-marker', 'Partner content'));
     meta.appendChild(D.createTextNode(' Presented by ' + DATA.partners[u.p].name));
     text.appendChild(meta);
+    var si = u.sites ? Math.floor(Math.random() * u.sites.length) : -1;
+    var site = si > -1 ? u.sites[si] : '';
     var h = el('h3', 'mtp-story-title');
-    h.textContent = u.headline || u.line;
+    h.textContent = fillSite(u.headline || u.line, site);
     text.appendChild(h);
     if (u.headline && u.line) {
       var d = el('p', 'mtp-story-desc');
@@ -501,13 +516,15 @@
     a.appendChild(text);
     box.appendChild(a);
     // Swap in copy for the reader's city once the location is known.
+    if (site) a.href = withSid(u.href, slot + '-' + siteSlug(site));
     geoReady.then(function (g) {
-      var c = geoCopy(u, g);
+      if (si > -1) { si = siteIndex(u, g, si); site = u.sites[si]; h.textContent = fillSite(u.headline, site); }
+      var c = geoCopy(u, g, site);
       if (!c) return;
       if (c.headline) h.textContent = c.headline;
       var d = text.querySelector('.mtp-story-desc');
       if (c.line && d) d.firstChild.nodeValue = c.line + ' ';
-      a.href = withSid(u.href, slot + '-' + c.key);
+      a.href = withSid(u.href, slot + '-' + c.key + (site ? '-' + siteSlug(site) : ''));
     });
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);

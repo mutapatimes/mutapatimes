@@ -112,16 +112,20 @@
       "poster": "/img/partners/nordvpn/video/what-is-nordvpn-poster.jpg",
       "video": "/img/partners/nordvpn/video/what-is-nordvpn-720.mp4",
       "href": "https://www.tkqlhce.com/click-101759706-15640654",
-      "headline": "Scams and surveillance online, and a private connection against them",
+      "headline": "A VPN can’t protect the rock paintings {site}. It can encrypt what a phone or laptop sends.",
       "line": "NordVPN encrypts browsing on phones and laptops.",
       "geo": {
         "zw": {
-          "headline": "Browsing in {place}, on an encrypted connection"
+          "line": "NordVPN encrypts browsing in {place}, on phones and laptops."
         },
         "abroad": {
-          "headline": "From {place} to Harare, on an encrypted connection"
+          "line": "NordVPN encrypts browsing in {place}, with family in Harare a message away."
         }
-      }
+      },
+      "sites": [
+        "at Domboshava",
+        "in the Matobo Hills"
+      ]
     },
     {
       "id": "nv-life-home",
