@@ -2,50 +2,16 @@
  * The Mutapa Times — Service Worker
  * Bump CACHE_VERSION on every deploy that changes cached files.
  */
-var CACHE_VERSION = 'mutapa-v93';
+var CACHE_VERSION = 'mutapa-v94';
 var DATA_CACHE   = 'mutapa-data-v1';
 var IMG_CACHE    = 'mutapa-img-v1';
 
+// Kept small: this downloads on a reader's first visit, and data is dear.
 var APP_SHELL = [
-  '/',
-  '/index.html',
-  '/article.html',
-  '/articles.html',
-  '/economy.html',
-  '/who.html',
-  '/what.html',
-  '/why.html',
-  '/how.html',
-  '/terms.html',
-  '/property.html',
-  '/jobs.html',
-  '/fx.html',
-  '/links.html',
-  '/brand.html',
-  '/about.html',
-  '/advertising.html',
   '/offline.html',
   '/css/normalize.css',
   '/css/main.css',
-  '/js/vendor/modernizr-3.8.0.min.js',
-  '/js/plugins.js',
-  '/js/config.js',
-  '/js/main.js',
-  '/js/articles.js',
-  '/js/stories.js',
-  '/js/quote-share.js',
-  '/js/sponsors.js',
-  '/js/article-parallax.js',
-  '/js/property-data.js',
-  '/js/property.js',
-  '/js/property-listings.js',
-  '/js/jobs.js',
-  '/js/fx.js',
-  '/js/economy.js',
-  '/site.webmanifest',
-  '/img/android-icon-192x192.png',
-  '/img/favicon-32x32.png',
-  '/img/favicon-96x96.png'
+  '/img/favicon-32x32.png'
 ];
 
 var EXTERNAL_NETWORK_ONLY = [
@@ -65,7 +31,10 @@ var EXTERNAL_NETWORK_ONLY = [
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_VERSION).then(function(cache) {
-      return cache.addAll(APP_SHELL);
+      // One missing file must not fail the install (and retry on every page).
+      return Promise.all(APP_SHELL.map(function(url) {
+        return cache.add(url).catch(function() {});
+      }));
     }).then(function() {
       return self.skipWaiting();
     })
