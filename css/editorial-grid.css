@@ -59,4 +59,7 @@
   .essential-pitch .essential-form {grid-area:1/2;max-width:none;margin:0;width:100%}
   .essential-pitch .essential-fine {grid-area:2/2;align-self:start;margin:0}
   .atlantic-foot .atlantic-foot-inner {padding-block:var(--editorial-space)}
+  /* Where the page is capped, the dark bands still run edge to edge (border-image paints past the box without adding scroll). */
+  body .paper:has(.folio):not(:has(.front)) > .essential-subscribe {border-image:linear-gradient(#0c1a14 0 0) fill 0/0/0 100vw}
+  body .paper:has(.folio):not(:has(.front)) > .atlantic-foot {border-image:linear-gradient(#0d0d0d 0 0) fill 0/0/0 100vw}
 }
