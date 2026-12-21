@@ -86,13 +86,13 @@
     }
     heroEl.innerHTML =
       '<div class="fx-hero-card">' +
-        '<p class="fx-hero-label">Today\'s Official Interbank Rate</p>' +
+        '<p class="fx-hero-label">Reference rate</p>' +
         '<p class="fx-hero-big">' +
           '<span class="fx-hero-from">1 USD</span>' +
           '<span class="fx-hero-eq">=</span>' +
           '<span class="fx-hero-to">' + fmt(hr, 4) + ' ' + escapeHtml(HERO) + '</span>' +
         '</p>' +
-        '<p class="fx-hero-sub">' + HERO_LABEL + '</p>' +
+        '<p class="fx-hero-sub">' + (HERO === 'ZWG' ? 'Zimbabwe Gold' : HERO_LABEL) + '</p>' +
       '</div>';
   }
 
@@ -267,7 +267,7 @@
           '<div class="fx-send-provider">' +
             '<div class="fx-send-name-row">' +
               '<span class="fx-send-name">' + escapeHtml(r.name) + '</span>' +
-              (isBest ? '<span class="fx-send-best">Best value</span>' : '') +
+              (isBest ? '<span class="fx-send-best">Highest estimate</span>' : '') +
             '</div>' +
             '<div class="fx-send-meta">' +
               metaParts.map(function (p) { return '<span>' + escapeHtml(p) + '</span>'; }).join('') +
@@ -276,7 +276,7 @@
           '</div>' +
           '<div class="fx-send-amount">' +
             '<span class="fx-send-recipient">$' + fmtMoney(r.recipient, 2) + '</span>' +
-            '<span class="fx-send-recipient-lbl">recipient gets</span>' +
+            '<span class="fx-send-recipient-lbl">estimated payout</span>' +
             deltaHtml +
           '</div>' +
         '</a>'
@@ -313,7 +313,7 @@
     renderTable(rates);
     if (metaEl) {
       var age = relativeAge(data.fetched_at);
-      var asOf = data.as_of ? ' &middot; ECB ref: ' + escapeHtml(data.as_of) : '';
+      var asOf = data.as_of ? ' &middot; Rate date: ' + escapeHtml(data.as_of) : '';
       metaEl.innerHTML = (age ? 'Updated ' + age : '') + asOf;
     }
 

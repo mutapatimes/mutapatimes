@@ -72,6 +72,7 @@ jobs:
       - name: Render both front pages and publish South African section metadata
         run: |
           python3 scripts/build_fronts.py
+          python3 scripts/build_fx_corridors.py
           python3 scripts/build_sections.py
           python3 scripts/build_robots.py
           python3 scripts/generate_sitemap.py --region za

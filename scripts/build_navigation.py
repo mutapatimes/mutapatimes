@@ -649,6 +649,73 @@ def reading_edition(doc, raw):
     return doc
 
 
+def finance_page(doc, raw):
+    if raw not in ('/economy.html','/fx.html') and not raw.startswith(('/vfex/','/fx/')):
+        return doc
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/finance.css"></head>',1)
+    if raw.startswith('/fx/'):
+        doc = doc.replace('<body>', '<body data-section="fx-guide">',1)
+        doc = doc.replace('<main>', '<main><a href="/" class="section-brand">The Mutapa Times</a>',1)
+        doc = re.sub(r'<p class="fxc-eyebrow">.*?</p>', '<a class="finance-parent" href="/fx">Foreign exchange</a>', doc)
+        doc = doc.replace('</header>', '</header><nav class="finance-index" aria-label="Currency tools"><a href="/fx#converter">Currency converter</a><a href="/fx#transfers">Transfer calculator</a></nav>',1)
+    elif raw.startswith('/vfex/'):
+        doc = re.sub(r'Live prices shown here .*?Last reviewed', 'Quotes are snapshots from the exchange. Last reviewed', doc, flags=re.S)
+        doc = doc.replace("today&#x27;s live price", "last recorded price").replace("today's live price", "last recorded price")
+        doc = doc.replace('<body>', '<body data-section="vfex">',1)
+        doc = doc.replace('<main>', '<main><a href="/" class="section-brand">The Mutapa Times</a>',1)
+        doc = doc.replace('Change today','Daily change').replace('No live price today','Unavailable')
+        doc = doc.replace('VFEX has not published a live price for this counter today.', 'No price is available in this snapshot.')
+        if raw == '/vfex/index.html':
+            dates = set()
+            for file in Path('vfex').glob('*.html'):
+                stamp = re.search(r'Last price US\$[^<]*? as of (\d{4}-\d{2}-\d{2})',file.read_text())
+                if stamp:
+                    dates.add(stamp[1])
+            note = 'Prices are historical. Check each company profile for the quote date.'
+            if len(dates)==1:
+                d = date.fromisoformat(dates.pop())
+                note = f'Prices as of {d.day} {d:%B %Y}. A dash indicates an unavailable quote.'
+            doc = re.sub(r'<header class="vfex-section-header">.*?</header>',f'''<header class="section-heading">
+              <div><a class="finance-parent" href="/markets">Markets</a>
+              <h1>Victoria Falls Stock Exchange</h1>
+              <p>VFEX listed companies and share prices in US dollars.</p></div></header>''',doc,flags=re.S)
+            doc = doc.replace('With a live price today','Quoted companies')
+            doc = doc.replace('<div class="vfex-tablewrap">',f'''<div class="quote-tools"><div><h2>Company directory</h2><p>{note}</p></div>
+              <input type="search" id="quote-search" aria-label="Search companies or symbols" placeholder="Company or symbol"></div>
+              <p id="quote-status" role="status" hidden></p>
+              <script defer src="/js/quotes.js"></script><div class="vfex-tablewrap">''',1)
+    elif raw=='/economy.html':
+        market = '<div id="zse-eod"></div>\n    <div id="zse-chart"></div>'
+        if market in doc and '<footer class="econ-closing">' in doc:
+            doc = doc.replace(market, '').replace('<footer class="econ-closing">', market+'<footer class="econ-closing">',1)
+        chapters = re.findall(r'<section class="econ-chapter" id="(ch\d+)">\s*<h2 class="econ-chapter-title">([^<]+)',doc)
+        jumps = ''.join(f'<a href="#{anchor}">{title}</a>' for anchor,title in chapters)
+        doc = doc.replace('<section class="econ-chapter"',f'<nav class="finance-index" aria-label="Economic indicators">{jumps}</nav><section class="econ-chapter"',1)
+        doc = doc.replace('Trade, remittances, production and financial markets.', 'Explore Zimbabwe’s output, trade and remittances in six charts.')
+        doc = doc.replace('js/economy.js?v=2','js/economy.js?v=finance1')
+    else:
+        doc = re.sub(r'<p class="fx-attribution">.*?</p>', '<p class="fx-attribution">Indicative rates from <a href="https://www.exchangerate-api.com/">ExchangeRate-API</a>. Actual transaction rates may differ.</p>', doc, flags=re.S)
+        doc = doc.replace('Money transfers to Zimbabwe</h1>', 'Foreign exchange</h1>')
+        doc = doc.replace('Compare fees, exchange rates and the amount your recipient gets.', 'Convert currencies and compare estimated dollar payouts for transfers to Zimbabwe.')
+        doc = re.sub(r'<p class="page-meta-footnote">[^<]*<span id="fxMeta">.*?</p>', '', doc)
+        start = doc.index('<div class="fx-send-section">')
+        divider = doc.index('<div class="fx-rates-divider">',start)
+        hero = doc.index('<div class="fx-hero"',divider)
+        table = doc.index('<div class="fx-table-section">',hero)
+        pairs = doc[divider:hero].split('</div>',1)[1]
+        send = doc[start:divider].replace('<div class="fx-send-section">','''<section class="fx-send-section" id="transfers">
+          <h2>Send money to Zimbabwe</h2>''',1)
+        send = send[:send.rindex('</div>')]+'</section>'
+        converter = doc[hero:table].replace('<h5 class="fx-section-title">Currency Converter</h5>',
+          '<h2>Currency converter</h2>').replace('Type an amount in any field, the rest update instantly.', 'Edit any amount to convert the other currencies.')
+        converter = converter.replace('Loading today&rsquo;s rate','Loading exchange rate')
+        doc = doc[:start]+'''<nav class="finance-index" aria-label="Foreign exchange tools">
+          <a href="#converter">Currency converter</a><a href="#transfers">Transfer calculator</a><a href="#cross-rates">Dollar rates</a></nav>
+          <section class="fx-board" id="converter">'''+converter+'''<p id="fxMeta"></p></section>'''+send+doc[table:].replace('<h5 class="fx-section-title">USD Cross-Rates</h5>','<h2 id="cross-rates">US dollar exchange rates</h2>'+pairs,1)
+        doc = doc.replace('js/fx.js?v=4','js/fx.js?v=finance1')
+    return doc
+
+
 def decorate(path,menu):
     doc = path.read_text()
     if 'mt-primary' in doc:
@@ -678,6 +745,7 @@ def decorate(path,menu):
         active = '/mining/'
     if not any(v==active for _,v in primary):
         active = ''
+    doc = finance_page(doc,raw)
     illustrated = '<article class="article-full' not in doc and ('class="title-link"' in doc or 'class="section-brand"' in doc)
     items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+(cover_icon(k) if illustrated else '')+k+'</a>' for k,v in primary)
     nav = f'''<nav class="mt-primary" id="mainNav" aria-label="Main sections">{items}
@@ -750,6 +818,8 @@ def publish():
                 FRONT_PHOTOS[lead[1]] = lead[2]
     folders = ['', 'za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',
                'fx','flights','airports','sport','moving-to-zimbabwe','cooking','news','za/news']
+    for guide in Path('fx').glob('*/index.html'):
+        decorate(guide, menu)
     for folder in folders:
         for path in Path(folder).glob('*.html'):
             decorate(path,menu)

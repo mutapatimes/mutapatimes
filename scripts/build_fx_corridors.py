@@ -224,6 +224,7 @@ def refresh_js(src, dst, ladder_amts):
                                               : v >= 1 ? Number(v.toFixed(4)).toString()
                                               : Number(v.toFixed(6)).toString(); }};
     var el = document.getElementById('fxcRate'); if (el) el.textContent = fmt(r);
+    var inverse = document.getElementById("fxcInverse"); if (inverse) inverse.textContent = fmt(1/r);
     var asof = document.getElementById('fxcAsOf'); if (asof) asof.textContent = 'Updated ' + (j.as_of || j.fetched_at || '');
     [{",".join(str(a) for a in ladder_amts)}].forEach(function(amt) {{
       var c = document.getElementById('fxcLad' + amt); if (c) c.textContent = fmt(amt * r);
@@ -234,6 +235,18 @@ def refresh_js(src, dst, ladder_amts):
 
 # --- Rate page (e.g. /fx/gbp-to-zwl/) --------------------------------------
 LADDER = [1, 10, 50, 100, 500, 1000, 5000]
+
+def write_guide(path, out):
+    # Rebuild the complete snapshot (including the inverse rate and metadata)
+    # without losing the navigation drawer installed on published pages.
+    if path.exists():
+        prior = path.read_text()
+        drawer = re.search(r'<div class="nav-drawer-backdrop".*?</aside>', prior, re.S)
+        if drawer:
+            out = out.replace('<main>', drawer[0] + '\n<main>', 1)
+            out = out.replace('</body>', '<script defer src="/js/nav.js"></script></body>', 1)
+    path.write_text(out.replace('href="/fx/"','href="/fx"'))
+
 
 def render_rate_page(src, dst):
     src_meta = CURRENCIES[src]
@@ -399,7 +412,7 @@ def render_rate_page(src, dst):
     </div>
     <div style="text-align:right">
       <p class="fxc-hero-rate-from">1 {dst_meta['flag']} {dst} =</p>
-      <p class="fxc-hero-rate-val" style="font-size:1.6em">{fmt(1/r)} <span style="font-size:0.65em;color:var(--text-mid);font-weight:400">{src}</span></p>
+      <p class="fxc-hero-rate-val" style="font-size:1.6em"><span id="fxcInverse">{fmt(1/r)}</span> <span style="font-size:0.65em;color:var(--text-mid);font-weight:400">{src}</span></p>
     </div>
   </div>
 
@@ -451,7 +464,7 @@ def render_rate_page(src, dst):
 </body>
 </html>
 '''
-    (page_dir / "index.html").write_text(out)
+    write_guide(page_dir / "index.html", out)
 
 # --- Send-money page (e.g. /fx/send-money-from-uk-to-zimbabwe/) ------------
 def render_send_money_page(src):
@@ -644,7 +657,7 @@ def render_send_money_page(src):
 </body>
 </html>
 '''
-    (page_dir / "index.html").write_text(out)
+    write_guide(page_dir / "index.html", out)
 
 # --- Run --------------------------------------------------------------------
 # Rate pages: from {USD,GBP,ZAR,EUR,AUD,CAD,AED} to {ZWG}

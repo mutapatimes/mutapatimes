@@ -17,9 +17,9 @@
   }
 
   // ── Brand palette ─────────────────────────────────────────
-  var COLOR_ACCENT  = '#c41e1e';
-  var COLOR_GREEN   = '#1a7f37';
-  var COLOR_BLUE    = '#1f6feb';
+  var COLOR_ACCENT  = '#a61020';
+  var COLOR_GREEN   = '#16624e';
+  var COLOR_BLUE    = '#426980';
   var COLOR_AMBER   = '#5a6e8a';
   var COLOR_INK     = '#1a1a1a';
   var COLOR_MUTED   = '#5f5c54';
@@ -27,7 +27,7 @@
   var COLOR_RULE    = '#e6e6e6';
 
   var SECTOR_PALETTE = [
-    '#c41e1e', '#1f6feb', '#1a7f37', '#5a6e8a', '#8957e5', '#0a7e8c',
+    '#a61020', '#426980', '#16624e', '#5a6e8a', '#8957e5', '#0a7e8c',
     '#6639ba', '#cf222e', '#0550ae', '#555555', '#116329', '#a01818',
     '#3f3f8c', '#4a4a4a', '#0969da', '#2da44e', '#5a6e8a', '#5d3a9b',
     '#a40e26', '#cf222e',
