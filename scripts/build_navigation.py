@@ -547,6 +547,8 @@ def reading_pool():
         if r.get('source_type') != 'original' or r.get('draft') or r.get('sponsored'):
             continue
         slug = r['slug']
+        if re.search(r'\b(webinars?|advertorial|sponsored|promotion|giveaway)\b', slug, re.I):
+            continue
         if slug == feature.get('slug') or not Path('articles',slug+'.html').is_file():
             continue
         try:
