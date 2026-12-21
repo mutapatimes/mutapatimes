@@ -247,7 +247,7 @@
   }
   function ymd(d) { return d.toISOString().slice(0, 10); }
   function widgetBlock(kind, dest, slot) {
-    if (used.booking) return null;
+    if (used.booking || (solo && solo !== 'booking')) return null;
     var w = null;
     DATA.widgets.forEach(function (x) { if (x.kind === kind) w = x; });
     if (!w || !w.wid) return null;
@@ -317,6 +317,13 @@
       var at = paras[Math.floor(paras.length * 0.6)];
       var iu = mobile ? pick(['card', 'mrec', 'panorama']) : pick(['panorama', 'billboard', 'card']);
       if (iu && at) insertAfter(interlude(iu, 'interlude', mobile ? 340 : 760), at);
+    }
+
+    // 3b. Single-brand pages: one more banner late in a long read
+    if (solo && paras.length >= 16) {
+      var late = paras[Math.floor(paras.length * 0.85)];
+      var lu = mobile ? pick(['mobile', 'card', 'mrec']) : pick(['billboard', 'panorama', 'leaderboard']);
+      if (lu && late) insertAfter(unitBlock(lu, 'late', 'mtp--card mtp--wide', mobile ? 340 : 728), late);
     }
 
     // 4. Closing unit before "More to read"
@@ -446,7 +453,8 @@
       var today = new Date().toISOString().slice(0, 10);
       data.units = data.units.filter(function (u) { return !u.until || u.until >= today; });
       DATA = data;
-      solo = (data.pages && data.pages[pageKey]) || null;
+      var forced = D.querySelector('[data-partner]');
+      solo = (forced && forced.getAttribute('data-partner')) || (data.pages && data.pages[pageKey]) || null;
       if (solo && !data.units.some(function (u) { return u.p === solo; })) solo = null;
       if (article) layoutArticle();
       else if (isHome) layoutHome();

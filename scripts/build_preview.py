@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # stable, but random enough to be unguessable.
 PREVIEWS = [
     ("content/previews/dr-rumbi.md", "preview/dr-rumbi-4c1f9a7e30d2.html"),
+    ("content/previews/digital-frontline.md", "preview/digital-frontline-a341229cb9d8.html"),
 ]
 
 
@@ -49,7 +50,10 @@ def render(src_rel, out_rel):
     p.append(B.page_head(f"{title} | The Mutapa Times (preview)", summary, canonical,
                          "article", og_image, depth=depth, robots="noindex, nofollow", pfx=""))
     p.append(B.page_nav("articles", depth=depth, body_class="longform-page", pfx="", region="zw"))
-    p.append('\n  <main>\n    <article class="article-full article-longform">')
+    # ad_partner locks every partner slot on the page to one CJ brand.
+    ad_partner = (meta.get("ad_partner") or "").strip()
+    data_partner = f' data-partner="{B.esc(ad_partner)}"' if ad_partner else ""
+    p.append(f'\n  <main>\n    <article class="article-full article-longform"{data_partner}>')
 
     if image:
         if image_mobile:
@@ -80,6 +84,19 @@ def render(src_rel, out_rel):
         if hero_credit:
             p.append(f'            <p class="article-longform-credit">{B.esc(hero_credit)}</p>')
         p.append('          </div>\n        </div>\n      </header>')
+
+    # Partner line, e.g. partners: "NordVPN|https://…, NordLayer|https://…"
+    partners = [x.strip() for x in (meta.get("partners") or "").split(",") if x.strip()]
+    if partners:
+        links = []
+        for item in partners:
+            name, _, url = item.partition("|")
+            name, url = name.strip(), url.strip()
+            links.append(f'<a href="{B.esc(url)}" target="_blank" rel="noopener sponsored">{B.esc(name)}</a>'
+                         if url else B.esc(name))
+        joined = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
+        label = (meta.get("partner_label") or "Partner content. Presented by").strip()
+        p.append(f'      <p class="article-partner-line">{B.esc(label)} {joined}</p>')
 
     p.append(f'      <div class="article-body article-body-longform">{body_html}</div>')
     p.append(f'      {B.article_share_buttons(title, canonical)}')

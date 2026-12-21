@@ -187,3 +187,6 @@
 /* Home sidebar skyscraper under the newsletter signup */
 .mtp--sky { margin: 32px auto; position: sticky; top: 96px; }
 .mtp--sky .mtp-label { max-width: 300px; }
+
+/* Wide banner card in long reads */
+.mtp--card.mtp--wide { max-width: 760px; }
