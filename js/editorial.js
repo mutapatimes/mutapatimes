@@ -146,10 +146,22 @@
     }
     v.addEventListener('playing', function () { box.classList.add('is-playing'); });
     frame.appendChild(v);
+    var userPaused = false;
+    var pauseBtn = D.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'ed-video-sound ed-video-pause';
+    function pauseLabel() { pauseBtn.textContent = v.paused ? 'Play' : 'Pause'; }
+    v.addEventListener('play', pauseLabel);
+    v.addEventListener('pause', pauseLabel);
+    pauseBtn.addEventListener('click', function () {
+      if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+    });
+    if (btn) btn.parentNode.insertBefore(pauseBtn, btn);
+    pauseLabel();
     if (btn) {
       btn.addEventListener('click', function () {
         v.muted = !v.muted;
-        if (!v.muted) { v.volume = 0.8; play(); }
+        if (!v.muted) { v.volume = 0.8; userPaused = false; play(); }
         btn.textContent = v.muted ? 'Sound on' : 'Sound off';
         btn.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
       });
@@ -161,7 +173,7 @@
     }
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.intersectionRatio >= 0.5) play();
+        if (e.intersectionRatio >= 0.5) { if (!userPaused) play(); }
         else if (!v.paused) v.pause();
       });
     }, { threshold: [0, 0.5] }).observe(box);

@@ -183,6 +183,7 @@ body.editorial-page .article-longform-hero-inner { will-change: opacity, transfo
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.ed-video-pause { margin-left: auto; margin-right: 18px; }
 .ed-video-label {
   position: absolute;
   top: 22px;
