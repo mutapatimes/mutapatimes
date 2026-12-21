@@ -167,13 +167,9 @@ def generate(region="zw"):
         # pages we're asking Google not to index. Originals are never
         # skipped; wire items with an unparseable date are kept (we can't
         # prove they're stale).
-        if (source_type or "").strip().lower() != "original" and date_str:
-            try:
-                _adt = datetime.strptime(date_str[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                if _adt < noindex_cutoff:
-                    continue
-            except ValueError:
-                pass
+        # Wire reposts carry noindex, so only originals are listed.
+        if (source_type or "").strip().lower() != "original":
+            continue
         # Normalize lastmod to YYYY-MM-DD. Some legacy articles have
         # frontmatter dates like "2026-02-13T09:31:00" (no timezone)
         # which Google flags as Invalid date. Truncating to the date
@@ -250,8 +246,8 @@ def generate(region="zw"):
             if not m:
                 continue
             date_str = m.group(1)
-            # /news/ pages older than 30 days are swept to noindex by
-            # build_news_pages.py, so drop them from the sitemap too.
+            # /news/ link-out pages carry noindex (build_news_pages.py).
+            continue
             try:
                 _ndt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
                 if _ndt < noindex_cutoff:
@@ -334,6 +330,34 @@ def generate(region="zw"):
                 f"    <priority>0.8</priority>\n"
                 f"  </url>"
             )
+
+    # Directory and guide pages (schools, mines, listed companies, money
+    # transfers, flights, cooking, sport). Each is listed by its own canonical
+    # link, and only when it is indexable.
+    if include_global:
+        listed = set(re.findall(r"<loc>([^<]+)</loc>", "\n".join(urls)))
+        for folder in ("schools", "mining", "zse", "vfex", "fx", "flights", "airports",
+                       "cooking", "sport", "moving-to-zimbabwe", "diaspora", "topics"):
+            for path in sorted(glob.glob(os.path.join(repo_root, folder, "**", "*.html"), recursive=True)):
+                try:
+                    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                        head = f.read(8000)
+                except IOError:
+                    continue
+                if re.search(r'name="robots"\s+content="noindex', head):
+                    continue
+                m = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+                if not m or not m.group(1).startswith(BASE_URL + "/") or m.group(1) in listed:
+                    continue
+                listed.add(m.group(1))
+                urls.append(
+                    f"  <url>\n"
+                    f"    <loc>{escape(m.group(1))}</loc>\n"
+                    f"    <lastmod>{now_str[:10]}</lastmod>\n"
+                    f"    <changefreq>weekly</changefreq>\n"
+                    f"    <priority>0.6</priority>\n"
+                    f"  </url>"
+                )
 
     # Write main sitemap
     sitemap = (

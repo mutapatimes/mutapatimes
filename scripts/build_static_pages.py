@@ -1033,20 +1033,12 @@ def build_articles(region="zw", *, md_files=None):
             body_class_parts.append(f"series-{esc(series_key)}")
         body_class = " ".join(body_class_parts)
         meta_desc = meta.get("meta_description", "").strip() or summary
-        # Soft noindex: keep originals indexed always; let fresh wire/aggregated
-        # reposts stay indexed for ~30 days (Discover/News window), then noindex
-        # the stale commodity content so the quality signal concentrates on
-        # original journalism. Re-evaluated on every (re)build, so it self-heals.
+        # Only original journalism is indexed. Wire reposts are short summaries
+        # of other outlets' stories; indexed at volume they lower Google's view
+        # of the whole site, so they carry noindex from publication.
         robots_val = "index, follow"
         if meta.get("source_type", "").strip().lower() != "original":
-            try:
-                _adt = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
-                if _adt.tzinfo is None:
-                    _adt = _adt.replace(tzinfo=timezone.utc)
-                if (datetime.now(timezone.utc) - _adt).days > 30:
-                    robots_val = "noindex, follow"
-            except Exception:
-                pass
+            robots_val = "noindex, follow"
         # Pre-launch editions (e.g. /za before sign-off) are never indexed,
         # regardless of article age or source type.
         if _get_region is not None:

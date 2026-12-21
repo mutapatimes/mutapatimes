@@ -248,7 +248,8 @@ def render_page(article, related=None, region="zw", pfx="", depth=1):
     # page_footer() prints the subscribe banner + footer + </body></html>
     parts = []
     # Pre-launch editions (e.g. /za before sign-off) carry noindex.
-    robots_val = "index, follow" if _meta.get("indexable", True) else "noindex, follow"
+    # /news/ pages are a headline and a link to another outlet: never indexed.
+    robots_val = "noindex, follow"
     parts.append(page_head(page_title, meta_desc, canonical, "article", image, depth=depth, robots=robots_val, pfx=pfx))
     parts.append(f'<script type="application/ld+json">{json.dumps(structured)}</script>')
     parts.append(f'<script type="application/ld+json">{json.dumps(breadcrumb)}</script>')
@@ -422,10 +423,8 @@ def main():
             json.dump(pages, f, separators=(",", ":"), sort_keys=True)
         print(f"  Wrote data/news-pages.json ({len(pages)} pages)")
 
-    # Soft noindex sweep: /news/ are aggregated wire pages. Keep fresh ones
-    # (<=30d) indexed for the Discover/News window, then noindex the stale
-    # commodity pages so the quality signal concentrates on original work.
-    # Runs every build, so pages self-heal into noindex as they age.
+    # Noindex sweep: /news/ are aggregated link-out pages, so none are indexed.
+    # Runs every build, so pages built before this rule heal into noindex.
     import glob as _glob
     cutoff = (datetime.now(timezone.utc) - timedelta(days=MAX_ARTICLE_AGE_DAYS)).date()
     swept = 0
@@ -434,8 +433,6 @@ def main():
         if not m:
             continue
         d = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=timezone.utc).date()
-        if d >= cutoff:
-            continue
         try:
             s = open(f, encoding="utf-8").read()
         except OSError:
@@ -446,7 +443,7 @@ def main():
                           '<meta name="robots" content="noindex, follow">', 1))
             swept += 1
     if swept:
-        print(f"  Noindexed {swept} stale (>{MAX_ARTICLE_AGE_DAYS}d) news pages")
+        print(f"  Noindexed {swept} news pages")
 
     # Notify Bing/Yandex of fresh URLs (no-op without INDEXNOW_KEY)
     if new_urls:
