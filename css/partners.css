@@ -184,6 +184,33 @@
 }
 .mtp--feed .mtp-link img { object-fit: cover; }
 
+/* Partner photograph with a one-line caption */
+.mtp--life .mtp-link { aspect-ratio: 2 / 1 !important; overflow: hidden; }
+.mtp--life .mtp-link img { width: 100%; height: 100%; transition: transform .8s ease; }
+.mtp--life .mtp-link:hover img { transform: scale(1.02); }
+.mtp-life-line {
+  margin: 12px 0 0;
+  text-align: left;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+.mtp-life-cta {
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .mtp--life .mtp-link { aspect-ratio: 16 / 10 !important; }
+  .mtp-life-line { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtp--life .mtp-link img { transition: none; }
+}
+
 /* Home sidebar skyscraper under the newsletter signup */
 .mtp--sky { margin: 32px auto; position: sticky; top: 96px; }
 .mtp--sky .mtp-label { max-width: 300px; }

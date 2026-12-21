@@ -202,6 +202,15 @@ def main():
                 "until": end.isoformat() if end else None,
             })
 
+    # Partner-supplied creatives we host ourselves (partners.json "creatives").
+    today_iso = datetime.now(timezone.utc).date().isoformat()
+    for c in json.load(open(PARTNERS, encoding="utf-8")).get("creatives", []):
+        if c.get("p") not in partners or partners[c["p"]].get("off"):
+            continue
+        if c.get("until") and c["until"] < today_iso:
+            continue
+        units.append({"wt": 1, "until": None, **c})
+
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partners": {k: {kk: v[kk] for kk in ("name", "ctx") if kk in v}

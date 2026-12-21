@@ -382,6 +382,20 @@
     var link = creative(u, slot, 4000);
     box.appendChild(head);
     box.appendChild(link);
+    if (u.line) {
+      // Partner photograph with a one-line caption and a text link.
+      box.className += ' mtp--life';
+      if (u.focus) link.firstChild.style.objectPosition = u.focus;
+      var cap = el('p', 'mtp-life-line');
+      cap.textContent = u.line + ' ';
+      var cta = el('a', 'mtp-life-cta', 'Get ' + DATA.partners[u.p].name);
+      cta.href = withSid(u.href, slot + '-cta');
+      cta.target = '_blank';
+      cta.rel = 'sponsored noopener';
+      cta.addEventListener('click', function () { ga('partner_click', u, slot); });
+      cap.appendChild(cta);
+      box.appendChild(cap);
+    }
     link.firstChild.addEventListener('error', function () { box.remove(); });
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);
@@ -401,10 +415,11 @@
     if (feed) {
       var RANKS = [2, 7, 12, 17];
       // A different format in each position, so a single brand never repeats a shape.
-      var wideSlots = [['billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
-                       ['leaderboard', 'panorama', 'billboard'], ['panorama', 'billboard', 'leaderboard']];
-      var narrowSlots = [['panorama', 'card', 'mobile'], ['mobile', 'panorama', 'card'],
-                         ['card', 'panorama', 'mobile'], ['panorama', 'mobile', 'card']];
+      // Positions 1 and 3 prefer partner photographs where a brand supplies them.
+      var wideSlots = [['lifestyle', 'billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
+                       ['lifestyle', 'leaderboard', 'panorama', 'billboard'], ['panorama', 'billboard', 'leaderboard']];
+      var narrowSlots = [['lifestyle', 'panorama', 'card', 'mobile'], ['mobile', 'panorama', 'card'],
+                         ['lifestyle', 'card', 'panorama', 'mobile'], ['panorama', 'mobile', 'card']];
       var feedAds = RANKS.map(function (r, i) {
         var slots = (wide ? wideSlots : narrowSlots)[i];
         var u = pick(slots) || pick(slots, { repeat: true });
@@ -427,10 +442,10 @@
     // Sidebar: skyscraper under the newsletter signup.
     var side = D.querySelector('.sidebar');
     if (side && wide) {
-      var su = pick(['skyscraper', 'halfpage']) || pick(['skyscraper', 'halfpage'], { repeat: true });
+      var su = pick(['tower', 'skyscraper', 'halfpage']) || pick(['skyscraper', 'halfpage'], { repeat: true });
       if (su) {
         var nl = side.querySelector('.sidebar-newsletter');
-        var maxW = su.slot === 'halfpage' ? 300 : 160;
+        var maxW = su.slot === 'skyscraper' ? 160 : 300;
         var box = unitBlock(su, 'skyscraper', 'mtp--sky', maxW);
         box.style.width = Math.min(maxW, su.w) + 'px';
         if (nl) insertAfter(box, nl); else side.appendChild(box);
