@@ -10,7 +10,7 @@
 .archive-edition :is(h2,h3) {color:inherit;font:400 clamp(36px,4vw,56px)/1 Georgia,serif;letter-spacing:-.045em;text-transform:none;margin:0;text-wrap:balance}
 .archive-edition a {display:block;color:inherit;text-decoration:none;min-width:0}
 .archive-edition header a {font:600 14px/1.4 Arial,sans-serif;white-space:nowrap}
-.archive-edition > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;padding-top:24px}
+.archive-edition > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px}
 .archive-edition img {width:100%;aspect-ratio:1.6;object-fit:cover;object-position:center 33%;display:block}
 .archive-edition time {display:block;font:13px/1.4 Arial,sans-serif;margin:16px 0 8px}
 .archive-edition h3 {font-size:clamp(24px,2.25vw,32px);line-height:1.08;letter-spacing:-.03em;margin-bottom:12px}
