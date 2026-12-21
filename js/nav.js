@@ -30,11 +30,11 @@
     window.__shopifyAdsLoaded = true;
     var pcss = document.createElement('link');
     pcss.rel = 'stylesheet';
-    pcss.href = '/css/partners.css?v=4';
+    pcss.href = '/css/partners.css?v=5';
     document.head.appendChild(pcss);
     var pjs = document.createElement('script');
     pjs.async = true;
-    pjs.src = '/js/partners.js?v=4';
+    pjs.src = '/js/partners.js?v=5';
     document.body.appendChild(pjs);
   }
 

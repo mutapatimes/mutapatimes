@@ -166,11 +166,15 @@ The increasingly blurred distinction between professional and personal digital i
 
 Diplomats should consider limiting the public visibility of their travel schedules, residential information and family activities, alongside maintaining a clear separation between personal and official devices and accounts. A compromised personal account should never provide an indirect route into government systems.
 
+<figure class="mtp-slot" data-brand="nordpass" data-slots="mrec,card,halfpage"></figure>
+
 ## Why passwords are no longer enough
 
 Even a strong password can become ineffective if it is stolen through a deceptive email, a compromised website or a breach at an unrelated service.
 
 Diplomatic personnel should use unique passwords, supported by reputable or institutionally approved password management tools. Phishing-resistant multi-factor authentication, including security keys and appropriately implemented passkeys, can provide additional protection against unauthorised account access.
+
+<figure class="mtp-slot" data-brand="nordpass" data-slots="card,mrec,mobile"></figure>
 
 The [United States Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/resources-tools/resources/mobile-communications-best-practice-guidance) has published guidance specifically for highly targeted individuals, emphasising stronger authentication, protected communications and the security of mobile devices.
 

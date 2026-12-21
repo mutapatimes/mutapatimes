@@ -190,3 +190,6 @@
 
 /* Wide banner card in long reads */
 .mtp--card.mtp--wide { max-width: 760px; }
+
+/* Hand-placed slot wrapper */
+.mtp-slot { margin: 0; }

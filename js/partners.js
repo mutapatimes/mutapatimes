@@ -96,6 +96,7 @@
     for (var s = 0; s < slots.length; s++) {
       var pool = DATA.units.filter(function (u) {
         if (u.slot !== slots[s] || usedUnit[u.id]) return false;
+        if (opts.brand) return u.p === opts.brand;
         // Single-brand page: every slot shows the same partner, never the same creative twice.
         if (solo) return u.p === solo;
         return (opts.repeat ? (DATA.partners[u.p] && brandAllowed2(u.p)) : brandAllowed(u.p)) &&
@@ -293,6 +294,16 @@
   }
 
   // ── Page layouts ───────────────────────────────────────────────────
+  // True when another partner unit sits within three blocks of n.
+  function nearAd(n) {
+    var a = n, b = n;
+    for (var i = 0; i < 3; i++) {
+      a = a && a.previousElementSibling; b = b && b.nextElementSibling;
+      if ((a && /\bmtp/.test(a.className)) || (b && /\bmtp/.test(b.className))) return true;
+    }
+    return false;
+  }
+
   function layoutArticle() {
     var paras = [].slice.call(article.children).filter(function (n) {
       return n.tagName === 'P' && n.textContent.trim().length > 60;
@@ -323,7 +334,7 @@
     if (solo && paras.length >= 16) {
       var late = paras[Math.floor(paras.length * 0.85)];
       var lu = mobile ? pick(['mobile', 'card', 'mrec']) : pick(['billboard', 'panorama', 'leaderboard']);
-      if (lu && late) insertAfter(unitBlock(lu, 'late', 'mtp--card mtp--wide', mobile ? 340 : 728), late);
+      if (lu && late && !nearAd(late)) insertAfter(unitBlock(lu, 'late', 'mtp--card mtp--wide', mobile ? 340 : 728), late);
     }
 
     // 4. Closing unit before "More to read"
@@ -456,6 +467,13 @@
       var forced = D.querySelector('[data-partner]');
       solo = (forced && forced.getAttribute('data-partner')) || (data.pages && data.pages[pageKey]) || null;
       if (solo && !data.units.some(function (u) { return u.p === solo; })) solo = null;
+      // Hand-placed slots in the copy: <figure class="mtp-slot" data-brand="nordpass" data-slots="mrec,card">
+      [].forEach.call(D.querySelectorAll('.mtp-slot[data-brand]'), function (slot, i) {
+        var u = pick((slot.getAttribute('data-slots') || 'mrec,card').split(','),
+                     { brand: slot.getAttribute('data-brand') });
+        if (u) slot.appendChild(unitBlock(u, 'placed' + (i + 1), 'mtp--card', 336));
+        else slot.remove();
+      });
       if (article) layoutArticle();
       else if (isHome) layoutHome();
       else layoutTravel();
