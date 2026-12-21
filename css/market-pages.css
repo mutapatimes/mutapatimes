@@ -25,23 +25,21 @@ body[data-market-page] {
 [data-market-page] :is(.markets-band,#listed,#zse-chart,#zse-eod) {scroll-margin-top:80px}
 [data-market-page] :is(a,button):hover {text-decoration:underline;text-underline-offset:3px}
 [data-market-page] :focus-visible {outline:2px solid currentColor;outline-offset:3px}
-[data-market-page] :is(.close-board,.zse-stats,.zse-pricerow,.desk-quote) {
+[data-market-page] :is(.zse-stats,.zse-pricerow,.desk-quote) {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:0;
   padding:24px 0;background:var(--finance-green);color:#fff9ef;border:0;border-radius:0;margin:0 0 28px
 }
-[data-market-page] :is(.close-board>a,.zse-stat,.zse-pricecell,.desk-quote>div) {
+[data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div) {
   display:block;min-width:0;padding:4px 24px;border:none;border-radius:0;background:none;color:inherit;text-align:left;overflow-wrap:anywhere
 }
-[data-market-page] :is(.close-board>a,.zse-stat,.zse-pricecell,.desk-quote>div)+* {border-left:1px solid #ffffff55}
-[data-market-page] :is(.close-board>a,.zse-stat-label,.zse-pricecell-label,.desk-quote dt) {
+[data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div)+* {border-left:1px solid #ffffff55}
+[data-market-page] :is(.zse-stat-label,.zse-pricecell-label,.desk-quote dt) {
   font:14px/1.35 Arial,sans-serif;color:inherit;margin:0;text-transform:none;letter-spacing:0;text-decoration:none
 }
-[data-market-page] :is(.zse-stat-value,.zse-pricecell-value,.desk-quote dd,.close-board strong) {
+[data-market-page] :is(.zse-stat-value,.zse-pricecell-value,.desk-quote dd) {
   font:400 clamp(22px,2.1vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;color:inherit;display:block;margin:6px 0 0
 }
-[data-market-page] .close-board strong {font-size:clamp(40px,4.4vw,66px);margin:8px 0}
-[data-market-page] .close-board a:hover strong {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-[data-market-page] :is(.close-board,.market-pair) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-market-page] :is(.market-pair) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .market-pair {gap:32px}
 .market-pair header {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid}
 .market-pair header a,.market-source a {font:600 14px Arial;color:var(--finance-red)}
@@ -85,11 +83,8 @@ body[data-market-page] {
 @media(max-width:850px){
   [data-market-page] :is(.zse-stats,.zse-pricerow,.desk-quote) {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
   [data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div):nth-child(odd) {border-left:0}
-  [data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div,.close-board>a) {padding-inline:12px}
+  [data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div) {padding-inline:12px}
   [data-market-page] .market-pair {grid-template-columns:1fr}
-  [data-market-page] .close-board strong {font-size:clamp(26px,7vw,40px)}
-  [data-market-page] .close-board a {font-size:13px}
-  [data-market-page] .close-board a>span:last-child {display:block;line-height:1.6}
   [data-market-page] .desk .service-grid {grid-template-columns:1fr}
   [data-market-page] .markets-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   [data-market-page] .markets-card-value {font-size:23px;overflow-wrap:anywhere}
@@ -111,3 +106,59 @@ body[data-market-page] {
 [data-market-page] .service-comparison td {overflow-wrap:anywhere}
 [data-market-page] .markets-vfex-notice-title {font:20px/1.3 Georgia,serif}
 [data-market-page] .markets-vfex-notice-date {text-transform:none;letter-spacing:0}
+
+/* Exchange closes */
+.closing-spread {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin-bottom:36px}
+main a.closing-report {
+  display:block;border-block:2px solid #241e1a;padding:16px 0;color:#241e1a;
+  text-decoration:none;font:14px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+.closing-type,.closing-line div,.closing-report dl,.closing-report dl div {
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+.closing-type b {font:normal 26px/1.1 Georgia,serif;letter-spacing:-.04em}
+.closing-type time,.closing-line div,.closing-report dt {color:#645b53;font:13px/1.5 Arial,sans-serif}
+.closing-value {font:normal clamp(44px,5vw,76px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:8px 0}
+.closing-value small {font:600 18px Arial,sans-serif;letter-spacing:0}
+.closing-report .fall {color:#a51020}
+.closing-report .rise {color:#12634c}
+.closing-line {color:#185746}
+.closing-spread a:nth-child(2) .closing-line,body[data-section=vfex] .closing-line {color:#365776}
+.closing-line svg {width:100%;height:128px;display:block}
+.closing-report dl {border-top:1px solid #c9c0b6;margin:12px 0 0;padding-top:12px}
+.closing-report dd {font-weight:600;margin:0}
+main a.closing-report:hover {text-decoration:none}
+main a.closing-report:hover b {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(min-width:820px){
+  main>a.closing-report {display:grid;grid-template-columns:36% 1fr;column-gap:6%;align-items:center}
+  main>a.closing-report .closing-line {grid-area:1/2/4/3}
+}
+
+body[data-market-page] main :is(.desk-quote,.zse-pricerow),body[data-section=vfex] main .vfex-pricerow {
+  background:transparent;color:#221e1b;border-block:1px solid #bfb6ac;padding:12px 0;margin:16px 0
+}
+body[data-market-page] main :is(.zse-stat,.desk-quote>div,.zse-pricecell),
+body[data-section=vfex] main :is(.vfex-stat,.vfex-pricecell) {padding:4px 12px;border-color:#d9d3ca}
+body[data-market-page] main :is(.zse-stat-value,.zse-stat-label,.desk-quote dd,.desk-quote dt,.zse-pricecell-value,.zse-pricecell-label),
+body[data-section=vfex] main :is(.vfex-stat-value,.vfex-stat-label,.vfex-pricecell-value,.vfex-pricecell-label) {color:inherit;opacity:1}
+body[data-market-page] main .zse-stat-value,body[data-section=vfex] main .vfex-stat-value {font-size:24px}
+body[data-market-page] main :is(.desk>h1,.section-heading h1,.zse-detail-title),
+body[data-section=vfex] main :is(.section-heading h1,.vfex-detail-title) {font:500 clamp(36px,4.3vw,62px)/1.06 Georgia,serif;letter-spacing:-.045em}
+body[data-market-page] main .market-pair li {font-size:18px;padding:10px 0}
+body[data-market-page] main .markets-grid {gap:0 28px}
+body[data-market-page] main .markets-card-value {font-size:24px}
+@media(max-width:720px){
+  .closing-spread {grid-template-columns:1fr;gap:0;margin-bottom:24px}
+  .closing-spread a+a {border-top:0}
+  .closing-line svg {height:88px}
+  .closing-type b {font-size:21px}
+  .closing-value {font-size:42px}
+  .closing-report dl div {gap:4px}
+  .closing-report dl {font-size:13px}
+}
+body[data-section=vfex] main .vfex-pricecell-value a {color:var(--finance-red)}
+[data-market-page] main #listed {border:0;margin:0;padding-top:24px}
+body[data-section=vfex] .closing-report+.quote-tools {margin-top:24px}
+[data-market-page] main:has(.closing-report) .section-heading {padding-block:12px;margin-block:0}
+[data-market-page] main:has(.closing-report) .finance-index:first-of-type {margin:0;padding-block:12px;border-bottom:0}
+.market-pair header a {white-space:nowrap}
