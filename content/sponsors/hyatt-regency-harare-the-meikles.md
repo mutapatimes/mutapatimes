@@ -35,7 +35,7 @@ notes: |
   TEMPLATE. Set active: true when the contract is signed.
 
   The takeover week, in order:
-    1. Article: content/articles/2026-11-17-hyatt-regency-harare-the-meikles-hotel-review.md
+    1. Article: content/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.md
        Fill every [bracket], add the hero image, set draft: false and
        feature_story: true. The front matter already carries
        partner / partner_url / takeover: true, which turns the homepage

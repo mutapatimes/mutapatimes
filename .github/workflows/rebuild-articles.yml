@@ -38,7 +38,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # The build reads no git history; a shallow clone saves ~15 minutes.
+          fetch-depth: 1
 
       - name: Install build deps
         run: pip install --quiet Pillow

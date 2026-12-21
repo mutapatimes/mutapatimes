@@ -6,7 +6,7 @@ author: Valentine Eluwasi
 category: Travel
 image: /img/articles/hyatt-meikles/pool.jpg
 og_image: /img/articles/hyatt-meikles/og-pool.jpg
-modified: 2026-12-08T13:00:00.000Z
+modified: 2026-12-21T12:00:00.000Z
 summary: "I stayed at Hyatt Regency Harare The Meikles as Harare enters a new era of development. The 1915 hotel on Africa Unity Square balances old Harare and new better than any building I know. We give it five stars."
 meta_description: "Valentine Eluwasi reviews Hyatt Regency Harare The Meikles, Harare's grand hotel since 1915. Rooms and the view over Eastgate, with live rates from Hyatt."
 featured: false
@@ -19,7 +19,7 @@ longform: true
 hero_image_credit: "Hyatt Regency Harare The Meikles"
 read_minutes: 6
 partner: "Hyatt Regency Harare The Meikles"
-partner_url: "https://www.hyatt.com/hyatt-regency/en-US/hrerh-hyatt-regency-harare-the-meikles"
+partner_url: "https://www.hyatt.com/hyatt-regency/en-US/hrerh-hyatt-regency-harare-the-meikles?utm_source=mutapatimes&utm_medium=referral&utm_campaign=meikles-review"
 partner_label: "In partnership with"
 takeover: true
 takeover_tagline: "Hotel review of the week"
@@ -130,6 +130,19 @@ I should admit early on that I have a soft spot for things that carry two names.
       <tr><th scope="row">Water</th><td>Bottled in glass at the hotel.</td></tr>
     </tbody>
   </table>
+</section>
+
+<section class="stay-section" id="hr-facts">
+  <h2>Key facts</h2>
+  <ul>
+    <li><strong>Address:</strong> Jason Moyo Avenue at Third Street, on Africa Unity Square in central Harare.</li>
+    <li><strong>History:</strong> Opened in 1915 as the Meikles. Reopened in May 2024 as Hyatt Regency Harare The Meikles, the first Hyatt in Zimbabwe, after a US$30 million refurbishment.</li>
+    <li><strong>Rooms:</strong> 286 once the refurbishment is finished, plus two floors of apartments with up to three bedrooms.</li>
+    <li><strong>Pool:</strong> On the first floor and heated all year. Visitors can buy day passes.</li>
+    <li><strong>Airport:</strong> Robert Gabriel Mugabe International Airport is 13 km away, about half an hour by car.</li>
+    <li><strong>Meetings:</strong> Ten venues, including La Fontaine over Africa Unity Square.</li>
+    <li><strong>Mutapa Times rating:</strong> Five out of five.</li>
+  </ul>
 </section>
 
 <section class="hr-wrap" id="hr-book">

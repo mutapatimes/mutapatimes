@@ -1,6 +1,6 @@
 # Hyatt Regency Harare The Meikles: social posts
 
-Link: https://mutapatimes.com/articles/2026-11-17-hyatt-regency-harare-the-meikles-hotel-review.html
+Link: https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html
 Images: img/cards/campaign/meikles/feed-01..10.png (4:5) and story-01..10.png (9:16)
 Tag: @hyattregencyharare (check the handle before posting)
 
@@ -46,4 +46,4 @@ Post story-01 to story-10 in order over a day, with a link sticker to the review
 
 ## 9. X / LinkedIn
 
-Harare's grand hotel has stood on Africa Unity Square since 1915. I stayed at Hyatt Regency Harare The Meikles and gave it five stars. https://mutapatimes.com/articles/2026-11-17-hyatt-regency-harare-the-meikles-hotel-review.html
+Harare's grand hotel has stood on Africa Unity Square since 1915. I stayed at Hyatt Regency Harare The Meikles and gave it five stars. https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html

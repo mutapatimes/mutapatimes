@@ -77,7 +77,7 @@ MAX_ARTICLE_AGE_DAYS = 14  # Reject articles older than this
 LEAD_OVERRIDE = {
     "until": "2026-12-22",
     "title": "Hyatt Regency Harare The Meikles review",
-    "url": "https://mutapatimes.com/articles/2026-11-17-hyatt-regency-harare-the-meikles-hotel-review.html",
+    "url": "https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html",
     "description": "I stayed at Hyatt Regency Harare The Meikles as Harare enters a new era of development. The 1915 hotel on Africa Unity Square balances old Harare and new better than any building I know. Five stars, by Valentine Eluwasi.",
     "source": "The Mutapa Times",
     "publishedAt": "2026-12-08T13:00:00.000Z",
