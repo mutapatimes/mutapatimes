@@ -1,15 +1,103 @@
 {
+  "pages": {
+    "home": "nordvpn"
+  },
   "_note": "Brands allowed to run from data/ads/cj-links.csv. match: lower-case text found in the CSV ADVERTISER column. ctx: page contexts where the brand gets extra weight (travel, tech, business, home, family). Set \"off\": true to pause a brand.",
   "partners": {
-    "booking": { "name": "Booking.com", "match": ["booking.com"], "ctx": ["travel"] },
-    "expedia": { "name": "Expedia", "match": ["expedia"], "ctx": ["travel"] },
-    "hotels": { "name": "Hotels.com", "match": ["hotels.com"], "ctx": ["travel"] },
-    "pariscityvision": { "name": "Paris City Vision", "match": ["pariscityvision"], "ctx": ["travel"] },
-    "nordvpn": { "name": "NordVPN", "match": ["nordvpn"], "ctx": ["tech", "business"] },
-    "nordpass": { "name": "NordPass", "match": ["nordpass"], "ctx": ["tech", "business"] },
-    "surfshark": { "name": "Surfshark", "match": ["surfshark"], "ctx": ["tech", "business"] },
-    "sucuri": { "name": "Sucuri", "match": ["sucuri"], "ctx": ["tech", "business"] },
-    "switchbot": { "name": "SwitchBot", "match": ["switchbot"], "ctx": ["home", "tech"] },
-    "xplora": { "name": "Xplora", "match": ["xplora"], "ctx": ["family"] }
+    "booking": {
+      "name": "Booking.com",
+      "match": [
+        "booking.com"
+      ],
+      "ctx": [
+        "travel"
+      ]
+    },
+    "expedia": {
+      "name": "Expedia",
+      "match": [
+        "expedia"
+      ],
+      "ctx": [
+        "travel"
+      ]
+    },
+    "hotels": {
+      "name": "Hotels.com",
+      "match": [
+        "hotels.com"
+      ],
+      "ctx": [
+        "travel"
+      ]
+    },
+    "pariscityvision": {
+      "name": "Paris City Vision",
+      "match": [
+        "pariscityvision"
+      ],
+      "ctx": [
+        "travel"
+      ]
+    },
+    "nordvpn": {
+      "name": "NordVPN",
+      "match": [
+        "nordvpn"
+      ],
+      "ctx": [
+        "tech",
+        "business"
+      ]
+    },
+    "nordpass": {
+      "name": "NordPass",
+      "match": [
+        "nordpass"
+      ],
+      "ctx": [
+        "tech",
+        "business"
+      ]
+    },
+    "surfshark": {
+      "name": "Surfshark",
+      "match": [
+        "surfshark"
+      ],
+      "ctx": [
+        "tech",
+        "business"
+      ]
+    },
+    "sucuri": {
+      "name": "Sucuri",
+      "match": [
+        "sucuri"
+      ],
+      "ctx": [
+        "tech",
+        "business"
+      ]
+    },
+    "switchbot": {
+      "name": "SwitchBot",
+      "match": [
+        "switchbot"
+      ],
+      "ctx": [
+        "home",
+        "tech"
+      ]
+    },
+    "xplora": {
+      "name": "Xplora",
+      "match": [
+        "xplora"
+      ],
+      "ctx": [
+        "family"
+      ]
+    }
   }
 }

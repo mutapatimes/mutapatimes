@@ -30,9 +30,10 @@ SRC = os.path.join(ROOT, "data", "ads", "cj-links.csv")
 PARTNERS = os.path.join(ROOT, "data", "ads", "partners.json")
 OUT = os.path.join(ROOT, "data", "ads.json")
 
+REGIONAL_EN = re.compile(r"(?<![a-z])(en-au|en-ca)(?![a-z])", re.I)
 FOREIGN = re.compile(
     r"(?<![a-z])(de|de-ch|fr|it|es|es-mx|pt|pt-br|nl|lt|ee|sk|br|"
-    r"zh-cn|zh-tw|zh-hk|eur|euro|en-au|en-ca)(?![a-z])",
+    r"zh-cn|zh-tw|zh-hk|eur|euro)(?![a-z])",
     re.I,
 )
 DROP_NAME = re.compile(r"logo|badge|icotype|images$", re.I)
@@ -196,7 +197,8 @@ def main():
             units.append({
                 "id": link_id, "p": key, "slot": slot, "w": w, "h": h,
                 "img": img.group(1), "href": href.group(1),
-                "wt": weight_for(row.get("THREE MONTH EPC"), row.get("SEVEN DAY EPC")),
+                # Australian/Canadian English only fills formats the UK/US sets lack.
+                "wt": (0.15 if REGIONAL_EN.search(name) else 1) * weight_for(row.get("THREE MONTH EPC"), row.get("SEVEN DAY EPC")),
                 "until": end.isoformat() if end else None,
             })
 
@@ -204,6 +206,8 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "partners": {k: {kk: v[kk] for kk in ("name", "ctx") if kk in v}
                      for k, v in partners.items() if not v.get("off")},
+        # One brand per page type, e.g. {"home": "nordvpn"}; others rotate.
+        "pages": json.load(open(PARTNERS, encoding="utf-8")).get("pages", {}),
         "units": sorted(units, key=lambda u: (u["p"], u["slot"], u["id"])),
         "widgets": widgets,
     }

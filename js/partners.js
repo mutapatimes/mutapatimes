@@ -63,7 +63,7 @@
   }
 
   // ── Inventory ──────────────────────────────────────────────────────
-  var DATA = null, used = {};
+  var DATA = null, used = {}, solo = null;
 
   function brandAllowed(key) {
     if (used[key]) return false;
@@ -95,8 +95,10 @@
     opts = opts || {};
     for (var s = 0; s < slots.length; s++) {
       var pool = DATA.units.filter(function (u) {
-        return u.slot === slots[s] && !usedUnit[u.id] &&
-          (opts.repeat ? (DATA.partners[u.p] && brandAllowed2(u.p)) : brandAllowed(u.p)) &&
+        if (u.slot !== slots[s] || usedUnit[u.id]) return false;
+        // Single-brand page: every slot shows the same partner, never the same creative twice.
+        if (solo) return u.p === solo;
+        return (opts.repeat ? (DATA.partners[u.p] && brandAllowed2(u.p)) : brandAllowed(u.p)) &&
           (!opts.brands || opts.brands.indexOf(u.p) > -1);
       });
       if (!pool.length) continue;
@@ -380,10 +382,13 @@
     var feed = D.getElementById('main-stories');
     if (feed) {
       var RANKS = [2, 7, 12, 17];
-      var wideSlots = ['panorama', 'billboard', 'leaderboard'];
-      var narrowSlots = ['panorama', 'card', 'mobile', 'leaderboard'];
+      // A different format in each position, so a single brand never repeats a shape.
+      var wideSlots = [['billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
+                       ['leaderboard', 'panorama', 'billboard'], ['panorama', 'billboard', 'leaderboard']];
+      var narrowSlots = [['panorama', 'card', 'mobile'], ['mobile', 'panorama', 'card'],
+                         ['card', 'panorama', 'mobile'], ['panorama', 'mobile', 'card']];
       var feedAds = RANKS.map(function (r, i) {
-        var slots = wide ? wideSlots : narrowSlots;
+        var slots = (wide ? wideSlots : narrowSlots)[i];
         var u = pick(slots) || pick(slots, { repeat: true });
         return u ? feedBlock(u, 'feed' + (i + 1)) : null;
       });
@@ -441,6 +446,8 @@
       var today = new Date().toISOString().slice(0, 10);
       data.units = data.units.filter(function (u) { return !u.until || u.until >= today; });
       DATA = data;
+      solo = (data.pages && data.pages[pageKey]) || null;
+      if (solo && !data.units.some(function (u) { return u.p === solo; })) solo = null;
       if (article) layoutArticle();
       else if (isHome) layoutHome();
       else layoutTravel();
