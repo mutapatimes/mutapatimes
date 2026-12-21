@@ -178,6 +178,9 @@ def main():
             if DROP_NAME.search(name):
                 skip("logo or badge")
                 continue
+            if any(d in name.lower() for d in partners[key].get("drop", [])):
+                skip("dropped by partner rule")
+                continue
             if FOREIGN.search(name):
                 skip("foreign or EUR")
                 continue

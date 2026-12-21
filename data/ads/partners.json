@@ -2,7 +2,7 @@
   "pages": {
     "home": "nordvpn"
   },
-  "_note": "Brands allowed to run from data/ads/cj-links.csv. match: lower-case text found in the CSV ADVERTISER column. ctx: page contexts where the brand gets extra weight (travel, tech, business, home, family). Set \"off\": true to pause a brand.",
+  "_note": "Brands allowed to run from data/ads/cj-links.csv. match: lower-case text found in the CSV ADVERTISER column. ctx: page contexts where the brand gets extra weight (travel, tech, business, home, family). Set \"off\": true to pause a brand. drop: lower-case text in a link NAME that keeps it out (e.g. an offer that clashes with a hosted creative).",
   "partners": {
     "booking": {
       "name": "Booking.com",
@@ -48,6 +48,9 @@
       "ctx": [
         "tech",
         "business"
+      ],
+      "drop": [
+        "next-generation-antivirus"
       ]
     },
     "nordpass": {
@@ -197,6 +200,24 @@
       "img": "/img/partners/nordvpn/shaq-holiday-650x1000.jpg",
       "href": "https://www.tkqlhce.com/click-101759706-15640654",
       "until": "2027-01-05"
+    },
+    {
+      "id": "nv-antivirus-billboard",
+      "slot": "billboard",
+      "w": 1500,
+      "h": 300,
+      "img": "/img/partners/nordvpn/antivirus-1500x300.jpg",
+      "p": "nordvpn",
+      "href": "https://www.tkqlhce.com/click-101759706-15640654"
+    },
+    {
+      "id": "nv-antivirus-card",
+      "slot": "card",
+      "w": 1200,
+      "h": 628,
+      "img": "/img/partners/nordvpn/antivirus-1200x628.jpg",
+      "p": "nordvpn",
+      "href": "https://www.tkqlhce.com/click-101759706-15640654"
     }
   ]
 }
