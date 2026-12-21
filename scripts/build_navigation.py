@@ -525,7 +525,7 @@ def reading_edition(doc, raw):
         return doc
     css = '<link rel="stylesheet" href="/css/edition.css?v=2">'
     if raw=='/index.html':
-        css += '<link rel="stylesheet" href="/css/cover.css?v=3">'
+        css += '<link rel="stylesheet" href="/css/cover.css?v=4">'
     doc = doc.replace('</head>',css+'\n</head>',1)
     if home:
         return doc

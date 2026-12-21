@@ -35,3 +35,19 @@ body .folio #mainNav a:nth-child(n+7),body .folio #mainNav button{display:none}
 .folio{width:98%}
 }
 @media(max-width:640px){body .folio nav#mainNav.mt-primary{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important;justify-content:stretch!important}body .folio nav#mainNav a{width:100%!important}}
+
+/* Align the desktop feed and sidebar with the edition's masthead. */
+@media (min-width:1024px) {
+  body .paper :is(.folio,.edition-line),body .paper main :is(.cover>a,.front,.newsroom,.embassy-home,#stories-rail,.feed-label,#since-visit,.content-layout) {
+    box-sizing:border-box;
+    width:min(1240px,94%);
+    margin-inline:auto;
+  }
+  .paper main .content-layout {
+    grid-template-columns:minmax(0,1fr) min(400px,32.2581%);
+    column-gap:32px;
+  }
+  .content-layout > .main-column {border-right:none}
+  .content-layout :is(.category-filter,.main-article-text,.market-rail) {padding-inline:0}
+  .content-layout .sidebar :is(.desk-list,.travel-rail) {margin-inline:0}
+}
