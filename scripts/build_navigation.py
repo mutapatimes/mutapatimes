@@ -1,6 +1,7 @@
 """Assemble public section pages and shared English navigation after archive trimming."""
 from collections import defaultdict
 from datetime import date
+from functools import lru_cache
 from html import escape as h, unescape
 import json
 import math
@@ -518,6 +519,104 @@ def house_style(doc, raw):
     return doc[:brand.start()]+'<div class="folio">'+logo+doc[brand.end():end]+'</div>'+doc[end:]
 
 
+# Topic overlap is calculated once per headline. Never use wire categories as
+# evidence of relevance, since the default category for many feeds is Business.
+
+TOPICS = (
+    r'financ\w*|invest\w*|pension\w*|money|shares?|zse|vfex|stocks?|securities|zeex|bank\w*|crypto\w*',
+    r'flights?|aviation|airlines?|airports?|air-zimbabwe|air-zim',
+    r'hotels?|travel|tourism|where-to-stay|best-places|hyatt|resorts?',
+    r'sports?|soccer|football|warriors|cricket|rugby|zimfootball',
+    r'health\w*|medic\w*|hospitals?|doctors?|clinics?',
+    r'culture|artists?|arts|biennale|venice|exhibition\w*',
+)
+STOP_WORDS = set('from with into after about that zimbabwe zimbabwean zimbabwes harare says first more news year this what will have over where'.split())
+
+
+def subjects(text):
+    words = re.findall('[a-z]{4,}', text.lower())
+    return set(words) - STOP_WORDS, {i for i, pattern in enumerate(TOPICS)
+        if re.search(r'\b(?:' + pattern + r')\b', text, re.I)}
+
+
+@lru_cache(maxsize=1)
+def reading_pool():
+    feature = json.loads(Path('data/feature-story.json').read_text())
+    rows = []
+    for r in json.loads(Path('content/articles/index.json').read_text()):
+        if r.get('source_type') != 'original' or r.get('draft') or r.get('sponsored'):
+            continue
+        slug = r['slug']
+        if slug == feature.get('slug') or not Path('articles',slug+'.html').is_file():
+            continue
+        try:
+            published = date.fromisoformat(r['date'][:10])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if published <= date.today():
+            rows.append((published,slug,unescape(r['title']),*subjects(slug+' '+r['title'])))
+    return feature, sorted(rows, reverse=True)
+
+
+def story_ending(raw):
+    slug = Path(raw).stem
+    feature, rows = reading_pool()
+    words, topics = subjects(slug)
+    if re.search(r'financial-(educat|literacy)|personal-finance', slug):
+        words.update(('direct', 'investors'))
+    def score(item):
+        return (bool(topics & item[4]), len(words & item[3]), item[0])
+    picks = []
+    for published, other, title, _, _ in sorted(rows,key=score,reverse=True):
+        if other == slug or ('where-to-stay-' in other and 2 not in topics):
+            continue
+        picks.append(f'<a href="/articles/{h(other)}.html"><h3>{h(title)}</h3>'
+                     f'<time datetime="{published}">{published.day} {published:%b %Y}</time></a>')
+        if len(picks)==3:
+            break
+    block = ''
+    if picks:
+        block = f'''<section class="end-originals">
+          <header><h2>More Originals</h2><a href="/originals">All Originals</a></header>
+          <div>{''.join(picks)}</div></section>'''
+    spotlight = ''
+    partner = feature.get('partner')
+    current = feature.get('slug')
+    if current and slug != current and Path('articles',current+'.html').is_file():
+        label = 'In partnership with '+partner if partner else 'Featured reporting'
+        visit = ''
+        if partner and (feature.get('partner_url') or '').startswith('https://'):
+            visit = f'<a class="end-partner" rel="sponsored noopener" href="{h(feature["partner_url"])}">Visit {h(partner)}</a>'
+        image = feature.get('image') or ''
+        photo = f'<img src="{h(image)}" alt="" loading="lazy">' if image else ''
+        spotlight = f'''<section class="end-feature">
+          <a href="/articles/{h(current)}.html">{photo}<div>
+            <small>{h(label)}</small><h2>{h(unescape(feature['title']))}</h2>
+            <p>{h(unescape(feature.get('summary') or ''))}</p>
+            <em>{h(feature.get('author') or 'The Mutapa Times')}</em>
+          </div></a>{visit}</section>'''
+    return f'''<div class="story-ending">{block}
+        <div id="end-ad"></div>{spotlight}
+        <div class="end-links"><a href="/articles">All articles</a>
+          <a href="/subscribe">Subscribe to The Mutapa Times</a></div></div>'''
+
+
+def replace_ending(doc, raw):
+    marker = '<div id="feature-story-slot-rail"'
+    if not raw.startswith('/articles/') or marker not in doc:
+        return doc
+    before, tail = doc.split(marker,1)
+    tail = re.sub(r'^[^>]*></div>', '', tail)
+    tail = re.sub(r'<aside class="more-to-read".*?</aside>', '', tail, flags=re.S)
+    tail = re.sub(r'<div class="article-back">.*?</div>', '', tail, flags=re.S)
+    tail = re.sub(r'<style>\s*\.rr-rail\s*\{[^<]*</style>', '', tail)
+    tail = re.sub(r'<section class="rr-rail".*?</section>', '', tail, flags=re.S)
+    tail = tail.replace('</article>', '</article>'+story_ending(raw),1)
+    doc = before + tail
+    return doc.replace('</head>','<link rel="stylesheet" href="/css/story-ending.css"></head>',1).replace(
+        '/js/shopify-ads.js"', '/js/shopify-ads.js?v=ending1"')
+
+
 def reading_edition(doc, raw):
     home = raw in ('/index.html','/za/index.html')
     doc = house_style(doc, raw)
@@ -537,6 +636,7 @@ def reading_edition(doc, raw):
         doc = doc.replace('<div class="article-body">',figure+'<div class="article-body">',1)
     if 'id="sponsorSlot"' not in doc:
         doc = doc.replace('</article>','</article><div id="sponsorSlot"></div>',1)
+    doc = replace_ending(doc, raw)
     if 'class="article-longform-hero"' in doc:
         doc = doc.replace('<source media="(max-width: 640px)" srcset="/img/uploads/new-generation/three-educators-mobile.jpg">','')
         credit = re.search(r'<p class="article-longform-credit">.*?</p>',doc,re.S)

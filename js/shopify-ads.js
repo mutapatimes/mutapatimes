@@ -210,6 +210,13 @@
     var slotIx = 0;
 
     if (type === 'article') {
+      var end = document.getElementById('end-ad');
+      if (end) {
+        try { if (sessionStorage.getItem('mt-shopify-ending') === 'closed') return; } catch (_) {}
+        var banner = pick('leaderboard');
+        if (banner) appendInto(end, build('leaderboard', 'ending', banner));
+        return;
+      }
       var moreToRead = document.querySelector('.more-to-read');
       var share      = document.querySelector('.article-share');
       var rrRail     = document.querySelector('.rr-rail');
