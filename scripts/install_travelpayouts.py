@@ -5,7 +5,7 @@ Idempotent: skips files that already contain the unique tracker URL
 (emrldtp.cc/NTMyMTA3.js). Inserts just before </head>.
 
 Targets:
-  - index.html  (homepage, required for Travelpayouts verification)
+  Not the homepage: it runs a single partner and Drive adds its own pop-ups.
   - fx.html
   - fx/<slug>/index.html  (16 corridor pages)
   - moving-to-zimbabwe/*.html  (6 pages)
@@ -27,7 +27,7 @@ TP_BLOCK = """<!-- Travelpayouts Drive tracking -->
 
 MARKER = "emrldtp.cc/NTMyMTA3.js"
 
-targets = [ROOT / "index.html", ROOT / "fx.html"]
+targets = [ROOT / "fx.html"]
 targets += sorted((ROOT / "fx").glob("*/index.html"))
 targets += sorted((ROOT / "moving-to-zimbabwe").glob("*.html"))
 
