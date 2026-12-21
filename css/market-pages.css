@@ -1,0 +1,113 @@
+body[data-market-page] {
+  --finance-green:#183f36;--finance-red:#a51020;--finance-rule:#d9d3ca;
+  background:#fffcf7;color:#211e1c;
+}
+[data-market-page] :is(.markets-page,.desk,main:has(.zse-table),main:has(.zse-detail-head)) {
+  width:min(100%,1240px);max-width:1240px;margin:auto;text-align:left;
+  font-variant-numeric:tabular-nums;
+}
+[data-market-page] main:has(.zse-table),[data-market-page] main:has(.zse-detail-head) {
+  width:min(90vw,1240px);padding:0
+}
+[data-market-page] main :is(.folio,.section-heading,.zse-stats,.zse-count,.zse-tablewrap,.zse-filterbar,.zse-detail-head,.zse-pricerow,.zse-sources,.zse-back,.zse-prose,.zeod,.service-panel) {
+  max-width:none;width:100%;margin-inline:auto;padding-inline:0;box-sizing:border-box;
+}
+[data-market-page] main :is(.zse-detail-head,.section-heading) {padding-block:24px}
+[data-market-page] :is(.desk>h1,.zse-detail-title,.section-heading h1) {
+  font:400 clamp(40px,5.2vw,72px)/1.02 Georgia,serif;letter-spacing:-.05em;text-transform:none;margin:8px 0 16px;text-wrap:balance
+}
+[data-market-page] main :is(.markets-section-h,.desk h2,.market-pair h2,#listed h2,.zse-prose h2,.zse-sources h2) {
+  font:400 clamp(28px,2.8vw,40px)/1.08 Georgia,serif;letter-spacing:-.035em;text-transform:none;margin:0;color:inherit
+}
+[data-market-page] :is(.zse-detail-stand,.section-heading p) {font:20px/1.35 Georgia,serif;max-width:68ch;color:inherit}
+[data-market-page] :is(.finance-parent,.zse-detail-eyebrow,.desk-symbol) {font:600 14px/1.4 Arial,sans-serif;color:var(--finance-red);text-transform:none;letter-spacing:0}
+[data-market-page] :is(.snapshot-date,.market-source,.desk-credit,.zse-count,.markets-foot-note) {font:14px/1.45 Arial,sans-serif;color:#59534e;letter-spacing:0;text-transform:none;margin:12px 0 20px}
+[data-market-page] :is(.markets-band,#listed,#zse-chart,#zse-eod) {scroll-margin-top:80px}
+[data-market-page] :is(a,button):hover {text-decoration:underline;text-underline-offset:3px}
+[data-market-page] :focus-visible {outline:2px solid currentColor;outline-offset:3px}
+[data-market-page] :is(.close-board,.zse-stats,.zse-pricerow,.desk-quote) {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:0;
+  padding:24px 0;background:var(--finance-green);color:#fff9ef;border:0;border-radius:0;margin:0 0 28px
+}
+[data-market-page] :is(.close-board>a,.zse-stat,.zse-pricecell,.desk-quote>div) {
+  display:block;min-width:0;padding:4px 24px;border:none;border-radius:0;background:none;color:inherit;text-align:left;overflow-wrap:anywhere
+}
+[data-market-page] :is(.close-board>a,.zse-stat,.zse-pricecell,.desk-quote>div)+* {border-left:1px solid #ffffff55}
+[data-market-page] :is(.close-board>a,.zse-stat-label,.zse-pricecell-label,.desk-quote dt) {
+  font:14px/1.35 Arial,sans-serif;color:inherit;margin:0;text-transform:none;letter-spacing:0;text-decoration:none
+}
+[data-market-page] :is(.zse-stat-value,.zse-pricecell-value,.desk-quote dd,.close-board strong) {
+  font:400 clamp(22px,2.1vw,32px)/1.1 Georgia,serif;letter-spacing:-.03em;color:inherit;display:block;margin:6px 0 0
+}
+[data-market-page] .close-board strong {font-size:clamp(40px,4.4vw,66px);margin:8px 0}
+[data-market-page] .close-board a:hover strong {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+[data-market-page] :is(.close-board,.market-pair) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.market-pair {gap:32px}
+.market-pair header {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid}
+.market-pair header a,.market-source a {font:600 14px Arial;color:var(--finance-red)}
+.market-pair ul {list-style:none;padding:0;margin:0}
+.market-pair li {display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--finance-rule);padding:12px 0;font:20px/1.25 Georgia,serif}
+.market-pair li a {color:inherit}
+.market-pair b {font:600 16px Arial,sans-serif}
+.market-pair .rise {color:#12634c}
+.market-pair .fall {color:var(--finance-red)}
+[data-market-page] .markets-band {padding:18px 0 0;border-top:2px solid;margin:36px 0 0}
+[data-market-page] .markets-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));border:0;gap:20px;background:none}
+[data-market-page] .markets-card {padding:12px 0;border-top:1px solid var(--finance-rule);background:none}
+[data-market-page] :is(.markets-card-country,.markets-card-ccy,.markets-chip) {letter-spacing:0;text-transform:none;font:14px Arial,sans-serif;background:none;padding:0}
+[data-market-page] .markets-card-label {font:21px/1.2 Georgia,serif}
+[data-market-page] .markets-card-value {font:32px/1.16 Georgia,serif}
+[data-market-page] .markets-cta {display:none}
+[data-market-page] .zse-detail-rule {display:none}
+[data-market-page] #listed {border-top:2px solid;padding:20px 0 0;margin-top:32px}
+[data-market-page] .zse-tablewrap {overflow:auto}
+[data-market-page] .zse-table {font:16px/1.4 Arial,sans-serif;min-width:740px}
+[data-market-page] .zse-table :is(th,td) {padding:14px 8px;border-bottom:1px solid var(--finance-rule);text-transform:none;letter-spacing:0}
+[data-market-page] .zse-table th button {border:0;background:none;color:inherit;padding:4px 0;font:600 14px Arial;cursor:pointer}
+[data-market-page] :is(.desk-table,.zse-table) td a {font:20px/1.25 Georgia,serif;color:inherit}
+[data-market-page] .zse-table tbody tr[hidden] {display:none}
+[data-market-page] .zse-chip {border-radius:3px;background:none;padding:8px;font:14px Arial}
+[data-market-page] .zse-chip[aria-pressed=true] {background:var(--finance-green);color:white}
+[data-market-page] :is(.zse-search,#notice-filter,.desk-filter input,.desk-filter select,.service-controls select) {
+  box-sizing:border-box;min-width:0;max-width:100%;border:1px solid #aaa298;border-radius:3px;background:white;color:#211e1c;font:16px Arial;padding:12px
+}
+[data-market-page] #notice-filter {width:min(440px,100%);margin-bottom:16px}
+[data-market-page] :is(.desk-filter,.service-controls) {display:flex;flex-wrap:wrap;gap:12px}
+[data-market-page] details:is(.market-notices,.service-panel) {border:none;border-top:1px solid var(--finance-rule);padding:12px 0;background:none;border-radius:0;margin:0}
+[data-market-page] :is(.service-panel,.market-notices) summary {font:22px/1.3 Georgia,serif;cursor:pointer}
+[data-market-page] .market-notices p {border-bottom:1px solid var(--finance-rule);padding:12px 0;margin:0}
+[data-market-page] .desk .service-grid {gap:24px 32px;margin-block:28px}
+[data-market-page] .desk .service-chart {margin:0;border:0;border-top:2px solid var(--finance-green);padding-block:14px;min-width:0}
+[data-market-page] .service-chart figcaption {font:26px/1.12 Georgia,serif;letter-spacing:-.025em}
+[data-market-page] .service-chart div {flex-wrap:wrap}
+[data-market-page] .desk>h2 {margin:28px 0 14px}
+[data-market-page] .desk-table {width:100%;overflow-wrap:anywhere}
+@media(max-width:850px){
+  [data-market-page] :is(.zse-stats,.zse-pricerow,.desk-quote) {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  [data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div):nth-child(odd) {border-left:0}
+  [data-market-page] :is(.zse-stat,.zse-pricecell,.desk-quote>div,.close-board>a) {padding-inline:12px}
+  [data-market-page] .market-pair {grid-template-columns:1fr}
+  [data-market-page] .close-board strong {font-size:clamp(26px,7vw,40px)}
+  [data-market-page] .close-board a {font-size:13px}
+  [data-market-page] .close-board a>span:last-child {display:block;line-height:1.6}
+  [data-market-page] .desk .service-grid {grid-template-columns:1fr}
+  [data-market-page] .markets-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  [data-market-page] .markets-card-value {font-size:23px;overflow-wrap:anywhere}
+  [data-market-page] .desk-table td a {font-size:17px}
+  [data-market-page] .zse-table td:first-child {position:sticky;left:0;background:#fffcf7;max-width:145px;white-space:normal}
+  [data-market-page] main:is(:has(.zse-table),:has(.zse-detail-head)) {width:92%}
+}
+[data-market-page] .zse-table small {display:block;font:13px/1.5 Arial,sans-serif;color:#655c57}
+[data-market-page] .zse-table .sect {font-size:14px;padding:0;background:none}
+[data-market-page] .zse-table thead th[aria-sort]::after {content:none}
+[data-market-page] .zse-table thead th:is([aria-sort=ascending],[aria-sort=descending]) button {border-bottom:2px solid var(--finance-red)}
+[data-market-page] .zse-table thead th:is([aria-sort=ascending],[aria-sort=descending]) button::after {content:"";display:inline-block;border:4px solid transparent;border-bottom-color:currentColor;vertical-align:3px;margin-left:6px}
+[data-market-page] .zse-table thead th[aria-sort=descending] button::after {transform:rotate(180deg);vertical-align:0}
+[data-market-page] .zse-table th:first-child {position:sticky;left:0;background:#fffcf7}
+[data-market-page] .zse-table {overflow:visible}
+[data-market-page] .market-notices p[hidden],[data-market-page] details[hidden] {display:none}
+[data-market-page] .desk-facts {padding-block:12px;border-block:1px solid var(--finance-rule)}
+[data-market-page] .desk-facts dd {overflow-wrap:anywhere}
+[data-market-page] .service-comparison td {overflow-wrap:anywhere}
+[data-market-page] .markets-vfex-notice-title {font:20px/1.3 Georgia,serif}
+[data-market-page] .markets-vfex-notice-date {text-transform:none;letter-spacing:0}

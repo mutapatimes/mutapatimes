@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import urllib.request
 import services
+import market_views
 
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
@@ -745,7 +746,7 @@ def decorate(path,menu):
         active = '/mining/'
     if not any(v==active for _,v in primary):
         active = ''
-    doc = finance_page(doc,raw)
+    doc = market_views.render(finance_page(doc,raw), raw)
     illustrated = '<article class="article-full' not in doc and ('class="title-link"' in doc or 'class="section-brand"' in doc)
     items = ''.join(f'<a href="{v}"'+(' aria-current="page"' if active==v else '')+'>'+(cover_icon(k) if illustrated else '')+k+'</a>' for k,v in primary)
     nav = f'''<nav class="mt-primary" id="mainNav" aria-label="Main sections">{items}
