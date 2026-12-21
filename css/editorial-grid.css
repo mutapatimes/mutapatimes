@@ -1,0 +1,62 @@
+/* Shared publication grid. Reading text and forms keep their own measures. */
+:root {
+  --editorial-width:1240px;
+  --reading-width:680px;
+  --editorial-grid:min(var(--editorial-width),90vw);
+  --editorial-space:clamp(24px,3vw,40px);
+  --editorial-serif:Georgia,"Times New Roman",serif;
+}
+.essential-subscribe .essential-headline {
+  font:400 clamp(32px,3.2vw,48px)/1.06 var(--editorial-serif);
+  letter-spacing:-.04em;text-transform:none;margin:0 0 12px;
+}
+.essential-subscribe .essential-deck {font:18px/1.4 var(--editorial-serif);margin:0 0 20px}
+.essential-subscribe :is(.essential-eyebrow,.essential-features) {display:none}
+.weather-section .weather-ticker-wrap {overflow-x:auto}
+.weather-section .weather-ticker {
+  animation:none;transform:none;display:grid;width:100%;
+  grid-template-columns:repeat(5,minmax(128px,1fr));
+}
+.weather-section .weather-city {min-width:0;padding:12px 4px}
+@media(max-width:660px) {
+  .weather-section .weather-ticker {grid-template-columns:repeat(6,1fr);row-gap:12px}
+  .weather-section .weather-city {grid-column:span 2;padding:4px 2px}
+  .weather-section .weather-city:nth-child(3) {border:none}
+  .weather-section .weather-city:nth-child(n+4) {grid-column:span 3}
+}
+@media(min-width:1024px) {
+  body[data-section] {--section-width:var(--editorial-width);--section-gutter:0px}
+  body .paper:has(.folio,.article-full) {
+    width:100%;max-width:none;padding-inline:0;margin-inline:auto;
+  }
+  body .paper:has(.folio):not(:has(.front)) {
+    max-width:var(--editorial-grid);
+  }
+  body :is(.folio,.edition-line,.mt-secondary,.desk,.city-page,.articles-page,.markets-page,
+    .service-panel,.service-result,.econ-narrative,.sd-news,.mn-news,.rr-rail,.section-stories,.essential-subscribe-body,
+    .atlantic-foot-inner,.story-ending,.weather-ticker-wrap,.back-to-top-wrap),
+  body .paper main :is(.cover>a,.front,.newsroom,.embassy-home,#stories-rail,.feed-label,#since-visit,.content-layout),
+  body .paper :is(.folio,.edition-line,.archive-edition>header,.archive-edition>div),
+  body[data-section] :is(.section-heading,.jobs-filter-bar,.jobs-listings-section,.prop-listings-section,
+    .prop-highlights,.mn-stats,.sd-quickfacts,.mn-filterbar,.sd-filterbar,.mn-grid,.sd-grid,.mn-count,.sd-count) {
+    box-sizing:border-box;width:min(100%,var(--editorial-grid));max-width:var(--editorial-width);
+    margin-inline:auto;padding-inline:0;
+  }
+  body .paper :is(.section-heading,.market-rail) {box-sizing:border-box}
+  body:has(.article-full) .article-full :is(.article-longform-hero,.article-longform-credit,.edition-file) {
+    width:var(--editorial-grid);max-width:var(--editorial-width);padding-inline:0;margin-inline:auto;
+  }
+  body .article-full .article-hero-img {max-width:min(100%,var(--editorial-grid))}
+  body .article-full :is(.article-body,.article-share) {
+    box-sizing:border-box;max-width:var(--reading-width);padding-inline:0;margin-inline:auto;
+  }
+  .essential-subscribe .essential-subscribe-body {padding-block:var(--editorial-space)}
+  .essential-subscribe .essential-subscribe-grid {display:block;max-width:none}
+  .essential-subscribe .essential-pitch {
+    display:grid;grid-template-columns:1fr 1fr;gap:8px var(--editorial-space);align-items:end;
+  }
+  .essential-pitch :is(.essential-headline,.essential-deck) {grid-column:1;margin:0}
+  .essential-pitch .essential-form {grid-area:1/2;max-width:none;margin:0;width:100%}
+  .essential-pitch .essential-fine {grid-area:2/2;align-self:start;margin:0}
+  .atlantic-foot .atlantic-foot-inner {padding-block:var(--editorial-space)}
+}

@@ -300,13 +300,6 @@ function fetchNews() {
 
   fetchWeather();
 
-  // Duplicate weather cities for infinite ticker scroll
-  var ticker = document.querySelector('.weather-ticker');
-  if (ticker) {
-    var items = ticker.innerHTML;
-    ticker.innerHTML = items + items;
-  }
-
   // Init editorial images (sidebar portrait + landscape)
   initEditorialImages();
 

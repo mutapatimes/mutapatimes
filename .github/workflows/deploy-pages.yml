@@ -95,7 +95,7 @@ jobs:
       - name: Standardise South African analytics and check for duplicates
         run: python3 "$RUNNER_TEMP/standardise_za_analytics.py"
 
-      - name: Remove legacy feed links from archived pages
+      - name: Apply the editorial grid and remove legacy feed links
         run: |
           python3 - <<'PYTHON'
           import re
@@ -103,10 +103,13 @@ jobs:
           link = re.compile(rb'<link\b[^>]*href="[^"]*/feed\.xml"[^>]*>|<li>\s*<a href="[^"]*/feed\.xml">RSS feed</a>\s*</li>', re.I)
           for page in Path('.').rglob('*.html'):
               raw = page.read_bytes()
-              if b'/feed.xml' in raw:
-                  clean = link.sub(b'', raw)
-                  if raw != clean:
-                      page.write_bytes(clean)
+              clean = link.sub(b'', raw) if b'/feed.xml' in raw else raw
+              if b'/css/editorial-grid.css' not in raw and any(marker in raw for marker in (
+                  b'class="folio"', b'class="paper"', b'class="article-full', b'class="atlantic-foot"', b'css/main.css'
+              )):
+                  clean = clean.replace(b'</head>', b'<link rel="stylesheet" href="/css/editorial-grid.css"></head>', 1)
+              if raw != clean:
+                  page.write_bytes(clean)
           PYTHON
 
       - uses: actions/configure-pages@v5
