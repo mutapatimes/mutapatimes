@@ -4,15 +4,15 @@ import re
 from html import escape
 
 HEADINGS = {
-    'jobs': ('Jobs', 'Vacancies across Zimbabwe and internships at The Mutapa Times.'),
-    'property': ('Property', 'Homes above US$300,000 and monthly rentals in Zimbabwe. Regional price data covers 2015–2025.'),
-    'originals': ('Originals', 'Reporting, investigations and opinion by The Mutapa Times.'),
-    'articles': ('News archive', 'Reporting, analysis and dispatches from our news partners.'),
-    'economy': ('Zimbabwe’s economy', 'Trade, remittances, production and financial markets.'),
-    'markets': ('African markets', 'Closing prices and daily changes across African exchanges.'),
-    'fx': ('Money transfers', 'Compare fees, exchange rates and the amount your recipient gets.'),
-    'mining': ('Mining', 'Zimbabwe’s mines by commodity, operator and location.'),
-    'schools': ('Schools', 'Independent schools in Zimbabwe’s Association of Trust Schools.'),
+    'jobs': ('Jobs', ''),
+    'property': ('Property', ''),
+    'originals': ('Originals', ''),
+    'articles': ('News archive', ''),
+    'economy': ('Zimbabwe’s economy', ''),
+    'markets': ('African markets', ''),
+    'fx': ('Money transfers', ''),
+    'mining': ('Mining', ''),
+    'schools': ('Schools', ''),
 }
 
 
@@ -49,7 +49,7 @@ def section(path):
         if key=='fx':
             title = 'Money transfers to '+region
         if key=='articles' and za:
-            deck = 'South African reporting and analysis from our news partners.'
+            deck = ''
         actions = re.search(r'<div class="page-hero-(actions|stats)".*',heading[2],re.S)
         extra = actions[0] if actions else ''
         intro = f'<p>{escape(deck)}</p>' if deck else ''
@@ -80,7 +80,7 @@ def section(path):
         page = page.replace('Search articles...', 'Search Originals')
     page = stamp(page)
     page = re.sub(r'(js/(?:articles|property-listings|jobs|city)\.js)(?:\?v=[\w-]+)?"',r'\1?v=sections3"',page)
-    page = page.replace('</head>','<link rel="stylesheet" href="/css/sections.css?v=2">\n</head>',1)
+    page = page.replace('</head>','<link rel="stylesheet" href="/css/sections.css?v=3">\n</head>',1)
     page = re.sub(r'<body\b',f'<body data-section="{key}"',page,count=1)
     path.write_text(page)
 

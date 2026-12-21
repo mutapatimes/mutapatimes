@@ -88,7 +88,7 @@ def overview(doc):
        <div class="market-pair">{"".join(tables)}</div>
        <p class="market-source">Daily percentage changes from the <a href="/zse/">Zimbabwe Stock Exchange</a> and
        <a href="/vfex/">Victoria Falls Stock Exchange</a>. <a href="/companies/">Compare companies</a></p>'''
-    doc = doc.replace('<h1>African markets</h1><p>Closing prices and daily changes across African exchanges.</p>', '<h1>Markets</h1>')
+    doc = doc.replace('<h1>African markets</h1><p>Closing prices and daily changes across African exchanges.</p>', '<h1>Markets</h1>').replace('<h1>African markets</h1>', '<h1>Markets</h1>')
     doc = doc.replace('<!-- Continental indices band -->',overview,1)
     doc = re.sub(r'<section class="markets-band markets-zse".*?</section>', '', doc,flags=re.S)
     doc = re.sub(r'<section class="markets-band markets-vfex".*?</section>', '''<section class="markets-band markets-vfex">
@@ -125,8 +125,7 @@ def zse(doc, raw):
     if raw!='/zse/index.html':
         return doc
     doc = re.sub(r'<header class="zse-section-header">.*?</header>', '''<header class="section-heading">
-      <div><a class="finance-parent" href="/markets">Markets</a><h1>Zimbabwe Stock Exchange</h1>
-      <p>Shares, funds and trading activity on the ZSE. Prices in Zimbabwe Gold (ZWG).</p></div></header>
+      <div><a class="finance-parent" href="/markets">Markets</a><h1>Zimbabwe Stock Exchange</h1></div></header>
       <nav class="finance-index" aria-label="ZSE sections"><a href="#zse-eod">Market activity</a>
       <a href="#zse-chart">Index history</a><a href="#listed">Listed companies</a>
       <a href="/companies/">Compare companies</a></nav>''',doc,flags=re.S)

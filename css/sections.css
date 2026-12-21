@@ -90,3 +90,17 @@ body[data-section] :is(.articles-page,.city-page,.markets-page) .section-heading
 [data-section] .markets-card-country {text-transform:none;letter-spacing:normal}
 [data-section] .city-article-summary {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 [data-section=city] :is(.city-article,.city-feed-stays,.city-weather)[hidden] {display:none}
+/* Property news: four photo stories */
+[data-section] .prop-news {box-sizing:border-box;width:calc(100% - 2 * var(--section-gutter));max-width:var(--section-width);margin:28px auto 8px;border-top:3px solid var(--section-ink);padding-top:12px;color:var(--section-ink)}
+[data-section] .prop-news h2 {font:700 23px/1.14 Georgia,serif;letter-spacing:-.025em;margin:0 0 14px}
+.prop-news-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.prop-news-item {min-width:0}
+.prop-news-item a {color:inherit;text-decoration:none;display:block}
+.prop-news-img {aspect-ratio:3/2;overflow:hidden;background:#e9e7e1;margin-bottom:10px}
+.prop-news-img img {width:100%;height:100%;object-fit:cover;display:block}
+.prop-news-img.is-bare,.prop-news-item.is-bare .prop-news-img {display:none}
+.prop-news-item h3 {font:700 18px/1.22 Georgia,serif;letter-spacing:-.01em;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.prop-news-item a:hover h3 {text-decoration:underline;text-underline-offset:3px}
+.prop-news-item p {font:13px/1.4 Arial,sans-serif;color:var(--section-muted);margin:6px 0 0}
+@media (max-width:860px){.prop-news-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}}
+@media (max-width:520px){.prop-news-grid {grid-template-columns:1fr;gap:0}.prop-news-item {border-top:1px solid var(--section-rule);padding:14px 0}.prop-news-item:first-child {border-top:0;padding-top:0}.prop-news-item:not(:first-child) a {display:grid;grid-template-columns:1fr 104px;gap:12px}.prop-news-item:not(:first-child) .prop-news-img {order:2;margin:0;aspect-ratio:1}.prop-news-item:not(:first-child) h3 {font-size:17px}.prop-news-item h3 {display:block;-webkit-line-clamp:unset}}
