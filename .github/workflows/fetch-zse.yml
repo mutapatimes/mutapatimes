@@ -12,9 +12,9 @@ name: Fetch ZSE & VFEX Market Data
 # CloudFront host, exchange=VFEX) so it rides the same schedule.
 on:
   schedule:
-    - cron: '15 11 * * 1-5'        # early check, well ahead of the usual window
-    - cron: '*/15 12-14 * * 1-5'   # tight sweep across the observed publish window
-    - cron: '15 15,16 * * 1-5'     # trailing checks in case of a late publish
+    - cron: '7 11 * * 1-5'         # early check, well ahead of the usual window
+    - cron: '7,22,37,52 12-14 * * 1-5'   # tight sweep across the observed publish window
+    - cron: '7 15,16 * * 1-5'      # trailing checks in case of a late publish
   workflow_dispatch:
 
 jobs:
