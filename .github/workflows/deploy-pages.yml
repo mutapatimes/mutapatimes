@@ -29,6 +29,7 @@ on:
       - Build Metricool CSV
       - Rebuild Static Article Pages
       - Rebuild microsites on image upload
+      - Build CJ partner ads
     types: [completed]
     branches: [main]
 

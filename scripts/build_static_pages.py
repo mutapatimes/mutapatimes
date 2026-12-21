@@ -179,7 +179,7 @@ def page_head(title, description, canonical_url, og_type, og_image, depth=1, rob
 
     <head>
     <meta charset="utf-8">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4428529474445353" crossorigin="anonymous"></script>
+    <!-- No AdSense on articles: partner ads (CJ) run here via /js/partners.js -->
     <meta name="google-site-verification" content="hiG_LERbmJeR4lCj2z4jsSumsaHhPI_wOjRFhT1E4Yw" />
     <meta name="msvalidate.01" content="" />
     <title>{esc(title)}</title>
@@ -434,14 +434,14 @@ def page_footer(depth=1, extra_scripts="", pfx="", region="zw"):
     read_links = "\n".join(_read)
     # region.js only on non-root editions, so Zimbabwe footers stay identical.
     region_js = "" if not pfx else f'  <script defer src="{prefix}js/region.js?v=3"></script>\n'
-    # Shopify affiliate ads (shopify-ads.js) are region-agnostic — every edition
-    # gets them. sponsors.js (the Zimbabwe "Sponsored briefing" editorial strip)
-    # stays Zimbabwe-only. ZW emits both in the original order (byte-identical).
+    # sponsors.js (the Zimbabwe "Sponsored briefing" editorial strip) stays
+    # Zimbabwe-only.
+    # Shopify banners no longer run on articles: partner ads (CJ, /js/partners.js,
+    # loaded from nav.js) take those slots.
     if region == "zw":
-        _ed_sponsor = ('  <script defer src="/js/sponsors.js"></script>\n'
-                       '  <script defer src="/js/shopify-ads.js"></script>\n')
+        _ed_sponsor = '  <script defer src="/js/sponsors.js"></script>\n'
     else:
-        _ed_sponsor = '  <script defer src="/js/shopify-ads.js"></script>\n'
+        _ed_sponsor = ''
     _ed_feature = ('  <script defer src="/js/feature-story.js?v=1"></script>\n'
                    '  <script defer src="/js/series.js?v=3"></script>\n') if region == "zw" else ""
     return f"""  <hr class="dateHr">

@@ -9,6 +9,35 @@
 (function () {
   'use strict';
 
+  // ── Skimlinks (affiliate links; the snippet only works on mutapatimes.com) ──
+  if (/(^|\.)mutapatimes\.com$/.test(location.hostname) && !document.querySelector('script[src*="skimlinks.js"]')) {
+    var skim = document.createElement('script');
+    skim.async = true;
+    skim.src = 'https://s.skimresources.com/js/315166X1804023.skimlinks.js';
+    document.body.appendChild(skim);
+  }
+
+  // ── Partner ads (CJ, /js/partners.js) ──
+  // Articles, the homepage and travel fronts. Shopify banners stand down on
+  // those pages (shopify-ads.js loads after nav.js and checks this flag).
+  var cap = window.Capacitor;
+  var nativeApp = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+  var partnerHost = /(^|\.)mutapatimes\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  var partnerPage = document.querySelector('article.article-full') ||
+    /^\/((za|uk|us)\/)?(index\.html)?$/.test(location.pathname) ||
+    /^\/(flights|airports|diaspora|victoria-falls-news)/.test(location.pathname);
+  if (partnerHost && partnerPage && !nativeApp) {
+    window.__shopifyAdsLoaded = true;
+    var pcss = document.createElement('link');
+    pcss.rel = 'stylesheet';
+    pcss.href = '/css/partners.css?v=1';
+    document.head.appendChild(pcss);
+    var pjs = document.createElement('script');
+    pjs.async = true;
+    pjs.src = '/js/partners.js?v=1';
+    document.body.appendChild(pjs);
+  }
+
   // ── Hamburger drawer ──────────────────────────────────────────
   // Multiple buttons can open the drawer: the masthead .nav-hamburger
   // AND the sticky topbar [data-open-drawer] button. Both share state.

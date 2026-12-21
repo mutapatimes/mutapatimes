@@ -1,0 +1,39 @@
+name: Build CJ partner ads
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/ads/**'
+      - 'scripts/build_cj_ads.py'
+  schedule:
+    # Daily, so expired and out-of-season creatives drop out on their own.
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build data/ads.json from the CJ export
+        run: python3 scripts/build_cj_ads.py
+
+      - name: Commit data/ads.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ads.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild partner ads [automated]"
+            for i in 1 2 3 4 5; do
+              if git push; then exit 0; fi
+              git pull --rebase origin main || exit 1
+              sleep $((RANDOM % 4 + 2))
+            done
+            exit 1
+          fi
