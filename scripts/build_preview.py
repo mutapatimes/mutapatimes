@@ -46,13 +46,22 @@ def render(src_rel, out_rel):
     og_image = meta.get("og_image", "").strip() or image or f"{B.BASE_URL}/img/brand/og-share.png"
     depth = 1  # /preview/x.html is one level deep, like /articles/x.html
 
+    editorial = (meta.get("template") or "").strip() == "editorial"
     p = []
     p.append(B.page_head(f"{title} | The Mutapa Times (preview)", summary, canonical,
                          "article", og_image, depth=depth, robots="noindex, nofollow", pfx=""))
-    p.append(B.page_nav("articles", depth=depth, body_class="longform-page", pfx="", region="zw"))
+    if editorial:
+        # Editorial template: scroll-driven lead, statement, pinned steps, full-screen video.
+        p.append('  <link rel="stylesheet" href="/css/editorial.css?v=3">\n'
+                 '  <script defer src="/js/editorial.js?v=2"></script>')
+    p.append(B.page_nav("articles", depth=depth,
+                        body_class="longform-page editorial-page" if editorial else "longform-page",
+                        pfx="", region="zw"))
     # ad_partner locks every partner slot on the page to one CJ brand.
     ad_partner = (meta.get("ad_partner") or "").strip()
     data_partner = f' data-partner="{B.esc(ad_partner)}"' if ad_partner else ""
+    if (meta.get("ad_header") or "").strip().lower() in ("off", "false", "no"):
+        data_partner += ' data-ad-header="off"'
     p.append(f'\n  <main>\n    <article class="article-full article-longform"{data_partner}>')
 
     if image:

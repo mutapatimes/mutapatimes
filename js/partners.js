@@ -301,7 +301,7 @@
     var art = D.querySelector('article.article-full');
 
     // 1. Header band (desktop)
-    if (wide) {
+    if (wide && !D.querySelector('[data-ad-header="off"]')) {
       var hu = pick(['leaderboard']);
       if (hu) art.parentNode.insertBefore(unitBlock(hu, 'header', 'mtp--band', 728), art);
     }
