@@ -5,7 +5,7 @@ category: Diplomacy
 image: /img/uploads/digital-frontline/travel-hotel.jpg
 summary: "As Africa's diplomatic influence grows, so too does the value of the information entrusted to its representatives. In an increasingly connected world, protecting a nation's interests begins with protecting the digital lives of those who represent it."
 longform: true
-read_minutes: 9
+read_minutes: 6
 hero_image_credit: "AI-generated illustration."
 template: editorial
 ad_header: off
@@ -72,21 +72,9 @@ Whether politically or financially motivated, an attack can have consequences fa
   </div>
 </div>
 
-## The risks of international travel
-
-International travel is an unavoidable part of diplomatic life. Ambassadors, attachés and government delegations frequently move between airports, hotels, conference venues and diplomatic residences.
-
-Each location introduces a different digital environment, often outside the direct control of the diplomat's own government. Even the most prestigious five-star hotel cannot automatically guarantee the security of its internet infrastructure.
-
 <aside class="article-pullquote">
   <blockquote>"Diplomatic immunity may offer certain legal protections abroad, but it cannot prevent a compromised email account."</blockquote>
 </aside>
-
-Connecting to unfamiliar networks can expose inadequately protected communications to interception and create opportunities for fraudulent websites and other malicious activity.
-
-[New Zealand's National Cyber Security Centre](https://www.ncsc.govt.nz/protect-your-organisation/cyber-security-guidance-for-high-profile-individuals/) advises high-profile individuals to avoid unsecured wireless networks in hotels, airports and other public spaces, recommending mobile connectivity where appropriate.
-
-For diplomats travelling internationally, digital security should become as routine as arranging accommodation, transportation and visas. The objective is not to avoid technology, but to use it with an awareness of the environment in which it operates.
 
 ## The importance of virtual private networks
 
@@ -156,30 +144,6 @@ NordLayer describes both threat prevention and network monitoring among its gove
 
 For smaller foreign ministries, centralised oversight may help a limited security team manage a dispersed network of missions. But monitoring must be proportionate, properly governed and respectful of the confidentiality of staff and citizens.
 
-## The diplomat's personal life is also a potential vulnerability
-
-Cybersecurity does not end when a diplomat leaves the embassy. Personal email accounts, social media profiles, family devices and private messaging applications can all become sources of sensitive information.
-
-A photograph shared on social media may reveal a diplomat's whereabouts. An improperly secured personal account may expose private correspondence. Publicly available information about family members may be exploited for impersonation, fraud or coercion.
-
-The increasingly blurred distinction between professional and personal digital identities presents a particular challenge for those in public service.
-
-Diplomats should consider limiting the public visibility of their travel schedules, residential information and family activities, alongside maintaining a clear separation between personal and official devices and accounts. A compromised personal account should never provide an indirect route into government systems.
-
-<figure class="mtp-slot" data-brand="nordpass" data-slots="mrec,card,halfpage"></figure>
-
-## Why passwords are no longer enough
-
-Even a strong password can become ineffective if it is stolen through a deceptive email, a compromised website or a breach at an unrelated service.
-
-Diplomatic personnel should use unique passwords, supported by reputable or institutionally approved password management tools. Phishing-resistant multi-factor authentication, including security keys and appropriately implemented passkeys, can provide additional protection against unauthorised account access.
-
-<figure class="mtp-slot" data-brand="nordpass" data-slots="card,mrec,mobile"></figure>
-
-The [United States Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/resources-tools/resources/mobile-communications-best-practice-guidance) has published guidance specifically for highly targeted individuals, emphasising stronger authentication, protected communications and the security of mobile devices.
-
-For diplomatic missions, these protections should extend beyond ambassadors and senior officials. Administrative assistants, consular officers, locally employed staff and other personnel may also have access to systems and information of considerable value.
-
 ## Digital security is also a consular responsibility
 
 <figure class="article-fullbleed">
@@ -197,38 +161,6 @@ Individuals approaching an embassy for assistance may include victims of traffic
 
 Strong cybersecurity practices are therefore not only about protecting governments from foreign interference. They are also about preserving the trust between African states and their citizens abroad.
 
-## What every African diplomat should consider
-
-A modern diplomatic security routine should encompass several areas:
-
-<figure class="mtf-table" style="margin:24px 0;overflow-x:auto">
-  <table style="width:100%;border-collapse:collapse;font-family:Inter,system-ui,sans-serif;font-size:.88rem;line-height:1.45">
-    <thead><tr style="border-bottom:1px solid #1a1a1a"><th style="text-align:left;padding:10px 12px 10px 0;width:30%">Area</th><th style="text-align:left;padding:10px 0">Recommended practice</th></tr></thead>
-    <tbody>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Internet connectivity</td><td style="padding:10px 0">Prefer trusted networks or mobile connectivity and use approved VPN services where appropriate.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Passwords</td><td style="padding:10px 0">Use unique passwords and an approved password manager.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Authentication</td><td style="padding:10px 0">Enable phishing-resistant MFA and assess device security.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Messaging</td><td style="padding:10px 0">Use approved encrypted communications platforms.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Devices</td><td style="padding:10px 0">Keep devices updated and separate personal and official devices; restrict network access.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Social media</td><td style="padding:10px 0">Limit unnecessary disclosure of personal information and travel arrangements.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">International travel</td><td style="padding:10px 0">Follow government travel-security procedures and carry only necessary sensitive information.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Threat detection</td><td style="padding:10px 0">Filter known malicious traffic, monitor networks and report suspected compromise.</td></tr>
-      <tr style="border-bottom:1px solid #e4e1da"><td style="padding:10px 12px 10px 0;font-weight:600">Confidential documents</td><td style="padding:10px 0">Limit access by role and share information only through approved government systems.</td></tr>
-    </tbody>
-  </table>
-</figure>
-
-These practices should be supported by regular training, rather than introduced only after a security incident has occurred.
-
-<figure class="article-fullbleed">
-  <div class="article-fullbleed-frame">
-    <img class="article-fullbleed-media" src="/img/uploads/digital-frontline/au-plenary.jpg" alt="Delegates in the African Union plenary hall in Addis Ababa" loading="lazy" width="2000" height="1333">
-  </div>
-  <figcaption class="article-fullbleed-caption">
-    <span class="desc">The African Union plenary hall in Addis Ababa.</span>
-  </figcaption>
-</figure>
-
 <section class="article-dark-section">
   <div class="article-dark-section-inner">
     <h2>Digital sovereignty and the future of African diplomacy</h2>
@@ -236,11 +168,7 @@ These practices should be supported by regular training, rather than introduced 
     <p>Yet Africa's digital sovereignty will depend on more than legislation. It requires investment in secure infrastructure, cybersecurity education, specialist personnel and institutional capacity. When evaluating commercial services, ministries must verify their compliance with applicable laws, procurement rules and national security requirements rather than assume vendor claims establish compliance.</p>
     <p>Foreign ministries must increasingly ask difficult questions about the technology upon which their diplomatic operations depend. Where is sensitive information stored? Who controls the infrastructure through which it passes? What happens when an official's device is compromised? How quickly can a diplomatic mission respond to a cybersecurity incident? Which foreign jurisdictions govern the platforms used for official communications?</p>
     <p>These questions deserve the same strategic consideration as the physical security of an embassy. For smaller African nations, regional cooperation, shared expertise and carefully selected security solutions could strengthen institutional resilience.</p>
-    <h2>Protecting the people who represent Africa</h2>
-    <p>The work of an African diplomat extends beyond the walls of an embassy. It takes place in hotel rooms, airport lounges, private residences, international conferences and increasingly through the devices carried in their pockets.</p>
-    <p>As Africa's economic and geopolitical relevance continues to evolve, the responsibility of safeguarding its diplomatic communications will become more important. Cybersecurity is no longer exclusively the concern of intelligence agencies or government IT departments. It is a professional responsibility for every individual entrusted with representing a nation abroad.</p>
-    <aside class="article-pullquote">
-      <blockquote>"Protecting the diplomat means protecting the interests of the country they represent. In modern diplomacy, that protection must extend to the digital world."</blockquote>
-    </aside>
   </div>
 </section>
+
+<p class="ed-series">Part two. <a href="/preview/digital-frontline-personal-31444389ee0b.html">Protecting diplomats beyond the embassy</a></p>

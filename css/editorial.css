@@ -212,3 +212,39 @@ body.editorial-page .article-longform-hero-inner { will-change: opacity, transfo
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* Lead image edge to edge and top to bottom. The shared publication grid
+   (editorial-grid.css, injected at deploy) caps article heroes at 1240px;
+   editorial pages opt out. */
+body.editorial-page.longform-page .article-full { padding-top: 0; }
+body.editorial-page.longform-page .article-full .article-longform-header { margin-top: 0; }
+body.editorial-page.longform-page .article-full .article-longform-hero {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+body.editorial-page.longform-page .article-full .article-longform-hero-inner {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+body.editorial-page .article-longform-title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+@media (max-width: 720px) {
+  body.editorial-page .article-longform-title { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.06; }
+}
+
+/* No header band or margin rail on editorial pages */
+body.editorial-page .mtp--band,
+body.editorial-page .mtp--rail { display: none !important; }
+
+/* Link between the parts of a series */
+.ed-series {
+  margin: 56px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #d9d6cf;
+  font-size: .95rem;
+  color: #6a6a6a;
+}
+.ed-series a { color: #1a1a1a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

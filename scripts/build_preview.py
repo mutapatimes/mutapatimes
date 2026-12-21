@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEWS = [
     ("content/previews/dr-rumbi.md", "preview/dr-rumbi-4c1f9a7e30d2.html"),
     ("content/previews/digital-frontline.md", "preview/digital-frontline-a341229cb9d8.html"),
+    ("content/previews/digital-frontline-personal.md", "preview/digital-frontline-personal-31444389ee0b.html"),
 ]
 
 
@@ -52,7 +53,7 @@ def render(src_rel, out_rel):
                          "article", og_image, depth=depth, robots="noindex, nofollow", pfx=""))
     if editorial:
         # Editorial template: scroll-driven lead, statement, pinned steps, full-screen video.
-        p.append('  <link rel="stylesheet" href="/css/editorial.css?v=3">\n'
+        p.append('  <link rel="stylesheet" href="/css/editorial.css?v=4">\n'
                  '  <script defer src="/js/editorial.js?v=2"></script>')
     p.append(B.page_nav("articles", depth=depth,
                         body_class="longform-page editorial-page" if editorial else "longform-page",
@@ -113,10 +114,18 @@ def render(src_rel, out_rel):
     p.append('\n    </article>\n  </main>\n')
     p.append(B.page_footer(depth=depth, extra_scripts="", pfx="", region="zw"))
 
+    html = "\n".join(p)
+    # Version the shared assets (nav.js, main.css …) so a cached copy of an
+    # older nav.js never loads stale partner code on a preview.
+    import stamp_assets as S
+    vers = {ref: S.short_hash(path) for path, ref in S.ASSETS.items() if S.short_hash(path)}
+    for rx, repl in S.build_patterns(vers):
+        html = rx.sub(lambda m, r=repl: m.group(1) + r, html)
+
     out_path = os.path.join(ROOT, out_rel)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(p))
+        f.write(html)
     print(f"Wrote /{out_rel}  ->  {canonical}")
 
 
