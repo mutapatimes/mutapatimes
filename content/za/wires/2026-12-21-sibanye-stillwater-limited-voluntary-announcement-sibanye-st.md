@@ -1,0 +1,16 @@
+---
+title: "SIBANYE STILLWATER LIMITED – Voluntary announcement – Sibanye-Stillwater disposes of certain South African gold surface assets to DRDGOLD Limited"
+date: 2026-12-21T05:30:00.000Z
+author: Moneyweb
+category: Business
+image: 
+summary: "SIBANYE STILLWATER LIMITED – Voluntary announcement – Sibanye-Stillwater disposes of certain South African gold surface assets to DRDGOLD Limited"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMExKdGJHUUp5VmVLd1ltaGExbmZ2bmtkVjZTT3BUSGZ6WC1YbngxUlhoNVVHY1FrY3pmY0ZYcGp3aEd5X3dYVWY5aUY5d21iQ0VBOV9wVHBfT0RPSmJhODBUZU0ydVpPakRmOXpEcU9MSWFHS25mLTlVdkgzOTJlRG53a1FvRVFQVU52RlFQRnFWVkhFNm9aVi1TUFlhNG1yR3ktVlUtamlQbV9fMThwVzdFTlZlWmFHR0sxZHgzLW11bVdBWGNJOXBXMFdZYlgxOXVIVjZQbkJYcjBtWnJOWjRoWkxHWVlneFJabDU2MVRfeGRGU2lNaS1CWTJjZlhqdWE3eWtQZ09UZw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Moneyweb.*
+[Read original article](https://news.google.com/rss/articles/CBMiigJBVV95cUxOMExKdGJHUUp5VmVLd1ltaGExbmZ2bmtkVjZTT3BUSGZ6WC1YbngxUlhoNVVHY1FrY3pmY0ZYcGp3aEd5X3dYVWY5aUY5d21iQ0VBOV9wVHBfT0RPSmJhODBUZU0ydVpPakRmOXpEcU9MSWFHS25mLTlVdkgzOTJlRG53a1FvRVFQVU52RlFQRnFWVkhFNm9aVi1TUFlhNG1yR3ktVlUtamlQbV9fMThwVzdFTlZlWmFHR0sxZHgzLW11bVdBWGNJOXBXMFdZYlgxOXVIVjZQbkJYcjBtWnJOWjRoWkxHWVlneFJabDU2MVRfeGRGU2lNaS1CWTJjZlhqdWE3eWtQZ09UZw?oc=5)
