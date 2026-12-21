@@ -54,7 +54,8 @@ jobs:
         run: python3 scripts/build_city_pages.py
 
       - name: Stamp cache-busting asset versions (nav.js / main.css)
-        run: python3 scripts/stamp_assets.py
+        # Only the pages this workflow builds; a full-repo walk takes 40+ minutes.
+        run: python3 scripts/stamp_assets.py articles authors harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html
 
       - name: Commit and push rebuilt static pages
         run: |
@@ -65,5 +66,16 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Rebuild static pages after CMS edit [automated]"
-            git push
+            for i in 1 2 3 4 5; do
+              if git push; then
+                echo "Pushed on attempt $i"
+                exit 0
+              fi
+              echo "Push rejected, rebasing onto remote main (attempt $i/5)"
+              # Shallow clone: fetch enough history for a merge base.
+              git fetch --depth=200 origin main || exit 1
+              git rebase -X theirs origin/main || exit 1
+              sleep $((RANDOM % 4 + 2))
+            done
+            exit 1
           fi

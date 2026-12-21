@@ -68,6 +68,35 @@ def main():
         return
     print("Asset versions:", ", ".join(f"{k}={v}" for k, v in versions.items()))
 
+    # Scoped run: `stamp_assets.py articles authors x.html` stamps only those
+    # paths and leaves the global cache alone, so the next full run still
+    # walks everything else.
+    scope = sys.argv[1:]
+    if scope:
+        pats = build_patterns(versions)
+        files = []
+        for target in scope:
+            full = os.path.join(ROOT, target)
+            if os.path.isdir(full):
+                for dp, _dn, fns in os.walk(full):
+                    files += [os.path.join(dp, f) for f in fns if f.endswith(".html")]
+            elif full.endswith(".html") and os.path.exists(full):
+                files.append(full)
+        changed = 0
+        for fp in files:
+            try:
+                html = open(fp, encoding="utf-8").read()
+            except OSError:
+                continue
+            new = html
+            for rx, repl in pats:
+                new = rx.sub(lambda m: m.group(1) + repl, new)
+            if new != html:
+                open(fp, "w", encoding="utf-8").write(new)
+                changed += 1
+        print(f"Scoped stamp: {len(files)} files, stamped {changed}.")
+        return
+
     # This script is the unconditional last step of four different CI
     # workflows (fetch-news, fetch-news-regions, rebuild-articles,
     # rebuild-microsites), each running many times a day. A full walk over
