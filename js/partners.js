@@ -421,6 +421,47 @@
     return { key: zw ? 'zw' : 'abroad', headline: fill(v.headline), line: fill(v.line) };
   }
 
+  // Muted, looping partner video: plays only in view; poster only for
+  // reduced motion or Save-Data. GA4 partner_video at 25/50/100% of the first play.
+  function storyVideo(u, slot, box) {
+    var v = D.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'none';
+    v.poster = u.poster || '';
+    v.width = u.w; v.height = u.h;
+    v.setAttribute('aria-hidden', 'true');
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData || !('IntersectionObserver' in W)) return v;
+    var loaded = false, sent = {};
+    v.addEventListener('error', function () { v.removeAttribute('src'); }, true);
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return;
+      var pc = v.currentTime / v.duration;
+      [25, 50, 100].forEach(function (m) {
+        if (!sent[m] && pc >= (m === 100 ? 0.97 : m / 100)) {
+          sent[m] = true;
+          if (typeof W.gtag === 'function') {
+            W.gtag('event', 'partner_video', {
+              partner: DATA.partners[u.p].name, link_id: u.id, slot: slot, page_type: pageKey, percent: m
+            });
+          }
+        }
+      });
+    });
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= 0.5) {
+          if (!loaded) { v.src = u.video; loaded = true; }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    }, { threshold: [0, 0.5] }).observe(v);
+    return v;
+  }
+
   // Partner story card: looks like a feed story, labelled as partner content.
   function storyBlock(u, slot) {
     var box = el('aside', 'mtp mtp--story');
@@ -431,12 +472,17 @@
     a.rel = 'sponsored noopener';
     a.addEventListener('click', function () { ga('partner_click', u, slot); });
     var fig = el('div', 'mtp-story-img');
-    var img = new Image();
-    img.src = u.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-    img.width = u.w; img.height = u.h;
-    if (u.focus) img.style.objectPosition = u.focus;
-    img.addEventListener('error', function () { box.remove(); });
-    fig.appendChild(img);
+    if (u.video) {
+      fig.className += ' mtp-story-img--video';
+      fig.appendChild(storyVideo(u, slot, box));
+    } else {
+      var img = new Image();
+      img.src = u.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.width = u.w; img.height = u.h;
+      if (u.focus) img.style.objectPosition = u.focus;
+      img.addEventListener('error', function () { box.remove(); });
+      fig.appendChild(img);
+    }
     var text = el('div', 'mtp-story-text');
     var meta = el('p', 'mtp-story-meta');
     meta.appendChild(el('span', 'mtp-story-marker', 'Partner content'));
@@ -497,10 +543,10 @@
     if (feed) {
       var RANKS = [2, 7, 12, 17];
       // A different format in each position, so a single brand never repeats a shape.
-      // Positions 1 and 3 prefer partner photographs where a brand supplies them.
-      var wideSlots = [['lifestyle', 'billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
+      // Position 1 prefers a partner video, then a photograph; position 3 a photograph.
+      var wideSlots = [['video', 'lifestyle', 'billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
                        ['lifestyle', 'leaderboard', 'panorama', 'billboard'], ['panorama', 'billboard', 'leaderboard']];
-      var narrowSlots = [['lifestyle', 'panorama', 'card', 'mobile'], ['mobile', 'panorama', 'card'],
+      var narrowSlots = [['video', 'lifestyle', 'panorama', 'card', 'mobile'], ['mobile', 'panorama', 'card'],
                          ['lifestyle', 'card', 'panorama', 'mobile'], ['panorama', 'mobile', 'card']];
       var feedAds = RANKS.map(function (r, i) {
         var slots = (wide ? wideSlots : narrowSlots)[i];

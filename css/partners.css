@@ -190,6 +190,8 @@
 .mtp-story-link:hover { text-decoration: none; }
 .mtp-story-img { aspect-ratio: 2 / 1; overflow: hidden; background: #f4f2ee; }
 .mtp-story-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.mtp-story-img--video { aspect-ratio: 16 / 9; background: #000; }
+.mtp-story-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mtp-story-link:hover .mtp-story-img img { transform: scale(1.02); }
 .mtp-story-text { padding: 20px 32px 28px; text-align: left; }
 .mtp-story-meta {
@@ -225,6 +227,7 @@
 .mtp-story-cta { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; font-weight: 600; }
 @media (max-width: 640px) {
   .mtp-story-img { aspect-ratio: 16 / 10; }
+  .mtp-story-img--video { aspect-ratio: 16 / 9; }
   .mtp-story-text { padding: 16px 16px 22px; }
   .mtp-story-title { font-size: 1.25em; }
 }

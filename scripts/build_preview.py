@@ -53,8 +53,8 @@ def render(src_rel, out_rel):
                          "article", og_image, depth=depth, robots="noindex, nofollow", pfx=""))
     if editorial:
         # Editorial template: scroll-driven lead, statement, pinned steps, full-screen video.
-        p.append('  <link rel="stylesheet" href="/css/editorial.css?v=4">\n'
-                 '  <script defer src="/js/editorial.js?v=2"></script>')
+        p.append('  <link rel="stylesheet" href="/css/editorial.css?v=5">\n'
+                 '  <script defer src="/js/editorial.js?v=3"></script>')
     p.append(B.page_nav("articles", depth=depth,
                         body_class="longform-page editorial-page" if editorial else "longform-page",
                         pfx="", region="zw"))

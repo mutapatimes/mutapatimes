@@ -126,6 +126,47 @@
     }, { threshold: [0, 0.5] }).observe(box);
   });
 
+  // 5b. Full-screen video from our own file: <figure class="ed-video" data-mp4="…">
+  [].forEach.call(D.querySelectorAll('.ed-video[data-mp4]'), function (box) {
+    var frame = box.querySelector('.ed-video-frame');
+    var btn = box.querySelector('.ed-video-sound');
+    box.classList.add('ed-video--file');
+    var v = D.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = 'none';
+    if (box.getAttribute('data-poster')) v.poster = box.getAttribute('data-poster');
+    v.setAttribute('aria-label', box.getAttribute('data-title') || 'Video');
+    var loaded = false;
+    function load() { if (!loaded) { v.src = box.getAttribute('data-mp4'); loaded = true; } }
+    function play() {
+      load();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); });
+    frame.appendChild(v);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        v.muted = !v.muted;
+        if (!v.muted) { v.volume = 0.8; play(); }
+        btn.textContent = v.muted ? 'Sound on' : 'Sound off';
+        btn.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+      });
+    }
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData || !('IntersectionObserver' in W)) {
+      if (btn) btn.textContent = 'Play with sound';
+      return;
+    }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= 0.5) play();
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: [0, 0.5] }).observe(box);
+  });
+
   // Frame loop
   if (!tasks.length) return;
   var ticking = false;

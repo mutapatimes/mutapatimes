@@ -49,6 +49,13 @@ Connecting to unfamiliar networks can expose inadequately protected communicatio
 
 For diplomats travelling internationally, digital security should become as routine as arranging accommodation, transportation and visas. The objective is not to avoid technology, but to use it with an awareness of the environment in which it operates.
 
+<figure class="ed-video ed-bleed" data-mp4="/img/partners/nordvpn/video/what-is-nordvpn-1080.mp4" data-poster="/img/partners/nordvpn/video/what-is-nordvpn-poster.jpg" data-title="What is NordVPN">
+  <img class="ed-video-poster" src="/img/partners/nordvpn/video/what-is-nordvpn-poster.jpg" alt="What is NordVPN" loading="lazy">
+  <div class="ed-video-frame"></div>
+  <span class="ed-video-label">Partner</span>
+  <div class="ed-video-bar"><span>Presented by <strong>NordVPN</strong></span><button type="button" class="ed-video-sound" aria-pressed="false">Sound on</button></div>
+</figure>
+
 ## What every African diplomat should consider
 
 A modern diplomatic security routine should encompass several areas:

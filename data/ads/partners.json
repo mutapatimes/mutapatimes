@@ -103,6 +103,27 @@
   "_creatives_note": "Creatives supplied directly by a partner and hosted by us. slot 'lifestyle' = home feed story card: photo, headline, one line; 'tower' = tall sidebar unit. until = last day shown (YYYY-MM-DD). geo: copy for readers in Zimbabwe (zw) and elsewhere (abroad); {place} = reader's city, else country.",
   "creatives": [
     {
+      "id": "nv-video-what",
+      "p": "nordvpn",
+      "slot": "video",
+      "w": 1280,
+      "h": 720,
+      "img": "/img/partners/nordvpn/video/what-is-nordvpn-poster.jpg",
+      "poster": "/img/partners/nordvpn/video/what-is-nordvpn-poster.jpg",
+      "video": "/img/partners/nordvpn/video/what-is-nordvpn-720.mp4",
+      "href": "https://www.tkqlhce.com/click-101759706-15640654",
+      "headline": "Scams and surveillance online, and a private connection against them",
+      "line": "NordVPN encrypts browsing on phones and laptops.",
+      "geo": {
+        "zw": {
+          "headline": "Browsing in {place}, on an encrypted connection"
+        },
+        "abroad": {
+          "headline": "From {place} to Harare, on an encrypted connection"
+        }
+      }
+    },
+    {
       "id": "nv-life-home",
       "p": "nordvpn",
       "slot": "lifestyle",

@@ -139,6 +139,12 @@ body.editorial-page .article-longform-hero-inner { will-change: opacity, transfo
   pointer-events: none;
 }
 .ed-video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ed-video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Our own file has words on screen: keep the whole 16:9 frame on tall screens */
+@media (max-aspect-ratio: 1/1) {
+  .ed-video--file { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .ed-video--file .ed-video-frame { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+}
 .ed-video-poster {
   position: absolute;
   inset: 0;
