@@ -114,6 +114,51 @@ def cover():
     </section>"""
 
 
+def archive_selection(doc):
+    """Give three older originals a turn each Harare day."""
+    today = (NOW + timedelta(hours=2)).date()
+    cutoff = today - timedelta(days=30)
+    pool = []
+    seen = set()
+    for row in read('content/articles/index.json'):
+        if row.get('source_type') != 'original' or row.get('draft') or row.get('sponsored'):
+            continue
+        slug = row['slug']
+        image = row.get('image') or ''
+        url = f'/articles/{slug}.html'
+        if url in doc or 'where-to-stay-' in slug or image in seen:
+            continue
+        if not image.startswith('/img/') or image.startswith('/img/articles/auto/'):
+            continue
+        if not Path(image[1:]).is_file() or not Path(url[1:]).is_file():
+            continue
+        try:
+            published = date.fromisoformat((row.get('date') or '')[:10])
+        except ValueError:
+            continue
+        if published > cutoff:
+            continue
+        seen.add(image)
+        pool.append((published, url, image, row))
+    if not pool:
+        return ''
+    pool.sort(key=lambda item: item[1])
+    start = today.toordinal() % len(pool)
+    cards = []
+    for published, url, image, row in (pool[start:] + pool[:start])[:3]:
+        author = h(unescape(row.get('author') or 'The Mutapa Times'))
+        cards.append(f'''<a href="{h(url)}">
+          <img src="{h(image)}" alt="" loading="lazy" decoding="async">
+          <time datetime="{published}">{published.day} {published:%B %Y}</time>
+          <h3>{h(unescape(row['title']))}</h3>
+          <span>{author}</span>
+        </a>''')
+    return f'''<section class="archive-edition" aria-labelledby="archive-title">
+      <header><h2 id="archive-title">From the archive</h2><a href="/originals">All Originals</a></header>
+      <div>{''.join(cards)}</div>
+    </section>'''
+
+
 def originals():
     feature = read('data/feature-story.json')
     pinned = {EDUCATORS, feature['slug']}
@@ -190,6 +235,8 @@ def publish():
         doc = path.read_text()
         start,end = '<!-- editorial-start -->','<!-- editorial-end -->'
         doc = doc.split(start)[0]+start+("" if za else cover())+front(za,items)+("" if za else originals()+diplomatic)+end+doc.split(end)[1]
+        if not za:
+            doc = doc.replace('<!-- archive-selection -->', archive_selection(doc))
         path.write_text(doc)
     if not get_region('za').get('public_hubs'):
         return
