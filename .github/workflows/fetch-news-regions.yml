@@ -93,7 +93,7 @@ jobs:
                 exit 0
               fi
               echo "Push rejected — rebasing onto remote main (attempt $i/5)"
-              git pull --rebase origin main || exit 1
+              git pull --rebase --autostash origin main || exit 1
               sleep $((RANDOM % 4 + 2))
             done
             echo "All push attempts failed"

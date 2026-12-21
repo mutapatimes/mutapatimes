@@ -32,7 +32,7 @@ jobs:
             git commit -m "Rebuild partner ads [automated]"
             for i in 1 2 3 4 5; do
               if git push; then exit 0; fi
-              git pull --rebase origin main || exit 1
+              git pull --rebase --autostash origin main || exit 1
               sleep $((RANDOM % 4 + 2))
             done
             exit 1
