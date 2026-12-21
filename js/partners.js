@@ -373,7 +373,46 @@
     tick();
   }
 
+  // Partner story card: looks like a feed story, labelled as partner content.
+  function storyBlock(u, slot) {
+    var box = el('aside', 'mtp mtp--story');
+    box.setAttribute('aria-label', 'Partner content: ' + DATA.partners[u.p].name);
+    var a = el('a', 'mtp-story-link');
+    a.href = withSid(u.href, slot);
+    a.target = '_blank';
+    a.rel = 'sponsored noopener';
+    a.addEventListener('click', function () { ga('partner_click', u, slot); });
+    var fig = el('div', 'mtp-story-img');
+    var img = new Image();
+    img.src = u.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.width = u.w; img.height = u.h;
+    if (u.focus) img.style.objectPosition = u.focus;
+    img.addEventListener('error', function () { box.remove(); });
+    fig.appendChild(img);
+    var text = el('div', 'mtp-story-text');
+    var meta = el('p', 'mtp-story-meta');
+    meta.appendChild(el('span', 'mtp-story-marker', 'Partner content'));
+    meta.appendChild(D.createTextNode(' Presented by ' + DATA.partners[u.p].name));
+    text.appendChild(meta);
+    var h = el('h3', 'mtp-story-title');
+    h.textContent = u.headline || u.line;
+    text.appendChild(h);
+    if (u.headline && u.line) {
+      var d = el('p', 'mtp-story-desc');
+      d.textContent = u.line + ' ';
+      d.appendChild(el('span', 'mtp-story-cta', 'Get ' + DATA.partners[u.p].name));
+      text.appendChild(d);
+    }
+    a.appendChild(fig);
+    a.appendChild(text);
+    box.appendChild(a);
+    box.__unit = u; box.__slot = slot;
+    if (viewObs) viewObs.observe(box);
+    return box;
+  }
+
   function feedBlock(u, slot) {
+    if (u.line) return storyBlock(u, slot);
     var box = el('aside', 'mtp mtp--feed');
     box.setAttribute('aria-label', 'Partner: ' + DATA.partners[u.p].name);
     var head = el('div', 'mtp-feed-head');
@@ -382,20 +421,6 @@
     var link = creative(u, slot, 4000);
     box.appendChild(head);
     box.appendChild(link);
-    if (u.line) {
-      // Partner photograph with a one-line caption and a text link.
-      box.className += ' mtp--life';
-      if (u.focus) link.firstChild.style.objectPosition = u.focus;
-      var cap = el('p', 'mtp-life-line');
-      cap.textContent = u.line + ' ';
-      var cta = el('a', 'mtp-life-cta', 'Get ' + DATA.partners[u.p].name);
-      cta.href = withSid(u.href, slot + '-cta');
-      cta.target = '_blank';
-      cta.rel = 'sponsored noopener';
-      cta.addEventListener('click', function () { ga('partner_click', u, slot); });
-      cap.appendChild(cta);
-      box.appendChild(cap);
-    }
     link.firstChild.addEventListener('error', function () { box.remove(); });
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);

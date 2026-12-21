@@ -184,31 +184,52 @@
 }
 .mtp--feed .mtp-link img { object-fit: cover; }
 
-/* Partner photograph with a one-line caption */
-.mtp--life .mtp-link { aspect-ratio: 2 / 1 !important; overflow: hidden; }
-.mtp--life .mtp-link img { width: 100%; height: 100%; transition: transform .8s ease; }
-.mtp--life .mtp-link:hover img { transform: scale(1.02); }
-.mtp-life-line {
-  margin: 12px 0 0;
-  text-align: left;
+/* Partner story card in the home feed: a story's shape, a partner's label */
+.mtp--story { margin: 0; border-bottom: 1px solid var(--rule, #e4e1da); }
+.mtp-story-link { display: block; color: inherit; text-decoration: none; }
+.mtp-story-link:hover { text-decoration: none; }
+.mtp-story-img { aspect-ratio: 2 / 1; overflow: hidden; background: #f4f2ee; }
+.mtp-story-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.mtp-story-link:hover .mtp-story-img img { transform: scale(1.02); }
+.mtp-story-text { padding: 20px 32px 28px; text-align: left; }
+.mtp-story-meta {
+  margin: 0 0 8px;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 11px;
   font-weight: 500;
-  color: #1a1a1a;
+  color: #6a6a6a;
 }
-.mtp-life-cta {
-  color: #1a1a1a;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
+.mtp-story-marker {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 3px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+  background: #1a1a1a;
+  border-radius: 2px;
+  vertical-align: middle;
 }
+.mtp-story-title {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5em;
+  line-height: 1.22;
+  font-weight: 900;
+  color: var(--ink, #111);
+  transition: color .15s ease;
+}
+.mtp-story-link:hover .mtp-story-title { color: var(--accent, #c41e1e); }
+.mtp-story-desc { margin: 0; font-size: .92em; line-height: 1.6; color: var(--text, #333); }
+.mtp-story-cta { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; font-weight: 600; }
 @media (max-width: 640px) {
-  .mtp--life .mtp-link { aspect-ratio: 16 / 10 !important; }
-  .mtp-life-line { font-size: .95rem; }
+  .mtp-story-img { aspect-ratio: 16 / 10; }
+  .mtp-story-text { padding: 16px 16px 22px; }
+  .mtp-story-title { font-size: 1.25em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mtp--life .mtp-link img { transition: none; }
+  .mtp-story-img img { transition: none; }
 }
 
 /* Home sidebar skyscraper under the newsletter signup */
