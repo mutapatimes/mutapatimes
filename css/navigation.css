@@ -245,6 +245,6 @@ html body:not(.series-page) :is(.folio .titleDiv h1.title,.paper h1.title,.folio
 .city-page .city-filter-chips .articles-chip.active {color:#201c1c!important;text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:5px}
 .city-page .city-related-list {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
 .city-page .city-related-list a {font:17px/1.4 Georgia,serif;color:#201c1c;text-decoration:underline;text-decoration-color:#cecdc4;text-underline-offset:4px}
-html body .city-page .city-section-heading {color:#201c1c}
+html body .city-page .city-section-heading {color:#201c1c!important}
 .city-page .city-article--pinned {border:0;border-top:1px solid #201c1c;border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
 .city-page .city-article--pinned .city-article-cat {color:#575750}

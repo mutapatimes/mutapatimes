@@ -12405,3 +12405,4 @@ body.series-page .mtp-widget-title {color:#f4ede0;font:400 clamp(22px,2.4vw,28px
 body.series-page .mtp-label {color:rgba(244,237,224,.6)}
 body.series-page .mtp-label::before,body.series-page .mtp-label::after {background:rgba(244,237,224,.22)}
 body.series-page .mtp-by,body.series-page .mtp-by span {color:rgba(244,237,224,.7)}
+@media (max-width:700px){body.series-page .series-page-banner {margin-left:16px;margin-right:16px}}
