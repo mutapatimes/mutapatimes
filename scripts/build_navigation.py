@@ -872,7 +872,7 @@ def decorate(path,menu):
     doc = doc.replace('js/property-listings.js?v=services1', 'js/property-listings.js?v=prices3')
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=desks1">\n</head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=desks2">\n</head>',1)
     doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs2')
     path.write_text(reading_edition(doc, raw))
 

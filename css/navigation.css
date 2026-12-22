@@ -170,3 +170,16 @@ html body .folio #mainNav a {white-space:normal;text-align:center;line-height:1.
  html body .folio :is(.title-link,.section-brand) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  html body .section-heading:has(~ .desk-lead)>img {display:none}
 }
+
+/* Subscribe page */
+.sub-page{max-width:640px;padding:72px 22px 96px}
+.sub-page .sub-headline{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 16px}
+.sub-page .sub-deck{font-family:Georgia,'Times New Roman',serif;font-size:1.125rem;line-height:1.5;color:#3d3838;margin:0 0 40px}
+.sub-page .sub-form{max-width:none;margin:0 0 56px}
+.sub-page .sub-form-btn{font-size:.875rem;padding:14px 0 14px 12px}
+.sub-page .sub-form-btn:disabled{color:#6b6464;cursor:default}
+.sub-page .sub-meta{border-top:1px solid #201c1c;padding-top:0;gap:0}
+.sub-page .sub-meta>div{grid-template-columns:96px 1fr;padding:14px 0;border-bottom:1px solid rgba(32,28,28,.14)}
+.sub-page .sub-meta dt{font-size:.8125rem;font-weight:500;color:#6b6464}
+.sub-page .sub-meta dd{font-family:Georgia,'Times New Roman',serif;font-size:1rem;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.sub-page{padding:40px 20px 64px}.sub-page .sub-meta>div{grid-template-columns:80px 1fr;gap:12px}}
