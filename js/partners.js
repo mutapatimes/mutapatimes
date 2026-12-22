@@ -80,7 +80,7 @@
   function brandWeight(key) {
     var p = DATA.partners[key], w = 1;
     (p.ctx || []).forEach(function (c) { if (ctx[c]) w = 4; });
-    return w;
+    return w * (p.boost || 1);
   }
   function pickWeighted(list, wf) {
     var total = 0, i;

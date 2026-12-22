@@ -34,7 +34,7 @@
     document.head.appendChild(pcss);
     var pjs = document.createElement('script');
     pjs.async = true;
-    pjs.src = '/js/partners.js?v=7';
+    pjs.src = '/js/partners.js?v=8';
     document.body.appendChild(pjs);
   }
 

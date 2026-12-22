@@ -273,7 +273,7 @@ def main():
 
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "partners": {k: {kk: v[kk] for kk in ("name", "ctx") if kk in v}
+        "partners": {k: {kk: v[kk] for kk in ("name", "ctx", "boost") if kk in v}
                      for k, v in partners.items() if not v.get("off")},
         # One brand per page type, e.g. {"home": "nordvpn"}; others rotate.
         "pages": json.load(open(PARTNERS, encoding="utf-8")).get("pages", {}),
