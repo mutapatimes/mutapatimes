@@ -69,7 +69,7 @@
     if (/^[1-4]$/.test(query.get('beds'))) beds.value = query.get('beds');
     function select() {
       var heading = document.querySelector('.prop-listings-header .prop-section-title');
-      if (heading) heading.textContent = current === 'rentals' ? 'Monthly rentals' : 'For sale above US$300,000';
+      if (heading) heading.textContent = current === 'rentals' ? 'To rent' : 'For sale';
       var term = area.value.trim().toLowerCase();
       var rows = (data[current] || []).filter(function (row) {
         return (row.location || '').toLowerCase().includes(term) &&
