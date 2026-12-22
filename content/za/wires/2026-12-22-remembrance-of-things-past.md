@@ -1,0 +1,16 @@
+---
+title: "Remembrance of Things Past"
+date: 2026-12-22T06:40:43.000Z
+author: Daily Maverick
+category: Culture
+image: 
+summary: "Remembrance of Things Past"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSWNlLXBuOERNMUtaOGhQeWdlaldlNVJHdWstWlNhX0NhbFZ6X096Qmp5LXFPWXFObldRMENNdHRzRVlEWGlNSVI2TlJNeVBsa2RNQ2hZNkQ3OVdTOEstZGtNeWstcXoxMGRtaE1lcVdsRjJZaTdILWhuUVdTekgyaE9FcWs5ZUNvT2Z2TXFsQ3lpd3BNbnZxS0UxYlI0UEpNTlpQY0Q4N2lPUnBRUXUyUW9EY0JGOWNxVkd6dEFoM3AwVlRaMEd4OXo2d0M0dHk1RjlRdUhKZUVkVG5DNmQwQ1hieDFWdlJ1ekppNGJ3?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMi7gFBVV95cUxPSWNlLXBuOERNMUtaOGhQeWdlaldlNVJHdWstWlNhX0NhbFZ6X096Qmp5LXFPWXFObldRMENNdHRzRVlEWGlNSVI2TlJNeVBsa2RNQ2hZNkQ3OVdTOEstZGtNeWstcXoxMGRtaE1lcVdsRjJZaTdILWhuUVdTekgyaE9FcWs5ZUNvT2Z2TXFsQ3lpd3BNbnZxS0UxYlI0UEpNTlpQY0Q4N2lPUnBRUXUyUW9EY0JGOWNxVkd6dEFoM3AwVlRaMEd4OXo2d0M0dHk1RjlRdUhKZUVkVG5DNmQwQ1hieDFWdlJ1ekppNGJ3?oc=5)

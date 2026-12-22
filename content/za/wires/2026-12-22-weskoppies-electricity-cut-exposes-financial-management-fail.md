@@ -1,0 +1,16 @@
+---
+title: "Weskoppies electricity cut exposes financial management failures at Gauteng health department"
+date: 2026-12-22T09:45:24.000Z
+author: TimesLIVE
+category: Health
+image: 
+summary: "Weskoppies electricity cut exposes financial management failures at Gauteng health department"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQUWp6ZFFwLV9Bd1lqZ3FQREs1OEROVEd2YWFSRUJ5QWpMYkJTbmFEbU1HX1prMngxZXVFSkR4anFDQ0VjM2VyTjJpSkp6dWp4SjUwUzE0T3hQS1phWDF1bjNKWW1Zam14NTdVLVZYLTlZcFZvZzZ1SDRuT2ZxSFdmVXJSWUQyd2FIYl8yNVNNbDZaOHYxZzlHbmxyQ1VRWVp6bXh1SU5DLW5Sc2RkcmtaUjFERXQ4N0FXQ1Vib2RaSHFtZXAxVmtsa1dOSjFpTkNDU3g1ZmFLQ1EzNlRTbDNBSkJkbjJUZw?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by TimesLIVE.*
+[Read original article](https://news.google.com/rss/articles/CBMi5gFBVV95cUxQUWp6ZFFwLV9Bd1lqZ3FQREs1OEROVEd2YWFSRUJ5QWpMYkJTbmFEbU1HX1prMngxZXVFSkR4anFDQ0VjM2VyTjJpSkp6dWp4SjUwUzE0T3hQS1phWDF1bjNKWW1Zam14NTdVLVZYLTlZcFZvZzZ1SDRuT2ZxSFdmVXJSWUQyd2FIYl8yNVNNbDZaOHYxZzlHbmxyQ1VRWVp6bXh1SU5DLW5Sc2RkcmtaUjFERXQ4N0FXQ1Vib2RaSHFtZXAxVmtsa1dOSjFpTkNDU3g1ZmFLQ1EzNlRTbDNBSkJkbjJUZw?oc=5)
