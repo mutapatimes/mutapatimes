@@ -117,13 +117,26 @@ def render_pinned_stay(a, pfx=""):
     href = f"{pfx}/articles/{slug}.html"
     summary_block = f'  <p class="city-article-summary">{esc(summary)}</p>' if summary else ""
     return (
-        f'<article class="city-article city-article--pinned">'
-        f'  <p class="city-article-pin">Pinned guide &middot; Where to stay</p>'
-        f'  <h3 class="city-article-title"><a href="{esc(href)}">{esc(title)}</a></h3>'
+        f'<article class="city-article city-article--pinned">{city_photo(a)}<div class="city-article-body">'
+        f'<span class="city-article-cat">Where to stay</span>'
+        f'<h3 class="city-article-title"><a href="{esc(href)}">{esc(title)}</a></h3>'
         f'{summary_block}'
-        f'  <p class="city-article-meta"><span class="city-article-cat">Travel</span><time>By Tendai Kuwanda</time></p>'
-        f'</article>'
+        f'<p class="city-article-meta"><time>Tendai Kuwanda</time></p>'
+        f'</div></article>'
     )
+
+
+
+def plain_context(text):
+    """City context without the sentences about the newspaper itself."""
+    return ' '.join(x for x in re.split(r'(?<=\.) ', text) if 'Mutapa Times' not in x)
+
+def city_photo(a):
+    image = a.get("image") or ""
+    if not re.match(r"(https://|/img/)", image):
+        return ""
+    return (f'<img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" '
+            f'src="{esc(image)}" alt="" onerror="this.remove()">')
 
 
 def render_article_row(a, idx, pfx=""):
@@ -133,19 +146,15 @@ def render_article_row(a, idx, pfx=""):
     cat = (a.get("category") or "").strip()
     when = format_date(a.get("date", ""))
     href = f"{pfx}/articles/{slug}.html"
-    bg_cls = " city-article--alt" if idx % 2 else ""
-    summary_block = f'  <p class="city-article-summary">{esc(summary)}</p>' if summary else ""
+    summary_block = f'<p class="city-article-summary">{esc(summary)}</p>' if summary else ""
     cat_block = f'<span class="city-article-cat">{esc(cat)}</span>' if cat else ""
-    time_block = f'<time>{esc(when)}</time>' if when else ""
+    time_block = f'<p class="city-article-meta"><time>{esc(when)}</time></p>' if when else ""
     return (
-        f'<article class="city-article{bg_cls}">'
-        f'  <h3 class="city-article-title"><a href="{esc(href)}">{esc(title)}</a></h3>'
-        f'{summary_block}'
-        f'  <p class="city-article-meta">'
+        f'<article class="city-article">{city_photo(a)}<div class="city-article-body">'
         f'{cat_block}'
-        f'{time_block}'
-        f'  </p>'
-        f'</article>'
+        f'<h3 class="city-article-title"><a href="{esc(href)}">{esc(title)}</a></h3>'
+        f'{summary_block}{time_block}'
+        f'</div></article>'
     )
 
 
@@ -434,26 +443,24 @@ def build_page(city, all_articles, other_cities, meta, pfx):
         data-city-lon="{city['lon']}">
 
     <header class="page-hero">
-      <h1 class="page-hero-headline">{esc(city['name'])} news, <em>today.</em></h1>
-      <p class="page-hero-deck">Latest {esc(city['name'])} headlines from across {country} — business, politics, sport, weather and culture. Updated continuously from local newsrooms and international wires.</p>
+      <h1 class="page-hero-headline">{esc(city['name'])}</h1>
     </header>
 
     <!-- Weather card — populated by /js/city.js on load -->
     <section class="city-weather" id="cityWeather" aria-label="{esc(city['name'])} weather">
       <div class="city-weather-inner">
-        <div class="city-weather-label">{esc(city['name'].upper())} WEATHER</div>
         <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc">Loading current conditions…</div>
+        <div class="city-weather-desc" id="cityWxDesc"></div>
         <div class="city-weather-extra" id="cityWxExtra"></div>
       </div>
     </section>
 
     <!-- SEO-anchor copy -->
     <section class="city-context">
-      <p>{esc(city['context'])}</p>
+      <p>{esc(plain_context(city['context']))}</p>
     </section>
 
-    <h2 class="city-section-heading">Latest {esc(city['name'])} headlines</h2>
+    <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
     <div class="articles-search-wrap">
@@ -481,16 +488,12 @@ def build_page(city, all_articles, other_cities, meta, pfx):
     </div>
 {hotels_rail}
     <aside class="city-related" aria-label="Other {country} cities">
-      <h2 class="city-section-heading">Other {country} cities</h2>
+      <h2 class="city-section-heading">Cities</h2>
       <ul class="city-related-list">
 {related}
       </ul>
     </aside>
 
-    <section class="city-context city-context--foot">
-      <h2>About {esc(city['name'])} news on The Mutapa Times</h2>
-      <p>The Mutapa Times is an independent business and intelligence newspaper for {demonym_pl} at home and in the diaspora. Our {esc(city['name'])} desk aggregates coverage from local {demonym_adj} newsrooms — {local_sources} — alongside international wires from Reuters, Bloomberg, BBC, AP, Al Jazeera and The Guardian. Pages refresh several times a day. Coordinates: {city['lat']:.4f}, {city['lon']:.4f}.</p>
-    </section>
   </main>
 
   <hr class="dateHr">
@@ -502,7 +505,7 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 <script defer src="/js/vendor/modernizr-3.8.0.min.js"></script>
 {region_js}<script defer src="/js/stories.js"></script>
 <script defer src="/js/nav.js"></script>
-{sponsors_script}<script defer src="/js/city.js"></script>
+{sponsors_script}<script defer src="/js/city.js?v=rows2"></script>
 {hotels_script}<script>
 if ('serviceWorker' in navigator) {{
   window.addEventListener('load', function() {{ navigator.serviceWorker.register('/sw.js'); }});

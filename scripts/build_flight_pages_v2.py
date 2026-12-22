@@ -16,7 +16,7 @@ Differences from v1:
 Run:
   python3 scripts/build_flight_pages_v2.py
 """
-import json, html, datetime
+import json, html, datetime, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,264 +156,121 @@ TRACKING = """<!-- impact.com Universal Tracking Tag (UTT) -->
 # ---------------------------------------------------------------------------
 
 CSS = """
-/* Flight pages v2 — readability-first */
-body { background: #fbfaf6; }
-.fl-page { color: var(--text); }
+/* Flight and airport pages: house style (Dec 2026). Flat rows, hairlines, Georgia. */
+.fl-page main {max-width:1080px;margin:0 auto;padding:0 24px 40px;color:#201c1c}
+.fl-hero {padding:28px 0 8px}
+.fl-eyebrow {font:400 14px/1.4 Arial,sans-serif;color:#575750;margin:0 0 10px}
+.fl-eyebrow a {color:inherit;text-decoration:underline;text-decoration-color:#c9c4b8;text-underline-offset:3px}
+.fl-title {font:400 clamp(40px,5.4vw,64px)/1.05 Georgia,serif;letter-spacing:-.01em;color:#201c1c;margin:0 0 14px;max-width:20ch}
+.fl-stand {font:400 19px/1.5 Georgia,serif;color:#44443d;margin:0;max-width:60ch}
+.fl-rule {border:0;border-top:1px solid #201c1c;margin:28px 0 0;width:100%;height:0;background:none}
 
-/* HERO — full-bleed feeling, generous padding */
-.fl-hero { padding: 60px 24px 32px; max-width: 1200px; margin: 0 auto; }
-.fl-hero-inner { max-width: 1080px; }
-.fl-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0; text-transform: none; color: var(--accent);
-  font-weight: 700; margin: 0 0 14px; }
-.fl-eyebrow a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-.fl-eyebrow a:hover { border-bottom-color: var(--accent); }
-.fl-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: clamp(2.2em, 5.5vw, 3.6em); line-height: 1.05; color: var(--ink);
-  margin: 0 0 18px; letter-spacing: -0.022em; max-width: 18ch; }
-.fl-stand { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.05em, 1.6vw, 1.25em);
-  line-height: 1.55; color: var(--text-mid); margin: 0; max-width: 56ch;
-  font-weight: 400; }
-.fl-rule { width: 56px; height: 3px; background: var(--accent); border: 0; margin: 22px 0 0; }
+.fl-facts {display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:24px 0 8px}
+.fl-fact {border-top:1px solid #d9d4c8;padding:12px 0 6px}
+.fl-fact-label {font:400 13px/1.4 Arial,sans-serif;color:#6b675e;margin:0 0 4px}
+.fl-fact-value {font:400 22px/1.25 Georgia,serif;color:#201c1c;margin:0;font-variant-numeric:lining-nums}
 
-/* QUICKFACTS strip — large numbers, scan-friendly */
-.fl-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px; max-width: 1080px; margin: 32px auto 12px; padding: 0 24px; }
-.fl-fact { padding: 18px 20px; background: #fff; border: 1px solid var(--rule);
-  border-radius: 10px; }
-.fl-fact-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.66em;
-  letter-spacing: 0; text-transform: none; color: var(--text-light);
-  margin: 0 0 6px; font-weight: 600; }
-.fl-fact-value { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5em;
-  line-height: 1.1; color: var(--ink); margin: 0; font-weight: 700;
-  letter-spacing: -0.01em; }
+.fl-hero-img {margin:20px 0 0}
+.fl-hero-img-inner {aspect-ratio:21/9;background:#eee9df;overflow:hidden}
+.fl-hero-img-inner img {width:100%;height:100%;object-fit:cover;display:block}
 
-/* WIDGET — wider than prose, gets its own breathing room */
-.fl-widget-wrap { max-width: 1080px; margin: 26px auto 36px; padding: 0 24px; }
-.fl-widget-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0; text-transform: none; color: var(--text-light);
-  margin: 0 0 10px; font-weight: 700; }
-.fl-widget { background: #fff; border: 1px solid var(--rule); border-radius: 10px;
-  padding: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); }
+.fl-fare {margin:28px 0 0}
+.fl-fare-inner {display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:end;border-top:1px solid #201c1c;border-bottom:1px solid #d9d4c8;padding:14px 0 16px}
+.fl-fare-label {font:400 13px/1.4 Arial,sans-serif;color:#6b675e;margin:0 0 4px}
+.fl-fare-pulse {display:none}
+.fl-fare-price {font:400 clamp(34px,4vw,44px)/1.05 Georgia,serif;color:#201c1c;margin:0;font-variant-numeric:lining-nums tabular-nums}
+.fl-fare-meta {font:15px/1.5 Arial,sans-serif;color:#44443d;margin:6px 0 0}
+.fl-fare-meta strong {font-weight:600;color:#201c1c}
+.fl-fare-asof {font:13px/1.5 Arial,sans-serif;color:#6b675e;margin:4px 0 0}
+.fl-fare-cta {font:15px/1.4 Arial,sans-serif;color:#201c1c;text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:4px;white-space:nowrap}
+.fl-fare-cta:hover {color:#8b1a1a}
 
-/* SECTION SHELL — numbered eyebrow + big serif h2 + tight rule */
-.fl-section { max-width: 1080px; margin: 56px auto 0; padding: 0 24px; }
-.fl-section-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.68em;
-  letter-spacing: 0; text-transform: none; color: var(--accent);
-  font-weight: 700; margin: 0 0 8px; display: flex; align-items: baseline; gap: 12px; }
-.fl-section-num { color: var(--text-light); font-weight: 500; }
-.fl-section-h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: clamp(1.55em, 2.6vw, 1.95em); line-height: 1.15; color: var(--ink);
-  margin: 0 0 18px; letter-spacing: -0.015em; max-width: 28ch; }
+.fl-widget-wrap {margin:28px 0 8px}
+.fl-widget-label {font:400 13px/1.4 Arial,sans-serif;color:#6b675e;margin:0 0 8px}
+.fl-widget {border-top:1px solid #d9d4c8;padding-top:10px}
 
-/* PROSE — narrower for readability, larger type, generous leading */
-.fl-prose { max-width: 64ch; margin: 0; font-family: 'Inter', system-ui, sans-serif; }
-.fl-prose p { font-size: 1.1em; line-height: 1.7; color: var(--text); margin: 0 0 18px; }
-.fl-prose p:first-child::first-letter {
-  font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: 3.2em; float: left; line-height: 0.9; margin: 4px 8px 0 0;
-  color: var(--ink);
-}
-.fl-prose ul, .fl-prose ol { font-size: 1.075em; line-height: 1.7;
-  padding-left: 24px; margin: 0 0 18px; color: var(--text); }
-.fl-prose li { margin-bottom: 8px; }
-.fl-prose li::marker { color: var(--accent); }
-.fl-prose a { color: var(--accent); text-decoration: none;
-  border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-.fl-prose a:hover { color: var(--ink); }
-.fl-prose strong { color: var(--ink); font-weight: 600; }
+.fl-section {margin:48px 0 0;display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:0 40px;border-top:1px solid #201c1c;padding-top:14px}
+.fl-section > * {grid-column:2}
+.fl-section > .fl-section-h2 {grid-column:1;grid-row:1 / span 20}
+.fl-section-eyebrow {display:none}
+.fl-section-h2 {font:400 clamp(22px,2.3vw,28px)/1.2 Georgia,serif;color:#201c1c;margin:0 0 14px;letter-spacing:0}
 
-/* TABLE — uses full section width */
-.fl-table-wrap { max-width: 1080px; overflow-x: auto; }
-.fl-table { width: 100%; border-collapse: collapse;
-  font-family: 'Inter', system-ui, sans-serif; font-size: 1em;
-  background: #fff; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
-  margin: 4px 0 22px; }
-.fl-table thead th { text-align: left; padding: 14px 18px; background: #fbfaf6;
-  border-bottom: 1px solid var(--rule); font-size: 0.7em; letter-spacing: 0;
-  text-transform: none; color: var(--text-light); font-weight: 700; white-space: nowrap; }
-.fl-table tbody td { padding: 14px 18px; border-bottom: 1px solid var(--rule);
-  color: var(--text); line-height: 1.55; }
-.fl-table tbody tr:last-child td { border-bottom: 0; }
-.fl-table tbody tr:hover { background: #fbfaf6; }
-.fl-table strong { color: var(--ink); }
-.fl-table .fl-mon-price { text-align: right; font-variant-numeric: tabular-nums;
-  font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--ink); }
+.fl-prose {max-width:66ch}
+.fl-prose p,.fl-prose li {font:400 18px/1.6 Georgia,serif;color:#2e2b26}
+.fl-prose p {margin:0 0 16px}
+.fl-prose ul,.fl-prose ol {padding-left:0;margin:0 0 16px;list-style:none}
+.fl-prose li {border-top:1px solid #e4e0d6;padding:10px 0}
+.fl-prose li:first-child {border-top:0;padding-top:0}
+.fl-prose a {color:#201c1c;text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:3px}
+.fl-prose strong {font-weight:700;color:#201c1c}
 
-/* Live-fare callout: cheapest fare observed for this route today */
-.fl-fare { max-width: 1080px; margin: 22px auto 0; padding: 0 24px; }
-.fl-fare-inner { background: linear-gradient(135deg, #fbfaf6 0%, #f3eedf 100%);
-  border: 1px solid var(--rule); border-left: 4px solid #1f7a3e;
-  border-radius: 10px; padding: 18px 22px;
-  display: grid; grid-template-columns: 1fr auto; gap: 14px 24px;
-  align-items: center; font-family: 'Inter', system-ui, sans-serif; }
-.fl-fare-label { font-size: 0.7em; letter-spacing: 0; text-transform: none;
-  color: #1f7a3e; font-weight: 700; margin: 0 0 4px;
-  display: inline-flex; align-items: center; gap: 8px; }
-.fl-fare-pulse { width: 7px; height: 7px; background: #1f7a3e; border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(31,122,62,0.6); animation: flFarePulse 2s infinite; }
-@keyframes flFarePulse {
-  0%   { box-shadow: 0 0 0 0 rgba(31,122,62,0.6); }
-  70%  { box-shadow: 0 0 0 7px rgba(31,122,62,0); }
-  100% { box-shadow: 0 0 0 0 rgba(31,122,62,0); }
-}
-.fl-fare-price { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: clamp(1.6em, 3vw, 2.1em); color: var(--ink); margin: 0;
-  line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.fl-fare-meta { font-size: 0.9em; color: var(--text-mid); margin: 4px 0 0;
-  line-height: 1.5; }
-.fl-fare-meta strong { color: var(--ink); }
-.fl-fare-asof { font-size: 0.72em; color: var(--text-light); margin: 6px 0 0;
-  letter-spacing: 0.04em; }
-.fl-fare-cta { font-family: 'Inter', system-ui, sans-serif; font-weight: 600;
-  font-size: 0.92em; padding: 10px 18px; background: var(--ink); color: #fff;
-  text-decoration: none; border-radius: 6px; white-space: nowrap;
-  align-self: center; }
-.fl-fare-cta:hover { background: var(--accent); color: #fff; text-decoration: none; }
-@media (max-width: 640px) {
-  .fl-fare-inner { grid-template-columns: 1fr; }
-  .fl-fare-cta { justify-self: start; }
-}
+.fl-table-wrap {overflow-x:auto}
+.fl-page .fl-table th,.fl-page .fl-table td {text-align:left}
+.fl-table {width:100%;border-collapse:collapse;font:15px/1.5 Arial,sans-serif;margin:0 0 18px}
+.fl-table thead th {text-align:left;font:400 13px/1.4 Arial,sans-serif;color:#6b675e;padding:0 14px 8px 0;border-bottom:1px solid #201c1c;white-space:nowrap}
+.fl-table tbody td {padding:12px 14px 12px 0;border-bottom:1px solid #e4e0d6;color:#2e2b26;vertical-align:top}
+.fl-table strong {font:400 17px/1.3 Georgia,serif;color:#201c1c}
+.fl-table .fl-mon-price {text-align:right;font:400 17px/1.3 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#201c1c}
 
-/* PULLOUT callout — for key insights */
-.fl-pullout { max-width: 720px; margin: 24px 0;
-  padding: 22px 26px; background: #fff; border: 1px solid var(--rule);
-  border-left: 4px solid var(--accent); border-radius: 8px;
-  font-family: 'Playfair Display', Georgia, serif; font-style: normal;
-  font-size: 1.2em; line-height: 1.45; color: var(--ink); font-weight: 700;
-  letter-spacing: -0.005em; }
+.fl-pullout {font:400 22px/1.4 Georgia,serif;color:#201c1c;margin:8px 0 18px;padding:12px 0;border-top:1px solid #d9d4c8;border-bottom:1px solid #d9d4c8;max-width:40ch}
 
-/* FAQ — accordion, generous padding */
-.fl-faq { max-width: 800px; margin: 0; }
-.fl-faq details { background: #fff; border: 1px solid var(--rule); border-radius: 10px;
-  padding: 0; margin: 0 0 10px; transition: border-color 0.15s; }
-.fl-faq details[open] { border-color: var(--accent); }
-.fl-faq summary { padding: 18px 22px; font-weight: 600; cursor: pointer;
-  color: var(--ink); font-size: 1.075em; list-style: none;
-  font-family: 'Inter', system-ui, sans-serif; }
-.fl-faq summary::-webkit-details-marker { display: none; }
-.fl-faq summary::after { content: '＋'; float: right; color: var(--accent);
-  font-weight: 400; font-size: 1.3em; line-height: 1; }
-.fl-faq details[open] summary::after { content: '−'; }
-.fl-faq details > p { padding: 0 22px 20px; margin: 0; line-height: 1.7;
-  color: var(--text); font-size: 1.025em;
-  font-family: 'Inter', system-ui, sans-serif; }
+.fl-faq details {border-top:1px solid #e4e0d6}
+.fl-faq details:last-child {border-bottom:1px solid #e4e0d6}
+.fl-faq summary {font:400 18px/1.4 Georgia,serif;color:#201c1c;padding:14px 32px 14px 0;cursor:pointer;list-style:none;position:relative}
+.fl-faq summary::-webkit-details-marker {display:none}
+.fl-faq summary::after {content:'+';position:absolute;right:4px;top:12px;font:400 20px/1 Arial,sans-serif;color:#6b675e}
+.fl-faq details[open] summary::after {content:'\2212'}
+.fl-faq details > p {font:400 17px/1.6 Georgia,serif;color:#2e2b26;margin:0;padding:0 0 16px;max-width:66ch}
 
-/* CTA banner (eSIM cross-sell) */
-.fl-cta { max-width: 1080px; margin: 32px auto; padding: 0 24px; }
-.fl-cta-inner { background: linear-gradient(135deg, #fbfaf6 0%, #f5f0e0 100%);
-  border: 1px solid var(--rule); border-left: 4px solid var(--accent);
-  border-radius: 10px; padding: 22px 28px;
-  font-family: 'Inter', system-ui, sans-serif; }
-.fl-cta h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: 1.3em; margin: 0 0 6px; color: var(--ink); letter-spacing: -0.01em; }
-.fl-cta p { font-size: 1em; line-height: 1.6; color: var(--text-mid); margin: 0 0 12px; }
-.fl-cta a.fl-cta-btn { display: inline-block; padding: 10px 18px;
-  background: var(--ink); color: #fff; text-decoration: none;
-  font-weight: 600; border-radius: 6px; font-size: 0.95em;
-  transition: background 0.15s; }
-.fl-cta a.fl-cta-btn:hover { background: var(--accent); color: #fff; }
+.fl-cta {margin:48px 0 0;border-top:1px solid #201c1c;padding-top:14px}
+.fl-cta h3 {font:400 22px/1.25 Georgia,serif;color:#201c1c;margin:0 0 6px}
+.fl-cta p {display:none}
+.fl-cta a.fl-cta-btn {font:15px/1.4 Arial,sans-serif;color:#201c1c;text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:4px}
 
-/* RELATED grid */
-.fl-related { max-width: 1080px; margin: 32px auto; padding: 0 24px; }
-.fl-related-grid { display: grid; gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.fl-related-link { display: block; padding: 18px 20px; background: #fff;
-  border: 1px solid var(--rule); border-radius: 10px; text-decoration: none;
-  color: var(--text); font-family: 'Inter', system-ui, sans-serif;
-  transition: border-color 0.15s, transform 0.15s; }
-.fl-related-link:hover { border-color: var(--accent); transform: translateY(-2px);
-  text-decoration: none; color: var(--text); }
-.fl-related-link strong { color: var(--ink); display: block; margin-bottom: 4px;
-  font-size: 1.02em; font-weight: 600; }
-.fl-related-link span { font-size: 0.86em; color: var(--text-light); }
+.fl-related {margin:48px 0 0;border-top:1px solid #201c1c;padding-top:14px}
+.fl-related-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px}
+.fl-related-link {display:block;border-top:1px solid #e4e0d6;padding:12px 0 14px;text-decoration:none;color:#201c1c}
+.fl-related-link strong {display:block;font:400 18px/1.3 Georgia,serif;color:#201c1c;margin:0 0 4px}
+.fl-related-link span {font:14px/1.45 Arial,sans-serif;color:#575750}
+.fl-related-link:hover strong {text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:3px}
 
-/* SOURCES */
-.fl-sources { max-width: 1080px; margin: 40px auto 0; padding: 24px 24px 18px;
-  border-top: 2px solid var(--ink);
-  font-family: 'Inter', system-ui, sans-serif; }
-.fl-sources h2 { font-size: 0.74em; letter-spacing: 0; text-transform: none;
-  margin: 0 0 14px; color: var(--text-light); font-weight: 700;
-  font-family: 'Inter', system-ui, sans-serif; }
-.fl-sources ul { font-size: 0.95em; margin: 0 0 12px; padding-left: 24px;
-  line-height: 1.65; color: var(--text); }
-.fl-sources a { color: var(--ink); text-decoration: underline; }
-.fl-sources-note { font-size: 0.82em; color: var(--text-light); margin: 0;
-  line-height: 1.6; max-width: 64ch; }
+.fl-sources {display:none}
+.fl-back {margin:40px 0 0;font:15px/1.4 Arial,sans-serif}
+.fl-back a {color:#201c1c;text-decoration:underline;text-decoration-color:#c9c4b8;text-underline-offset:4px}
 
-.fl-back { text-align: center; margin: 40px 0 56px;
-  font-family: 'Inter', system-ui, sans-serif; }
-.fl-back a { font-size: 0.92em; color: var(--ink);
-  border-bottom: 1px solid var(--accent); text-decoration: none; padding-bottom: 2px; }
+/* Route index */
+.fl-corridors {display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:20px 0 0}
+.fl-corridor {display:block;border-top:1px solid #d9d4c8;padding:16px 0 18px;text-decoration:none;color:#201c1c}
+.fl-corridor:nth-child(-n+2) {border-top-color:#201c1c}
+.fl-corridor-route {font:400 13px/1.4 Arial,sans-serif;color:#575750;margin:0 0 4px}
+.fl-corridor-name {font:400 clamp(21px,2.2vw,26px)/1.2 Georgia,serif;color:#201c1c;margin:0 0 6px}
+.fl-corridor-meta {font:400 16px/1.5 Georgia,serif;color:#44443d;margin:0}
+.fl-corridor:hover .fl-corridor-name {text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:4px}
+.fl-corridor[data-status="planned"] {display:none}
 
-/* HUB-specific: corridor cards */
-.fl-corridors { display: grid; gap: 18px; padding: 0 24px 32px;
-  max-width: 1080px; margin: 24px auto 0;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.fl-corridor { display: flex; flex-direction: column; gap: 10px;
-  padding: 22px; border: 1px solid var(--rule); border-radius: 10px;
-  background: #fff; color: var(--text); text-decoration: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
-.fl-corridor:hover { border-color: var(--accent); text-decoration: none;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
-.fl-corridor-route { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0; color: var(--text-light); margin: 0;
-  text-transform: none; font-weight: 600; }
-.fl-corridor-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: 1.3em; line-height: 1.2; margin: 0; color: var(--ink);
-  letter-spacing: -0.01em; }
-.fl-corridor:hover .fl-corridor-name { color: var(--accent); }
-.fl-corridor-meta { font-family: 'Inter', system-ui, sans-serif; font-size: 0.92em;
-  color: var(--text-mid); margin: 4px 0 0; line-height: 1.55; }
-.fl-corridor[data-status="planned"] { opacity: 0.55; cursor: default; pointer-events: none; }
-.fl-corridor[data-status="planned"]::after { content: 'coming soon';
-  display: inline-block; font-size: 0.66em; letter-spacing: 0;
-  text-transform: none; color: var(--text-light); margin-top: 4px;
-  font-family: 'Inter', system-ui, sans-serif; }
+/* Live boards */
+.avionio-board {margin:28px 0 8px}
+.avionio-label {font:400 13px/1.4 Arial,sans-serif;color:#6b675e;margin:0 0 8px}
+.avionio-live-dot {display:none}
+.avionio-tabs {display:flex;gap:24px;border-bottom:1px solid #201c1c}
+.avionio-tab {background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 0;font:15px/1.4 Arial,sans-serif;color:#6b675e;cursor:pointer}
+.avionio-tab.is-active {color:#201c1c;border-bottom-color:#201c1c}
+.avionio-pane {display:none}
+.avionio-pane.is-active {display:block}
+.avionio-frame {width:100%;min-height:500px;display:block;border:0}
+.avionio-credit {font:12px/1.4 Arial,sans-serif;color:#6b675e;text-align:right;margin:6px 0 0}
+.avionio-credit a {color:inherit}
 
-/* Hero banner image (full-width) */
-.fl-hero-img { max-width: 1080px; margin: 4px auto 0; padding: 0 24px; }
-.fl-hero-img-inner { position: relative; border-radius: 12px; overflow: hidden;
-  border: 1px solid var(--rule); aspect-ratio: 21/9; background: #f0ece4; }
-.fl-hero-img-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 640px) {
-  .fl-hero-img-inner { aspect-ratio: 16/9; }
-}
-
-/* Live arrivals/departures board (Avionio) */
-.avionio-board { max-width: 1080px; margin: 26px auto 36px; padding: 0 24px; }
-.avionio-label { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72em;
-  letter-spacing: 0; text-transform: none; color: var(--text-light);
-  margin: 0 0 10px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-.avionio-live-dot { display: inline-block; width: 8px; height: 8px;
-  background: #28a745; border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(40,167,69,0.6);
-  animation: avionioPulse 2s infinite; }
-@keyframes avionioPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(40,167,69,0.6); }
-  70%  { box-shadow: 0 0 0 8px rgba(40,167,69,0); }
-  100% { box-shadow: 0 0 0 0 rgba(40,167,69,0); }
-}
-.avionio-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--rule); margin: 0; }
-.avionio-tab { background: none; border: 0; padding: 12px 22px;
-  font-family: 'Inter', system-ui, sans-serif; font-size: 0.95em; font-weight: 600;
-  color: var(--text-light); cursor: pointer; border-bottom: 2px solid transparent;
-  margin-bottom: -2px; transition: color 0.15s, border-color 0.15s; letter-spacing: 0.01em; }
-.avionio-tab:hover { color: var(--ink); }
-.avionio-tab.is-active { color: var(--accent); border-bottom-color: var(--accent); }
-.avionio-pane { display: none; background: #fff; border: 1px solid var(--rule);
-  border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
-.avionio-pane.is-active { display: block; }
-.avionio-frame { width: 100%; min-height: 500px; display: block; border: 0; }
-.avionio-credit { font-size: 0.78em; color: var(--text-light); text-align: right;
-  margin: 8px 0 0; font-family: 'Inter', system-ui, sans-serif; }
-.avionio-credit a { color: var(--text-mid); text-decoration: none;
-  border-bottom: 1px solid var(--rule); }
-
-@media (max-width: 640px) {
-  .fl-hero { padding: 40px 20px 24px; }
-  .fl-prose p:first-child::first-letter { font-size: 2.6em; }
-  .avionio-tab { padding: 10px 14px; font-size: 0.88em; }
+@media (max-width:760px) {
+  .fl-page main {padding:0 16px 32px}
+  .fl-hero {padding-top:12px}
+  .fl-facts {grid-template-columns:1fr 1fr}
+  .fl-section {display:block}
+  .fl-corridors {grid-template-columns:1fr}
+  .fl-corridor:nth-child(2) {border-top-color:#d9d4c8}
+  .fl-fare-inner {grid-template-columns:1fr}
+  .fl-hero-img-inner {aspect-ratio:16/9}
+  .fl-hero-img {margin-left:-16px;margin-right:-16px}
 }
 """
 
@@ -1357,7 +1214,7 @@ def render_corridor(slug, c):
             rows.append(f'        <tr><td><strong>{label}</strong></td><td class="fl-mon-price">{c["currency_sym"]}{int(m["price"]):,}</td><td>{html.escape(str(airline)) if airline else "—"}</td><td>{html.escape(stops_lbl)}</td><td>{dep[:10] if dep else "—"}</td></tr>')
         monthly_html = f'''<section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">03B</span><span>By month</span></p>
-    <h2 class="fl-section-h2">Cheapest fare each month</h2>
+    <h2 class="fl-section-h2">Fares by month</h2>
     <div class="fl-prose">
       <p>Cheapest fare observed for each month on the {c["origin_short"]} &mdash; {c["dest_short"]} corridor, aggregated from Travelpayouts cache. Use this to time your booking. Live prices for your specific dates are in the <a href="#fl-widget">search above</a>.</p>
     </div>
@@ -1384,7 +1241,7 @@ def render_corridor(slug, c):
             rows.append(f'        <tr><td><strong>{html.escape(str(airline))}</strong></td><td class="fl-mon-price">{c["currency_sym"]}{int(a["price"]):,}</td><td>{html.escape(stops_lbl)}</td><td>{dep[:10] if dep else "—"}</td></tr>')
         airline_live_html = f'''<section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">02B</span><span>Live by airline</span></p>
-    <h2 class="fl-section-h2">Cheapest right now, by airline</h2>
+    <h2 class="fl-section-h2">Fares by airline</h2>
     <div class="fl-table-wrap">
       <table class="fl-table">
         <thead><tr><th>Airline</th><th class="fl-mon-price">Cheapest seen</th><th>Stops</th><th>Departure</th></tr></thead>
@@ -1440,7 +1297,7 @@ def render_corridor(slug, c):
 
   <header class="fl-hero">
     <div class="fl-hero-inner">
-      <p class="fl-eyebrow"><a href="/flights/">Flights</a> &middot; {c["flag_from"]} {c["origin_short"]} → {c["flag_to"]} {c["dest_short"]} &middot; {MONTH_YEAR}</p>
+      <p class="fl-eyebrow"><a href="/flights/">Flights</a></p>
       <h1 class="fl-title">{html.escape(c["h1"])}</h1>
       <p class="fl-stand">{c["stand"]}</p>
       <hr class="fl-rule">
@@ -1467,7 +1324,7 @@ def render_corridor(slug, c):
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">01</span><span>The route</span></p>
-    <h2 class="fl-section-h2">{c["origin_short"]} to {c["dest_short"]} — the practical guide</h2>
+    <h2 class="fl-section-h2">Route</h2>
     <div class="fl-prose">
       <p>{c["lead"]}</p>
     </div>
@@ -1475,7 +1332,7 @@ def render_corridor(slug, c):
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">02</span><span>Airlines &amp; fares</span></p>
-    <h2 class="fl-section-h2">Who flies it, what they charge</h2>
+    <h2 class="fl-section-h2">Airlines and fares</h2>
     <div class="fl-table-wrap">
       <table class="fl-table">
         <thead><tr><th>Airline</th><th>Routing</th><th>Typical fare</th><th>Notes</th></tr></thead>
@@ -1491,7 +1348,7 @@ def render_corridor(slug, c):
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">03</span><span>When to book</span></p>
-    <h2 class="fl-section-h2">Cheapest months and lead time</h2>
+    <h2 class="fl-section-h2">When to book</h2>
     <div class="fl-prose">
       <p>{c["season"]}</p>
     </div>
@@ -1501,7 +1358,7 @@ def render_corridor(slug, c):
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">04</span><span>Layovers</span></p>
-    <h2 class="fl-section-h2">Which hub to pick</h2>
+    <h2 class="fl-section-h2">Layovers</h2>
     <div class="fl-prose">
       <ul>
 {layover_items}
@@ -1520,15 +1377,15 @@ def render_corridor(slug, c):
 
   <aside class="fl-cta">
     <div class="fl-cta-inner">
-      <h3>Before you fly: Zimbabwe eSIM</h3>
+      <h3>Zimbabwe eSIM</h3>
       <p>Get connectivity sorted before you land. An eSIM with a Zimbabwean data plan means you arrive online — no airport SIM queues, no roaming charges.</p>
-      <a class="fl-cta-btn" href="/moving-to-zimbabwe/sim-card-and-mobile.html">Compare Zimbabwe eSIM options &rarr;</a>
+      <a class="fl-cta-btn" href="/moving-to-zimbabwe/sim-card-and-mobile.html">eSIM plans</a>
     </div>
   </aside>
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">06</span><span>FAQ</span></p>
-    <h2 class="fl-section-h2">Frequently asked questions</h2>
+    <h2 class="fl-section-h2">Questions</h2>
     <div class="fl-faq">
 {faq_html}
     </div>
@@ -1536,7 +1393,7 @@ def render_corridor(slug, c):
 
   <section class="fl-related">
     <p class="fl-section-eyebrow"><span class="fl-section-num">07</span><span>Related</span></p>
-    <h2 class="fl-section-h2" style="margin-bottom:18px">Keep going</h2>
+    <h2 class="fl-section-h2">Related</h2>
     <div class="fl-related-grid">
 {related_html}
     </div>
@@ -1551,7 +1408,7 @@ def render_corridor(slug, c):
     <p class="fl-sources-note">The Mutapa Times may earn a referral commission when readers book through the embedded search; this does not change the price you pay or which airlines we list.</p>
   </section>
 
-  <p class="fl-back"><a href="/flights/">&larr; Back to all flight corridors</a></p>
+  <p class="fl-back"><a href="/flights/">All flights</a></p>
 {hotels_rail}</main>
 {FOOTER}{hotels_script}
 </body>
@@ -1643,7 +1500,7 @@ def render_airport(slug, c):
 
   <header class="fl-hero">
     <div class="fl-hero-inner">
-      <p class="fl-eyebrow"><a href="/airports/">Airports</a> &middot; Zimbabwe &middot; {MONTH_YEAR}</p>
+      <p class="fl-eyebrow"><a href="/airports/">Airports</a></p>
       <h1 class="fl-title">{html.escape(c["h1"])}</h1>
       <p class="fl-stand">{c["subtitle"]} &mdash; {c["stand"]}</p>
       <hr class="fl-rule">
@@ -1755,7 +1612,7 @@ def render_airport(slug, c):
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">05</span><span>FAQ</span></p>
-    <h2 class="fl-section-h2">Frequently asked questions</h2>
+    <h2 class="fl-section-h2">Questions</h2>
     <div class="fl-faq">
 {faq_html}
     </div>
@@ -1763,7 +1620,7 @@ def render_airport(slug, c):
 
   <section class="fl-related">
     <p class="fl-section-eyebrow"><span class="fl-section-num">06</span><span>Related</span></p>
-    <h2 class="fl-section-h2" style="margin-bottom:18px">Keep going</h2>
+    <h2 class="fl-section-h2">Related</h2>
     <div class="fl-related-grid">
 {related_html}
     </div>
@@ -1832,62 +1689,57 @@ def render_hub():
 <main>
 
   <header class="fl-hero">
-    <div class="fl-hero-inner">
-      <p class="fl-eyebrow">Mutapa Times &middot; Travel &middot; {MONTH_YEAR}</p>
-      <h1 class="fl-title">Cheap flights to Harare</h1>
-      <p class="fl-stand">{stand}</p>
-      <hr class="fl-rule">
-    </div>
+    <h1 class="fl-title">Flights</h1>
   </header>
 
   <section class="fl-corridors" aria-label="Flight corridors">
     <a class="fl-corridor" href="/flights/london-to-harare/">
-      <p class="fl-corridor-route">🇬🇧 London → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">London → Harare</p>
       <p class="fl-corridor-name">London to Harare</p>
       <p class="fl-corridor-meta">Emirates &amp; Qatar via DXB/DOH, plus Ethiopian, Kenya Airways, South African. From £700.</p>
     </a>
     <a class="fl-corridor" href="/flights/johannesburg-to-harare/">
-      <p class="fl-corridor-route">🇿🇦 Johannesburg → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">Johannesburg → Harare</p>
       <p class="fl-corridor-name">Johannesburg to Harare</p>
       <p class="fl-corridor-meta">1h 50m direct. SAA, Airlink, FastJet. Busiest regional corridor. From R3,500.</p>
     </a>
     <a class="fl-corridor" href="/flights/cape-town-to-harare/">
-      <p class="fl-corridor-route">🇿🇦 Cape Town → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">Cape Town → Harare</p>
       <p class="fl-corridor-name">Cape Town to Harare</p>
       <p class="fl-corridor-meta">3h direct on Airlink, or via JNB on SAA/FastJet. From R5,500.</p>
     </a>
     <a class="fl-corridor" href="/flights/sydney-to-harare/">
-      <p class="fl-corridor-route">🇦🇺 Sydney → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">Sydney → Harare</p>
       <p class="fl-corridor-name">Sydney to Harare</p>
       <p class="fl-corridor-meta">22–28 hours, one or two stops via Gulf or Perth + Joburg. From A$1,800.</p>
     </a>
     <a class="fl-corridor" href="/flights/from-harare/">
-      <p class="fl-corridor-route">🇿🇼 Harare → 🌍 Anywhere</p>
+      <p class="fl-corridor-route">Harare → Anywhere</p>
       <p class="fl-corridor-name">Flights from Harare</p>
       <p class="fl-corridor-meta">Outbound to UK, USA, SA, Dubai, Australia, Canada. Live USD search.</p>
     </a>
-    <a class="fl-corridor" href="/airports/" style="grid-column: 1 / -1; background: linear-gradient(135deg, #fbfaf6 0%, #f3eedf 100%); border-left: 4px solid var(--accent);">
-      <p class="fl-corridor-route">🇿🇼 Live boards &middot; HRE · BUQ · VFA</p>
-      <p class="fl-corridor-name">Airport guides &amp; live arrivals/departures &rarr;</p>
-      <p class="fl-corridor-meta">All three Zimbabwean international airports — live boards from Avionio, full practical guides, taxis, visa-on-arrival, SIM cards. Moved from /flights/ in May 2026.</p>
+    <a class="fl-corridor" href="/airports/">
+      <p class="fl-corridor-route">HRE · BUQ · VFA</p>
+      <p class="fl-corridor-name">Airports</p>
+      <p class="fl-corridor-meta">Harare, Bulawayo and Victoria Falls arrivals, departures, taxis and SIM cards.</p>
     </a>
     <a class="fl-corridor" href="/flights/london-to-victoria-falls/">
-      <p class="fl-corridor-route">🇬🇧 London → 🇿🇼 Victoria Falls</p>
+      <p class="fl-corridor-route">London → Victoria Falls</p>
       <p class="fl-corridor-name">London to Victoria Falls</p>
       <p class="fl-corridor-meta">British tourist's main route to the Falls. From £800. KAZA UniVisa.</p>
     </a>
     <a class="fl-corridor" href="/flights/new-york-to-harare/">
-      <p class="fl-corridor-route">🇺🇸 New York → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">New York → Harare</p>
       <p class="fl-corridor-name">New York to Harare</p>
       <p class="fl-corridor-meta">One-stop via Addis on Ethiopian, or Doha/Dubai. From $1,100.</p>
     </a>
     <a class="fl-corridor" href="/flights/dubai-to-harare/">
-      <p class="fl-corridor-route">🇦🇪 Dubai → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">Dubai → Harare</p>
       <p class="fl-corridor-name">Dubai to Harare</p>
       <p class="fl-corridor-meta">Daily nonstop on Emirates. The only direct long-haul to Zimbabwe.</p>
     </a>
     <a class="fl-corridor" href="/flights/toronto-to-harare/">
-      <p class="fl-corridor-route">🇨🇦 Toronto → 🇿🇼 Harare</p>
+      <p class="fl-corridor-route">Toronto → Harare</p>
       <p class="fl-corridor-name">Toronto to Harare</p>
       <p class="fl-corridor-meta">One-stop on Ethiopian via Addis, or two-stop via Europe. From C$1,400.</p>
     </a>
@@ -1895,10 +1747,9 @@ def render_hub():
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">01</span><span>The airlines</span></p>
-    <h2 class="fl-section-h2">Which airlines fly to Harare?</h2>
+    <h2 class="fl-section-h2">Airlines</h2>
     <div class="fl-prose">
-      <p>Harare's Robert Gabriel Mugabe International (HRE) is served by five main long-haul carriers and a fleet of regional and domestic operators:</p>
-      <ul>
+            <ul>
         <li><strong>Emirates</strong> &mdash; daily direct via Dubai (DXB). The most reliable long-haul option for UK, Australian and US passengers.</li>
         <li><strong>Qatar Airways</strong> &mdash; via Doha (DOH). Often the cheapest reliable option from the UK and a strong product.</li>
         <li><strong>Ethiopian Airlines</strong> &mdash; via Addis Ababa (ADD). The cheapest option from North America and a major hub for connections within Africa.</li>
@@ -1910,7 +1761,7 @@ def render_hub():
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">02</span><span>When to book</span></p>
-    <h2 class="fl-section-h2">When is the cheapest time to fly?</h2>
+    <h2 class="fl-section-h2">Fares by season</h2>
     <div class="fl-prose">
       <p>Harare fares move with the diaspora calendar, not the European tourism calendar. Cheapest months are typically <strong>February to May</strong> and <strong>September to early November</strong> — between the end of one school holiday and the start of the next.</p>
       <p>The expensive windows are <strong>mid-December to mid-January</strong> (Zimbabwean Christmas travel from the UK and SA), <strong>July</strong> (school-holiday-aligned visits home), and <strong>Easter week</strong>.</p>
@@ -1920,9 +1771,21 @@ def render_hub():
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">03</span><span>Flight time</span></p>
-    <h2 class="fl-section-h2">How long is the flight?</h2>
+    <h2 class="fl-section-h2">Flight times</h2>
     <div class="fl-prose">
-      <p>Roughly: London 13–15 hours one-stop, Sydney 22–28 hours one or two stops, New York 18–22 hours one-stop, Toronto 20–24 hours one-stop, Dubai 8 hours direct, Joburg 1 hour 50 minutes direct.</p>
+    </div>
+    <div class="fl-table-wrap">
+      <table class="fl-table">
+        <thead><tr><th>From</th><th>Time</th><th>Stops</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Johannesburg</strong></td><td>1h 50m</td><td>Direct</td></tr>
+          <tr><td><strong>Dubai</strong></td><td>8 hours</td><td>Direct</td></tr>
+          <tr><td><strong>London</strong></td><td>13–15 hours</td><td>One</td></tr>
+          <tr><td><strong>New York</strong></td><td>18–22 hours</td><td>One</td></tr>
+          <tr><td><strong>Toronto</strong></td><td>20–24 hours</td><td>One</td></tr>
+          <tr><td><strong>Sydney</strong></td><td>22–28 hours</td><td>One or two</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -2020,17 +1883,13 @@ def render_airports_hub():
 <main>
   <header class="fl-hero">
     <div class="fl-hero-inner">
-      <p class="fl-eyebrow">Mutapa Times &middot; Airports &middot; {MONTH_YEAR}</p>
-      <h1 class="fl-title">Zimbabwe airport guide</h1>
-      <p class="fl-stand">Live arrivals and departures for Harare, Bulawayo and Victoria Falls
-        &mdash; plus practical guides for each airport, the airlines that fly them, and the
-        most-flown route corridors. Switch airports with the tabs below.</p>
+      <h1 class="fl-title">Airports</h1>
       <hr class="fl-rule">
     </div>
   </header>
 
   <section class="ap-board-wrap" aria-label="Live arrivals and departures across all airports">
-    <p class="avionio-label" style="max-width:1080px;margin:24px auto 12px;padding:0 24px"><span class="avionio-live-dot" aria-hidden="true"></span> Live boards &middot; arrivals &amp; departures</p>
+    <p class="avionio-label">Arrivals and departures</p>
     <div class="ap-tabs" role="tablist" aria-label="Airport selector">
 {airport_tabs}
     </div>
@@ -2044,17 +1903,17 @@ def render_airports_hub():
     <h2 class="fl-section-h2">Three gateways</h2>
     <div class="fl-corridors" style="margin:14px 0 0">
       <a class="fl-corridor" href="/airports/harare/">
-        <p class="fl-corridor-route">🇿🇼 HRE / FVHA</p>
+        <p class="fl-corridor-route">HRE / FVHA</p>
         <p class="fl-corridor-name">Harare International</p>
         <p class="fl-corridor-meta">The main international gateway. Emirates, Qatar, Ethiopian, Kenya Airways, SAA. ~3M annual passengers. 15 km from CBD.</p>
       </a>
       <a class="fl-corridor" href="/airports/bulawayo/">
-        <p class="fl-corridor-route">🇿🇼 BUQ / FVBU</p>
+        <p class="fl-corridor-route">BUQ / FVBU</p>
         <p class="fl-corridor-name">Joshua Mqabuko Nkomo International (Bulawayo)</p>
         <p class="fl-corridor-meta">Daily JNB direct via Airlink, FastJet. Domestic to HRE and VFA. ~200K passengers. 25 km from CBD.</p>
       </a>
       <a class="fl-corridor" href="/airports/victoria-falls/">
-        <p class="fl-corridor-route">🇿🇼 VFA / FVFA</p>
+        <p class="fl-corridor-route">VFA / FVFA</p>
         <p class="fl-corridor-name">Victoria Falls International</p>
         <p class="fl-corridor-meta">The tourism gateway. BA seasonal direct from LHR. Ethiopian, Airlink CPT & JNB. ~600K passengers. 18 km from town.</p>
       </a>
@@ -2063,50 +1922,50 @@ def render_airports_hub():
 
   <section class="fl-section">
     <p class="fl-section-eyebrow"><span class="fl-section-num">02</span><span>Inbound corridors</span></p>
-    <h2 class="fl-section-h2">Most-flown routes to Zimbabwe</h2>
+    <h2 class="fl-section-h2">Routes</h2>
     <div class="fl-corridors" style="margin:14px 0 0">
       <a class="fl-corridor" href="/flights/london-to-harare/">
-        <p class="fl-corridor-route">🇬🇧 London → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">London → Harare</p>
         <p class="fl-corridor-name">London to Harare</p>
         <p class="fl-corridor-meta">From £700. Qatar, Ethiopian, Emirates, Kenya Airways.</p>
       </a>
       <a class="fl-corridor" href="/flights/london-to-victoria-falls/">
-        <p class="fl-corridor-route">🇬🇧 London → 🇿🇼 Victoria Falls</p>
+        <p class="fl-corridor-route">London → Victoria Falls</p>
         <p class="fl-corridor-name">London to Victoria Falls</p>
         <p class="fl-corridor-meta">From £800. The tourist route. KAZA UniVisa.</p>
       </a>
       <a class="fl-corridor" href="/flights/johannesburg-to-harare/">
-        <p class="fl-corridor-route">🇿🇦 Johannesburg → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">Johannesburg → Harare</p>
         <p class="fl-corridor-name">Johannesburg to Harare</p>
         <p class="fl-corridor-meta">1h 50m direct. SAA, Airlink, FastJet. From R3,500.</p>
       </a>
       <a class="fl-corridor" href="/flights/cape-town-to-harare/">
-        <p class="fl-corridor-route">🇿🇦 Cape Town → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">Cape Town → Harare</p>
         <p class="fl-corridor-name">Cape Town to Harare</p>
         <p class="fl-corridor-meta">3h direct on Airlink. From R5,500.</p>
       </a>
       <a class="fl-corridor" href="/flights/sydney-to-harare/">
-        <p class="fl-corridor-route">🇦🇺 Sydney → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">Sydney → Harare</p>
         <p class="fl-corridor-name">Sydney to Harare</p>
         <p class="fl-corridor-meta">22–28 hours. From A$1,800.</p>
       </a>
       <a class="fl-corridor" href="/flights/new-york-to-harare/">
-        <p class="fl-corridor-route">🇺🇸 New York → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">New York → Harare</p>
         <p class="fl-corridor-name">New York to Harare</p>
         <p class="fl-corridor-meta">From $1,100. Ethiopian via Addis.</p>
       </a>
       <a class="fl-corridor" href="/flights/dubai-to-harare/">
-        <p class="fl-corridor-route">🇦🇪 Dubai → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">Dubai → Harare</p>
         <p class="fl-corridor-name">Dubai to Harare</p>
         <p class="fl-corridor-meta">Direct on Emirates. The only nonstop long-haul.</p>
       </a>
       <a class="fl-corridor" href="/flights/toronto-to-harare/">
-        <p class="fl-corridor-route">🇨🇦 Toronto → 🇿🇼 Harare</p>
+        <p class="fl-corridor-route">Toronto → Harare</p>
         <p class="fl-corridor-name">Toronto to Harare</p>
         <p class="fl-corridor-meta">From C$1,400. Ethiopian YYZ–ADD.</p>
       </a>
       <a class="fl-corridor" href="/flights/from-harare/">
-        <p class="fl-corridor-route">🇿🇼 Harare → 🌍 Anywhere</p>
+        <p class="fl-corridor-route">Harare → Anywhere</p>
         <p class="fl-corridor-name">Flights from Harare</p>
         <p class="fl-corridor-meta">Outbound to UK, USA, SA, Australia, Canada, Dubai.</p>
       </a>
@@ -2203,6 +2062,20 @@ def render_airports_hub():
 # REDIRECT STUBS — bounce old /flights/<airport-slug>/ to new /airports/<slug>/
 # ---------------------------------------------------------------------------
 
+
+def in_shell(doc):
+    """Place a flights or airports page inside the newspaper shell (masthead, drawer, footer)."""
+    tpl = (ROOT / "articles.html").read_text()
+    head = re.search(r"<head>.*?</head>", doc, re.S)[0]
+    main = re.search(r"<main>.*?</main>", doc, re.S)[0]
+    tail = doc.split(FOOTER, 1)[1].rsplit("</body>", 1)[0] if FOOTER in doc else ""
+    body = tpl[tpl.index("<body"):tpl.rindex("</body>")]
+    body = re.sub(r"<body[^>]*>", '<body class="fl-page">', body, count=1)
+    body = re.sub(r"<main>.*?</main>", lambda _: main, body, count=1, flags=re.S)
+    body = re.sub(r'<script[^>]+src="[^"]*js/(articles|feature-story|series|stories|harare-hotels)\.js[^"]*"></script>', "", body)
+    body = re.sub(r'((?:src|href)=")(?=(?:js/|css/|img/|icon\.png|site\.webmanifest))', r"\1/", body)
+    return '<!doctype html>\n<html class="no-js" lang="en">\n' + head + "\n" + body + tail + "\n</body>\n</html>\n"
+
 def write_redirect(old_dir, new_url, label):
     """Write a minimal HTML at old_dir/index.html that meta-refreshes to new_url
     and includes a canonical link. GitHub Pages-friendly (no .htaccess)."""
@@ -2228,24 +2101,24 @@ def write_redirect(old_dir, new_url, label):
 # RUN
 # ---------------------------------------------------------------------------
 
-(OUT / "index.html").write_text(render_hub())
+(OUT / "index.html").write_text(in_shell(render_hub()))
 print(f"wrote /flights/index.html")
 
 for slug, cfg in CORRIDORS.items():
     out_dir = OUT / slug
     out_dir.mkdir(exist_ok=True)
-    (out_dir / "index.html").write_text(render_corridor(slug, cfg))
+    (out_dir / "index.html").write_text(in_shell(render_corridor(slug, cfg)))
     print(f"wrote /flights/{slug}/index.html")
 
 # Airports now live at /airports/<slug>/  (was /flights/<slug>-airport/)
 for slug, cfg in AIRPORTS.items():
     out_dir = AIRPORTS_OUT / slug
     out_dir.mkdir(exist_ok=True)
-    (out_dir / "index.html").write_text(render_airport(slug, cfg))
+    (out_dir / "index.html").write_text(in_shell(render_airport(slug, cfg)))
     print(f"wrote /airports/{slug}/index.html")
 
 # Airports hub
-(AIRPORTS_OUT / "index.html").write_text(render_airports_hub())
+(AIRPORTS_OUT / "index.html").write_text(in_shell(render_airports_hub()))
 print(f"wrote /airports/index.html")
 
 # Redirect stubs from the old /flights/<airport-slug>/ URLs

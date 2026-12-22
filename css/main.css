@@ -12349,3 +12349,59 @@ body [class*="eyebrow"],body .sponsor-strip .sponsor-strip-eyebrow {
   text-transform:none;
   letter-spacing:normal;
 }
+
+/* Dark series pages (Dec 2026): dark bar, light wordmark, flat modules. */
+html body.series-page #topbar,html body.series-page .topbar {background:#0c1410!important;border-bottom:1px solid rgba(244,237,224,.14);box-shadow:none}
+html body.series-page #topbar .topbar-brand,html body.series-page #topbar .topbar-brand em {color:#f4ede0!important;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;opacity:1}
+html body.series-page #topbar .topbar-brand::before,html body.series-page #topbar .topbar-brand::after {content:none;display:none}
+html body.series-page #topbar .topbar-menu span {background:#f4ede0}
+html body.series-page #topbar a.topbar-cta,html body.series-page .topbar-cta {color:#f4ede0!important}
+html body.series-page #topbar a.topbar-cta:hover {color:#fff!important;text-decoration:underline}
+body.series-page .sponsor-strip {background:transparent;border-top:1px solid rgba(244,237,224,.18);border-bottom:1px solid rgba(244,237,224,.18);max-width:880px}
+body.series-page .sponsor-strip .sponsor-strip-inner {padding-left:0}
+body.series-page .sponsor-strip .sponsor-strip-eyebrow {color:rgba(244,237,224,.6);letter-spacing:0;font-weight:400;font-size:12px}
+body.series-page .sponsor-strip .sponsor-strip-link,body.series-page .sponsor-strip .sponsor-strip-link:hover {color:#f4ede0}
+body.series-page .sponsor-dismiss {color:rgba(244,237,224,.7)}
+body.series-page .sponsor-dismiss:hover,body.series-page .sponsor-dismiss:focus-visible {background:rgba(244,237,224,.1);color:#f4ede0}
+
+body.series-page .series-page-banner {border:0;border-top:1px solid rgba(244,237,224,.22);border-bottom:1px solid rgba(244,237,224,.22);border-radius:0;background:none;padding:12px 0;max-width:640px;font:14px/1.4 Arial,sans-serif}
+body.series-page .series-page-banner-cta {font-weight:400;text-decoration:underline;text-decoration-color:rgba(244,237,224,.4);text-underline-offset:4px}
+@media (max-width:540px){body.series-page .series-page-banner {border-radius:0;gap:4px}}
+
+body.series-page .mt-context-module {max-width:640px;margin:56px auto 40px;border:0;border-top:1px solid #f4ede0;border-radius:0;background:none}
+body.series-page .mt-context-module-inner {padding:18px 0 0}
+body.series-page .mt-context-eyebrow {display:none}
+body.series-page .mt-context-heading {font:400 clamp(24px,2.6vw,30px)/1.2 Georgia,serif;margin:0 0 22px;color:#f4ede0}
+body.series-page .mt-context-stats {grid-template-columns:1fr 1fr;gap:0 32px;margin:0 0 22px;padding:0;border:0}
+body.series-page .mt-context-stat {border-top:1px solid rgba(244,237,224,.18);padding:14px 0 18px}
+body.series-page .mt-context-stat-figure {font:400 30px/1.1 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;margin:0 0 6px}
+body.series-page .mt-context-stat-figure small {font-size:.6em;font-weight:400;opacity:1}
+body.series-page .mt-context-stat-label {font:14px/1.45 Arial,sans-serif;color:rgba(244,237,224,.72);opacity:1}
+body.series-page .mt-context-partners {gap:6px 22px;margin:0 0 18px}
+body.series-page .mt-context-partners li {font:15px/1.4 Georgia,serif;letter-spacing:0}
+body.series-page .mt-context-foot {border:0;padding:0;font:12px/1.5 Arial,sans-serif;color:rgba(244,237,224,.55)}
+@media (max-width:540px){body.series-page .mt-context-stats {grid-template-columns:1fr}}
+
+body.series-page .article-share {border-top-color:rgba(244,237,224,.22)}
+body.series-page .article-share-label {color:#f4ede0;font:14px/1.4 Arial,sans-serif}
+body.series-page .article-share a,body.series-page .article-share button {color:#f4ede0}
+
+body.series-page .series-readnext {border-radius:0;margin-left:auto;margin-right:auto;max-width:880px;border-top:1px solid #f4ede0;padding-top:20px}
+body.series-page .series-readnext-head {padding:0}
+body.series-page .series-readnext-eyebrow {display:none}
+body.series-page .series-readnext-heading {font:400 clamp(24px,2.6vw,30px)/1.2 Georgia,serif}
+body.series-page .series-readnext-tagline {font:16px/1.5 Georgia,serif;opacity:.75}
+body.series-page .series-readnext-rail {padding:6px 0 18px;gap:24px;scroll-padding:0}
+body.series-page .series-readnext-card,body.series-page .series-readnext-card.is-next {border:0;border-radius:0;background:none;transform:none}
+body.series-page .series-readnext-card:hover .series-readnext-title {text-decoration:underline;text-decoration-color:rgba(244,237,224,.5);text-underline-offset:3px}
+body.series-page .series-readnext-body {padding:12px 0 0}
+body.series-page .series-readnext-flag {display:block;background:none;color:#f4ede0;padding:0;border-radius:0;font:600 12px/1.4 Arial,sans-serif;margin:0 0 2px}
+body.series-page .series-readnext-order {font:12px/1.4 Arial,sans-serif;opacity:.6}
+body.series-page .series-readnext-title {font:400 18px/1.25 Georgia,serif}
+@media (max-width:740px){body.series-page .series-readnext {margin:36px 0 0}body.series-page .series-readnext-head,body.series-page .series-readnext-rail {padding-left:0;padding-right:0}}
+
+body.series-page .mtp--widget {border-top-color:#f4ede0;border-bottom-color:rgba(244,237,224,.18)}
+body.series-page .mtp-widget-title {color:#f4ede0;font:400 clamp(22px,2.4vw,28px)/1.2 Georgia,serif}
+body.series-page .mtp-label {color:rgba(244,237,224,.6)}
+body.series-page .mtp-label::before,body.series-page .mtp-label::after {background:rgba(244,237,224,.22)}
+body.series-page .mtp-by,body.series-page .mtp-by span {color:rgba(244,237,224,.7)}

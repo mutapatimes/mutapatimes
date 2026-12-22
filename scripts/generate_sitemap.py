@@ -24,7 +24,7 @@ def region_static_pages(region):
     the root sitemap."""
     pages = [
         ("", 1.0, "hourly"), ("articles", 0.9, "daily"), ("economy", 0.8, "daily"),
-        ("fx", 0.9, "daily"), ("markets", 0.9, "daily"), ("weather", 0.9, "daily"),
+        ("fx", 0.9, "daily"), ("markets", 0.9, "daily"),
         ("property", 0.8, "daily"), ("jobs", 0.9, "hourly"),
     ]
     if _get_region:
@@ -46,7 +46,6 @@ STATIC_PAGES = [
     ("economy", 0.8, "daily"),
     ("fx", 0.9, "daily"),
     ("markets", 0.9, "daily"),
-    ("weather", 0.9, "daily"),
     ("property", 0.8, "daily"),
     ("jobs", 0.9, "hourly"),
     # City news hubs — high SEO value, "{city} news latest" queries

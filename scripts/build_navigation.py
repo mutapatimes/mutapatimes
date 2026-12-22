@@ -82,16 +82,33 @@ def crumbs(entries):
     return '<nav class="mt-path" aria-label="Breadcrumb">'+links(entries)+'</nav>'
 
 
-def story_list(rows, photos=False):
+def story_list(rows, photos=False, desk=None):
+    """Section lists in the Originals layout: label, headline, summary, credit and date, photo on the right."""
     result = []
     for row in rows[:30]:
-        title = h(unescape(row['title']))
+        title = unescape(row['title']).strip()
         credit = 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
-        picture = (f'<img class="embassy-thumb" loading="lazy" referrerpolicy="no-referrer" src="{h(row["image"])}" alt="" onerror="this.remove()">'
-                   if photos and row.get('image') else '')
-        contact = f' · <a class="mission-link" href="{h(row["mission"])}">Mission contacts</a>' if photos and row.get('mission') else ''
-        result.append(f'<article><a href="{h(row["url"])}">{picture}<h2>{title}</h2></a><p>{h(credit)} · {h(row["date"][:10])}{contact}</p></article>')
-    return '<div class="desk-stories">'+''.join(result)+'</div>'
+        image = row.get('image') or ''
+        picture = (f'<img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="{h(image)}" alt="" onerror="this.remove()">'
+                   if re.match(r'(https://|/img/)', image) else '')
+        label = ' · '.join(x for x in (row.get('format'), {'Tech':'Technology'}.get(row.get('category'),row.get('category'))) if x and x!=desk)
+        summary = re.sub(r'\s+',' ',unescape(row.get('summary') or '')).strip()
+        if summary.lower().startswith(title.lower()[:40]) or summary==row.get('author'):
+            summary = ''
+        if len(summary)>190:
+            summary = summary[:190].rsplit(' ',1)[0].rstrip(',;:')+'…'
+        try:
+            when = date.fromisoformat(row['date'][:10]).strftime('%B %-d, %Y')
+        except ValueError:
+            when = row['date'][:10]
+        contact = f'<a class="mission-link" href="{h(row["mission"])}">Mission contacts</a>' if row.get('mission') else ''
+        result.append(
+            f'<article class="article-card article-card--text">{picture}<div class="article-card-body">'
+            + (f'<span class="article-card-category">{h(label)}</span>' if label else '')
+            + f'<h3 class="article-card-title"><a href="{h(row["url"])}">{h(title)}</a></h3>'
+            + (f'<p class="article-card-summary">{h(summary)}</p>' if summary else '')
+            + f'<div class="article-card-meta"><span>{h(credit)}</span><span>{when}</span>{contact}</div></div></article>')
+    return '<div class="desk-index">'+''.join(result)+'</div>'
 
 
 def page(url,title,description,body,parents=(),index=True):
@@ -161,13 +178,13 @@ def mission_directory(stories):
     <p><a href="/topics/embassies/">Read embassy news</a></p>
     <div class="mission-list">{''.join(cards)}</div>
     <p class="desk-credit">Sources include individual missions and the <a href="https://www.zimfa.gov.zw/index.php/contact/foreign-embassies-in-zimbabwe">Ministry of Foreign Affairs and International Trade</a>. Compiled in December 2026.</p>
-    <script defer src="/js/missions.js"></script>"""
+    <script defer src="/js/missions.js?v=index1"></script>"""
     page('/embassies/', 'Embassies in Zimbabwe', 'Find Harare embassy addresses, contact details and diplomatic coverage.',
          body, [('Directories','/directories/')])
     choices = ''.join(f'<option value="{m["id"]}">{h(m["name"])}</option>' for m in missions if grouped[m['id']])
     return f"""<div class="mission-news-tools"><a href="/embassies/">Embassy directory</a>
         <label hidden>Coverage by mission <select id="mission-filter"><option value="">All missions</option>{choices}</select></label>
-        </div><script defer src="/js/missions.js"></script>"""
+        </div><script defer src="/js/missions.js?v=index1"></script>"""
 
 
 def build_desks(prefix):
@@ -225,7 +242,7 @@ def build_desks(prefix):
             for row in rows:
                 if row.get('category')=='Business':
                     ARTICLE_PARENTS.setdefault(row['url'],('Archive', prefix+'/articles'))
-        section = story_list(picks)+link('Search the full archive',prefix+'/articles')
+        section = story_list(picks,desk=title)+link('Search the full archive',prefix+'/articles')
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
         topics = [('Embassy news','/topics/embassies/')]
@@ -537,7 +554,7 @@ def menus(prefix):
     topics = available([('Technology' if k=='Tech' else 'Sport news' if k=='Sport' else k,prefix+'/'+v+'/') for k,v in CATEGORIES.items()])
     if prefix:
         primary = available([('News','/za/news/'),('Business','/za/business/'),('Policy','/za/policy/'),
-              ('Technology','/za/technology/'),('Cities','/za/cities/'),('FX','/za/fx'),('Weather','/za/weather')])
+              ('Technology','/za/technology/'),('Cities','/za/cities/'),('FX','/za/fx')])
         drawer = group_menu('South Africa',[('Home','/za/')]+primary+[p for p in topics if p not in primary]+[('Archive','/za/articles'),('Zimbabwe','/')])
     else:
         primary = available(PRIMARY)
@@ -545,7 +562,7 @@ def menus(prefix):
         newsroom += available([('Topics','/topics/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
         drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
         drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)
-        drawer += group_menu('More',available([('Weather','/weather'),('Academy','/academy/'),('Moving to Zimbabwe','/moving-to-zimbabwe/'),('South Africa','/za/')]))
+        drawer += group_menu('More',available([('Academy','/academy/'),('South Africa','/za/')]))
     GROUPS[prefix+'/news/'] = topics
     return primary,drawer
 
@@ -845,6 +862,8 @@ def decorate(path,menu):
     elif '<main>' in doc:
         doc = doc.replace('<main>', '<main>'+nav,1)
     doc = re.sub(r'<nav class="nav-drawer-main"[^>]*>.*?</nav>',lambda _:drawer,doc,count=1,flags=re.S)
+    # No weather page; Moving to Zimbabwe stays out of the menus.
+    doc = re.sub(r'\s*<(li|p)>\s*<a[^>]*href="(?:/za)?/weather"[^>]*>Weather</a>\s*</\1>|\s*<a[^>]*href="(?:/za)?/weather"[^>]*>Weather</a>|\s*<a href="/moving-to-zimbabwe/">Moving to Zimbabwe</a>','',doc)
 
     doc = re.sub(r'<span class="nav-drawer-section">Directories</span>\s*<nav class="nav-drawer-info" aria-label="Directories">.*?</nav>','',doc,flags=re.S)
     if prefix:
@@ -873,7 +892,7 @@ def decorate(path,menu):
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('>THE MUTAPA TIMES</h1>','>The Mutapa Times</h1>')
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=mark1">\n</head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=layout1">\n</head>',1)
     doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs2')
     path.write_text(reading_edition(doc, raw))
 
@@ -902,7 +921,7 @@ def publish():
                 FRONT_PHOTOS[lead[1]] = lead[2]
     folders = ['', 'za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',
                'fx','flights','airports','sport','moving-to-zimbabwe','cooking','news','za/news']
-    for guide in Path('fx').glob('*/index.html'):
+    for guide in [*Path('fx').glob('*/index.html'),*Path('flights').glob('*/index.html'),*Path('airports').glob('*/index.html')]:
         decorate(guide, menu)
     for folder in folders:
         for path in Path(folder).glob('*.html'):

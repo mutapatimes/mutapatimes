@@ -6,7 +6,7 @@
     select.value = query.searchParams.get('mission') || '';
     if (!select.value) select.value = '';
     function filter() {
-      document.querySelectorAll('.desk-stories').forEach(group => {
+      document.querySelectorAll('.desk-stories, .desk-index').forEach(group => {
         const rows = Array.from(group.querySelectorAll('article'));
         rows.forEach(row => {
           const link = row.querySelector('.mission-link');

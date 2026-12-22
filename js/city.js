@@ -53,13 +53,14 @@
     var cur = data.current || data.current_weather;
     var d = data.daily || {};
     if (!cur) {
-      desc.textContent = 'Weather unavailable';
+      var box = document.getElementById('cityWeather');
+      if (box) box.hidden = true;
       return;
     }
     var code = cur.weather_code != null ? cur.weather_code : cur.weathercode;
     var info = WX_CODE[code] || ['Conditions', '·'];
     temp.textContent = Math.round(cur.temperature_2m != null ? cur.temperature_2m : cur.temperature) + '°';
-    desc.innerHTML = info[1] + ' ' + info[0] + ' in ' + cityName;
+    desc.textContent = info[0];
     var bits = [];
     if (d.temperature_2m_max && d.temperature_2m_min) {
       bits.push('High ' + Math.round(d.temperature_2m_max[0]) +
@@ -120,34 +121,35 @@
   }
 
   function renderArticle(a, idx) {
-    var card = el('article', { class: 'city-article' + (idx % 2 ? ' city-article--alt' : '') });
+    var card = el('article', { class: 'city-article' });
+    if (/^(https:\/\/|\/img\/)/.test(a.image || '')) {
+      var img = el('img', { class: 'archive-photo', alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', src: a.image });
+      img.onerror = function () { img.remove(); };
+      card.appendChild(img);
+    }
+    var body = el('div', { class: 'city-article-body' });
+    if (a.category) body.appendChild(el('span', { class: 'city-article-cat', text: a.category }));
     var h3 = el('h3', { class: 'city-article-title' });
     h3.appendChild(el('a', { href: mtUrl('/articles/' + a.slug + '.html'), text: a.title }));
-    card.appendChild(h3);
+    body.appendChild(h3);
     var summary = (a.summary || '').trim();
     if (a.title && summary.toLowerCase().startsWith(a.title.trim().toLowerCase())) {
       summary = summary.slice(a.title.trim().length).replace(/^[\s–—-]+/, '');
     }
     if (summary && summary !== a.author) {
-      card.appendChild(el('p', { class: 'city-article-summary', text: summary.slice(0, 240) }));
-    }
-    var meta = el('p', { class: 'city-article-meta' });
-    if (a.category) {
-      meta.appendChild(el('span', { class: 'city-article-cat', text: a.category }));
+      body.appendChild(el('p', { class: 'city-article-summary', text: summary.slice(0, 240) }));
     }
     if (a.date) {
-      try {
-        var d = new Date(a.date);
-        if (!isNaN(d.getTime())) {
-          var months = ['January','February','March','April','May','June',
-                        'July','August','September','October','November','December'];
-          var when = months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
-          var t = el('time', { datetime: a.date, text: when });
-          meta.appendChild(t);
-        }
-      } catch (e) {}
+      var d = new Date(a.date);
+      if (!isNaN(d.getTime())) {
+        var months = ['January','February','March','April','May','June',
+                      'July','August','September','October','November','December'];
+        var meta = el('p', { class: 'city-article-meta' });
+        meta.appendChild(el('time', { datetime: a.date, text: months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() }));
+        body.appendChild(meta);
+      }
     }
-    card.appendChild(meta);
+    card.appendChild(body);
     return card;
   }
 

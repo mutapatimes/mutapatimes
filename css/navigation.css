@@ -189,3 +189,62 @@ html body:not(.series-page) :is(.folio .titleDiv h1.title,.paper h1.title,.folio
  font-family:'Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:400!important;
  letter-spacing:-.01em!important;text-transform:none!important;color:#201c1c!important;font-size:clamp(28px,2.7vw,40px)!important;line-height:1.05!important
 }
+
+/* Section lists in the Originals layout */
+.desk .desk-index {border-top:1px solid #cecdc4;margin:0 0 28px}
+.desk>h1+.desk-index {border-top:0}
+.desk .desk-index .article-card {position:relative;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:22px;padding:20px 0;border-top:0;border-bottom:1px solid #cecdc4}
+.desk .desk-index .article-card-body {flex:1;min-width:0}
+.desk .desk-index .archive-photo {width:25%;max-width:250px;aspect-ratio:1.6;object-fit:cover;flex:none}
+.desk .desk-index .article-card-category {display:block;font:600 12px/1.45 Arial,sans-serif;color:#575750;margin:0 0 4px}
+.desk .desk-index .article-card-title {font:400 clamp(21px,2.2vw,29px)/1.14 Georgia,serif;letter-spacing:-.025em;margin:2px 0 6px;color:#201c1c}
+.desk .desk-index .article-card:first-child .article-card-title {font-size:clamp(28px,3.4vw,42px);line-height:1.08}
+.desk .desk-index .article-card-title a {color:inherit;text-decoration:none}
+.desk .desk-index .article-card-title a::after {content:"";position:absolute;inset:0}
+.desk .desk-index .article-card:hover .article-card-title {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.desk .desk-index .article-card-summary {font:16px/1.45 Georgia,serif;color:#44443d;max-width:80ch;margin:4px 0 8px}
+.desk .desk-index .article-card-meta {display:flex;flex-wrap:wrap;gap:4px 16px;font:13px/1.4 Arial,sans-serif;color:#575750}
+.desk .desk-index .mission-link {position:relative;z-index:1;color:inherit}
+@media (max-width:720px) {
+ .desk .desk-index .article-card {display:block}
+ .desk .desk-index .archive-photo {width:100%;max-width:none;aspect-ratio:2.15;margin-bottom:12px}
+}
+
+/* City feeds in the Originals layout */
+.city-page .city-article {position:relative;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:22px;padding:20px 0;background:none;border-top:1px solid #cecdc4}
+.city-page .city-article-body {flex:1;min-width:0}
+.city-page .city-article .archive-photo {width:25%;max-width:250px;aspect-ratio:1.6;object-fit:cover;flex:none}
+.city-page .city-article-cat {display:block;font:600 12px/1.45 Arial,sans-serif;color:#575750;margin:0 0 4px}
+.city-page .city-article-title {font:400 clamp(21px,2.2vw,29px)/1.14 Georgia,serif!important;letter-spacing:-.025em;margin:2px 0 6px}
+.city-page .city-article-title a {color:#201c1c;text-decoration:none}
+.city-page .city-article-title a::after {content:"";position:absolute;inset:0}
+.city-page .city-article:hover .city-article-title {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.city-page .city-article-summary {font:16px/1.45 Georgia,serif;color:#44443d;max-width:80ch;margin:4px 0 8px}
+.city-page .city-article-meta {display:flex;gap:16px;font:13px/1.4 Arial,sans-serif;color:#575750;margin:0}
+.city-page .city-article--pinned .city-article-title {font-size:clamp(28px,3.4vw,42px)!important;line-height:1.08}
+@media (max-width:720px) {
+ .city-page .city-article {display:block}
+ .city-page .city-article .archive-photo {width:100%;max-width:none;aspect-ratio:2.15;margin-bottom:12px}
+}
+
+/* City pages: plain head, flat weather line, text filters */
+.city-page .page-hero {padding:8px 0 0;margin:0;text-align:left}
+.city-page .page-hero-headline {font:400 clamp(44px,6vw,72px)/1 Georgia,serif;letter-spacing:-.01em;color:#201c1c;margin:0 0 18px}
+.city-page .city-weather {background:none;border:0;border-top:1px solid #201c1c;border-bottom:1px solid #cecdc4;margin:0 0 20px;padding:0;color:#201c1c;box-shadow:none;border-radius:0}
+.city-page .city-weather-inner {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 0}
+.city-page .city-weather-temp {font:400 28px/1.1 Georgia,serif;color:#201c1c;font-variant-numeric:lining-nums}
+.city-page .city-weather-temp sup,.city-page .city-weather-temp span {font-size:inherit;vertical-align:baseline}
+.city-page .city-weather-desc,.city-page .city-weather-extra {font:15px/1.4 Arial,sans-serif;color:#44443d}
+.city-page .city-weather-desc svg,.city-page .city-weather-desc img {display:none}
+.city-page .city-context p {font:400 18px/1.55 Georgia,serif;color:#2e2b26;max-width:66ch}
+.city-page .city-section-heading {font:400 clamp(24px,2.6vw,30px)/1.2 Georgia,serif;color:#201c1c;border-top:1px solid #201c1c;padding-top:12px;margin:36px 0 12px}
+.city-page .articles-search-wrap {margin:0 0 8px}
+.city-page .articles-search {border:0;border-bottom:1px solid #8c887e;border-radius:0;background:none;box-shadow:none;padding:8px 0;font:16px/1.4 Arial,sans-serif;width:100%}
+.city-page .city-filter-chips {display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 4px;padding:0;border:0}
+.city-page .city-filter-chips .articles-chip {background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:6px 0!important;font:15px/1.4 Arial,sans-serif!important;color:#575750!important;cursor:pointer}
+.city-page .city-filter-chips .articles-chip.active {color:#201c1c!important;text-decoration:underline;text-decoration-color:#8b1a1a;text-underline-offset:5px}
+.city-page .city-related-list {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.city-page .city-related-list a {font:17px/1.4 Georgia,serif;color:#201c1c;text-decoration:underline;text-decoration-color:#cecdc4;text-underline-offset:4px}
+html body .city-page .city-section-heading {color:#201c1c}
+.city-page .city-article--pinned {border:0;border-top:1px solid #201c1c;border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
+.city-page .city-article--pinned .city-article-cat {color:#575750}

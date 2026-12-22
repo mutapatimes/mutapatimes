@@ -23,7 +23,7 @@ from regions import (  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL_DIR = os.path.join(ROOT, "templates", "region")
-SHELLS = ["index.html", "articles.html", "article.html", "fx.html", "weather.html"]
+SHELLS = ["index.html", "articles.html", "article.html", "fx.html"]
 
 
 def esc(s):
