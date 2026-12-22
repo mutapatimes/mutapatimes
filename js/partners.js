@@ -326,6 +326,8 @@
     });
     var wide = vw() >= 1024, mobile = vw() < 640;
     var art = D.querySelector('article.article-full');
+    // NordVPN lifestyle photo card, with the same copy as the home feed; reserved before other slots.
+    var life = pick(['lifestyle']);
 
     // 1. Header band (desktop)
     if (wide && !D.querySelector('[data-ad-header="off"]')) {
@@ -335,8 +337,11 @@
 
     // 2. Gallery card after paragraph 4
     if (paras.length >= 6) {
-      var cu = mobile ? pick(['mrec', 'card', 'mobile']) : pick(['mrec', 'card']);
-      if (cu) insertAfter(unitBlock(cu, 'inbody', 'mtp--card', 336), paras[3]);
+      if (life) { insertAfter(articleStory(life, 'inbody'), paras[3]); life = null; }
+      else {
+        var cu = mobile ? pick(['mrec', 'card', 'mobile']) : pick(['mrec', 'card']);
+        if (cu) insertAfter(unitBlock(cu, 'inbody', 'mtp--card', 336), paras[3]);
+      }
     }
 
     // 3. Parallax interlude in long reads (~60% through)
@@ -359,14 +364,23 @@
       var dest = destination();
       var closing = (ctx.travel && !sensitive) ? widgetBlock('multi', dest, 'end') : null;
       if (!closing) {
-        var eu = pick(mobile ? ['mrec', 'card', 'mobile'] : ['mrec', 'card']);
-        if (eu) closing = unitBlock(eu, 'end', 'mtp--card', 336);
+        if (life) { closing = articleStory(life, 'end'); life = null; }
+        else {
+          var eu = pick(mobile ? ['mrec', 'card', 'mobile'] : ['mrec', 'card']);
+          if (eu) closing = unitBlock(eu, 'end', 'mtp--card', 336);
+        }
       }
       if (closing) anchor.parentNode.insertBefore(closing, anchor);
     }
 
     // 5. Sticky margin rail (wide screens; the house rail keeps priority)
     setTimeout(function () { rail(art); }, 1500);
+  }
+
+  function articleStory(u, slot) {
+    var box = storyBlock(u, slot);
+    box.className += ' mtp--instory';
+    return box;
   }
 
   function rail(art) {

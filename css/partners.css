@@ -271,3 +271,14 @@
 
 /* Hand-placed slot wrapper */
 .mtp-slot { margin: 0; }
+
+/* Lifestyle card inside an article */
+.mtp--instory { max-width: 720px; margin: 36px auto; border-top: 1px solid var(--rule, #e4e1da); border-bottom: 1px solid var(--rule, #e4e1da); clear: both; }
+.mtp--instory .mtp-story-img { aspect-ratio: 16 / 9; margin-top: 20px; }
+.mtp--instory .mtp-story-text { padding: 16px 0 22px; }
+.mtp--instory .mtp-story-title { margin-top: 0; }
+.mtp--instory a, .mtp--instory a * { text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: none !important; }
+.mtp--instory a { color: inherit !important; }
+.mtp--instory .mtp-story-marker { color: #fff !important; }
+.mtp--instory a .mtp-story-cta { text-decoration: underline !important; text-underline-offset: 3px; }
+.mtp--instory .mtp-story-title { font-family: Georgia, 'Times New Roman', serif; }
