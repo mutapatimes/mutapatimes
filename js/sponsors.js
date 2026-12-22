@@ -118,7 +118,7 @@
     if (feed) {
       // Filtering and sorting rebuild the list. Keep the same ad and impression.
       function position() {
-        var fourth = feed.querySelectorAll('.main-article')[3];
+        var fourth = feed.querySelectorAll('.main-article')[7];
         if (!fourth) { strip.remove(); return; }
         if (fourth.nextElementSibling !== strip) fourth.after(strip);
         if (strip.pixelUrl) {

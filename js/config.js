@@ -933,7 +933,6 @@ function deduplicateByTopic(articles, threshold) {
 // Break images between news stories — with captions
 var BREAK_IMAGES = window.MT_BREAK_IMAGES || [
   { src: "break-1.jpg", caption: "Business, intelligence \u2014 building the Zimbabwe of tomorrow" },
-  { src: "break-2.jpg", caption: "Staying connected, staying informed \u2014 powering Zimbabwe\u2019s future" },
   { src: "break-3.jpg", caption: "Enterprise, ambition \u2014 the spirit of a nation rising" },
   { src: "break-4.jpg", caption: "Bridging distance, bridging diaspora \u2014 one story at a time" }
 ];
@@ -1390,6 +1389,7 @@ function createShareGroup(title, url, articleData) {
 // RENDER: Main stories — single column layout
 // ============================================================
 function renderMainStories(articles) {
+  _breakIdx = 0; // each image once per render
   articles = (articles || []).filter(allowedWireHeadline);
   var container = $("#main-stories");
   if (!container.length) return;
@@ -1514,12 +1514,12 @@ function renderMainStories(articles) {
     card.append(link);
     container.append(card);
 
-    if (scene && _currentPage === 1 && _activeCategory === "all" && rank === Math.min(6, pageArticles.length)) {
+    if (scene && _currentPage === 1 && _activeCategory === "all" && rank === Math.min(12, pageArticles.length)) {
       container.append(scene);
     }
 
-    // Insert break image with caption after every 4 articles (page 1 only)
-    if (_currentPage === 1 && rank % 4 === 0 && rank < 16) {
+    // Break images after stories 8 and 20 (page 1 only); ads take 4, 16 and 24
+    if (_currentPage === 1 && (rank === 8 || rank === 20)) {
       var breakData = getNextBreakImage();
       var ph = $('<div class="break-section">');
       var imgWrap = $('<div class="break-img-wrap">');
