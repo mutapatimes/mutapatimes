@@ -605,7 +605,7 @@
     // Latest news: three full-width banners, at least four stories apart.
     var feed = D.getElementById('main-stories');
     if (feed) {
-      var RANKS = [4, 16, 24];
+      var RANKS = [4, 9, 14];
       // A different format in each position, so a single brand never repeats a shape.
       // Position 1 prefers a partner video, then a photograph; position 3 a photograph.
       var wideSlots = [['video', 'lifestyle', 'billboard', 'panorama', 'leaderboard'], ['panorama', 'billboard', 'leaderboard'],
