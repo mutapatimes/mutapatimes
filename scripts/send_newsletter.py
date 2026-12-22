@@ -1145,6 +1145,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>The Mutapa Times Newsletter</title>
@@ -1155,7 +1156,7 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
     @media only screen and (max-width: 620px) {{
       .outer-wrap {{ padding: 0 !important; }}
       .main-table {{ width: 100% !important; }}
-      .masthead-title {{ font-size: 22px !important; letter-spacing: 0.02em !important; }}
+      .masthead-title {{ font-size: 26px !important; letter-spacing: 0 !important; }}
       .tagline {{ font-size: 12px !important; }}
       .masthead-cell {{ padding: 20px 16px 8px !important; }}
       .date-cell {{ padding: 8px 16px !important; }}
@@ -1195,10 +1196,10 @@ def build_html(category_articles, wordle=None, tsumo=None, originals=None):
             <td class="masthead-cell" style="padding:24px 20px 8px;text-align:center;
                        border-bottom:2px solid #121212;">
               <h1 class="masthead-title"
-                  style="font-family:Georgia,'Times New Roman',serif;
-                         font-size:26px;font-weight:900;color:#121212;
+                  style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+                         font-size:30px;font-weight:400;font-style:italic;color:#201c1c;
                          margin:0;letter-spacing:0;text-transform:none;">
-                THE MUTAPA TIMES
+                The Mutapa Times
               </h1>
               <p class="tagline"
                  style="font-family:Helvetica,Arial,sans-serif;
