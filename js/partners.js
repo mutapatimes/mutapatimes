@@ -153,6 +153,22 @@
   }
 
   // A creative at a capped display width, with its box reserved up front.
+  // Removes an ad whose image fails, including a load that ends with no
+  // pixels (a blocked or empty image fires no error in some browsers).
+  function guard(img, node) {
+    var gone = false;
+    var drop = function () { if (!gone) { gone = true; node.remove(); } };
+    img.addEventListener('error', drop);
+    img.addEventListener('load', function () { if (!img.naturalWidth) drop(); else gone = true; });
+    (function check(n) {
+      setTimeout(function () {
+        if (gone || !node.isConnected) return;
+        if (img.complete && !img.naturalWidth) drop();
+        else if (!img.complete || n < 3) check(n + 1);
+      }, 4000);
+    })(0);
+  }
+
   function creative(u, slot, maxW) {
     var a = el('a', 'mtp-link');
     a.href = withSid(u.href, slot);
@@ -180,7 +196,7 @@
     box.appendChild(label());
     box.appendChild(link);
     box.appendChild(byline(u));
-    link.firstChild.addEventListener('error', function () { box.remove(); });
+    guard(link.firstChild, box);
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);
     return box;
@@ -207,7 +223,7 @@
     frame.appendChild(print);
     sec.appendChild(frame);
     // Blocked creative: drop the whole band.
-    inner.querySelector('img').addEventListener('error', function () { sec.remove(); });
+    guard(inner.querySelector('img'), sec);
     bands.push({ frame: frame, bg: bg });
     return sec;
   }
@@ -524,7 +540,7 @@
       img.src = u.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       img.width = u.w; img.height = u.h;
       if (u.focus) img.style.objectPosition = u.focus;
-      img.addEventListener('error', function () { box.remove(); });
+      guard(img, box);
       fig.appendChild(img);
     }
     var text = el('div', 'mtp-story-text');
@@ -572,7 +588,7 @@
     var link = creative(u, slot, 4000);
     box.appendChild(head);
     box.appendChild(link);
-    link.firstChild.addEventListener('error', function () { box.remove(); });
+    guard(link.firstChild, box);
     box.__unit = u; box.__slot = slot;
     if (viewObs) viewObs.observe(box);
     return box;

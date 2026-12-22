@@ -24,6 +24,8 @@ import os
 import re
 import sys
 from datetime import date, datetime, timezone
+import urllib.request
+import urllib.error
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC = os.path.join(ROOT, "data", "ads", "cj-links.csv")
@@ -112,6 +114,59 @@ def brand_key(advertiser, partners):
         if any(m in a for m in p.get("match", [key])):
             return key
     return None
+
+
+IMG_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ads", "cj-images.json")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def secure_images(units):
+    """CJ's image links redirect to plain-HTTP yceml.net, which browsers block on
+    an HTTPS page. Resolve each to its HTTPS address once (cached), and drop any
+    banner whose HTTPS image does not load."""
+    try:
+        cache = json.load(open(IMG_CACHE, encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    opener = urllib.request.build_opener(_NoRedirect)
+    ua = {"User-Agent": "Mozilla/5.0"}
+    kept = []
+    for u in units:
+        src = u["img"]
+        if not re.match(r"https?://[^/]+/image-\d+-\d+$", src):
+            kept.append(u)
+            continue
+        if src not in cache:
+            final = None
+            try:
+                opener.open(urllib.request.Request(src, headers=ua), timeout=15)
+            except urllib.error.HTTPError as e:
+                loc = e.headers.get("Location") if e.code in (301, 302, 303, 307, 308) else None
+                if loc:
+                    final = re.sub(r"^http://", "https://", loc)
+            except (urllib.error.URLError, OSError):
+                final = "retry"
+            if final and final != "retry":
+                try:
+                    r = urllib.request.urlopen(urllib.request.Request(final, headers=ua), timeout=15)
+                    if r.status != 200 or len(r.read(64)) < 16:
+                        final = None
+                except (urllib.error.URLError, OSError):
+                    final = None
+            if final == "retry":
+                kept.append(u)  # network down: keep as is, try next build
+                continue
+            cache[src] = final
+        if cache[src]:
+            kept.append({**u, "img": cache[src]})
+    with open(IMG_CACHE, "w", encoding="utf-8") as fh:
+        json.dump(cache, fh, indent=0, sort_keys=True)
+        fh.write("\n")
+    return kept
 
 
 def main():
@@ -204,6 +259,8 @@ def main():
                 "wt": (0.15 if REGIONAL_EN.search(name) else 1) * weight_for(row.get("THREE MONTH EPC"), row.get("SEVEN DAY EPC")),
                 "until": end.isoformat() if end else None,
             })
+
+    units = secure_images(units)
 
     # Partner-supplied creatives we host ourselves (partners.json "creatives").
     today_iso = datetime.now(timezone.utc).date().isoformat()
