@@ -129,7 +129,7 @@
           "currency": ""
         },
         {
-          "price": 530,
+          "price": 529,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -296,7 +296,7 @@
           "currency": ""
         },
         {
-          "price": 7347,
+          "price": 7343,
           "airline": "Tickets",
           "departure_at": "",
           "return_at": "",
@@ -314,7 +314,7 @@
           "currency": ""
         },
         {
-          "price": 7837,
+          "price": 7832,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -385,12 +385,12 @@
       },
       "monthly": [
         {
-          "price": 1693,
-          "airline": "FA",
-          "departure_at": "2026-12-25",
-          "return_at": "",
+          "price": 3946,
+          "airline": "FN",
+          "departure_at": "2026-12-30",
+          "return_at": "2027-01-18",
           "stops": 0,
-          "duration": 110,
+          "duration": null,
           "currency": ""
         },
         {
@@ -430,6 +430,15 @@
           "currency": ""
         },
         {
+          "price": 1746,
+          "airline": "FN",
+          "departure_at": "2027-06-01",
+          "return_at": "",
+          "stops": 0,
+          "duration": 105,
+          "currency": ""
+        },
+        {
           "price": 3747,
           "airline": "FN",
           "departure_at": "2027-10-01",
@@ -459,7 +468,7 @@
           "currency": ""
         },
         {
-          "price": 3348,
+          "price": 3346,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -468,7 +477,7 @@
           "currency": ""
         },
         {
-          "price": 3449,
+          "price": 3447,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -477,7 +486,7 @@
           "currency": ""
         },
         {
-          "price": 3735,
+          "price": 3733,
           "airline": "Mytrip.com",
           "departure_at": "",
           "return_at": "",
@@ -508,11 +517,11 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 26,
+          "n": 22,
           "error": null
         }
       ],
-      "observations": 40
+      "observations": 36
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -644,7 +653,7 @@
           "currency": ""
         },
         {
-          "price": 2025,
+          "price": 2023,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -696,7 +705,7 @@
       "currency": "CAD",
       "currency_sym": "C$",
       "cheapest_overall": {
-        "price": 3018,
+        "price": 3016,
         "airline": "eSky",
         "departure_at": "",
         "return_at": "",
@@ -718,7 +727,7 @@
       ],
       "by_airline": [
         {
-          "price": 3018,
+          "price": 3016,
           "airline": "eSky",
           "departure_at": "",
           "return_at": "",
