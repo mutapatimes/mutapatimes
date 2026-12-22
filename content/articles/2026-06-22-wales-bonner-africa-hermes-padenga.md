@@ -1,7 +1,7 @@
 ---
 title: "Grace Wales Bonner, Africa and Hermès"
 date: 2026-06-22T09:00:00.000Z
-author: The Mutapa Times
+author: Tendai Kuwanda
 category: Culture
 image:
 summary: Wales Bonner has worked with more African artists and makers than any designer of her generation, and in January she shows her first menswear collection for Hermès, a house whose crocodile leather runs back to the Zambezi.
