@@ -14,8 +14,8 @@ import market_views
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
 # Every section in this bar opens on news that changes daily. Directories live in the drawer.
-PRIMARY = [('News','/news/'),('Business','/business/'),('Markets','/markets'),('Embassy news','/topics/embassies/'),
-           ('Economy','/economy'),('Mining','/mining/'),('Property','/property'),('Originals','/originals')]
+PRIMARY = [('Originals','/originals'),('News','/news/'),('Business','/business/'),('Markets','/markets'),
+           ('Embassy news','/topics/embassies/'),('Economy','/economy'),('Mining','/mining/'),('Property','/property')]
 CATEGORIES = {'Business':'business','Tech':'technology','Policy':'policy','Sport':'sport-news',
               'Health':'health','Education':'education','Environment':'environment','Culture':'culture'}
 BEATS = {'banking':('Banking',r'bank(s|ing)?|lenders?|cbz|rbz'),
@@ -458,6 +458,8 @@ DESK_LEADS = [
      r'mining|mines?|miners?|gold (?:mines?|mining|miners?|output|production|deliveries|prices?|sales)|fidelity gold|lithium|platinum (?:mines?|mining|miners?|output|production|group metals|prices?)|pgms?|diamonds?|chrome|coal|nickel|zimplats|mimosa|caledonia|bikita|arcadia|unki|minerals?|smelt\w*|bindura|hwange colliery|sabi star'),
     ('property.html','Property news','<div class="prop-highlights" id="highlightCards"></div>',
      r'real estate|housing|mortgages?|landlords?|tenants?|rentals?|rents|property|properties|reits?|residential stands|land (?:use|tenure|titles?|developers?)|property developers?|shelter afrique|malls?|office space'),
+    ('fx.html','Currency news','<div class="fx-send-section">',
+     r'zig|zwg|zimbabwe gold|exchange rates?|currency|currencies|forex|rbz|reserve bank|remittances?|de-?dollari\w*|us dollar|interbank|parallel market|monetary policy'),
     ('schools/index.html','Education news','<div class="sd-quickfacts" role="list">',
      r'schools?|universit\w*|students?|exams?|zimsec|teachers?|learners?|education|colleges?|graduat\w*|scholarships?|tuition|pupils?|lecturers?|curriculum'),
 ]
@@ -729,7 +731,7 @@ def reading_edition(doc, raw):
 def finance_page(doc, raw):
     if raw not in ('/economy.html','/fx.html') and not raw.startswith(('/vfex/','/fx/')):
         return doc
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/finance.css"></head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/finance.css?v=plain1"></head>',1)
     if raw.startswith('/fx/'):
         doc = doc.replace('<body>', '<body data-section="fx-guide">',1)
         doc = doc.replace('<main>', '<main><a href="/" class="section-brand">The Mutapa Times</a>',1)
@@ -771,7 +773,7 @@ def finance_page(doc, raw):
         doc = doc.replace('Trade, remittances, production and financial markets.', 'Explore Zimbabwe’s output, trade and remittances in six charts.')
         doc = doc.replace('js/economy.js?v=2','js/economy.js?v=finance1')
     else:
-        doc = re.sub(r'<p class="fx-attribution">.*?</p>', '<p class="fx-attribution">Indicative rates from <a href="https://www.exchangerate-api.com/">ExchangeRate-API</a>. Actual transaction rates may differ.</p>', doc, flags=re.S)
+        doc = re.sub(r'<p class="fx-attribution">.*?</p>', '<p class="fx-attribution">Indicative interbank rates.</p>', doc, flags=re.S)
         doc = doc.replace('Money transfers to Zimbabwe</h1>', 'Foreign exchange</h1>')
         doc = doc.replace('Compare fees, exchange rates and the amount your recipient gets.', 'Convert currencies and compare estimated dollar payouts for transfers to Zimbabwe.')
         doc = re.sub(r'<p class="page-meta-footnote">[^<]*<span id="fxMeta">.*?</p>', '', doc)
@@ -784,12 +786,15 @@ def finance_page(doc, raw):
           <h2>Send money to Zimbabwe</h2>''',1)
         send = send[:send.rindex('</div>')]+'</section>'
         converter = doc[hero:table].replace('<h5 class="fx-section-title">Currency Converter</h5>',
-          '<h2>Currency converter</h2>').replace('Type an amount in any field, the rest update instantly.', 'Edit any amount to convert the other currencies.')
+          '<h2>Currency converter</h2>')
+        converter = re.sub(r'\s*<p class="fx-converter-help">.*?</p>','',converter,flags=re.S)
         converter = converter.replace('Loading today&rsquo;s rate','Loading exchange rate')
-        doc = doc[:start]+'''<nav class="finance-index" aria-label="Foreign exchange tools">
-          <a href="#converter">Currency converter</a><a href="#transfers">Transfer calculator</a><a href="#cross-rates">Dollar rates</a></nav>
-          <section class="fx-board" id="converter">'''+converter+'''<p id="fxMeta"></p></section>'''+send+doc[table:].replace('<h5 class="fx-section-title">USD Cross-Rates</h5>','<h2 id="cross-rates">US dollar exchange rates</h2>'+pairs,1)
-        doc = doc.replace('js/fx.js?v=4','js/fx.js?v=finance1')
+        head = doc[:start]
+        news = re.search(r'<section class="desk-lead".*?</section>',head,flags=re.S)
+        if news:
+            head = head.replace(news[0],'')
+        doc = head+'''<section class="fx-board" id="converter">'''+converter+'''<p id="fxMeta"></p></section>'''+(news[0] if news else '')+send+doc[table:].replace('<h5 class="fx-section-title">USD Cross-Rates</h5>','<h2 id="cross-rates">US dollar exchange rates</h2>'+pairs,1)
+        doc = doc.replace('js/fx.js?v=4','js/fx.js?v=finance2')
     return doc
 
 

@@ -143,3 +143,43 @@ body .fxc-prov-table-wrap {overflow-x:auto}
 @media(max-width:660px){
   body .fxc-hero-rate {display:grid;grid-template-columns:1fr;gap:20px}
 }
+
+/* Plain newspaper treatment: no tinted panels, one numeral style */
+body[data-section=fx] {--finance-green:#201c1c}
+body .fx-board .fx-hero {background:none;color:#201c1c;border-top:2px solid #201c1c;align-items:start}
+.fx-board .fx-hero-card {padding:14px 0 0}
+.fx-board .fx-hero-label {font:14px/1.35 Arial,sans-serif;color:#6b6359;margin:0 0 6px}
+.fx-board .fx-hero-big {margin:0}
+.fx-board .fx-hero-to {font:clamp(44px,5vw,64px)/1 Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fx-board #fxMeta {color:#6b6359}
+body .fx-conv-input {color:#201c1c}
+.fx-board .fx-converter-grid {background:none;border:0;border-top:1px solid #d8cec4;gap:0}
+.fx-board .fx-conv-field {border:0;border-bottom:1px solid #d8cec4;background:none;padding:12px 12px 12px 0}
+body .fx-send-row.is-best {background:none;padding-inline:4px}
+body .fx-send-best {color:#ae101d;font:600 13px Arial,sans-serif}
+body :is(.fx-send-recipient,.fx-send-delta,.fx-num,.fx-code) {font-family:Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+body .fx-send-recipient {font-size:22px;font-weight:700}
+body .fx-send-delta {font-size:13px;color:#6b6359}
+body .fx-code {font:13px Arial,sans-serif;color:#6b6359}
+body .fx-send-disclaimer,body .fx-pairs {font:14px/1.5 Arial,sans-serif;color:#6b6359;text-align:left;margin:10px 0 0}
+body .fx-pairs {margin:0 0 16px}
+:is(.fx-send-disclaimer,.fx-pairs) a {color:#201c1c}
+body[data-section=fx] .fx-board+.desk-lead {width:100%;margin:8px 0 36px}
+@media(max-width:820px) {
+ body[data-section=fx] .fx-board+.desk-lead {width:92%;margin-inline:auto}
+ #transfers .fx-send-row {flex-wrap:nowrap;align-items:flex-start}
+ #transfers .fx-send-amount {flex:none;text-align:right}
+ body .fx-send-name {font-size:19px}
+ body .fx-send-recipient {font-size:19px}
+ .fx-table :is(th,td):nth-child(2) {display:none}
+}
+body #transfers .fx-send-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding-inline:0}
+body #transfers .fx-send-amount {text-align:right}
+body #transfers .fx-send-input {border:0;box-shadow:none}
+body #transfers .fx-send-input>label {background:none;border:0;padding:0;box-shadow:none}
+@media(max-width:820px) {
+ .fx-board .fx-hero {padding-bottom:8px}
+ .fx-board .fx-converter h2 {margin-top:16px}
+}
+body #transfers .fx-send-results .fx-send-row {padding:16px 0}
+body #transfers .fx-send-provider {padding-left:0}

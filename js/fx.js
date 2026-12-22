@@ -15,8 +15,8 @@
   // converter input order — keep ZWG + USD at the top of mind.
   var CURRENCY_META = {
     USD: { name: 'US Dollar',           symbol: '$',  flag: '🇺🇸' },
-    ZWG: { name: 'Zim Gold',            symbol: 'ZG', flag: '🇿🇼' },
-    ZAR: { name: 'SA Rand',             symbol: 'R',  flag: '🇿🇦' },
+    ZWG: { name: 'Zimbabwe Gold',       symbol: 'ZG', flag: '🇿🇼' },
+    ZAR: { name: 'South African Rand',  symbol: 'R',  flag: '🇿🇦' },
     GBP: { name: 'British Pound',       symbol: '£',  flag: '🇬🇧' },
     EUR: { name: 'Euro',                symbol: '€',  flag: '🇪🇺' },
     BWP: { name: 'Botswana Pula',       symbol: 'P',  flag: '🇧🇼' },
@@ -86,13 +86,8 @@
     }
     heroEl.innerHTML =
       '<div class="fx-hero-card">' +
-        '<p class="fx-hero-label">Reference rate</p>' +
-        '<p class="fx-hero-big">' +
-          '<span class="fx-hero-from">1 USD</span>' +
-          '<span class="fx-hero-eq">=</span>' +
-          '<span class="fx-hero-to">' + fmt(hr, 4) + ' ' + escapeHtml(HERO) + '</span>' +
-        '</p>' +
-        '<p class="fx-hero-sub">' + (HERO === 'ZWG' ? 'Zimbabwe Gold' : HERO_LABEL) + '</p>' +
+        '<p class="fx-hero-label">' + (HERO === 'ZWG' ? 'Zimbabwe Gold (ZWG)' : escapeHtml(HERO_LABEL)) + ' per US dollar</p>' +
+        '<p class="fx-hero-big"><span class="fx-hero-to">' + fmt(hr, 4) + '</span></p>' +
       '</div>';
   }
 
@@ -105,7 +100,6 @@
       return (
         '<label class="fx-conv-field">' +
           '<span class="fx-conv-lbl">' +
-            '<span class="fx-conv-flag">' + meta.flag + '</span> ' +
             code + ' <span class="fx-conv-name">' + escapeHtml(meta.name) + '</span>' +
           '</span>' +
           '<input type="number" inputmode="decimal" step="0.01" min="0" ' +
@@ -168,7 +162,7 @@
     tableEl.innerHTML = rows.map(function (r) {
       return (
         '<tr>' +
-          '<td><span class="fx-flag">' + r.flag + '</span> ' + escapeHtml(r.name) + '</td>' +
+          '<td>' + escapeHtml(r.name) + '</td>' +
           '<td class="fx-code">' + r.code + '</td>' +
           '<td class="fx-num">' + fmt(r.perUsd, r.perUsd >= 100 ? 2 : 4) + '</td>' +
           '<td class="fx-num fx-num--muted">$' + fmt(r.inverse, 4) + '</td>' +
@@ -272,7 +266,6 @@
             '<div class="fx-send-meta">' +
               metaParts.map(function (p) { return '<span>' + escapeHtml(p) + '</span>'; }).join('') +
             '</div>' +
-            (r.notes ? '<p class="fx-send-note">' + escapeHtml(r.notes) + '</p>' : '') +
           '</div>' +
           '<div class="fx-send-amount">' +
             '<span class="fx-send-recipient">$' + fmtMoney(r.recipient, 2) + '</span>' +
@@ -312,9 +305,10 @@
     renderConverter(rates);
     renderTable(rates);
     if (metaEl) {
-      var age = relativeAge(data.fetched_at);
-      var asOf = data.as_of ? ' &middot; Rate date: ' + escapeHtml(data.as_of) : '';
-      metaEl.innerHTML = (age ? 'Updated ' + age : '') + asOf;
+      var at = new Date(data.fetched_at || data.as_of);
+      metaEl.textContent = isNaN(at) ? '' : 'Updated ' + at.toLocaleString('en-GB', {
+        timeZone: 'Africa/Harare', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }) + ' CAT';
     }
 
     // Fetch the provider config and wire up the send-money calculator.
