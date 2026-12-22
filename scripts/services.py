@@ -51,18 +51,6 @@ def industry(s):
     return next((name for name,pattern in SECTORS.items() if re.search(r'\b(?:'+pattern+r')\b',s,re.I)),'')
 
 
-def property_news(rows):
-    items = []
-    for x in rows:
-        source = 'The Mutapa Times' if x.get('source_type')=='original' else x.get('author') or ''
-        day = datetime.fromisoformat(x['date'][:10])
-        meta = ' · '.join(filter(None,[source,f'{day.day} {day:%b %Y}']))
-        picture = (f'<img loading="lazy" referrerpolicy="no-referrer" src="{esc(x["image"])}" alt="" onerror="this.parentNode.classList.add(\'is-bare\');this.remove()">'
-                   if x.get('image') else '')
-        items.append(f'<article class="prop-news-item{"" if picture else " is-bare"}"><a href="{esc(x["url"])}"><div class="prop-news-img">{picture}</div>'
-                     f'<h3>{esc(text(x["title"]))}</h3></a><p>{esc(meta)}</p></article>')
-    return '<section class="prop-news"><h2>Property news</h2><div class="prop-news-grid">'+''.join(items)+'</div></section>'
-
 
 def listblock(heading,links):
     return (f'<section><h3>{heading}</h3>'+''.join(f'<p>{item}</p>' for item in links)+'</section>') if links else ''
@@ -288,11 +276,6 @@ class Services:
         indicators(page)
         self.sectors = {x['slug']:x['sector'] for x in read('zse-companies')['companies'] if x.get('sector')}
         self.mines = mining(registry,rows)
-        coverage = [x for x in rows if re.search(r'\b(real estate|housing|mortgages?|landlords?|rental market|property prices|property market|reit)\b',x['title'],re.I)
-                    and not re.search(r'\b(killed|kill|murder\w*|beaten|death|dead|stabb\w*|arrest\w*|assault\w*|court)\b',x['title'],re.I)]
-        if coverage:
-            pictured = [x for x in coverage if x.get('image')]
-            add('property.html','<div class="prop-movers">',property_news((pictured if len(pictured)>=4 else coverage)[:4]))
         self.jobs = jobs(registry,page)
         city_pages(self.jobs,schools(),rows)
         commodities = read('commodities')

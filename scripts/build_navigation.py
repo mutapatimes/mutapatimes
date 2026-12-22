@@ -13,8 +13,9 @@ import market_views
 
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
-PRIMARY = [('News','/news/'),('Business','/business/'),('Markets','/markets'),('Economy','/economy'),
-           ('Mining','/mining/'),('Property','/property'),('Embassy news','/topics/embassies/'),('Originals','/originals'),('Directories','/directories/')]
+# Every section in this bar opens on news that changes daily. Directories live in the drawer.
+PRIMARY = [('News','/news/'),('Business','/business/'),('Markets','/markets'),('Embassy news','/topics/embassies/'),
+           ('Economy','/economy'),('Mining','/mining/'),('Property','/property'),('Originals','/originals')]
 CATEGORIES = {'Business':'business','Tech':'technology','Policy':'policy','Sport':'sport-news',
               'Health':'health','Education':'education','Environment':'environment','Culture':'culture'}
 BEATS = {'banking':('Banking',r'bank(s|ing)?|lenders?|cbz|rbz'),
@@ -277,7 +278,7 @@ def build_desks(prefix):
                 page(url,label,label+' reporting and analysis.',story_list(stories),[('Topics','/topics/')])
         if topics:
             page('/topics/','Topics','Follow reporting by subject.','<div class="desk-cities">'+links(topics)+'</div>')
-            GROUPS['/economy'] = topics
+            GROUPS['/economy'] = [t for t in topics if not t[1].startswith(('/topics/embassies/','/topics/france','/topics/switzerland'))] or topics
     city_links = []
     for p in sorted(Path(prefix.lstrip('/')).glob('*-news.html')):
         name = re.search('data-city-name="([^"]+)"',p.read_text())
@@ -447,6 +448,81 @@ def publish_products(rows):
     doc = re.sub(r'(<div id="articles-list" data-source="original">).*?</div>',
                  lambda m:m[1]+'<ul class="original-index">'+''.join('<li>'+link(a['title'],a['url'])+'</li>' for a in originals)+'</ul></div>',doc,flags=re.S)
     path.write_text(doc)
+
+
+# Section fronts lead with their own reporting; data and directories follow.
+DESK_LEADS = [
+    ('economy.html','Economy news','<!-- ZSE end-of-day Market Activity',
+     r'econom\w*|inflation|gdp|budget|treasury|ministry of finance|rbz|reserve bank|zig|zwg|currency|exchange rates?|imf|world bank|debt|monetary|fiscal|remittances?|exports?|imports?|trade (?:deficit|balance|surplus)|interest rates?|mthuli|foreign direct investment|fdi'),
+    ('mining/index.html','Mining news','<div class="mn-stats" role="list">',
+     r'mining|mines?|miners?|gold (?:mines?|mining|miners?|output|production|deliveries|prices?|sales)|fidelity gold|lithium|platinum (?:mines?|mining|miners?|output|production|group metals|prices?)|pgms?|diamonds?|chrome|coal|nickel|zimplats|mimosa|caledonia|bikita|arcadia|unki|minerals?|smelt\w*|bindura|hwange colliery|sabi star'),
+    ('property.html','Property news','<div class="prop-highlights" id="highlightCards"></div>',
+     r'real estate|housing|mortgages?|landlords?|tenants?|rentals?|rents|property|properties|reits?|residential stands|land (?:use|tenure|titles?|developers?)|property developers?|shelter afrique|malls?|office space'),
+    ('schools/index.html','Education news','<div class="sd-quickfacts" role="list">',
+     r'schools?|universit\w*|students?|exams?|zimsec|teachers?|learners?|education|colleges?|graduat\w*|scholarships?|tuition|pupils?|lecturers?|curriculum'),
+]
+DESK_OFF = re.compile(r'\b(?:killed|kills?|murder\w*|beaten|death|dead|dies|stabb\w*|arrest\w*|assault\w*|rape\w*|accident|crash|court|jailed|sentenced|fc|stars|striker|midfielder|left-back|psl|coach|guide|tips|contractors?|scam\w*|fraud\w*|fires?|floods?)\b',re.I)
+LOW_SOURCES = {'My Zimbabwe News'}
+HYPE = re.compile(r'\b(?:SHOCKING|BREAKING|WATCH|UPDATE|JUST IN|VIDEO|PICS|LOOK)\b')
+
+
+def desk_lead(label,rows):
+    def when(row):
+        day = date.fromisoformat(row['date'][:10])
+        return f'{day.day} {day:%b %Y}'
+    def credit(row):
+        return 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
+    top, rest = rows[0], rows[1:]
+    image = top.get('image') or ''
+    picture = (f'<a href="{h(top["url"])}" class="desk-lead-photo" tabindex="-1" aria-hidden="true"><img src="{h(image)}" alt="" '
+               f'loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>') if image else ''
+    lead = (f'<article class="desk-lead-top">{picture}<div><h3><a href="{h(top["url"])}">{h(unescape(top["title"]))}</a></h3>'
+            f'<p>{h(credit(top))} · {when(top)}</p></div></article>')
+    items = ''.join(f'<li><a href="{h(r["url"])}">{h(unescape(r["title"]))}</a><p>{h(credit(r))} · {when(r)}</p></li>' for r in rest)
+    return (f'<section class="desk-lead" aria-label="{h(label)}"><h2>{h(label)}</h2>'
+            f'<div class="desk-lead-grid">{lead}<ol>{items}</ol></div></section>')
+
+
+def desk_leads(rows):
+    recent = date.today().toordinal()-120
+    for name,label,marker,pattern in DESK_LEADS:
+        path = Path(name)
+        if not path.is_file():
+            continue
+        beat = re.compile(r'\b(?:'+pattern+r')\b',re.I)
+        found = [r for r in rows if not r.get('embassy') and not DESK_OFF.search(r['title']) and not HYPE.search(r['title'])
+                 and r.get('author') not in LOW_SOURCES
+                 and not OFF_BEAT.search(r['title'])
+                 and (beat.search(r['title']) or (label=='Education news' and r.get('category')=='Education'))]
+        fresh = [r for r in found if date.fromisoformat(r['date'][:10]).toordinal()>=recent]
+        picks, seen = [], []
+        for r in (fresh if len(fresh)>=4 else found):
+            # One story per event, however many outlets reported it.
+            words = set(re.findall('[a-z]{4,}',unescape(r['title']).lower()))-STOP_WORDS
+            if any(len(words&w)>=2 for w in seen):
+                continue
+            seen.append(words)
+            picks.append(r)
+            if len(picks)==7:
+                break
+        if len(picks)<3:
+            print('Too few stories for',label)
+            continue
+        pictured = next((i for i,r in enumerate(picks[:3]) if (r.get('image') or '').startswith(('http','/img/'))), None)
+        if pictured:
+            picks.insert(0,picks.pop(pictured))
+        doc = path.read_text()
+        doc = re.sub(r'\s*<section class="(?:mn|sd)-news"[^>]*>.*?</section>','',doc,count=1,flags=re.S)
+        if marker not in doc:
+            print('No place for',label,'on',name)
+            continue
+        lead = desk_lead(label,picks)
+        # Headline figures follow the news rather than sit above it.
+        stats = '<div class="page-hero-stats" id="econHeroStats"></div>'
+        if name=='economy.html' and stats in doc:
+            doc = doc.replace(stats,'',1)
+            lead += stats
+        path.write_text(doc.replace(marker,lead+marker,1))
 
 
 def group_menu(label,entries):
@@ -769,7 +845,7 @@ def decorate(path,menu):
     if prefix:
         doc = doc.replace('href="/" class="title-link"','href="/za/" class="title-link"')
         doc = doc.replace('action="/articles"','action="/za/articles"')
-    if not prefix and url in ('/jobs','/property','/mining/','/schools/','/originals','/articles','/markets','/economy','/fx'):
+    if not prefix and url in ('/jobs','/schools/','/originals','/articles','/markets','/economy','/fx'):
         start = '<header class="section-heading">'
         parent_link = ('The newspaper','/news/') if url in ('/originals','/articles') else ('Markets','/markets') if url in ('/economy','/fx') else ('Zimbabwe','/') if url=='/markets' else ('Directories','/directories/')
         doc = doc.replace(start,start+'<div class="section-title-group">'+crumbs([parent_link]),1)
@@ -791,7 +867,7 @@ def decorate(path,menu):
     doc = doc.replace('js/property-listings.js?v=services1', 'js/property-listings.js?v=prices2')
     if path.name=='index.html' and url in ('/','/za/'):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=services1">\n</head>',1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=desks1">\n</head>',1)
     doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs2')
     path.write_text(reading_edition(doc, raw))
 
@@ -801,6 +877,7 @@ def publish():
     rows = build_desks('')
     publish_products(rows)
     companies(rows)
+    desk_leads(rows)
     services.south_africa(build_desks('/za'))
     for url,parts in PAGES.items():
         render(archive['/za' if url.startswith('/za/') else ''],url,*parts)
