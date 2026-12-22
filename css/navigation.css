@@ -183,3 +183,9 @@ html body .folio #mainNav a {white-space:normal;text-align:center;line-height:1.
 .sub-page .sub-meta dt{font-size:.8125rem;font-weight:500;color:#6b6464}
 .sub-page .sub-meta dd{font-family:Georgia,'Times New Roman',serif;font-size:1rem;font-variant-numeric:tabular-nums}
 @media (max-width:600px){.sub-page{padding:40px 20px 64px}.sub-page .sub-meta>div{grid-template-columns:80px 1fr;gap:12px}}
+
+/* One wordmark: the italic masthead from the compact bar */
+html body:not(.series-page) :is(.folio .titleDiv h1.title,.paper h1.title,.folio .section-brand,a.section-brand) {
+ font-family:'Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:400!important;
+ letter-spacing:-.01em!important;text-transform:none!important;color:#201c1c!important;font-size:clamp(28px,2.7vw,40px)!important;line-height:1.05!important
+}
