@@ -112,11 +112,11 @@ jobs:
               )):
                   clean = clean.replace(b'</head>', b'<link rel="stylesheet" href="/css/editorial-grid.css"></head>', 1)
               if b'/css/polish.css' not in clean and b'</head>' in clean and b'</body>' in clean:
-                  head = b'<link rel="stylesheet" href="/css/polish.css?v=1">' + POLISH_RULES
+                  head = b'<link rel="stylesheet" href="/css/polish.css?v=2">' + POLISH_RULES
                   if b'fonts.googleapis.com' in clean and b'fonts.gstatic.com' not in clean:
                       head = b'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + head
                   clean = clean.replace(b'</head>', head + b'</head>', 1)
-                  clean = clean.replace(b'</body>', b'<script defer src="/js/polish.js?v=1"></script></body>', 1)
+                  clean = clean.replace(b'</body>', b'<script defer src="/js/polish.js?v=2"></script></body>', 1)
               if raw != clean:
                   page.write_bytes(clean)
           PYTHON

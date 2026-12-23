@@ -64,4 +64,26 @@
       if (v.length) prev = v[v.length - 1];
     }
   }
+
+  // Carousel arrows
+  var cars = document.querySelectorAll('.ed-carousel .ed-media');
+  for (var c = 0; c < cars.length; c++) (function (track) {
+    var nav = document.createElement('div');
+    nav.className = 'ed-carousel-nav';
+    nav.innerHTML = '<button type="button" aria-label="Previous">\u2190</button><button type="button" aria-label="Next">\u2192</button>';
+    track.parentNode.insertBefore(nav, track.nextSibling);
+    var prev = nav.children[0], next = nav.children[1];
+    function step(d) { track.scrollBy({ left: d * track.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' }); }
+    function sync() {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    }
+    prev.onclick = function () { step(-1); };
+    next.onclick = function () { step(1); };
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('load', sync);
+    var ims = track.querySelectorAll('img');
+    for (var q = 0; q < ims.length; q++) ims[q].addEventListener('load', sync);
+    sync();
+  })(cars[c]);
 })();
