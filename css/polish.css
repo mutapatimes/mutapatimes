@@ -1,5 +1,33 @@
 /* Site-wide polish: transitions, loading, typography. Added to every page at deploy. */
 
+/* House fonts: Georgia for headlines, Arial for labels.
+   Inter draws with Arial; upright Playfair draws with Georgia.
+   Italic Playfair (the wordmark) is untouched. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100; src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 100; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Helvetica Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 200; src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 200; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Helvetica Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Helvetica Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Helvetica Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 500; src: local('Arial Italic'), local('Arial-ItalicMT'), local('Helvetica Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 600; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Helvetica Bold Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 700; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Helvetica Bold Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 800; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Helvetica Bold Oblique'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 900; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Helvetica Bold Oblique'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; src: local('Georgia'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; src: local('Georgia'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; src: local('Georgia Bold'), local('Georgia-Bold'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; src: local('Georgia Bold'), local('Georgia-Bold'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 800; src: local('Georgia Bold'), local('Georgia-Bold'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 900; src: local('Georgia Bold'), local('Georgia-Bold'); }
+
 /* Typography */
 h1, h2, h3, .article-title, .article-longform-title { text-wrap: balance; }
 p, li, figcaption, blockquote { text-wrap: pretty; }
