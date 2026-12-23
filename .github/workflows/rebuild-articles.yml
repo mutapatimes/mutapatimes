@@ -21,6 +21,9 @@ on:
       - 'scripts/build_static_pages.py'
       - 'scripts/build_city_pages.py'
       - 'scripts/build_author_pages.py'
+      - 'scripts/fix_article_slugs.py'
+      - 'scripts/check_originals.py'
+      - 'data/article-redirects.json'
   workflow_dispatch:
 
 # Cancel an in-flight build if a newer commit arrives — we only care
@@ -44,11 +47,17 @@ jobs:
       - name: Install build deps
         run: pip install --quiet Pillow
 
+      - name: Give articles with an empty filename slug a proper address
+        run: python3 scripts/fix_article_slugs.py
+
       - name: Build author pages first (bylines linked from articles)
         run: python3 scripts/build_author_pages.py
 
       - name: Rebuild static article pages
         run: python3 scripts/build_static_pages.py
+
+      - name: Check originals (search basics)
+        run: python3 scripts/check_originals.py
 
       - name: Rebuild city pages
         run: python3 scripts/build_city_pages.py
@@ -61,6 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/articles/ data/article-redirects.json 2>/dev/null || true
           git add articles/ harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html authors/ data/authors.json data/asset-versions.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."

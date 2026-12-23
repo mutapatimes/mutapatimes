@@ -757,30 +757,48 @@ def _load_related_index():
         return []
     fresh = [e for e in entries if isinstance(e, dict) and e.get("slug")
              and e.get("title")]
+    # The index can lag behind the originals folder; read every original
+    # straight from its file so none is left out of the related links.
+    by_slug = {e["slug"]: e for e in fresh}
+    for path in glob.glob(os.path.join(ARTICLES_SRC, "*.md")):
+        slug = os.path.splitext(os.path.basename(path))[0]
+        try:
+            with open(path, encoding="utf-8") as f:
+                meta, _ = parse_frontmatter(f.read())
+        except IOError:
+            continue
+        if meta.get("draft", "").lower() == "true" or not meta.get("title"):
+            continue
+        if (meta.get("source_type") or "").strip().lower() != "original":
+            continue
+        entry = by_slug.setdefault(slug, {"slug": slug})
+        entry.update({k: meta.get(k, entry.get(k, "")) for k in
+                      ("title", "date", "category", "author", "summary", "image")})
+        entry["source_type"] = "original"
+    fresh = list(by_slug.values())
     fresh.sort(key=lambda e: e.get("date") or "", reverse=True)
     return fresh
 
 
 def _pick_related(index, current_slug, current_category, want=6):
     """Return list of related-article dicts for the 'More to read'
-    section. Same category first (newest), backfilled from overall
-    newest if the category bucket is too thin. Always excludes self."""
+    section. Originals come first (same category, then newest), so every
+    page links to our own journalism; wire stories only fill any gap.
+    Always excludes self."""
     if not index:
         return []
-    same_cat = []
-    others = []
+    buckets = ([], [], [], [])  # original+cat, original, wire+cat, wire
     for e in index:
         if e.get("slug") == current_slug:
             continue
-        if current_category and (e.get("category") or "").strip() == current_category:
-            same_cat.append(e)
-        else:
-            others.append(e)
-        if len(same_cat) >= want * 2:
-            break  # plenty to pick from, stop walking
-    picks = same_cat[:want]
-    if len(picks) < want:
-        picks += others[: want - len(picks)]
+        original = (e.get("source_type") or "").strip().lower() == "original"
+        same = bool(current_category) and (e.get("category") or "").strip() == current_category
+        buckets[(0 if original else 2) + (0 if same else 1)].append(e)
+    picks = []
+    for b in buckets:
+        picks += b[: want - len(picks)]
+        if len(picks) >= want:
+            break
     return picks
 
 
@@ -1271,8 +1289,31 @@ def build_articles(region="zw", *, md_files=None):
             f.write("\n".join(html_parts))
         count += 1
 
+    if region == "zw":
+        write_article_redirects(out_dir)
     print(f"Built {count} static article pages in {os.path.relpath(out_dir, ROOT_DIR)}/")
     return count
+
+
+def write_article_redirects(out_dir):
+    """Keep renamed articles reachable: a page at each old address that
+    sends readers and crawlers to the new one (data/article-redirects.json)."""
+    try:
+        with open(os.path.join(ROOT_DIR, "data", "article-redirects.json"), encoding="utf-8") as f:
+            redirects = json.load(f)
+    except FileNotFoundError:
+        return
+    for old, new in redirects.items():
+        url = f"{BASE_URL}/articles/{new}.html"
+        page = (
+            '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
+            f'<title>Moved</title>\n<link rel="canonical" href="{esc(url)}">\n'
+            f'<meta http-equiv="refresh" content="0; url={esc(url)}">\n'
+            f'<script>location.replace({json.dumps(url)})</script>\n'
+            f'</head><body><a href="{esc(url)}">{esc(url)}</a></body></html>\n'
+        )
+        with open(os.path.join(out_dir, f"{old}.html"), "w", encoding="utf-8") as f:
+            f.write(page)
 
 # ─── Main ─────────────────────────────────────────────────────────────────
 if __name__ == "__main__":

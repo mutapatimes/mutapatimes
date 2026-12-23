@@ -2,6 +2,7 @@
 title: "Zimbabwe's growth is now hot enough to lift Britain's exporters: UK goods sales to Harare up 14.6%"
 date: 2026-05-14T16:00:00.000Z
 author: Tendai Kuwanda
+source_type: original
 category: Business
 image: /img/harare-palms.jpg
 summary: "The Zimbabwean economy is in its strongest stretch in years: 7.5% GDP growth in 2025, a projected 5% in 2026, and that growth is pulling demand for cars, commercial vehicles, medicines and industrial machinery in with it. UK goods exports to Zimbabwe rose 14.6% on the year, the strongest line in an otherwise soft bilateral picture for Britain."
