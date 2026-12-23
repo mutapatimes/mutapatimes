@@ -1105,7 +1105,7 @@ def build_articles(region="zw", *, md_files=None):
             else:
                 _hero_media = f'<img src="{esc(image)}" alt="{esc(title)}" class="article-longform-hero-img">'
             html_parts.append(f"""
-      <header class="article-longform-header">
+      <header class="article-longform-header{' article-longform-header--full' if meta.get('hero_layout') == 'full' else ''}">
         <div class="article-longform-hero">
           {_hero_media}
           <div class="article-longform-hero-overlay"></div>

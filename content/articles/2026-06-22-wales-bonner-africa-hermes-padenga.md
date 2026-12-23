@@ -12,6 +12,7 @@ feature_story: false
 draft: false
 longform: true
 hero_image_credit: Grace Wales Bonner, photographed by Liz Johnson Artur
+hero_layout: full
 read_minutes: 8
 ---
 In January 2027 Grace Wales Bonner will present her first men's ready-to-wear collection for Hermès. Hermès announced her appointment on 21 October 2025, putting a 35-year-old Londoner in charge of menswear at a house many in the trade consider the best in the world. Most fashion coverage focused on craft and succession at an old family firm. The bigger story for Africa is that the new menswear director at Hermès has spent her career working with African artists and makers.
