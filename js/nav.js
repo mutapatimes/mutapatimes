@@ -77,7 +77,7 @@
     document.head.appendChild(pcss);
     var pjs = document.createElement('script');
     pjs.async = true;
-    pjs.src = '/js/partners.js?v=10';
+    pjs.src = '/js/partners.js?v=11';
     document.body.appendChild(pjs);
   }
 

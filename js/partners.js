@@ -684,7 +684,10 @@
     .then(function (data) {
       if (!data || !data.units) return;
       var today = new Date().toISOString().slice(0, 10);
-      data.units = data.units.filter(function (u) { return !u.until || u.until >= today; });
+      data.units = data.units.filter(function (u) {
+        if (isHome && path === '/' && (u.id === '15640646' || u.id === '15640647')) return false;
+        return !u.until || u.until >= today;
+      });
       DATA = data;
       var forced = D.querySelector('[data-partner]');
       solo = (forced && forced.getAttribute('data-partner')) || (data.pages && data.pages[pageKey]) || null;
