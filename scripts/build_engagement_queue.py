@@ -53,6 +53,7 @@ USER_AGENT = (
 # /news/{slug}.html landing page on mutapatimes.com.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_news_pages import landing_url as mutapa_landing_url  # noqa: E402
+from build_briefing import share_url as briefing_share_url  # noqa: E402
 
 
 # ── Nitter RSS fetching ───────────────────────────────────────
@@ -329,7 +330,7 @@ def main():
             })
     # Articles need their mutapa landing URL for quote-tweet links
     for a in articles:
-        a["mutapa_url"] = mutapa_landing_url(a)
+        a["mutapa_url"] = briefing_share_url(a) or mutapa_landing_url(a)
     quote_pairs = pick_quote_tweet_pairs(quote_candidates, articles, count=2)
     print(f"  Quote-tweet pairs found: {len(quote_pairs)}")
 

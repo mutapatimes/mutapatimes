@@ -35,6 +35,7 @@ CATEGORIES = ["business", "technology", "entertainment", "sports", "science", "h
 # same slug shape rather than each duplicating slugification.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_news_pages import make_slug as make_news_slug  # noqa: E402
+from build_briefing import share_url as briefing_share_url  # noqa: E402
 
 
 # ── Bluesky API client ──────────────────────────────────────
@@ -206,6 +207,11 @@ def derive_share_url(article, source):
     # Already an absolute mutapatimes URL — pass through.
     if raw_url.startswith(SITE_BASE_URL) or raw_url.startswith("https://mutapatimes.com"):
         return raw_url
+
+    # Other outlets' stories: their line in the day's briefing.
+    briefing = briefing_share_url(article)
+    if briefing:
+        return briefing
 
     # Wire articles (news.google.com/rss/... or upstream publisher URLs).
     # build_news_pages.py renders a /news/{slug}.html landing for these;

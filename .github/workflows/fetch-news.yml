@@ -34,6 +34,9 @@ jobs:
       - name: Build news landing pages
         run: python3 scripts/build_news_pages.py
 
+      - name: Build the daily briefing
+        run: python3 scripts/build_briefing.py
+
       - name: Build author pages + manifest (must run before build_static_pages so bylines link)
         run: python3 scripts/build_author_pages.py
 
@@ -71,7 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ content/articles/ news/ articles/ img/cards/news/ img/cards/stories/ stories/ jobs-landing/ property-landing/ harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html sitemap.xml news-sitemap.xml js/region.js robots.txt
+          git add data/ content/articles/ news/ briefing/ articles/ img/cards/news/ img/cards/stories/ stories/ jobs-landing/ property-landing/ harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html sitemap.xml news-sitemap.xml js/region.js robots.txt
           if ! git diff --cached --quiet; then
             git commit -m "Update news data + feed cards [automated]"
             for i in 1 2 3 4 5; do

@@ -38,6 +38,7 @@ except ImportError:
 # pages that build_news_pages.py creates.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_news_pages import landing_url as mutapa_landing_url  # noqa: E402
+from build_briefing import share_url as briefing_share_url  # noqa: E402
 from send_newsletter import SHONA_PROVERBS  # noqa: E402
 from twitter_mentions import all_mentions, source_mention  # noqa: E402
 
@@ -2342,7 +2343,7 @@ def main():
         print(f"\n  [{idx + 1}/{len(selected)}] {art['title'][:70]}")
 
         # Mutapa Times landing page URL — the link every social post drives to
-        mutapa_url = mutapa_landing_url(art)
+        mutapa_url = briefing_share_url(art) or mutapa_landing_url(art)
         print(f"    Landing: {mutapa_url}")
 
         # Build a stable slug for the card filename
