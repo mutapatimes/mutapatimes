@@ -1,5 +1,5 @@
 ---
-title: "What a VPN hides for a reporter on the road"
+title: "A reporter's research stays off the hotel network"
 date: 2026-12-11T08:00:00.000Z
 author: Predaxia
 category: Technology
@@ -15,21 +15,15 @@ read_minutes: 5
 partner: "Predaxia"
 partner_label: "Paid content by"
 ---
-A correspondent arriving in a capital to cover an election spends the first evening in a hotel room reading. She looks up opposition figures, a human rights report on detentions, a company registry, the website of a local newspaper the government dislikes. Every one of those visits passes through the hotel's network, and in many countries hotel networks are among the easier places for authorities to watch.
+A correspondent arriving in a capital to cover an election spends the first evening in a hotel room reading. She looks up opposition figures and reads a human rights report on detentions before turning to the website of a local newspaper the government dislikes. Every one of those visits passes through the hotel's network, and in many countries hotel networks are among the easier places for authorities to watch.
 
 The content of those pages is protected by HTTPS. The list of sites is not. Taken together, the destinations sketch the outline of the story she is working on, and in some places that outline alone is enough to get a reporter's accreditation questioned.
-
-## What changes with a VPN
 
 With a VPN running, the hotel network sees a single encrypted connection to a server in another country and nothing about the sites behind it. The reporter's research is visible to the VPN provider instead, which is why journalists' security trainers push hard on choosing a provider based outside the country being covered, with a published and independently audited policy of keeping no logs.
 
 A VPN also helps where a government has blocked news sites. During periods of unrest, governments in the region have restricted access to independent outlets and social media, and a correspondent who cannot reach her own publication's website, or a source's Twitter account, cannot do the job. Connecting through a server abroad restores access to both.
 
-## Sources on the same networks
-
 The benefit extends to sources. A government employee who reads an exiled news site on the office network, or a resident who messages a foreign reporter over a café connection, leaves the same trail of destinations. Reporters who work with vulnerable people increasingly suggest a reputable VPN to them as part of agreeing how to stay in contact, alongside an encrypted messaging app.
-
-## The limits
 
 A VPN does not protect a phone that has already been compromised. Citizen Lab reported in December 2020 that phones belonging to dozens of Al Jazeera journalists and staff had been infected with NSO Group's Pegasus spyware, and spyware of that kind reads messages on the device itself, before any VPN encrypts them.
 
