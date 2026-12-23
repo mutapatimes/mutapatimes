@@ -1,5 +1,5 @@
 ---
-title: "A nurse home for Christmas keeps her UK bank account safe"
+title: "Nurses Home for Christmas Face Risks Logging In to UK Banks"
 date: 2026-12-16T08:00:00.000Z
 author: NordVPN
 category: Technology

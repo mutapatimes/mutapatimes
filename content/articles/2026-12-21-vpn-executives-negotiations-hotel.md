@@ -1,5 +1,5 @@
 ---
-title: "Deal teams keep negotiations off hotel Wi-Fi"
+title: "Hotel Wi-Fi Leaves Deal Teams Open to Eavesdropping"
 date: 2026-12-21T08:00:00.000Z
 author: NordVPN
 category: Technology

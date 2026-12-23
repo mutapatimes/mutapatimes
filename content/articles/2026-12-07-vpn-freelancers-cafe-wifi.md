@@ -1,5 +1,5 @@
 ---
-title: "Harare's freelancers keep client work private on café Wi-Fi"
+title: "Café Wi-Fi Puts Harare Freelancers' Client Work at Risk"
 date: 2026-12-07T08:00:00.000Z
 author: NordVPN
 category: Technology
