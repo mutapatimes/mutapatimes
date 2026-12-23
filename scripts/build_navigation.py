@@ -87,7 +87,7 @@ def story_list(rows, photos=False, desk=None):
     result = []
     for row in rows[:30]:
         title = unescape(row['title']).strip()
-        credit = 'The Mutapa Times' if row.get('source_type')=='original' else row.get('author') or 'News desk'
+        credit = row.get('author') or ('The Mutapa Times' if row.get('source_type')=='original' else 'News desk')
         image = row.get('image') or ''
         picture = (f'<img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="{h(image)}" alt="" onerror="this.remove()">'
                    if re.match(r'(https://|/img/)', image) else '')
@@ -196,9 +196,13 @@ def build_desks(prefix):
         if a.get('draft') or not a.get('title') or not re.fullmatch(r'[\w.-]+',slug):
             continue
         path = Path(prefix.lstrip('/'),'articles',slug+'.html')
-        if not path.is_file() or not a.get('date') or a['date'][:10]>date.today().isoformat():
+        external = a.get('outbound') and a.get('source_type') == 'wire'
+        if (not external and not path.is_file()) or not a.get('date') or a['date'][:10]>date.today().isoformat():
             continue
-        if a['url']!='/'+str(path):
+        if external:
+            if not re.fullmatch(r'https?://[^\s<>"]+', a['url']) or a['url'] != a['source_url']:
+                continue
+        elif a['url']!='/'+str(path):
             raise ValueError('Unexpected article destination '+slug)
         for k in ('card_image','image'):
             v = a.get(k) or ''
@@ -249,7 +253,7 @@ def build_desks(prefix):
         section = story_list(picks,desk=title)+link('Search the full archive',prefix+'/articles')
         page(url,title,title+' news and analysis from The Mutapa Times',section)
     if not prefix:
-        topics = [('Embassy news','/topics/embassies/')]
+        topics = [('People','/people/'),('Series','/series/'),('Embassy news','/topics/embassies/')]
         diplomatic = [a for a in rows if a.get('embassy') or a.get('collection') in
                       ('france-zimbabwe','switzerland-zimbabwe')]
         photos = json.loads(Path('data/embassy-images.json').read_text())
@@ -435,6 +439,39 @@ GROUPS['/markets'] = FINANCE[1:]
 GROUPS['/directories/'] = DIRECTORY_LINKS
 
 
+def editorial_indexes(by_slug):
+    # Use credited reporting and the same ordered manifest as the article rail.
+    crosslinks = '<div class="desk-cities">'+links([
+        ('Topics','/topics/'), ('Originals','/originals'), ('Authors','/authors/')])+'</div>'
+    series = []
+    people = []
+    for path in sorted(Path('data').glob('series-*.json')):
+        manifest = json.loads(path.read_text())
+        items = sorted(manifest.get('articles', []), key=lambda item:item.get('order',0))
+        stories = [by_slug[i['slug']] for i in items if i.get('slug') in by_slug]
+        if not stories:
+            continue
+        series.append('<h2>'+h(manifest['name'])+'</h2><p>'+h(manifest['tagline'])+'</p>'+story_list(stories))
+        for row in stories:
+            ARTICLE_LINKS[row['url']].append(('Series','/series/'))
+    subjects_by_name = {
+        'Eva Raath':'eva-raath', 'Felix Shumba':'felix-shumba',
+        'Franklyn Dzingai':'franklyn-dzingai', 'Gideon Gomo':'gideon-gomo',
+        'Pardon Mapondera':'pardon-mapondera', 'Shumba Maasai':'shumba-maasai',
+        'Grace Wales Bonner':'wales-bonner', 'Dr Rumbi':'meet-dr-rumbi',
+    }
+    for name, stem in sorted(subjects_by_name.items()):
+        matches = [r for slug,r in by_slug.items() if stem in slug]
+        if matches:
+            people.append('<h2>'+h(name)+'</h2>'+story_list(matches))
+            for row in matches:
+                ARTICLE_LINKS[row['url']].append(('People','/people/'))
+    page('/people/','People','Profiles and interviews from The Mutapa Times.',
+         crosslinks+link('Browse series','/series/')+''.join(people))
+    page('/series/','Series','Reporting from The Mutapa Times in reading order.',
+         crosslinks+link('Browse people','/people/')+''.join(series))
+
+
 def publish_products(rows):
     body = '<div class="directory-index">'+''.join(
         f'<a href="{url}"><h2>{name}</h2><p>{description}</p></a>'
@@ -444,6 +481,7 @@ def publish_products(rows):
     Path('content/articles/originals.json').write_text(json.dumps(originals,ensure_ascii=False,separators=(',',':')))
     # Featured placement is independent of chronological archive order.
     by_slug = {a['slug']:a for a in originals}
+    editorial_indexes(by_slug)
     featured = json.loads(Path('data/feature-story.json').read_text())
     picks = ['2026-12-17-zimbabwes-new-generation-of-financial-educators',featured['slug']]
     features = []
@@ -563,7 +601,7 @@ def menus(prefix):
     else:
         primary = available(PRIMARY)
         newsroom = [('Home','/'),('Latest news','/news/'),('Embassy news','/topics/embassies/'),('Originals','/originals')]+topics
-        newsroom += available([('Topics','/topics/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
+        newsroom += available([('Topics','/topics/'),('People','/people/'),('Series','/series/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
         drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
         drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)
         drawer += group_menu('More',available([('Academy','/academy/'),('South Africa','/za/')]))
@@ -635,6 +673,8 @@ TOPICS = (
     r'sports?|soccer|football|warriors|cricket|rugby|zimfootball',
     r'health\w*|medic\w*|hospitals?|doctors?|clinics?',
     r'culture|artists?|arts|biennale|venice|exhibition\w*',
+    r'mining|minerals?|platinum|zimplats|lithium',
+    r'exports?|imports?|trade|tariffs?|customs',
 )
 STOP_WORDS = set('from with into after about that zimbabwe zimbabwean zimbabwes harare says first more news year this what will have over where'.split())
 
@@ -643,6 +683,21 @@ def subjects(text):
     words = re.findall('[a-z]{4,}', text.lower())
     return set(words) - STOP_WORDS, {i for i, pattern in enumerate(TOPICS)
         if re.search(r'\b(?:' + pattern + r')\b', text, re.I)}
+
+
+@lru_cache(maxsize=1)
+def editorial_context():
+    contexts = {}
+    for r in json.loads(Path('content/articles/index.json').read_text()):
+        if r.get('source_type') != 'original':
+            continue
+        text = r['slug']+' '+r['title']
+        entities = {name for name in ('air zimbabwe','zeex','zse','vfex','zimplats','cbz',
+                    'rbz','byd','tsapo','hyatt','nordvpn','uk','britain','red sphere')
+                    if re.search(r'\b'+name+r'\b',text.lower().replace('-', ' '))}
+        entities.update(x.strip().lower() for x in (r.get('entities') or '').split(',') if x.strip())
+        contexts[r['slug']] = (r.get('series'),entities,subjects(text)[1])
+    return contexts
 
 
 @lru_cache(maxsize=1)
@@ -662,21 +717,22 @@ def reading_pool():
         except (KeyError, ValueError, TypeError):
             continue
         if published <= date.today():
-            rows.append((published,slug,unescape(r['title']),*subjects(slug+' '+r['title'])))
+            rows.append((published,slug,unescape(r['title'])))
     return feature, sorted(rows, reverse=True)
 
 
 def story_ending(raw):
     slug = Path(raw).stem
     feature, rows = reading_pool()
-    words, topics = subjects(slug)
-    if re.search(r'financial-(educat|literacy)|personal-finance', slug):
-        words.update(('direct', 'investors'))
+    contexts = editorial_context()
+    series, entities, topics = contexts.get(slug, (None,set(),subjects(slug)[1]))
     def score(item):
-        return (bool(topics & item[4]), len(words & item[3]), item[0])
+        other_series, other_entities, other_topics = contexts[item[1]]
+        return (bool(series and series == other_series), len(entities & other_entities),
+                len(topics & other_topics), item[0])
     picks = []
-    for published, other, title, _, _ in sorted(rows,key=score,reverse=True):
-        if other == slug or ('where-to-stay-' in other and 2 not in topics):
+    for published, other, title in sorted(rows,key=score,reverse=True):
+        if other == slug:
             continue
         picks.append(f'<a href="/articles/{h(other)}.html"><h3>{h(title)}</h3>'
                      f'<time datetime="{published}">{published.day} {published:%b %Y}</time></a>')
@@ -903,7 +959,7 @@ def decorate(path,menu):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('>THE MUTAPA TIMES</h1>','>The Mutapa Times</h1>')
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=layout2">\n</head>',1)
-    doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=briefs2')
+    doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=wirelinks3')
     path.write_text(reading_edition(doc, raw))
 
 

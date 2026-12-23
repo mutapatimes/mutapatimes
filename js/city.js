@@ -130,7 +130,7 @@
     var body = el('div', { class: 'city-article-body' });
     if (a.category) body.appendChild(el('span', { class: 'city-article-cat', text: a.category }));
     var h3 = el('h3', { class: 'city-article-title' });
-    h3.appendChild(el('a', { href: mtUrl('/articles/' + a.slug + '.html'), text: a.title }));
+    h3.appendChild(el('a', { href: a.outbound && /^https?:\/\//.test(a.source_url) ? a.source_url : mtUrl('/articles/' + a.slug + '.html'), text: a.title }));
     body.appendChild(h3);
     var summary = (a.summary || '').trim();
     if (a.title && summary.toLowerCase().startsWith(a.title.trim().toLowerCase())) {

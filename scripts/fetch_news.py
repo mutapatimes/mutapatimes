@@ -1341,8 +1341,8 @@ def _get_existing_source_urls():
                      + glob_mod.glob(WIRES_GLOB)):
         try:
             with open(filepath) as f:
-                for line in f:
-                    if line.startswith("---") and urls:
+                for number, line in enumerate(f):
+                    if number and line.startswith("---"):
                         break
                     if line.startswith("source_url:"):
                         val = line.split(":", 1)[1].strip().strip('"').strip("'")
@@ -1354,20 +1354,9 @@ def _get_existing_source_urls():
 
 
 def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=None):
-    """Import wire articles as CMS markdown files.
-
-    All articles are written with source_type: wire so they are never
-    displayed as original Mutapa Times content. Wires now land in
-    content/wires/ (not content/articles/) so they don't crowd the
-    CMS editor. category_hint, if given, overrides title-based
-    inference (used by category RSS imports where we already know
-    the bucket).
-    """
-    from datetime import datetime, timezone
-    print(f"\n=== {label} ===")
-    cms_dir = WIRES_DIR
-    os.makedirs(cms_dir, exist_ok=True)
-
+    """Keep external headlines in the feed without creating article pages."""
+    from datetime import datetime, timezone, timedelta
+    from urllib.parse import urlsplit
     existing_urls = _get_existing_source_urls()
     # The article index lives in <content>/articles/index.json regardless
     # of which folder a given .md actually sits in - the front-end JS
@@ -1375,9 +1364,6 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
     # originals and wires) must be merged into it.
     index_path = INDEX_PATH
     os.makedirs(os.path.dirname(index_path), exist_ok=True)
-    # Slugs of articles newly written in this run — used after the loop to
-    # ping IndexNow so each one gets indexed within minutes.
-    new_slugs_this_run = []
     # New format: array of metadata objects (one entry per article).
     # Old format was an array of filenames — handle the migration by
     # promoting any string entries to dicts as we go.
@@ -1389,26 +1375,14 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
     if index and isinstance(index[0], str):
         # Legacy data: drop and rebuild from on-disk frontmatter at end of run.
         index = []
-    # Stored slug format is "<date_prefix>-<bare_slug>" (see the
-    # index.append below). Seed the dedup set in that same shape so the
-    # subsequent check actually matches existing entries — the old code
-    # seeded with dated slugs but compared against bare slugs, which
-    # made every existing entry invisible to dedup and the same article
-    # got re-appended once per category run.
-    indexed_slugs = {e.get("slug") for e in index if isinstance(e, dict)}
-    # Also pre-compute normalised existing wire titles so we can catch
-    # the case where the same wire article surfaces with two different
-    # URLs from two different feeds within the same run.
+    # Bound only new link-only entries. Historical stories keep their URLs.
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=45)).date().isoformat()
+    index = [e for e in index if not e.get("outbound") or e.get("date", "")[:10] >= cutoff]
+    existing_urls.update(e.get("source_url") for e in index)
+    indexed_slugs = {e.get("slug") for e in index}
     def _norm_title_outer(s):
         return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
-    existing_wire_titles_by_date = {}
-    for e in index:
-        if not isinstance(e, dict):
-            continue
-        nt_existing = _norm_title_outer(e.get("title", ""))
-        d = (e.get("date") or "")[:10]
-        if nt_existing and d:
-            existing_wire_titles_by_date.setdefault(d, set()).add(nt_existing)
+    titles = {_norm_title_outer(e.get("title")) for e in index}
 
     imported = 0
     # Match either a reporter contact email (jsmith@herald.co.zw) or
@@ -1437,7 +1411,7 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
         else:
             source = str(raw_source).strip()
 
-        if not url or not title:
+        if not isinstance(url, str) or not url or not title:
             continue
         if url in existing_urls:
             continue
@@ -1457,11 +1431,14 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
         # different URLs would re-import. We now drop it whenever a
         # matching title already exists, regardless of source_type.
         nt = _norm_title_outer(title)
-        if nt and any(_norm_title_outer(e.get('title','')) == nt
-                      for e in index if isinstance(e, dict)):
+        if nt in titles or not re.fullmatch(r"https?://[^\s<>\x22]+", url):
+            continue
+        try:
+            if not urlsplit(url).hostname:
+                continue
+        except ValueError:
             continue
 
-        # Parse date for slug and frontmatter
         dt = _parse_date(a.get("publishedAt", ""))
         if not dt:
             dt = datetime.now(timezone.utc)
@@ -1470,77 +1447,16 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
 
         slug = _slugify(title)
         dated_slug = f"{date_prefix}-{slug}"
-        filename = f"{date_prefix}-{slug}.md"
-        filepath = os.path.join(cms_dir, filename)
-
-        # Belt-and-braces: also dedupe by the dated slug itself, since
-        # the title check above misses normalisation drift (e.g. one
-        # feed adds "- The Herald" suffix while another doesn't, but
-        # _slugify collapses both to the same stem).
-        if dated_slug in indexed_slugs:
+        if not slug or dated_slug in indexed_slugs or date_prefix < cutoff:
             continue
-
-        # Skip if file already exists
-        if os.path.exists(filepath):
-            continue
-
-        category = category_hint or _infer_cms_category(title)
-        # Escape quotes in YAML values
-        safe_title = title.replace('"', '\\"')
-        safe_desc = desc[:280].replace('"', '\\"') if desc else safe_title[:280]
-
-        body_lines = []
-        if desc:
-            body_lines.append(desc)
-            body_lines.append("")
-        body_lines.append(f"*Originally published by {source}.*")
-        body_lines.append(f"[Read original article]({url})")
-        body = "\n".join(body_lines)
-
-        frontmatter = f'''---
-title: "{safe_title}"
-date: {date_str}
-author: {source}
-category: {category}
-image: {image}
-summary: "{safe_desc}"
-featured: false
-headline_position: 0
-source_url: "{url}"
-source_type: wire
-spotlight: false
----
-
-{body}
-'''
-
-        with open(filepath, "w") as f:
-            f.write(frontmatter)
-
-        if dated_slug not in indexed_slugs:
-            # Card path matches build_feed_cards.py's hash for CMS articles
-            # (md5 of the canonical mutapatimes.com URL).
-            canonical = f"{CANON_BASE}/articles/{dated_slug}.html"
-            card_hash = hashlib.md5(canonical.encode("utf-8")).hexdigest()[:12]
-            index.append({
-                "slug": dated_slug,
-                "title": title,
-                "date": date_str,
-                "category": category,
-                "author": source,
-                "summary": desc[:280] if desc else "",
-                "source_type": "wire",
-                "image": image,
-                "card_image": f"{CARD_PATH_BASE}{card_hash}.png",
-                "featured": False,
-            })
-            # Track the dated slug so the next iteration in this loop
-            # AND the dated-slug check at the top of the loop both work.
-            indexed_slugs.add(dated_slug)
-            # Update the title set so a follow-up surfacing of the same
-            # title (different URL, same date) hits the title dedup.
-            existing_wire_titles_by_date.setdefault(date_prefix, set()).add(nt)
-            new_slugs_this_run.append(dated_slug)
+        index.append({
+            "slug": dated_slug, "title": title, "date": date_str,
+            "category": category_hint or _infer_cms_category(title),
+            "author": source, "summary": desc[:280], "source_type": "wire",
+            "source_url": url, "outbound": True, "image": image, "featured": False,
+        })
+        indexed_slugs.add(dated_slug)
+        titles.add(nt)
         existing_urls.add(url)
         imported += 1
         print(f"  Imported: {source} — {title[:60]}")
@@ -1552,33 +1468,9 @@ spotlight: false
 
     print(f"  Total imported this run: {imported}")
 
-    # IndexNow: tell Bing/Yandex/etc. about every newly imported article
-    # so they crawl + index within minutes instead of waiting for the next
-    # sitemap sweep. Idempotent — pings are deduped against past runs.
-    #
-    # GATED to the default region. Non-default editions (e.g. /za) are NOT
-    # announced to search engines until they are explicitly flipped to
-    # indexable (the Phase 3 sign-off gate); pinging /za URLs now would
-    # surface an unfinished edition. Remove this guard at /za go-live.
-    if new_slugs_this_run and REGION_CODE == _DEFAULT_REGION:
-        try:
-            from indexnow_ping import ping_urls
-            urls = [f"{CANON_BASE}/articles/{s}.html"
-                    for s in new_slugs_this_run]
-            ping_urls(urls)
-        except Exception as e:
-            print(f"  IndexNow ping skipped: {e}")
-
 
 def import_guardian_nyt_to_cms():
-    """Fetch ALL Guardian and NYT Zimbabwe articles and import them to CMS.
-
-    Articles are interleaved (NYT first in each pair, as the more reputable
-    source) so the CMS doesn't end up with a block of one source at the top.
-    All articles are written as wire (source_type: wire).
-    """
-    print("\n=== GUARDIAN + NYT FULL IMPORT ===")
-
+    """Add external headlines to the same index as the category feeds."""
     guardian = fetch_from_guardian()
     guardian = [a for a in guardian if is_spotlight_relevant(a)] if guardian else []
     print(f"  Guardian: {len(guardian)} Zimbabwe articles")

@@ -28,10 +28,10 @@ jobs:
           PERIGON_API_KEY: ${{ secrets.PERIGON_API_KEY }}
         run: python3 scripts/fetch_news.py
 
-      - name: Test news page addresses
-        run: python3 scripts/test_news_slugs.py
+      - name: Test wire policy and editorial links
+        run: PYTHONPATH=scripts python3 -m unittest test_editorial_policy test_wire_policy test_news_slugs
 
-      - name: Build news landing pages
+      - name: Refresh historical news links
         run: python3 scripts/build_news_pages.py
 
       - name: Build the daily briefing

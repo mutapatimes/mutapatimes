@@ -165,7 +165,7 @@ def pick_articles(state, want=MAX_POSTS_PER_RUN):
         if len(picks) >= want:
             break
         slug = e.get("slug")
-        if slug in posted_slugs or slug in used_slugs:
+        if e.get("outbound") or slug in posted_slugs or slug in used_slugs:
             continue
         cat = (e.get("category") or "").strip()
         for rule in SUBREDDIT_RULES:

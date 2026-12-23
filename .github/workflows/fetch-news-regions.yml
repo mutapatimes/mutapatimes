@@ -47,7 +47,7 @@ jobs:
           python3 scripts/fetch_fx.py --region ${{ matrix.region }}
           python3 scripts/fetch_weather.py --region ${{ matrix.region }}
 
-      - name: Build news landing pages
+      - name: Refresh historical news links
         run: python3 scripts/build_news_pages.py --region ${{ matrix.region }}
 
       - name: Build region shell pages (home / articles / article / fx / weather)

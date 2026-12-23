@@ -268,7 +268,7 @@ def _walk_article_index(region="zw"):
         if not isinstance(a, dict) or a.get("source_type") != "wire":
             continue
         slug, title = a.get("slug"), (a.get("title") or "").strip()
-        if not slug or not title or a.get("draft") is True:
+        if a.get("outbound") or not slug or not title or a.get("draft") is True:
             continue
         yield {
             "title": title,

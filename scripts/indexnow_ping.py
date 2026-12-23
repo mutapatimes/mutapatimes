@@ -123,7 +123,7 @@ def collect_all_article_urls():
             entries = []
         for e in entries:
             slug = e.get("slug") if isinstance(e, dict) else None
-            if slug:
+            if slug and e.get("source_type") == "original" and not e.get("draft"):
                 urls.append(f"{BASE}/articles/{slug}.html")
     return urls
 

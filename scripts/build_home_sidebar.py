@@ -72,7 +72,7 @@ def build():
         slug = row.get('slug','')
         if row.get('draft') or not row.get('title') or not re.fullmatch(r'[\w.-]+',slug):
             continue
-        if not Path('articles',slug+'.html').is_file():
+        if not row.get('outbound') and not Path('articles',slug+'.html').is_file():
             continue
         original = row.get('source_type') == 'original'
         try:
@@ -83,11 +83,11 @@ def build():
             published = published.replace(tzinfo=timezone.utc)
         if not NOW - timedelta(days=7) < published <= NOW:
             continue
-        articles.append(dict(title=row['title'], url='/articles/'+slug+'.html',
+        articles.append(dict(title=row['title'], url=row['url'] if row.get('outbound') else '/articles/'+slug+'.html',
             description=row.get('summary') or '', publishedAt=published.isoformat(),
             image=row.get('image') or '',
             source='The Mutapa Times' if original else row.get('author') or 'Wire',
-            isCmsArticle=original, hasCmsPage=True, isLocal=False,
+            isCmsArticle=original, hasCmsPage=not row.get('outbound'), isLocal=False,
             featured=False))
     Path('data/home-articles.json').write_text(json.dumps(articles,ensure_ascii=False,separators=(',',':')))
     start, end = '<!-- home-rail -->', '<!-- /home-rail -->'

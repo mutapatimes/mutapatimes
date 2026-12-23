@@ -755,7 +755,7 @@ def _load_related_index():
         entries = json.load(open(idx_path))
     except (IOError, json.JSONDecodeError):
         return []
-    fresh = [e for e in entries if isinstance(e, dict) and e.get("slug")
+    fresh = [e for e in entries if isinstance(e, dict) and e.get("slug") and not e.get("outbound")
              and e.get("title")]
     # The index can lag behind the originals folder; read every original
     # straight from its file so none is left out of the related links.
@@ -991,7 +991,12 @@ def build_articles(region="zw", *, md_files=None):
         if image:
             schema["image"] = {"@type": "ImageObject", "url": image}
         if author:
-            schema["author"] = {"@type": "Person", "name": author}
+            author = author.strip()
+            author_slug = author_map.get(author.lower())
+            organisation = author.lower() in {"the mutapa times", "mutapa times staff", "the mutapa times sports desk", "nordvpn"}
+            schema["author"] = {"@type": "Organization" if organisation else "Person", "name": author}
+            if author_slug:
+                schema["author"]["url"] = f"{BASE_URL}/authors/{author_slug}.html"
         if date_str:
             iso = iso_date(date_str)
             if iso:

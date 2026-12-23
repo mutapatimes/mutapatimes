@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate per-article landing pages on mutapatimes.com for every news headline
-in data/*.json. Each page shows the headline, summary, source attribution, a
-"Continue at source" CTA, plus the standard Mutapa Times header/footer.
-
-This converts mutapatimes.com from a passive headlines feed into a destination
-that ranks for the headline text and captures readers from social posts before
-they leave for the source. Run after scripts/fetch_news.py.
+Maintain the historical news URL map and noindex rules.
+New headlines use external URLs and the daily briefing.
 """
 import hashlib
 import html
@@ -404,44 +399,12 @@ def pick_related(article, all_articles, max_count=3):
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    # --force rebuilds existing pages — useful when og:image / chrome /
-    # JSON-LD shape changes and every page needs to refresh. Default is
-    # skip-existing so the routine fetch-news cron stays cheap.
-    ap.add_argument("--force", action="store_true")
-    ap.add_argument("--region", default="zw",
-                    help="Region edition to build (default: zw = Zimbabwe at the root)")
-    args = ap.parse_args()
-    region = args.region
-    pfx = "" if region == "zw" else f"/{region}"
-    depth = 1 if region == "zw" else 2
+    ap.add_argument("--region", default="zw")
+    region = ap.parse_args().region
     out_dir = NEWS_OUT if region == "zw" else os.path.join(region, NEWS_OUT)
-    force = args.force
-    print("=== BUILD NEWS LANDING PAGES ===")
-    articles = load_articles(region)
-    print(f"  {len(articles)} unique articles loaded (force={force})")
-
     os.makedirs(out_dir, exist_ok=True)
-    written = skipped = 0
-    new_urls = []
-    for art in articles:
-        slug = make_slug(art, region)
-        out_path = os.path.join(out_dir, f"{slug}.html")
-        if not force and os.path.exists(out_path):
-            skipped += 1
-            continue
-        try:
-            related = pick_related(art, articles)
-            page_html = render_page(art, related=related, region=region, pfx=pfx, depth=depth)
-        except Exception as e:
-            print(f"  ERROR rendering {slug}: {e}")
-            continue
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(page_html)
-        written += 1
-        new_urls.append(landing_url(art, pfx))
-
-    print(f"  Wrote {written} pages, skipped {skipped} existing")
-
+    # Retain historical destinations. New headlines use the daily briefing
+    # or an external link, never a per-story news landing page.
     # Lookup for partner sites (MosiMarket): the 6-character hash of the
     # source URL (md5, as in make_slug) -> this page's path, for pages built
     # in the last 45 days. Lets a site holding only the feed's source URL
@@ -468,7 +431,8 @@ def main():
             continue
         d = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=timezone.utc).date()
         try:
-            s = open(f, encoding="utf-8").read()
+            with open(f, encoding="utf-8") as stream:
+                s = stream.read()
         except OSError:
             continue
         if '<meta name="robots" content="index, follow">' in s:
@@ -478,10 +442,6 @@ def main():
             swept += 1
     if swept:
         print(f"  Noindexed {swept} news pages")
-
-    # Notify Bing/Yandex of fresh URLs (no-op without INDEXNOW_KEY)
-    if new_urls:
-        indexnow_ping(new_urls[:100])  # IndexNow caps at 10000 but be polite
 
     print("=== DONE ===")
 

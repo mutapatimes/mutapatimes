@@ -114,7 +114,7 @@ def render_pinned_stay(a, pfx=""):
     slug = a["slug"]
     title = a["title"]
     summary = (a.get("summary") or "")[:240]
-    href = f"{pfx}/articles/{slug}.html"
+    href = a["source_url"] if a.get("outbound") else f"{pfx}/articles/{slug}.html"
     summary_block = f'  <p class="city-article-summary">{esc(summary)}</p>' if summary else ""
     return (
         f'<article class="city-article city-article--pinned">{city_photo(a)}<div class="city-article-body">'
@@ -145,7 +145,7 @@ def render_article_row(a, idx, pfx=""):
     summary = (a.get("summary") or "")[:240]
     cat = (a.get("category") or "").strip()
     when = format_date(a.get("date", ""))
-    href = f"{pfx}/articles/{slug}.html"
+    href = a["source_url"] if a.get("outbound") else f"{pfx}/articles/{slug}.html"
     summary_block = f'<p class="city-article-summary">{esc(summary)}</p>' if summary else ""
     cat_block = f'<span class="city-article-cat">{esc(cat)}</span>' if cat else ""
     time_block = f'<p class="city-article-meta"><time>{esc(when)}</time></p>' if when else ""
@@ -164,7 +164,7 @@ def build_schema(city, articles, meta, pfx):
         items.append({
             "@type": "ListItem",
             "position": i,
-            "url": f"{BASE_URL}{pfx}/articles/{a['slug']}.html",
+            "url": a["source_url"] if a.get("outbound") else f"{BASE_URL}{pfx}/articles/{a['slug']}.html",
             "name": a["title"],
         })
     return [

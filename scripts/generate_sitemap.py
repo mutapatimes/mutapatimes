@@ -196,7 +196,7 @@ def generate(region="zw"):
                 art_date = datetime.fromisoformat(date_str.strip().replace("Z", "+00:00"))
                 if art_date.tzinfo is None:
                     art_date = art_date.replace(tzinfo=timezone.utc)
-                if art_date >= two_days_ago and title:
+                if two_days_ago <= art_date <= now and title:
                     keywords = escape(category) if category else ""
                     news_urls.append(
                         f"  <url>\n"

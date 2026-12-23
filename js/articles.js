@@ -375,7 +375,7 @@
         ? '<span class="article-card-category">' + escapeHtml(a.category) + '</span>'
         : '';
       var cardCls = 'article-card article-card--text' + (a.longform ? ' is-longform' : '');
-      var path = /^\/(za\/)?articles\/[\w.-]+\.html$/.test(a.url || "") ?
+      var path = isWire && a.outbound && /^https?:\/\//.test(a.source_url) ? a.source_url : /^\/(za\/)?articles\/[\w.-]+\.html$/.test(a.url || "") ?
         a.url : mtUrl('/articles/' + encodeURIComponent(a.slug) + ".html");
       html += '<a href="' + escapeHtml(path) + '" class="' + cardCls + '">';
       if (document.body.dataset.section && (!isWire || isEmbassyBrief(a)) && /^\/img\//.test(a.image || '')) {

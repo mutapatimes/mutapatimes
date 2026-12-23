@@ -412,14 +412,14 @@ function loadCmsArticles(callback) {
         if (isWire && String(a.date || "").slice(0, 10) < cutoff) continue;
         out.push({
           title: a.title,
-          url: "/" + (window.MT_BASE ? window.MT_BASE.replace(/^\/|\/$/g, "") + "/" : "") + "articles/" + a.slug + ".html",
+          url: isWire && a.outbound && /^https?:\/\//.test(a.source_url) ? a.source_url : "/" + (window.MT_BASE ? window.MT_BASE.replace(/^\/|\/$/g, "") + "/" : "") + "articles/" + a.slug + ".html",
           description: a.summary || "",
           source: isWire ? (a.author || "Wire") : "The Mutapa Times",
           publishedAt: a.date || "",
           image: a.image || a.card_image || "",
           isLocal: false,
           isCmsArticle: !isWire,
-          hasCmsPage: true,
+          hasCmsPage: !a.outbound,
           featured: a.featured === true || a.featured === "true",
           headlinePosition: parseInt(a.headline_position, 10) || 0
         });

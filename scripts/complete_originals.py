@@ -71,6 +71,9 @@ def editorial_fields(row, header, featured):
     def field(key):
         match = re.search(r'^'+key+r':[ \t]*(.*)$',header,re.M)
         return match[1].strip().strip('"').strip("'") if match else ''
+    for key in ('series', 'author', 'entities'):
+        if field(key):
+            row[key] = field(key).strip()
     label = field('hero_eyebrow').lower()
     kind = field('article_type') or field('format')
     if not kind:
@@ -106,7 +109,11 @@ def normalize(prefix, rows, featured):
         if row.get('draft') or not row.get('title') or not re.fullmatch(r'[\w.-]+',slug):
             continue
         path = Path(prefix,'articles',slug+'.html')
-        if not path.is_file():
+        external = row.get('outbound') and row.get('source_type') == 'wire'
+        if external:
+            if not re.fullmatch(r'https?://[^\s<>"]+', row.get('source_url','')):
+                continue
+        elif not path.is_file():
             continue
         try:
             published = datetime.fromisoformat(row['date'].replace('Z','+00:00'))
@@ -125,7 +132,7 @@ def normalize(prefix, rows, featured):
             if re.search(r'^draft: true$',header,re.M):
                 continue
             editorial_fields(row,header,featured)
-        row.update(id=(prefix or 'zw')+':'+slug, url='/'+path.as_posix())
+        row.update(id=(prefix or 'zw')+':'+slug, url=row['source_url'] if external else '/'+path.as_posix())
         records[slug] = row
     return sorted(records.values(),key=lambda row:row['date'],reverse=True)
 

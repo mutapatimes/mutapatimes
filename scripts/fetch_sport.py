@@ -186,7 +186,7 @@ def build_editorial(now):
             continue
         items.append({
             "title": a.get("title") or "Untitled",
-            "url": f"/articles/{slug}.html",
+            "url": a["source_url"] if a.get("outbound") else f"/articles/{slug}.html",
             "date": a.get("date") or "",
             "author": a.get("author") or "The Mutapa Times",
             "is_column": is_col(a),

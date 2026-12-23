@@ -62,7 +62,7 @@ def collect_items():
             slug = e.get("slug")
             cat = (e.get("category") or "").strip()
             title = (e.get("title") or "").strip()
-            if not slug or not title or cat not in keep:
+            if e.get("outbound") or not slug or not title or cat not in keep:
                 continue
             url = f"{BASE_URL}/articles/{slug}"
             items.append({

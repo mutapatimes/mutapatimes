@@ -35,7 +35,7 @@ def stories(za):
         if not NOW-timedelta(days=7) <= dt <= NOW:
             continue
         path = Path(prefix,'articles',r['slug']+'.html')
-        if not path.is_file():
+        if not r.get("outbound") and not path.is_file():
             continue
         words = set(re.findall(r'[a-z0-9]{3,}',title.lower())) - {'south','africa','zimbabwe','african','the','and','for','new','with','from','its'}
         symbols = set(re.findall(r'\b[A-Z]{3,6}\b', title)) - {'USD','ZWG','ZAR','ZSE','VFEX','JSE','GDP','CEO','VAT'}
@@ -46,7 +46,7 @@ def stories(za):
         companies.update(symbols)
         seen.add(frozenset(words))
         stamp = dt.astimezone(timezone(timedelta(hours=2))).strftime('%d %b · %H:%M')
-        yield (h(title), '/'+h(str(path)), h(r.get('author') or 'The Mutapa Times'), stamp)
+        yield (h(title), h(r['url']) if r.get('outbound') else '/'+h(str(path)), h(r.get('author') or 'The Mutapa Times'), stamp)
 
 
 def chart(label, values, link, digits):
@@ -234,7 +234,7 @@ def publish():
         items = list(islice(stories(za),12))
         doc = path.read_text()
         start,end = '<!-- editorial-start -->','<!-- editorial-end -->'
-        doc = doc.split(start)[0]+start+("" if za else cover())+front(za,items)+("" if za else originals()+diplomatic)+end+doc.split(end)[1]
+        doc = doc.split(start)[0]+start+("" if za else cover()+originals())+front(za,items)+("" if za else diplomatic)+end+doc.split(end)[1]
         if not za:
             doc = doc.replace('<!-- archive-selection -->', archive_selection(doc))
         path.write_text(doc)

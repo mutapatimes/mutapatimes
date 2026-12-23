@@ -188,7 +188,7 @@ def collect_business_cards(region="zw"):
         title = (e.get("title") or "").strip()
         author = (e.get("author") or "").strip()
         summary = (e.get("summary") or "").strip()
-        if not slug or not title or cat not in keep_cats:
+        if e.get("outbound") or not slug or not title or cat not in keep_cats:
             continue
         url = f"https://mutapatimes.com{art_pfx}/articles/{slug}"
         out.append({
