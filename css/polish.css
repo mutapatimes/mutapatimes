@@ -1,0 +1,59 @@
+/* Site-wide polish: transitions, loading, typography. Added to every page at deploy. */
+
+/* Typography */
+h1, h2, h3, .article-title, .article-longform-title { text-wrap: balance; }
+p, li, figcaption, blockquote { text-wrap: pretty; }
+.article-title, .article-longform-title { letter-spacing: -0.012em; }
+table, .num, td, th { font-variant-numeric: tabular-nums; }
+::selection { background: rgba(31, 58, 44, 0.16); color: inherit; }
+
+/* Drop cap: long essays only, never partner pieces */
+.article-body-longform > p:first-of-type::first-letter {
+  font-weight: 400;
+  color: #201c1c;
+}
+.article-full:has(.article-partner-line) .article-body-longform > p:first-of-type::first-letter {
+  all: unset;
+}
+
+/* Reading progress in ink */
+.read-progress::after { background: #201c1c; }
+
+/* Loading line */
+.pl-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  z-index: 2000; pointer-events: none;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: #201c1c; opacity: 0;
+}
+.pl-bar.is-on { opacity: 1; transform: scaleX(0.82); transition: transform 2.4s cubic-bezier(.1,.7,.2,1), opacity .2s; }
+.pl-bar.is-done { opacity: 0; transform: scaleX(1); transition: transform .2s ease-out, opacity .3s .15s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page transitions */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: pl-out .18s ease-in both; }
+  ::view-transition-new(root) { animation: pl-in .32s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes pl-out { to { opacity: 0; } }
+  @keyframes pl-in { from { opacity: 0; } }
+
+  /* Content rises in */
+  .article-full > header, .article-longform-header, .article-title,
+  .article-body, .section-heading, .front-lead, .desk-index {
+    animation: pl-rise .55s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .article-body, .desk-index { animation-delay: .08s; }
+  @keyframes pl-rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* Photos fade in once loaded */
+  img.pl-img { opacity: 0; filter: blur(6px); transition: opacity .6s ease, filter .6s ease; }
+  img.pl-img.is-in { opacity: 1; filter: none; }
+
+  /* Links in articles draw their underline */
+  .article-body p a, .article-body li a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size .3s ease;
+  }
+  .article-body p a:hover, .article-body li a:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
