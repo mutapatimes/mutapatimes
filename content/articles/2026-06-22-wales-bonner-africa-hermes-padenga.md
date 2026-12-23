@@ -17,7 +17,7 @@ read_minutes: 8
 ---
 In January 2027 Grace Wales Bonner will present her first men's ready-to-wear collection for Hermès. Hermès announced her appointment on 21 October 2025, putting a 35-year-old Londoner in charge of menswear at a house many in the trade consider the best in the world. Most fashion coverage focused on craft and succession at an old family firm. The bigger story for Africa is that the new menswear director at Hermès has spent her career working with African artists and makers.
 
-Wales Bonner has probably worked with more African talent than any other designer in fashion today. Her interest in Africa also follows a long Jamaican tradition of looking to the continent for a sense of identity, which Bob Marley later carried around the world. Her move to Hermès could lead to African design being valued far more highly in luxury fashion, and African producers already supply the house, among them the crocodile farms of Padenga Holdings in Zimbabwe.
+Wales Bonner has probably worked with more African talent than any other designer in fashion today. Her interest in Africa also follows a long Jamaican tradition of looking to the continent for a sense of identity, which Bob Marley later carried around the world. Her move to Hermès could lead to African design being valued far more highly in luxury fashion.
 
 ## Her African collaborators
 
@@ -120,12 +120,6 @@ In announcing the appointment, Pierre-Alexis Dumas, the house's general artistic
 Hermès is known for keeping the same workshops and suppliers for generations. If Wales Bonner brings even part of her network with her, it could become the first major European house to build long-term partnerships with African makers, with African weavers and woodworkers supplying Hermès for decades and a larger share of luxury spending reaching the continent.
 
 A Hermès store in Africa would be the icing on the cake. Hermès has boutiques across Europe, Asia and the Americas, but its presence in Africa is small for a house of its size. A flagship in Lagos or Johannesburg, designed with African architects, would treat African customers as seriously as African suppliers.
-
-## Padenga Holdings
-
-Africa already supplies Hermès. Padenga Holdings, a Zimbabwean company listed on the Zimbabwe Stock Exchange, runs some of the world's largest Nile crocodile farms on the shores of Lake Kariba and along the Zambezi. Its skins are among the most sought after in the luxury trade, and Hermès, whose crocodile bags are among the most expensive objects in fashion, counts the company among its suppliers. Skins raised on the Zambezi, the river Nyabeze painted for Hermès, are tanned in France and made into bags that sell for tens of thousands of dollars.
-
-This shows that African producers already meet the standards of the most demanding buyers in luxury. It also shows that most of the money is made after the skins leave the continent as raw material. Under Wales Bonner, Hermès could look at whether more of the finishing and design work could be done in Africa.
 
 Most of her African partners so far are in West Africa, and East and southern Africa have appeared in her work far less often. Hermès gives her the means to take that network much further across the continent.
 
