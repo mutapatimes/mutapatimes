@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-17T08:31:31.096975+00:00",
-  "count": 6,
+  "fetched_at": "2026-12-23T16:38:56.116582+00:00",
+  "count": 4,
   "sponsors": [
     {
       "name": "Belkin UK",
@@ -94,102 +94,6 @@
       "creative_height": 250,
       "creative_caption": "Book the night you land. 30+ brands across the diaspora's home cities \u2192",
       "creative_eyebrow": "Presented by Marriott Bonvoy"
-    },
-    {
-      "name": "Mosi Academy",
-      "strip_copy": "Certificate in the Zimbabwe Stock Market from Mosi Academy, a four-week online course. US$20 until 31 December.",
-      "url": "https://academy.mosimarket.com/?src=mutapatimes",
-      "logo": null,
-      "placements": [
-        "news",
-        "articles",
-        "economy",
-        "markets",
-        "zse",
-        "vfex",
-        "jobs"
-      ],
-      "card_placements": [
-        "news",
-        "articles",
-        "economy",
-        "markets",
-        "zse",
-        "vfex",
-        "jobs"
-      ],
-      "impression_pixel": null,
-      "weight": 3.0,
-      "creative_url": "/img/uploads/mosi-academy/certificate-land.jpg",
-      "start_date": "2026-12-22T17:00:00+00:00",
-      "end_date": "2026-12-31T22:00:00+00:00",
-      "rail": "/img/uploads/mosi-academy/rail-tall.jpg",
-      "rail_frames": [],
-      "creative_frames": [],
-      "rail_placements": [
-        "news",
-        "articles"
-      ],
-      "rail_left": null,
-      "rail_right": null,
-      "creative_iframe_src": null,
-      "creative_width": 1200,
-      "creative_height": 675,
-      "creative_caption": "Mosi Academy's four-week online course covers shares on the ZSE and the VFEX and ends with a certificate. US$20 until 31 December. Enrol \u2192",
-      "creative_eyebrow": "Presented by Mosi Academy"
-    },
-    {
-      "name": "Mosi Academy",
-      "strip_copy": "Free webinar: Introduction to Mosi Academy, Tuesday 22 December at 19:00 Zimbabwe time.",
-      "url": "https://academy.mosimarket.com/webinar?src=mutapatimes",
-      "logo": null,
-      "placements": [
-        "news",
-        "articles",
-        "economy",
-        "markets",
-        "zse",
-        "vfex",
-        "jobs"
-      ],
-      "card_placements": [
-        "news",
-        "articles",
-        "economy",
-        "markets",
-        "zse",
-        "vfex",
-        "jobs"
-      ],
-      "impression_pixel": null,
-      "weight": 3.0,
-      "creative_url": "/img/uploads/mosi-academy-webinar/speaker-daniel-land.jpg",
-      "start_date": "2026-12-16T00:00:00+00:00",
-      "end_date": "2026-12-22T17:00:00+00:00",
-      "rail": "/img/uploads/mosi-academy-webinar/rail-daniel.jpg",
-      "rail_frames": [
-        "/img/uploads/mosi-academy-webinar/rail-rutendo.jpg",
-        "/img/uploads/mosi-academy-webinar/rail-takunda.jpg",
-        "/img/uploads/mosi-academy-webinar/rail-valentine.jpg",
-        "/img/uploads/mosi-academy-webinar/rail-tall.jpg"
-      ],
-      "creative_frames": [
-        "/img/uploads/mosi-academy-webinar/speaker-rutendo-land.jpg",
-        "/img/uploads/mosi-academy-webinar/speaker-takunda-land.jpg",
-        "/img/uploads/mosi-academy-webinar/speaker-valentine-land.jpg",
-        "/img/uploads/mosi-academy-webinar/lineup-land.jpg"
-      ],
-      "rail_placements": [
-        "news",
-        "articles"
-      ],
-      "rail_left": null,
-      "rail_right": null,
-      "creative_iframe_src": null,
-      "creative_width": 1200,
-      "creative_height": 675,
-      "creative_caption": "Free webinar on the Mosi Academy course, Tuesday 22 December at 19:00 Zimbabwe time. Sign up now \u2192",
-      "creative_eyebrow": "Presented by Mosi Academy"
     },
     {
       "name": "Shopify",
