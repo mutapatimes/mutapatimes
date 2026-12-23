@@ -1,5 +1,5 @@
 ---
-title: "Grace Wales Bonner, Africa and Hermès"
+title: "Grace Wales Bonner is African design's greatest advocate"
 date: 2026-06-22T09:00:00.000Z
 author: Tendai Kuwanda
 category: Culture
