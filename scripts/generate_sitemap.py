@@ -193,7 +193,9 @@ def generate(region="zw"):
         # Google News sitemap: only articles from last 2 days
         if date_str:
             try:
-                art_date = datetime.strptime(date_str[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                art_date = datetime.fromisoformat(date_str.strip().replace("Z", "+00:00"))
+                if art_date.tzinfo is None:
+                    art_date = art_date.replace(tzinfo=timezone.utc)
                 if art_date >= two_days_ago and title:
                     keywords = escape(category) if category else ""
                     news_urls.append(
@@ -204,7 +206,7 @@ def generate(region="zw"):
                         f"        <news:name>The Mutapa Times</news:name>\n"
                         f"        <news:language>en</news:language>\n"
                         f"      </news:publication>\n"
-                        f"      <news:publication_date>{date_str[:10]}</news:publication_date>\n"
+                        f"      <news:publication_date>{art_date.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S+00:00')}</news:publication_date>\n"
                         f"      <news:title>{escape(title)}</news:title>\n"
                         + (f"      <news:keywords>{keywords}</news:keywords>\n" if keywords else "")
                         + f"    </news:news>\n"
