@@ -1,5 +1,5 @@
 ---
-title: "The phone in a young aid worker's pocket"
+title: "A young aid worker's phone on a first posting"
 date: 2026-12-02T08:00:00.000Z
 author: Predaxia
 category: Technology
