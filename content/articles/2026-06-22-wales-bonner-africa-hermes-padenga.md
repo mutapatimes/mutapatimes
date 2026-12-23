@@ -4,7 +4,7 @@ date: 2026-06-22T09:00:00.000Z
 author: Tendai Kuwanda
 category: Culture
 image:
-summary: Wales Bonner has worked with more African artists and makers than any designer of her generation, and in January she shows her first menswear collection for Hermès, which buys crocodile skins from Zimbabwe.
+summary: Wales Bonner has worked with more African artists and makers than any designer of her generation, and in January she shows her first menswear collection for Hermès.
 featured: false
 source_type: original
 spotlight: false
@@ -14,9 +14,9 @@ longform: true
 hero_image_credit: The Mutapa Times
 read_minutes: 8
 ---
-In January 2027 Grace Wales Bonner will present her first men's ready-to-wear collection for Hermès. Hermès announced her appointment on 21 October 2025, putting a 35-year-old Londoner in charge of menswear at a house many in the trade consider the best in the world. Most fashion coverage focused on craft and succession at an old family firm. For readers in Zimbabwe the bigger story is that the new menswear director at Hermès has spent her career working with African artists and makers.
+In January 2027 Grace Wales Bonner will present her first men's ready-to-wear collection for Hermès. Hermès announced her appointment on 21 October 2025, putting a 35-year-old Londoner in charge of menswear at a house many in the trade consider the best in the world. Most fashion coverage focused on craft and succession at an old family firm. The bigger story for Africa is that the new menswear director at Hermès has spent her career working with African artists and makers.
 
-Wales Bonner has probably worked with more African talent than any other designer in fashion today. Her interest in Africa also follows a long Jamaican tradition of looking to the continent for a sense of identity, which Bob Marley brought to Zimbabwe when he played at its independence celebrations. Her move to Hermès could lead to African design being valued far more highly in luxury fashion, and Zimbabwe already supplies the house through the crocodile farms of Padenga Holdings on Lake Kariba.
+Wales Bonner has probably worked with more African talent than any other designer in fashion today. Her interest in Africa also follows a long Jamaican tradition of looking to the continent for a sense of identity, which Bob Marley later carried around the world. Her move to Hermès could lead to African design being valued far more highly in luxury fashion, and African producers already supply the house, among them the crocodile farms of Padenga Holdings in Zimbabwe.
 
 ## Her African collaborators
 
@@ -44,7 +44,7 @@ Marcus Garvey, born in St Ann's Bay in 1887, was the first to turn it into a mas
 
 Rastafari, which took shape in Jamaica in the 1930s, carried Garvey's ideas into faith and looked to Ethiopia as Zion. When Haile Selassie visited Kingston in 1966 the crowd that came to meet him overwhelmed the airport, and some Rastafarians did eventually go home, settling at Shashamane in Ethiopia on land the emperor had granted to people of the diaspora.
 
-Bob Marley wrote about Africa throughout his career, and Zimbabwe was one of the countries he sang about directly. On *Survival* in 1979 he recorded "Zimbabwe", a song for a liberation war that had not yet been won. When the country became independent in April 1980 he was invited to perform at the celebrations at Rufaro Stadium in Harare, and he is reported to have paid much of the cost of bringing his band and equipment himself. He was on stage as the Union Jack came down, while the crowd outside pressed so hard against the gates that police fired tear gas. Marley had been singing about African liberation for a decade, and Harare was one of the few times he saw it happen in person.
+Bob Marley wrote about Africa throughout his career. He made his first journey to the continent in 1978, visiting Ethiopia and Kenya, and his 1979 album *Survival* was built around African unity, with "Africa Unite" calling on people of African descent everywhere to come together. In 1980 he finally performed in Africa, and by then he had been singing about African liberation for a decade.
 
 Wales Bonner's work continues this history in a more practical way. Garvey wrote about Africa from Harlem and Marley sang about it from Kingston, while Wales Bonner travels to the continent, hires people and pays them. Many of the artists and craftspeople she has worked with have reached international audiences through her shows and exhibitions.
 
@@ -58,13 +58,13 @@ Hermès is known for keeping the same workshops and suppliers for generations. I
 
 A Hermès store in Africa would be the icing on the cake. Hermès has boutiques across Europe, Asia and the Americas, but its presence in Africa is small for a house of its size. A flagship in Lagos or Johannesburg, designed with African architects, would treat African customers as seriously as African suppliers.
 
-## Padenga and Zimbabwe
+## Padenga Holdings
 
-Zimbabwe already supplies Hermès. Padenga Holdings, which is listed on the Zimbabwe Stock Exchange, runs some of the world's largest Nile crocodile farms on the shores of Lake Kariba and along the Zambezi. Its skins are among the most sought after in the luxury trade, and Hermès, whose crocodile bags are among the most expensive objects in fashion, counts the company among its suppliers. Skins raised on the Zambezi are tanned in France and made into bags that sell for tens of thousands of dollars.
+Africa already supplies Hermès. Padenga Holdings, a Zimbabwean company listed on the Zimbabwe Stock Exchange, runs some of the world's largest Nile crocodile farms on the shores of Lake Kariba and along the Zambezi. Its skins are among the most sought after in the luxury trade, and Hermès, whose crocodile bags are among the most expensive objects in fashion, counts the company among its suppliers. Skins raised on the Zambezi are tanned in France and made into bags that sell for tens of thousands of dollars.
 
-This shows that Zimbabwean producers already meet the standards of the most demanding buyers in luxury. It also shows that most of the money is made after the skins leave Kariba as raw material. Under Wales Bonner, Hermès could look at whether more of the finishing and design work could be done in Zimbabwe.
+This shows that African producers already meet the standards of the most demanding buyers in luxury. It also shows that most of the money is made after the skins leave the continent as raw material. Under Wales Bonner, Hermès could look at whether more of the finishing and design work could be done in Africa.
 
-The public record shows no direct collaboration yet between Wales Bonner and a Zimbabwean artist or designer, since most of her African partners are in West Africa, with others in Ethiopia and Kenya. There is plenty here for her to work with. The basket weavers of Binga work to a standard any luxury house would recognise, and Zimbabwean artists were widely reviewed at this year's Venice Biennale. Given her interest in Marley and in African craft, Zimbabwe would be a natural next step.
+Most of her African partners so far are in West Africa, and East and southern Africa have appeared in her work far less often. Hermès gives her the means to take that network much further across the continent.
 
 ## Conclusion
 
