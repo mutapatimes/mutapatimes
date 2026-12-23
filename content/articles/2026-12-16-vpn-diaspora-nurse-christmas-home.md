@@ -1,7 +1,7 @@
 ---
 title: "A nurse home for Christmas keeps her UK bank account safe"
 date: 2026-12-16T08:00:00.000Z
-author: Predaxia
+author: NordVPN
 category: Technology
 image:
 summary: "Zimbabweans working in Britain spend the holidays logging in to British accounts from networks they do not know."
@@ -12,8 +12,9 @@ feature_story: false
 draft: false
 longform: true
 read_minutes: 5
-partner: "Predaxia"
-partner_label: "Paid content by"
+partner: "NordVPN"
+partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
+partner_label: "In partnership with"
 ---
 Every December thousands of Zimbabweans working in Britain fly home for Christmas, many of them nurses and carers who make up a large part of the diaspora in the NHS and social care. They land with UK bank accounts and a staff rota app they still need to check, and for the next three weeks they connect through airport Wi-Fi or the family router.
 

@@ -1,7 +1,7 @@
 ---
 title: "Zimbabwe's students kept in touch through the 2019 social media block"
 date: 2026-12-02T08:00:00.000Z
-author: Predaxia
+author: NordVPN
 category: Technology
 image:
 summary: "Students who had installed a VPN before January 2019 could still message their families when WhatsApp went dark."
@@ -12,8 +12,9 @@ feature_story: false
 draft: false
 longform: true
 read_minutes: 5
-partner: "Predaxia"
-partner_label: "Paid content by"
+partner: "NordVPN"
+partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
+partner_label: "In partnership with"
 ---
 On 15 January 2019, as protests over a sharp rise in fuel prices spread through Harare and Bulawayo, Zimbabweans found that WhatsApp had stopped working, along with Facebook and Twitter. Over the following days the restrictions widened into a near-total internet shutdown, until the High Court ruled on 21 January that the minister who ordered it had no authority to do so.
 

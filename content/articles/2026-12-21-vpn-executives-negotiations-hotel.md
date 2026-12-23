@@ -1,7 +1,7 @@
 ---
 title: "Deal teams keep negotiations off hotel Wi-Fi"
 date: 2026-12-21T08:00:00.000Z
-author: Predaxia
+author: NordVPN
 category: Technology
 image:
 summary: "Executives on deal trips send commercial secrets through hotel networks that the other side may be watching."
@@ -12,8 +12,9 @@ feature_story: false
 draft: false
 longform: true
 read_minutes: 5
-partner: "Predaxia"
-partner_label: "Paid content by"
+partner: "NordVPN"
+partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
+partner_label: "In partnership with"
 ---
 A finance director flies in for a week of negotiations over a mining asset. In the evenings she works from her room on the hotel's Wi-Fi, reporting to the board and reading up on the other bidders. The other side's advisers are staying in the same hotel.
 

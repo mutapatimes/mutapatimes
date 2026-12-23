@@ -1,7 +1,7 @@
 ---
 title: "A reporter's research stays off the hotel network"
 date: 2026-12-11T08:00:00.000Z
-author: Predaxia
+author: NordVPN
 category: Technology
 image:
 summary: "For a journalist on assignment, the most sensitive thing about a hotel network is the list of websites it can see."
@@ -12,8 +12,9 @@ feature_story: false
 draft: false
 longform: true
 read_minutes: 5
-partner: "Predaxia"
-partner_label: "Paid content by"
+partner: "NordVPN"
+partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
+partner_label: "In partnership with"
 ---
 A correspondent arriving in a capital to cover an election spends the first evening in a hotel room reading. She looks up opposition figures and reads a human rights report on detentions before turning to the website of a local newspaper the government dislikes. Every one of those visits passes through the hotel's network, and in many countries hotel networks are among the easier places for authorities to watch.
 

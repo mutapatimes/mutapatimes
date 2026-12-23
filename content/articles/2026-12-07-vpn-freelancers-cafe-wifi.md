@@ -1,7 +1,7 @@
 ---
 title: "Harare's freelancers keep client work private on café Wi-Fi"
 date: 2026-12-07T08:00:00.000Z
-author: Predaxia
+author: NordVPN
 category: Technology
 image:
 summary: "Zimbabwe's remote workers earn from clients abroad on networks run by someone else."
@@ -12,8 +12,9 @@ feature_story: false
 draft: false
 longform: true
 read_minutes: 5
-partner: "Predaxia"
-partner_label: "Paid content by"
+partner: "NordVPN"
+partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
+partner_label: "In partnership with"
 ---
 Zimbabwe has a large and growing class of remote workers who are paid in US dollars or pounds by clients abroad, many of them in London or Johannesburg. Load-shedding means many of them work wherever the power is on, which often means a café in Avondale or a relative's house with a generator and a shared router.
 
