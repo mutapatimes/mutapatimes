@@ -12406,3 +12406,7 @@ body.series-page .mtp-label {color:rgba(244,237,224,.6)}
 body.series-page .mtp-label::before,body.series-page .mtp-label::after {background:rgba(244,237,224,.22)}
 body.series-page .mtp-by,body.series-page .mtp-by span {color:rgba(244,237,224,.7)}
 @media (max-width:700px){body.series-page .series-page-banner {margin-left:16px;margin-right:16px}}
+
+/* Partner article video */
+.partner-video{margin:2em 0}
+.partner-video video{display:block;width:100%;height:auto;background:#000}

@@ -3,7 +3,7 @@ title: "Harare's freelancers keep client work private on café Wi-Fi"
 date: 2026-12-07T08:00:00.000Z
 author: NordVPN
 category: Technology
-image:
+image: /img/partners/nordvpn/series/cafe-laptop.jpg
 summary: "Zimbabwe's remote workers earn from clients abroad on networks run by someone else."
 featured: false
 source_type: original
@@ -16,11 +16,18 @@ partner: "NordVPN"
 partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
+
 Zimbabwe has a large and growing class of remote workers who are paid in US dollars or pounds by clients abroad, many of them in London or Johannesburg. Load-shedding means many of them work wherever the power is on, which often means a café in Avondale or a relative's house with a generator and a shared router.
 
 Each of those networks is run by someone else. Whoever runs the network can, in principle, see which websites the devices on their network connect to and when. On a poorly configured network, another customer at the next table may be able to see the same.
 
 Most websites now use HTTPS, which encrypts the content of a page, so a café's network cannot read a freelancer's emails or the files they upload to a client's Google Drive. What HTTPS leaves exposed is the destination. The network can still see which services a laptop is connecting to, and its DNS lookups, the requests that turn a website's name into an address, often travel unencrypted.
+
+<figure class="partner-video">
+  <video controls playsinline preload="metadata" poster="/img/partners/nordvpn/series/video/online-security.jpg">
+    <source src="/img/partners/nordvpn/series/video/online-security.mp4" type="video/mp4">
+  </video>
+</figure>
 
 For a freelancer that list of destinations is revealing in itself. It shows which clients they work for, which banks they use and which platforms pay them. A VPN wraps all of it in a single encrypted connection to the VPN server, so the café network sees one connection and nothing about what is inside it.
 
