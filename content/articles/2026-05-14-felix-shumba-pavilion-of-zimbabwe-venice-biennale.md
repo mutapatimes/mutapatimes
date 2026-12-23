@@ -1,5 +1,6 @@
 ---
 title: "Felix Shumba: charcoal and the practice of disappearance at Venice"
+seo_title: "Felix Shumba at Zimbabwe's Pavilion, Venice Biennale 2026 | The Mutapa Times"
 date: 2026-05-17T11:00:00.000Z
 author: Tendai Kuwanda
 category: Arts

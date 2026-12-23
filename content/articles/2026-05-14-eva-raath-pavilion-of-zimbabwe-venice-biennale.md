@@ -1,5 +1,6 @@
 ---
 title: "Eva Raath: a slow archive of stitched memory at Venice"
+seo_title: "Eva Raath at Zimbabwe's Pavilion, Venice Biennale 2026 | The Mutapa Times"
 date: 2026-05-17T10:00:00.000Z
 author: Tendai Kuwanda
 category: Arts

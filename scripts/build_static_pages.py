@@ -123,7 +123,12 @@ def parse_frontmatter(text):
     if not m:
         return {}, text
     meta = {}
+    last = None
     for line in m.group(1).split("\n"):
+        # An indented line continues the previous value (YAML folded scalar).
+        if last and line[:1] in (" ", "\t") and line.strip():
+            meta[last] = (meta[last] + " " + line.strip()).strip()
+            continue
         colon = line.find(":")
         if colon == -1:
             continue
@@ -136,8 +141,25 @@ def parse_frontmatter(text):
         ):
             val = val[1:-1]
         meta[key] = val
+        last = key
+    for k, v in meta.items():
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+            meta[k] = v[1:-1]
     return meta, m.group(2)
 
+
+
+_SERIES_CACHE = {}
+
+
+def _series_manifest(key):
+    if key not in _SERIES_CACHE:
+        try:
+            with open(os.path.join(ROOT_DIR, "data", f"series-{key}.json"), encoding="utf-8") as f:
+                _SERIES_CACHE[key] = json.load(f)
+        except Exception:
+            _SERIES_CACHE[key] = {}
+    return _SERIES_CACHE[key]
 
 def format_date(date_str):
     if not date_str:
@@ -1088,7 +1110,7 @@ def build_articles(region="zw", *, md_files=None):
             html_parts.append(f"""
       <div class="series-page-banner" data-series="{esc(series_key)}">
         <span class="series-page-banner-text">Part of a series</span>
-        <a class="series-page-banner-cta" href="#" data-series-cta>See all dispatches &rarr;</a>
+        <a class="series-page-banner-cta" href="{esc(_series_manifest(series_key).get('landing_url') or '#')}" data-series-cta>See all dispatches &rarr;</a>
       </div>""")
 
         if longform and image:
@@ -1189,9 +1211,18 @@ def build_articles(region="zw", *, md_files=None):
         # a curated series. js/series.js fills the rail with the rest
         # of the series, current article excluded.
         if series_key:
+            # Plain links inside the slot so crawlers see the series;
+            # js/series.js replaces them with the card rail.
+            others = [a for a in _series_manifest(series_key).get("articles", [])
+                      if a.get("slug") and a.get("slug") != slug]
+            links = "".join(
+                f'<li><a href="{pfx}/articles/{esc(a["slug"])}.html">{esc(a.get("title", ""))}</a></li>'
+                for a in sorted(others, key=lambda a: a.get("order", 0)))
             html_parts.append(
                 f'      <div class="series-readnext-slot" data-series="{esc(series_key)}" '
-                f'data-current-slug="{esc(slug)}"></div>'
+                f'data-current-slug="{esc(slug)}">'
+                + (f'<nav class="series-static" aria-label="Series"><ul>{links}</ul></nav>' if links else '')
+                + '</div>'
             )
 
         # Feature Story of the Week  filled in by /js/feature-story.js

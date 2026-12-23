@@ -1,5 +1,6 @@
 ---
 title: "Pardon Mapondera: gone but not forgotten at Venice"
+seo_title: "Pardon Mapondera at Zimbabwe's Pavilion, Venice Biennale 2026 | The Mutapa Times"
 date: 2026-05-17T14:00:00.000Z
 author: Tendai Kuwanda
 category: Arts

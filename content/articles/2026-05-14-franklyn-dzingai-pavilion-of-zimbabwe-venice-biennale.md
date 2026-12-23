@@ -1,5 +1,6 @@
 ---
 title: "Franklyn Dzingai: family albums and the neural commons at Venice"
+seo_title: "Franklyn Dzingai at Zimbabwe's Pavilion, Venice Biennale 2026 | The Mutapa Times"
 date: 2026-05-17T12:00:00.000Z
 author: Tendai Kuwanda
 category: Arts
