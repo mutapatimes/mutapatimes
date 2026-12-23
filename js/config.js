@@ -391,114 +391,42 @@ function filterByCategory(category) {
 // CMS ARTICLES — load original articles published via CMS
 // ============================================================
 function loadCmsArticles(callback) {
-  if (document.querySelector('.market-rail')) {
+  // Edition front pages: the list built at deploy.
+  if (!window.MT_BASE) {
     $.ajax({url: '/data/home-articles.json', dataType: 'json', timeout: 8000})
-      .done(callback).fail(function() { callback([]); });
+      .done(function(d) { callback(Array.isArray(d) ? d : []); })
+      .fail(function() { callback([]); });
     return;
   }
-  var apiUrl = "https://api.github.com/repos/" + MUTAPA_CONFIG.GITHUB_REPO +
-    "/contents/" + mtContentDir + "/articles?ref=" + MUTAPA_CONFIG.GITHUB_BRANCH;
-  var rawBase = "https://raw.githubusercontent.com/" + MUTAPA_CONFIG.GITHUB_REPO +
-    "/" + MUTAPA_CONFIG.GITHUB_BRANCH + "/" + mtContentDir + "/articles/";
-
-  $.ajax({
-    type: "GET",
-    url: apiUrl,
-    dataType: "json",
-    timeout: 8000,
-    success: function(entries) {
-      if (!entries || !entries.length) { callback([]); return; }
-
-      var mdFiles = [];
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].name && /\.md$/.test(entries[i].name)) {
-          mdFiles.push(entries[i].name);
-        }
-      }
-      if (!mdFiles.length) { callback([]); return; }
-
-      var pending = mdFiles.length;
-      var articles = [];
-
-      mdFiles.forEach(function(filename) {
-        $.ajax({
-          type: "GET",
-          url: rawBase + filename,
-          dataType: "text",
-          timeout: 8000,
-          success: function(raw) {
-            var parsed = parseCmsFrontmatter(raw);
-            if (parsed.meta.title) {
-              if (parsed.meta.draft && String(parsed.meta.draft).toLowerCase() === "true") return;
-              var isWire = parsed.meta.source_type === "wire" || !!parsed.meta.source_url;
-              articles.push({
-                title: parsed.meta.title,
-                url: "article.html?slug=" + encodeURIComponent(filename.replace(/\.md$/, "")),
-                description: parsed.meta.summary || "",
-                source: isWire ? (parsed.meta.author || "Wire") : "The Mutapa Times",
-                publishedAt: parsed.meta.date || "",
-                isLocal: false,
-                isCmsArticle: !isWire,
-                hasCmsPage: true,
-                featured: parsed.meta.featured === true || parsed.meta.featured === "true",
-                headlinePosition: parseInt(parsed.meta.headline_position, 10) || 0
-              });
-            }
-          },
-          complete: function() {
-            pending--;
-            if (pending === 0) callback(articles);
-          }
+  // Other editions: their own index.json (objects, one request).
+  $.ajax({url: "/" + mtContentDir + "/articles/index.json", dataType: "json", timeout: 8000})
+    .done(function(items) {
+      if (!Array.isArray(items)) { callback([]); return; }
+      var cutoff = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
+      var out = [];
+      for (var i = 0; i < items.length && out.length < 200; i++) {
+        var a = items[i];
+        if (!a || typeof a !== "object" || !a.slug || !a.title) continue;
+        if (a.draft === true || String(a.draft) === "true") continue;
+        var isWire = a.source_type === "wire";
+        if (isWire && String(a.date || "").slice(0, 10) < cutoff) continue;
+        out.push({
+          title: a.title,
+          url: "/" + (window.MT_BASE ? window.MT_BASE.replace(/^\/|\/$/g, "") + "/" : "") + "articles/" + a.slug + ".html",
+          description: a.summary || "",
+          source: isWire ? (a.author || "Wire") : "The Mutapa Times",
+          publishedAt: a.date || "",
+          image: a.image || a.card_image || "",
+          isLocal: false,
+          isCmsArticle: !isWire,
+          hasCmsPage: true,
+          featured: a.featured === true || a.featured === "true",
+          headlinePosition: parseInt(a.headline_position, 10) || 0
         });
-      });
-    },
-    error: function() {
-      // Fallback: try local index.json
-      $.ajax({
-        type: "GET",
-        url: "/" + mtContentDir + "/articles/index.json",
-        dataType: "json",
-        timeout: 5000,
-        success: function(files) {
-          if (!files || !files.length) { callback([]); return; }
-          var pending = files.length;
-          var articles = [];
-          files.forEach(function(filename) {
-            $.ajax({
-              type: "GET",
-              url: "/" + mtContentDir + "/articles/" + filename,
-              dataType: "text",
-              timeout: 5000,
-              success: function(raw) {
-                var parsed = parseCmsFrontmatter(raw);
-                if (parsed.meta.title) {
-                  if (parsed.meta.draft && String(parsed.meta.draft).toLowerCase() === "true") return;
-                  var isWire = parsed.meta.source_type === "wire" || !!parsed.meta.source_url;
-                  articles.push({
-                    title: parsed.meta.title,
-                    url: "article.html?slug=" + encodeURIComponent(filename.replace(/\.md$/, "")),
-                    description: parsed.meta.summary || "",
-                    source: isWire ? (parsed.meta.author || "Wire") : "The Mutapa Times",
-                    publishedAt: parsed.meta.date || "",
-                    isLocal: false,
-                    isCmsArticle: !isWire,
-                    hasCmsPage: true,
-                    featured: parsed.meta.featured === true || parsed.meta.featured === "true",
-                    headlinePosition: parseInt(parsed.meta.headline_position, 10) || 0
-                  });
-                }
-              },
-              complete: function() {
-                pending--;
-                if (pending === 0) callback(articles);
-              }
-            });
-          });
-        },
-        error: function() { callback([]); }
-      });
-    }
-  });
+      }
+      callback(out);
+    })
+    .fail(function() { callback([]); });
 }
 
 function parseCmsFrontmatter(raw) {

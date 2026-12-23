@@ -253,12 +253,44 @@ def _walk_cms_articles(region="zw"):
             }
 
 
+def _walk_article_index(region="zw"):
+    """Yield wire entries from <content>/articles/index.json."""
+    pfx = "" if region == "zw" else f"/{region}"
+    sub = "content" if region == "zw" else os.path.join("content", region)
+    path = os.path.join(ROOT, sub, "articles", "index.json")
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    if not isinstance(data, list):
+        return
+    for a in data:
+        if not isinstance(a, dict) or a.get("source_type") != "wire":
+            continue
+        slug, title = a.get("slug"), (a.get("title") or "").strip()
+        if not slug or not title or a.get("draft") is True:
+            continue
+        yield {
+            "title": title,
+            "source": _normalize_source(a.get("author")),
+            "url": f"https://mutapatimes.com{pfx}/articles/{slug}.html",
+            "publishedAt": a.get("date") or "",
+        }
+
+
 def collect_articles(region="zw"):
     """De-dupe by URL across all sources."""
     seen = set()
     out = []
     # CMS first (richer metadata + we like the /articles/ link wining)
     for a in _walk_cms_articles(region):
+        if a["url"] in seen:
+            continue
+        seen.add(a["url"])
+        out.append(a)
+    # Wire stories whose markdown only exists during the fetch run: the
+    # committed index is the record, so their cards stay for 30 days.
+    for a in _walk_article_index(region):
         if a["url"] in seen:
             continue
         seen.add(a["url"])

@@ -200,6 +200,10 @@ def build_desks(prefix):
             continue
         if a['url']!='/'+str(path):
             raise ValueError('Unexpected article destination '+slug)
+        for k in ('card_image','image'):
+            v = a.get(k) or ''
+            if v.startswith('/') and not v.startswith('//') and not Path(v.split('?')[0].lstrip('/')).is_file():
+                a[k] = ''
         published.append(a)
         ARTICLE_TITLES[a['url']] = a['title']
         if a.get('source_type')!='original' and EXCLUDE.search(a['title']):

@@ -70,7 +70,37 @@ def make_slug(article):
 
     # Hash suffix from URL → guaranteed uniqueness across re-fetches
     h = hashlib.md5(url.encode("utf-8")).hexdigest()[:6]
-    return f"{date_part}-{s}-{h}"
+    tail = f"{s}-{h}"
+    # A story the feed re-dates keeps the page it first got.
+    first = _first_dates().get(tail)
+    # Only while that page is still published (the deploy drops news
+    # pages after 45 days).
+    live_from = (datetime.now(timezone.utc) - timedelta(days=40)).date().isoformat()
+    if first and live_from <= first < date_part:
+        date_part = first
+    return f"{date_part}-{tail}"
+
+
+_FIRST_DATES = None
+
+
+def _first_dates():
+    """Earliest date each existing news page was built under, by slug tail."""
+    global _FIRST_DATES
+    if _FIRST_DATES is None:
+        _FIRST_DATES = {}
+        for folder in (NEWS_OUT, os.path.join("za", NEWS_OUT)):
+            try:
+                names = os.listdir(folder)
+            except OSError:
+                continue
+            for name in names:
+                m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.html$", name)
+                if m:
+                    d, t = m.group(1), m.group(2)
+                    if t not in _FIRST_DATES or d < _FIRST_DATES[t]:
+                        _FIRST_DATES[t] = d
+    return _FIRST_DATES
 
 
 def landing_url(article, pfx=""):
