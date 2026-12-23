@@ -591,7 +591,138 @@ COVER_ICONS.update({
 })
 
 
+# Section tiles: cream line art on a coloured tile.
+TILE_CREAM = '#f4ead3'
+NAV_TILES = {
+    'Originals': ('#c8402f', '''
+<path d="M12 48c3-7 7-8 8-3s-3 6-1 2 5-9 8-5-1 7 2 4 4-7 7-4 2 3 4 2"/>
+<g transform="translate(43 45) rotate(38)">
+ <path fill="{c}" stroke="none" d="M0 0L-6.5-12-4.5-22h9l2 10z"/>
+ <path stroke="{t}" stroke-width="1.8" d="M0-1.5v-11"/><circle cy="-13.5" r="2" fill="{t}" stroke="none"/>
+ <rect x="-5.5" y="-42" width="11" height="18" rx="2.5" fill="{c}" stroke="none"/>
+ <path stroke="{t}" stroke-width="1.8" d="M-5.5-30h11"/>
+</g>
+<path d="M66 12l2-4M72 16l4-1M70 21l4 2"/>
+<circle cx="24" cy="54" r="1.6" fill="{c}" stroke="none"/>'''),
+    'News': ('#1d2a5c', '''
+<path fill="{c}" stroke="none" d="M12 17l32-4.5 4.5 35-32 4.5z"/>
+<path stroke="{t}" stroke-width="3.2" d="M17.5 21.5l22-3"/>
+<path stroke="{t}" stroke-width="1.8" d="M18.5 28.5l9-1.2 1.3 10-9 1.2zM32 26l9-1.2M32.8 31.5l9-1.2M33.6 37l9-1.2M21 44.5l22-3"/>
+<path fill="{c}" stroke="none" d="M55 30h17v11a8.5 8.5 0 0 1-17 0z"/>
+<path d="M72 33h2.5a4.5 4.5 0 0 1 0 9H72M51 53h25"/>
+<path d="M59.5 25c-2.5-3 2.5-5 0-8.5M66.5 25c-2.5-3 2.5-5 0-8.5"/>'''),
+    'Business': ('#26252d', '''
+<path d="M10 27h9M8 34h11M12 41h8"/>
+<g transform="rotate(-7 46 36)">
+ <path d="M39 23v-4.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3V23"/>
+ <rect x="26" y="23" width="40" height="27" rx="4" fill="{c}" stroke="none"/>
+ <path stroke="{t}" stroke-width="1.8" d="M26 33h40"/>
+ <rect x="42.5" y="30" width="7" height="6.5" rx="1.2" fill="{t}" stroke="none"/>
+ <path stroke="{t}" stroke-width="1.6" d="M57 41.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>
+</g>'''),
+    'Markets': ('#7f9a74', '''
+<path fill="{c}" stroke="none" d="M42 41C31 35 26 28 26 21a16 16 0 0 1 32 0c0 7-5 14-16 20z"/>
+<path stroke="{t}" stroke-width="1.8" d="M42 5.5c-6 8-6 26 0 35M42 5.5c6 8 6 26 0 35M27 24h30"/>
+<path d="M37.5 39.5l2.5 7.5M46.5 39.5L44 47"/>
+<rect x="38" y="46.5" width="8" height="7" rx="1.5" fill="{c}" stroke="none"/>
+<path d="M10.5 45a4.5 4.5 0 0 1 6.5-4.5 5.5 5.5 0 0 1 10 2.2 3.6 3.6 0 0 1-.5 7.2H12a3 3 0 0 1-1.5-4.9z"/>
+<path d="M62 52l5-6.5 4.5 3 7-10.5"/><path fill="{c}" stroke="none" d="M80.5 34.5l.2 6.8-5.8-3.2z"/>'''),
+    'Embassy news': ('#8496b5', '''
+<rect x="12" y="13" width="54" height="36" rx="2.5" fill="{c}" stroke="none"/>
+<rect x="15.5" y="16.5" width="47" height="29" fill="none" stroke="{t}" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<rect x="49" y="21" width="10" height="12" fill="{t}" stroke="none"/>
+<path stroke="{c}" stroke-width="1.4" d="M51 31l6-8M51.5 25h5"/>
+<circle cx="47" cy="30" r="6" stroke="{t}" stroke-width="1.6" stroke-dasharray="3 2"/>
+<path stroke="{t}" stroke-width="1.8" d="M22 33h17M22 38.5h12"/>
+<path d="M70 24c2.5-2 4.5 2 7 0s4.5 2 7 0M70 30c2.5-2 4.5 2 7 0s4.5 2 7 0M70 36c2.5-2 4.5 2 7 0"/>'''),
+    'Economy': ('#1f4a3a', '''
+<ellipse cx="43" cy="36" rx="19" ry="13.5" fill="{c}" stroke="none"/>
+<path fill="{c}" stroke="none" d="M31 27l2-9 8 6z"/>
+<rect x="59" y="31.5" width="7" height="9" rx="2.5" fill="{c}" stroke="none"/>
+<circle cx="62" cy="36" r=".9" fill="{t}" stroke="none"/><circle cx="64.3" cy="36" r=".9" fill="{t}" stroke="none"/>
+<circle cx="53.5" cy="31" r="1.6" fill="{t}" stroke="none"/>
+<path fill="{c}" stroke="none" d="M30 45h6v8h-6zM48 45h6v8h-6z"/>
+<path d="M24 35c-5 1-7-4-3.5-5.5s3.5 4-1.5 6"/>
+<path stroke="{t}" stroke-width="2.4" d="M38 24.5h9"/>
+<circle cx="42.5" cy="10" r="5.5" fill="{c}" stroke="none"/><path stroke="{t}" stroke-width="1.6" d="M42.5 7v6"/>
+<path d="M34 6v4M51 6v4"/>'''),
+    'Mining': ('#a8552f', '''
+<path d="M25 27l3-6.5 6-2 4 3 6-5 6 3.5 5-1.5 4 4 3 4.5"/>
+<path fill="{c}" stroke="none" d="M48 9.5l3.5-4h7l3.5 4-7 8.5z"/>
+<path stroke="{t}" stroke-width="1.3" d="M48.5 9.5h13M55 5.5l-2 4 2 8 2-8-2-4"/>
+<path d="M66 6l1.5-3M68 11l3.5-1"/>
+<path fill="{c}" stroke="none" d="M21 27h46l-4.5 19h-37z"/>
+<path stroke="{t}" stroke-width="1.8" d="M23.5 33h41M30 33v13M44 33v13M58 33v13"/>
+<circle cx="31" cy="48" r="4.2" fill="{t}"/><circle cx="57" cy="48" r="4.2" fill="{t}"/>
+<path d="M8 54h72M14 54v3M26 54v3M38 54v3M50 54v3M62 54v3M74 54v3"/>'''),
+    'Property': ('#2e6b6b', '''
+<path fill="{c}" stroke="none" d="M24 29l18-14 18 14v22H24z"/>
+<rect x="51" y="13" width="6" height="10" fill="{c}" stroke="none"/>
+<path d="M19 31.5L42 13.5l23 18"/>
+<path d="M54.5 10c-2.5-1.5 1-3.5-.5-5.5s2-2.5 4.5-2"/>
+<path fill="{t}" stroke="none" d="M38 51V42a4 4 0 0 1 8 0v9z"/>
+<rect x="28" y="33" width="6" height="6" fill="{t}" stroke="none"/><rect x="50" y="33" width="6" height="6" fill="{t}" stroke="none"/>
+<path d="M12 51h66M73 51V40"/>
+<circle cx="73" cy="33.5" r="7.5" fill="{c}" stroke="none"/>
+<path stroke="{t}" stroke-width="1.6" d="M73 41v-9M73 36l3-3"/>'''),
+    'Policy': ('#5b3a52', '''
+<rect x="44" y="47" width="32" height="7" rx="2" fill="{c}" stroke="none"/>
+<g transform="translate(55 34) rotate(-35)">
+ <rect x="-2.5" y="-32" width="5" height="26" rx="2" fill="{c}" stroke="none"/>
+ <rect x="-13" y="-7" width="26" height="13" rx="3" fill="{c}" stroke="none"/>
+ <path stroke="{t}" stroke-width="1.8" d="M-7.5-7v13M7.5-7v13"/>
+</g>
+<path d="M72 40l4-4M78 46h4M66 38l1-5"/>'''),
+    'Technology': ('#3a4a5e', '''
+<g transform="translate(44 26) rotate(-28)">
+ <path d="M-6 0h-4M6 0h4M0 6v4"/>
+ <rect x="-28" y="-6" width="18" height="12" rx="1" fill="{c}" stroke="none"/>
+ <rect x="10" y="-6" width="18" height="12" rx="1" fill="{c}" stroke="none"/>
+ <path stroke="{t}" stroke-width="1.4" d="M-19-6v12M-28 0h18M19-6v12M10 0h18"/>
+ <rect x="-6.5" y="-6.5" width="13" height="13" rx="2.5" fill="{c}" stroke="none"/>
+ <circle r="2.4" fill="{t}" stroke="none"/>
+ <path fill="{c}" stroke="none" d="M-6 10a6 4.5 0 0 0 12 0z"/>
+ <path d="M-7 19a9 9 0 0 0 14 0M-11 24a15 15 0 0 0 22 0"/>
+</g>
+<path stroke-width="1.8" d="M14 12v5M11.5 14.5h5M74 44v5M71.5 46.5h5M76 10v4M74 12h4"/>'''),
+    'Cities': ('#b06a45', '''
+<path fill="{c}" stroke="none" d="M22 6a7.5 7.5 0 1 0 7.5 10.5 6.5 6.5 0 0 1-7.5-10.5z"/>
+<path fill="{c}" stroke="none" d="M14 31h10v21H14zM24 19h13v33H24zM37 34h9v18h-9zM46 25h12v27H46z"/>
+<path fill="{t}" stroke="none" d="M17 35h3v3h-3zM17 42h3v3h-3zM27.5 23h2.5v3h-2.5zM32 23h2.5v3H32zM27.5 30h2.5v3h-2.5zM32 37h2.5v3H32zM27.5 44h2.5v3h-2.5zM40 38h3v3h-3zM49.5 29h2.5v3h-2.5zM53 36h2.5v3H53zM49.5 43h2.5v3h-2.5z"/>
+<path d="M66 52V13M66 15h14M60 15h6M74 15v9M72.5 24h3M66 13l-6 2M66 13l14 2"/>
+<path stroke-width="1.6" d="M66 52l4-6M66 46l4-6M66 40l4-6M66 34l4-6M66 28l4-6M70 52V20"/>
+<path d="M8 52h76"/>'''),
+    'FX': ('#2c3e6b', '''
+<circle cx="40" cy="31" r="16" fill="{c}" stroke="none"/>
+<path fill="{t}" stroke="none" d="M30 22c3-3 8-3 9 0s-3 5-1 8-2 6-5 4-6-9-3-12zM44 34c3-2 7 0 8 3s-2 7-5 6-6-7-3-9zM45 18c2-2 6-1 6 1s-4 3-6 1z"/>
+<ellipse cx="44" cy="31" rx="33" ry="9" transform="rotate(-14 44 31)" stroke-dasharray="3 3.5" stroke-width="1.8"/>
+<circle cx="74" cy="21" r="6.5" fill="{c}" stroke="none"/><circle cx="74" cy="21" r="3.5" stroke="{t}" stroke-width="1.5"/>
+<circle cx="13" cy="41" r="4.5" fill="{c}" stroke="none"/>'''),
+    'Directories': ('#6d7d5c', '''
+<g transform="rotate(-10 48 28)"><rect x="30" y="10" width="36" height="24" rx="3" fill="{t}"/></g>
+<g transform="rotate(-4 46 30)"><rect x="28" y="14" width="36" height="24" rx="3" fill="{t}"/></g>
+<path d="M18 41h52"/>
+<rect x="26" y="18" width="36" height="25" rx="3" fill="{c}" stroke="none"/>
+<path fill="{c}" stroke="none" d="M32 18v-3.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V18z"/>
+<circle cx="34" cy="28" r="3.6" fill="{t}" stroke="none"/>
+<path stroke="{t}" stroke-width="1.8" d="M41 26h15M41 31h10M31 37.5h25"/>
+<path fill="{c}" stroke="none" d="M22 54l6-9h32l6 9z"/>
+<circle cx="18" cy="41" r="3.6" fill="{c}" stroke="none"/><circle cx="70" cy="41" r="3.6" fill="{c}" stroke="none"/>'''),
+}
+
+
+def nav_tile(label):
+    colour, art = NAV_TILES[label]
+    art = art.replace('{c}', TILE_CREAM).replace('{t}', colour).replace('\n', '')
+    return (f'<svg class="nav-tile" aria-hidden="true" width="44" height="30" viewBox="0 0 88 60">'
+            f'<rect width="88" height="60" rx="6" fill="{colour}"/>'
+            f'<g fill="none" stroke="{TILE_CREAM}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{art}</g></svg>')
+
+
+
 def cover_icon(label):
+    if label in NAV_TILES:
+        return nav_tile(label)
     path = COVER_ICONS.get(label)
     if not path:
         return ''
@@ -602,7 +733,7 @@ def cover_icon(label):
 
 def house_style(doc, raw):
     """Use one masthead across both newspaper templates and the directories."""
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=4">\n</head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=5">\n</head>', 1)
     if 'class="folio"' in doc or '<article class="article-full' in doc:
         return doc
     brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)
