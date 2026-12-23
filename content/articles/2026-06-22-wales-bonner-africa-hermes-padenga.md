@@ -30,9 +30,17 @@ Music has been part of her work from the start. Sampha has worked with her for y
 
 She has brought the continent's athletes into the work as well. Her runway shows and Adidas campaigns have featured the Ethiopian marathon champion Tamirat Tola along with a group of Kenyan runners that includes the Olympic 800 metres champion Emmanuel Wanyonyi.
 
-She also works closely with craftspeople. Krobo beadmakers in Ghana have made glass beads and jewellery for her, the CABES cooperative in Burkina Faso has woven cotton for her collections, and Tibeb weavers in Ethiopia made the handwoven cloth for her Spring/Summer 2024 *Marathon* collection. In Gaborone, Peter Mabeo's studio built plinths of panga panga wood to hold Jean Arp sculptures in *Spirit Movers*, the exhibition she curated at the Museum of Modern Art in New York in 2023. For her Autumn/Winter 2026 collection, *Morning Raga*, the same studio made architectural brooches that set panga panga wood from a Mozambican forestry project against semi-precious stones from Botswana.
+She also works closely with craftspeople. Krobo beadmakers in Ghana have made glass beads and jewellery for her, the CABES cooperative in Burkina Faso has woven cotton for her collections, and Tibeb weavers in Ethiopia made the handwoven cloth for her Spring/Summer 2024 *Marathon* collection.
 
 Weavers in Burkina Faso are credited in the same way as a painter at the Serpentine. Few designers can point to a list of African collaborators this long, or one so carefully credited.
+
+## Peter Mabeo
+
+Her longest African partnership is with Peter Mabeo, the furniture designer whose studio in Gaborone works with carpenters and craftspeople across Botswana. Mabeo was born in Botswana and was partly educated in Zimbabwe, and he taught himself the trade before founding Mabeo Furniture in 2006.
+
+The partnership has reached into almost every part of her work. Mabeo has made furniture for Wales Bonner's retail spaces, so the rooms where her clothes are sold have the same handmade quality as the clothes themselves. For *Spirit Movers*, the exhibition she curated at the Museum of Modern Art in New York in 2023, his studio built plinths of panga panga wood to hold Jean Arp sculptures from the museum's collection. For her Autumn/Winter 2026 collection, *Morning Raga*, the studio worked with the Botswanan artisan Beullah Serema on architectural brooches that set panga panga wood from a Mozambican forestry project against semi-precious stones from Botswana, turning the partnership into a product for the first time.
+
+It is the kind of long partnership Hermès understands, since the house has kept many of its own suppliers for generations.
 
 ## Jamaica and Africa
 
