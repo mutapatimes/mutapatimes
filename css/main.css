@@ -12472,3 +12472,7 @@ body.longform-page .article-longform-header--full .article-longform-hero {
     grid-column: 2; grid-row: 1; max-width: 620px; margin: 0; padding: 48px 64px;
   }
 }
+/* Uncropped lead: beat the editorial grid's 680px cover crop */
+.article-full .article-longform-header--full .article-longform-hero .article-longform-hero-img {
+  max-height: none; height: auto; object-fit: contain;
+}
