@@ -44,7 +44,7 @@ def missing(known):
             continue
         with source.open() as stream:
             header = stream.read(8192).split('\n---',1)[0]
-        if not re.search(r'^source_type: original$',header,re.M) or not re.search(r'^draft: false$',header,re.M):
+        if not re.search(r'^source_type: original$',header,re.M) or re.search(r'^draft: true$',header,re.M):
             continue
         page = html.read_text()
         if 'name="robots" content="index, follow' not in page or 'noindex' in page.partition('</head>')[0]:

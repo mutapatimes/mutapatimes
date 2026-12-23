@@ -3,6 +3,7 @@ title: "Britain's slice of Zimbabwe's services market just jumped to 8.2%"
 date: 2026-05-14T16:30:00.000Z
 author: Tendai Kuwanda
 source_type: original
+draft: false
 category: Business
 image: /img/harare-palms.jpg
 summary: "The headline UK services trade with Zimbabwe softened year on year. The structural number underneath it tells the better story: Britain's share of all services Zimbabwe imports rose 2.4 percentage points to 8.2%, the highest measured level in years. As Zimbabwean buyers re-rate their global supplier mix, the UK is taking a bigger slice of the country's services demand."

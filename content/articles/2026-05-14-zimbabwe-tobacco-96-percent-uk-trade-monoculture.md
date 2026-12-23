@@ -8,6 +8,7 @@ summary: "Of every £100 of goods Zimbabwe sells to Britain, £96 is tobacco or 
 featured: true
 headline_position: 1
 source_type: original
+draft: false
 spotlight: true
 spotlight_title: "Zimbabwe's tobacco anchor in Britain holds at £129m"
 spotlight_image: /img/harare-palms.jpg

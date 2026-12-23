@@ -1,0 +1,24 @@
+name: Audit originals on the live site
+
+# Runs after each deploy and checks the pages mutapatimes.com actually
+# serves, after every deploy-time transformation. Reports only; never
+# blocks publishing.
+on:
+  workflow_run:
+    workflows: ["Deploy site to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install build deps
+        run: pip install --quiet Pillow
+      - name: Check originals as served
+        run: python3 scripts/check_originals.py --site https://mutapatimes.com

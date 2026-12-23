@@ -7,12 +7,18 @@ search: broken addresses, missing or cut-off descriptions, missing images,
 missing structured data, wrong canonicals, and too few links to other
 originals. Prints GitHub annotations; exits 0 unless --strict is given and
 an error was found.
+
+  --site https://mutapatimes.com   audit the pages the live site serves
+                                   (after every deploy transformation)
+                                   instead of the local build.
 """
 import glob
 import json
 import os
 import re
 import sys
+import time
+import urllib.request
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +31,18 @@ MIN_LINKS = 2
 
 def main():
     strict = "--strict" in sys.argv
+    site = sys.argv[sys.argv.index("--site") + 1].rstrip("/") if "--site" in sys.argv else None
+
+    def fetch(path):
+        req = urllib.request.Request(f"{site}{path}?audit={int(time.time())}",
+                                     headers={"User-Agent": "MutapaTimes-audit"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+
+    listed = None
+    if site:
+        listed = {e.get("slug") for e in json.loads(fetch("/content/articles/index.json"))
+                  if e.get("source_type") == "original"}
     paths = sorted(glob.glob(os.path.join(ROOT, "content", "articles", "*.md")))
     metas = {}
     for p in paths:
@@ -69,12 +87,21 @@ def main():
             if not meta.get(key, "").strip():
                 report("warning", path, f"Missing {key}")
 
-        page = os.path.join(ROOT, "articles", slug + ".html")
-        if not os.path.exists(page):
-            report("error", path, "No built page in articles/")
-            continue
-        with open(page, encoding="utf-8") as f:
-            html = f.read()
+        if site:
+            if slug not in listed:
+                report("error", path, "Not in the live originals index (missing from lists and recommendations)")
+            try:
+                html = fetch(f"/articles/{slug}.html")
+            except Exception as exc:
+                report("error", path, f"Live page did not load: {exc}")
+                continue
+        else:
+            page = os.path.join(ROOT, "articles", slug + ".html")
+            if not os.path.exists(page):
+                report("error", path, "No built page in articles/")
+                continue
+            with open(page, encoding="utf-8") as f:
+                html = f.read()
         url = f"{BASE_URL}/articles/{slug}.html"
         if f'<link rel="canonical" href="{url}">' not in html:
             report("error", path, "Canonical does not point at the article address")
