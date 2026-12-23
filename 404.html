@@ -13,21 +13,21 @@
   <link rel="stylesheet" href="/css/normalize.css">
   <link rel="stylesheet" href="/css/main.css?v=ffdfdbf4">
   <style>
-    .nf { max-width: 1080px; margin: 0 auto; padding: 5.5em 24px 4.5em; font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #201c1c; }
+    .nf { max-width: 1080px; margin: 0 auto; padding: 5.5em 24px 4.5em; font-family: Arial, Helvetica, sans-serif; color: #201c1c; }
     .nf-head { max-width: 620px; margin: 0 auto 3.4em; text-align: center; }
     .nf-code { font-size: 0.9rem; color: #8a8580; margin: 0 0 0.8em; font-variant-numeric: tabular-nums; }
-    .nf-title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 0.9em; color: #201c1c; }
+    body .nf .nf-title { font-family: var(--roman, Georgia, serif); font-style: normal; font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 0.9em; color: #201c1c; }
     .nf-match { display: none; margin: 0 auto 2em; padding: 1.2em 0; border-top: 1px solid #e4dfd8; border-bottom: 1px solid #e4dfd8; }
     .nf-match.on { display: block; animation: nf-in .35s ease both; }
     .nf-match-label { display: block; font-size: 0.85rem; color: #8a8580; margin-bottom: 0.35em; }
-    .nf-match a { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.35rem; line-height: 1.25; color: #201c1c; text-decoration: none; }
+    .nf-match a { font-family: var(--roman, Georgia, serif); font-weight: 400; font-size: 1.35rem; line-height: 1.25; color: #201c1c; text-decoration: none; }
     .nf-match a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .nf-actions { display: flex; gap: 22px; justify-content: center; align-items: center; flex-wrap: wrap; }
     .nf-btn { display: inline-block; background: #201c1c; color: #fff; padding: 12px 22px; border-radius: 4px; font-weight: 600; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
     .nf-btn:hover { background: #c41e1e; color: #fff; text-decoration: none; }
-    .nf-link { color: #201c1c; font-weight: 500; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+    .nf-link { color: #201c1c; font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
     .nf-link:hover { color: #c41e1e; }
-    .nf-h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.5rem; margin: 0 0 1em; padding-top: 1em; border-top: 2px solid #201c1c; }
+    body .nf .nf-h2 { font-family: var(--roman, Georgia, serif); font-weight: 400; font-size: 1.5rem; margin: 0 0 1em; padding-top: 1em; border-top: 2px solid #201c1c; }
     .nf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 28px; }
     .nf-card { display: block; color: #201c1c; text-decoration: none; }
     .nf-card:hover { text-decoration: none; }
@@ -35,7 +35,7 @@
     .nf-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
     .nf-card:hover .nf-card-img img { transform: scale(1.04); }
     .nf-card-meta { display: block; font-size: 0.8rem; color: #8a8580; margin-bottom: 6px; }
-    .nf-card-title { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
+    .nf-card-title { display: block; font-family: var(--roman, Georgia, serif); font-weight: 400; font-size: 1.15rem; line-height: 1.25; }
     .nf-card:hover .nf-card-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .nf-sections { margin-top: 3.4em; padding-top: 1.4em; border-top: 1px solid #e4dfd8; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; }
     .nf-sections a { color: #201c1c; font-size: 0.95rem; text-decoration: none; }
