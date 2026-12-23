@@ -1,0 +1,16 @@
+---
+title: "Hospitality industry opposes renaming Cape Town International Airport to Krotoa International Airport"
+date: 2026-12-23T07:11:37.000Z
+author: EWN
+category: Business
+image: 
+summary: "Hospitality industry opposes renaming Cape Town International Airport to Krotoa International Airport"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZkFEMTMyWkhKcjcwSnV4dWhJUGJJaXMyYlBfakpVLWRzSktvc2RyUmpLdnROZFFXTExNX1hnVEVGc1hlbzNJQlM4Q2V2YW5GLWpSOVNESGVocnF3TkhYSzZZTGl4UFhHUWI3Nm9iUDcyMnQ2dXprY1BqRlViNkdrbUVWc3ZLQVJGa1ZzclVRbmNZcUcxc3E1aEdCX3FuTUZFWkxrcTBFRFdYZHBLUGp0Y3gyckhRd0I3UkRoMHV1STNWRzJoY3I3YlJlYzVsNVk?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by EWN.*
+[Read original article](https://news.google.com/rss/articles/CBMizwFBVV95cUxPZkFEMTMyWkhKcjcwSnV4dWhJUGJJaXMyYlBfakpVLWRzSktvc2RyUmpLdnROZFFXTExNX1hnVEVGc1hlbzNJQlM4Q2V2YW5GLWpSOVNESGVocnF3TkhYSzZZTGl4UFhHUWI3Nm9iUDcyMnQ2dXprY1BqRlViNkdrbUVWc3ZLQVJGa1ZzclVRbmNZcUcxc3E1aEdCX3FuTUZFWkxrcTBFRFdYZHBLUGp0Y3gyckhRd0I3UkRoMHV1STNWRzJoY3I3YlJlYzVsNVk?oc=5)

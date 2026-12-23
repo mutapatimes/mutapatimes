@@ -1,0 +1,16 @@
+---
+title: "The semaglutide quality question is settled — now SA must get it to public-sector diabetes patients"
+date: 2026-12-23T09:26:09.000Z
+author: Daily Maverick
+category: Health
+image: 
+summary: "The semaglutide quality question is settled — now SA must get it to public-sector diabetes patients"
+featured: false
+headline_position: 0
+source_url: "https://news.google.com/rss/articles/CBMi0gJBVV95cUxOdEVfSE5VWWZWb0drLTRVZkVVeUdKOVRqWWJIcjZtell1RzBuLU1XZElZRURIMWxmdDd4WjFOSE9kUFhjdkxubTdJYnZMMEVXbVdLNXlhLUJHOWVQQlBSWDFoMWx1VGJOZGpkRHVvME9tWEdfMnRVVGtEdVhjSDVIVlpFSEFGQWV4a0UxbTJXS0hlcmpJWkJoeW5lZzBMcUs1R1oya2NENWlJS2FEUGpJbEF4Ym45RWZzS05MQnE5d3ZpdlNrZHRZbjJVVk9zZmo0dXZma2dSdjlwLV9MNnJucWVhZ0JoQlNfTlBUWkNobmd2R0JGYTJDMGNpN2hOeURjYmk1Z01aUkMxdGhMcVhmQXY2R05XVGozbnMtUjhuVXhsWGtSZWNrcWo4Ni1sRWo4b09LMjEzVFY1UkxMWDJJVlBocGpqUWppR1ppeTljSlA5UQ?oc=5"
+source_type: wire
+spotlight: false
+---
+
+*Originally published by Daily Maverick.*
+[Read original article](https://news.google.com/rss/articles/CBMi0gJBVV95cUxOdEVfSE5VWWZWb0drLTRVZkVVeUdKOVRqWWJIcjZtell1RzBuLU1XZElZRURIMWxmdDd4WjFOSE9kUFhjdkxubTdJYnZMMEVXbVdLNXlhLUJHOWVQQlBSWDFoMWx1VGJOZGpkRHVvME9tWEdfMnRVVGtEdVhjSDVIVlpFSEFGQWV4a0UxbTJXS0hlcmpJWkJoeW5lZzBMcUs1R1oya2NENWlJS2FEUGpJbEF4Ym45RWZzS05MQnE5d3ZpdlNrZHRZbjJVVk9zZmo0dXZma2dSdjlwLV9MNnJucWVhZ0JoQlNfTlBUWkNobmd2R0JGYTJDMGNpN2hOeURjYmk1Z01aUkMxdGhMcVhmQXY2R05XVGozbnMtUjhuVXhsWGtSZWNrcWo4Ni1sRWo4b09LMjEzVFY1UkxMWDJJVlBocGpqUWppR1ppeTljSlA5UQ?oc=5)
