@@ -14,6 +14,44 @@
   window.__mtBrandPage = brandPage;
   if (brandPage) window.__shopifyAdsLoaded = true;
 
+  // Partner photos open the partner's tracked link.
+  if (brandPage) (function () {
+    var line = document.querySelector('.article-partner-line a[href]');
+    if (!line) return;
+    var base = line.getAttribute('href');
+    var partner = line.textContent.trim();
+    var slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+    function tracked(slot) {
+      return base + (base.indexOf('?') === -1 ? '?' : '&') + 'sid=' + encodeURIComponent(slot + '-' + slug);
+    }
+    function log(slot) {
+      if (typeof window.gtag === 'function') window.gtag('event', 'partner_click', { partner: partner, link_id: slug, slot: slot, page_type: 'brand-article' });
+    }
+    line.href = tracked('byline');
+    line.addEventListener('click', function () { log('byline'); });
+    var hero = document.querySelector('.article-longform-hero, .article-hero');
+    if (hero) {
+      hero.style.cursor = 'pointer';
+      hero.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) return;
+        log('lead-photo');
+        window.open(tracked('lead-photo'), '_blank', 'noopener');
+      });
+    }
+    var imgs = document.querySelectorAll('.article-body img');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.closest('a')) continue;
+      var link = document.createElement('a');
+      link.href = tracked('photo');
+      link.target = '_blank';
+      link.rel = 'noopener sponsored';
+      link.addEventListener('click', function () { log('photo'); });
+      img.parentNode.insertBefore(link, img);
+      link.appendChild(img);
+    }
+  })();
+
   // ── Skimlinks (affiliate links; the snippet only works on mutapatimes.com) ──
   if (!brandPage && /(^|\.)mutapatimes\.com$/.test(location.hostname) && !document.querySelector('script[src*="skimlinks.js"]')) {
     var skim = document.createElement('script');
