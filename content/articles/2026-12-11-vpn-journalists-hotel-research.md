@@ -17,11 +17,11 @@ partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
 
-A correspondent arriving in a capital to cover an election spends the first evening in a hotel room reading. He looks up opposition figures and reads a human rights report on detentions before turning to the website of a local newspaper the government dislikes. Every one of those visits passes through the hotel's network, and in many countries hotel networks are among the easier places for authorities to watch.
+A sports correspondent covering a continental football tournament spends three weeks moving between his hotel and the stadium press box. He files match reports through his paper's publishing system and keeps his interview recordings in a cloud drive. In the evenings he works on a story about a transfer that no rival has yet. Every piece of that work passes through Wi-Fi networks run by a hotel chain or a tournament organiser, shared with hundreds of other reporters.
 
-The content of those pages is protected by HTTPS. The list of sites is not. Taken together, the destinations sketch the outline of the story he is working on, and in some places that outline alone is enough to get a reporter's accreditation questioned.
+The content of the pages he opens is protected by HTTPS. The list of services and sites he connects to is not, and on a shared network that list can be seen by whoever runs it or has broken into it. For a reporter chasing an exclusive, a trail of visits to one club's officials and one agent's company is enough to tell a sharp-eyed rival what he is working on.
 
-With a VPN running, the hotel network sees a single encrypted connection to a server in another country and nothing about the sites behind it. The reporter's research is visible to the VPN provider instead, which is why journalists' security trainers push hard on choosing a provider based outside the country being covered, with a published and independently audited policy of keeping no logs.
+With a VPN running, the hotel or press-centre network sees a single encrypted connection to a VPN server and nothing about the sites and services behind it. The reporter's traffic is visible to the VPN provider instead, which is why media organisations generally choose providers with a published and independently audited policy of keeping no logs.
 
 <figure class="partner-video">
   <video controls playsinline preload="metadata" poster="/img/partners/nordvpn/series/video/what-is-a-vpn.jpg">
@@ -29,12 +29,10 @@ With a VPN running, the hotel network sees a single encrypted connection to a se
   </video>
 </figure>
 
-A VPN also helps where a government has blocked news sites. During periods of unrest, governments in the region have restricted access to independent outlets and social media, and a correspondent who cannot reach his own publication's website, or a source's Twitter account, cannot do the job. Connecting through a server abroad restores access to both.
+Press centres are also an easy place for fake networks. A hotspot named after the tournament's official Wi-Fi, set up by someone sitting in the same room, can capture any login that is not properly encrypted and send visitors to convincing copies of real pages. A VPN set to switch on automatically whenever the laptop joins an unfamiliar network leaves very little for that hotspot to collect, and a reporter who logs in to his paper's publishing system twenty times a day benefits most.
 
-The benefit extends to sources. A government employee who reads an exiled news site on the office network, or a resident who messages a foreign reporter over a café connection, leaves the same trail of destinations. Reporters who work with vulnerable people increasingly suggest a reputable VPN to them as part of agreeing how to stay in contact, alongside an encrypted messaging app.
+The protection carries over to the rest of the trip. Airport lounges and team hotels all have their own networks, and the VPN treats each of them the same way, so the habit formed in the press box covers every other connection as well.
 
-A VPN does not protect a phone that has already been compromised. Citizen Lab reported in December 2020 that phones belonging to dozens of Al Jazeera journalists and staff had been infected with NSO Group's Pegasus spyware, and spyware of that kind reads messages on the device itself, before any VPN encrypts them.
+A VPN does not protect a laptop that is already infected, and it cannot stop a reporter from typing his password into a phishing page sent by email. Strong passwords and two-step verification on the publishing system and the cloud drive deal with those risks. Locking the laptop whenever it is left on a press-box desk, even for a minute, deals with the simplest one.
 
-Using a VPN can also draw attention in countries that restrict them, and some states block known VPN servers or penalise their use. Reporters travelling to those places need advice from their organisation's security team before they go, not after they arrive.
-
-Within those limits, a VPN does one job well. It stops the network a reporter happens to be using from learning what he is working on, which for many assignments is the first thing worth protecting.
+Within those limits, a VPN does one job well. It stops the network a reporter happens to be using from learning what he is working on, which for a story nobody else has yet is the first thing worth protecting.

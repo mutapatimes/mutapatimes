@@ -19,6 +19,7 @@
  */
 (function () {
   'use strict';
+  if (document.querySelector('.article-partner-line')) return;
   if (window.__mtPartners) return;
   window.__mtPartners = true;
 

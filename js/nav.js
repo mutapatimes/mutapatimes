@@ -9,8 +9,13 @@
 (function () {
   'use strict';
 
+  // Brand partnership articles carry no other advertising.
+  var brandPage = !!document.querySelector('.article-partner-line');
+  window.__mtBrandPage = brandPage;
+  if (brandPage) window.__shopifyAdsLoaded = true;
+
   // ── Skimlinks (affiliate links; the snippet only works on mutapatimes.com) ──
-  if (/(^|\.)mutapatimes\.com$/.test(location.hostname) && !document.querySelector('script[src*="skimlinks.js"]')) {
+  if (!brandPage && /(^|\.)mutapatimes\.com$/.test(location.hostname) && !document.querySelector('script[src*="skimlinks.js"]')) {
     var skim = document.createElement('script');
     skim.async = true;
     skim.src = 'https://s.skimresources.com/js/315166X1804023.skimlinks.js';
@@ -26,7 +31,7 @@
   var partnerPage = document.querySelector('article.article-full') ||
     /^\/((za|uk|us)\/)?(index\.html)?$/.test(location.pathname) ||
     /^\/(flights|airports|diaspora|victoria-falls-news)/.test(location.pathname);
-  if (partnerHost && partnerPage && !nativeApp) {
+  if (partnerHost && partnerPage && !nativeApp && !brandPage) {
     window.__shopifyAdsLoaded = true;
     var pcss = document.createElement('link');
     pcss.rel = 'stylesheet';

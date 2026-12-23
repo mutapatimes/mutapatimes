@@ -25,6 +25,7 @@
  */
 (function () {
   'use strict';
+  if (document.querySelector('.article-partner-line')) return;
 
   if (window.__shopifyAdsLoaded) return;
   window.__shopifyAdsLoaded = true;

@@ -7,6 +7,7 @@
  */
 (function () {
   'use strict';
+  if (document.querySelector('.article-partner-line')) return;
   var mtUrl = window.mtUrl || function (p) { return p; };
 
   function esc(s) {
