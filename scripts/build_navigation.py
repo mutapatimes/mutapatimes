@@ -591,7 +591,13 @@ COVER_ICONS.update({
 })
 
 
+NAV_ART = {'Originals': 'originals', 'News': 'news', 'Business': 'business', 'Markets': 'markets',
+           'Embassy news': 'embassy-news', 'Economy': 'economy', 'Mining': 'mining', 'Property': 'property'}
+
+
 def cover_icon(label):
+    if label in NAV_ART:
+        return f'<img class="nav-art" src="/img/nav/{NAV_ART[label]}.png" width="36" height="36" alt="" aria-hidden="true">'
     path = COVER_ICONS.get(label)
     if not path:
         return ''
@@ -602,7 +608,7 @@ def cover_icon(label):
 
 def house_style(doc, raw):
     """Use one masthead across both newspaper templates and the directories."""
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=4">\n</head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/house.css?v=6">\n</head>', 1)
     if 'class="folio"' in doc or '<article class="article-full' in doc:
         return doc
     brand = re.search(r'<a [^>]*class="(?:title-link|section-brand)"[^>]*>.*?</a>\s*(?=<nav class="mt-primary")', doc, re.S)
