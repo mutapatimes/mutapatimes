@@ -39,7 +39,7 @@ CATEGORY_FILES = ["business", "technology", "entertainment", "sports", "science"
 
 
 # ── Slug generation (must match build_metricool_csv.py for URL stability) ──
-def make_slug(article):
+def make_slug(article, region="zw"):
     """Build a stable slug like 2026-05-08-headline-text-abc123."""
     title = (article.get("title") or "").strip()
     url = (article.get("url") or "").strip()
@@ -71,40 +71,44 @@ def make_slug(article):
     # Hash suffix from URL → guaranteed uniqueness across re-fetches
     h = hashlib.md5(url.encode("utf-8")).hexdigest()[:6]
     tail = f"{s}-{h}"
-    # A story the feed re-dates keeps the page it first got.
-    first = _first_dates().get(tail)
-    # Only while that page is still published (the deploy drops news
-    # pages after 45 days).
-    live_from = (datetime.now(timezone.utc) - timedelta(days=40)).date().isoformat()
-    if first and live_from <= first < date_part:
+    # A story the feed re-dates keeps its earliest page that is still
+    # published (the deploy drops news pages after 45 days).
+    first = _live_first_dates(region).get(tail)
+    if first and first < date_part:
         date_part = first
     return f"{date_part}-{tail}"
 
 
-_FIRST_DATES = None
+LIVE_DAYS = 40   # inside the deploy's 45-day window
+_FIRST_DATES = {}
 
 
-def _first_dates():
-    """Earliest date each existing news page was built under, by slug tail."""
-    global _FIRST_DATES
-    if _FIRST_DATES is None:
-        _FIRST_DATES = {}
-        for folder in (NEWS_OUT, os.path.join("za", NEWS_OUT)):
-            try:
-                names = os.listdir(folder)
-            except OSError:
+def _live_first_dates(region="zw", today=None):
+    """Earliest still-live date per slug tail, for one edition's folder."""
+    today = today or datetime.now(timezone.utc).date()
+    key = (region, today)
+    if key not in _FIRST_DATES:
+        live_from = (today - timedelta(days=LIVE_DAYS)).isoformat()
+        folder = NEWS_OUT if region == "zw" else os.path.join(region, NEWS_OUT)
+        found = {}
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            names = []
+        for name in names:
+            m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.html$", name)
+            if not m or m.group(1) < live_from:
                 continue
-            for name in names:
-                m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.html$", name)
-                if m:
-                    d, t = m.group(1), m.group(2)
-                    if t not in _FIRST_DATES or d < _FIRST_DATES[t]:
-                        _FIRST_DATES[t] = d
-    return _FIRST_DATES
+            d, t = m.group(1), m.group(2)
+            if t not in found or d < found[t]:
+                found[t] = d
+        _FIRST_DATES[key] = found
+    return _FIRST_DATES[key]
 
 
 def landing_url(article, pfx=""):
-    return f"{BASE_URL}{pfx}/news/{make_slug(article)}"
+    region = pfx.strip("/") or "zw"
+    return f"{BASE_URL}{pfx}/news/{make_slug(article, region)}"
 
 
 # ── Article loading ────────────────────────────────────────────
@@ -420,7 +424,7 @@ def main():
     written = skipped = 0
     new_urls = []
     for art in articles:
-        slug = make_slug(art)
+        slug = make_slug(art, region)
         out_path = os.path.join(out_dir, f"{slug}.html")
         if not force and os.path.exists(out_path):
             skipped += 1
