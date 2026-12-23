@@ -14,9 +14,9 @@ longform: true
 hero_image_credit: "Posters: IMDb"
 read_minutes: 5
 ---
-Every film in the first section has a link to Zimbabwe, through where it was shot or who is in it. South African films follow. All are on Prime Video in the UK: most are included with Prime and four cost about £3.49 to rent. Availability was checked on 22 December 2026.
+The first seven films have a Zimbabwean link, through where they were shot or who is in them. The seven after them are South African and have no connection to Zimbabwe, picked because they come from next door. All are on Prime Video in the UK: most are included with Prime and four cost about £3.49 to rent. Availability was checked on 22 December 2026.
 
-## Zimbabwe links
+## Films with a Zimbabwean link
 
 ### King Solomon's Mines
 
@@ -54,6 +54,14 @@ The government put US$5.5 million into Cry Freedom through a partnership with Un
 
 <section class="film-pick" style="display:flex;gap:20px;align-items:flex-start;margin:0 0 1.2em"><figure style="margin:0;flex:none;width:130px"><img src="/img/uploads/holiday-films-prime/black-panther.jpg" alt="Black Panther poster" width="130" height="192" loading="lazy" decoding="async" style="width:130px;height:auto;display:block"><figcaption style="font-size:11px;color:#8a8580;margin-top:4px">Poster: IMDb</figcaption></figure><div><p style="margin:0 0 8px;font-size:14px;line-height:1.4;color:#6f6a64">2018 · 2h 14m · Directed by Ryan Coogler · With Chadwick Boseman and Michael B. Jordan</p><p style="margin-top:0">Danai Gurira, who grew up in Harare, plays Okoye, general of Wakanda's army. The film made about US$1.35 billion at cinemas worldwide. Suitable for the whole family. To rent.</p><p style="margin-bottom:0"><a href="https://www.amazon.co.uk/s?k=Black+Panther+2018&i=instant-video&tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">Black Panther on Prime Video</a></p></div></section>
 
+## Streaming and cinemas
+
+Cook Off, a Harare romantic comedy shot in 2017 for about US$8,000, became the first Zimbabwean film on Netflix in 2020. Prime Video went the other way in January 2024, when it stopped commissioning African originals to spend more in Europe.
+
+Cinemas at home have been closing for decades. Central Film Laboratories in Harare, once Africa's largest film lab, shut in 1996. Rainbow City, the country's first multiplex, closed in 2014. Ster-Kinekor left its Westgate site in Harare in 2017. In November 2024 the National Arts Council launched a film strategy for 2025 to 2030, which the government has promised to fund.
+
+---
+
 ## South African films for children
 
 ### Khumba
@@ -87,12 +95,6 @@ Neria, made in Harare in 1993, beat The Gods Must Be Crazy and Terminator 2 to b
 ### The Bang Bang Club
 
 <section class="film-pick" style="display:flex;gap:20px;align-items:flex-start;margin:0 0 1.2em"><figure style="margin:0;flex:none;width:130px"><img src="/img/uploads/holiday-films-prime/the-bang-bang-club.jpg" alt="The Bang Bang Club poster" width="130" height="192" loading="lazy" decoding="async" style="width:130px;height:auto;display:block"><figcaption style="font-size:11px;color:#8a8580;margin-top:4px">Poster: IMDb</figcaption></figure><div><p style="margin:0 0 8px;font-size:14px;line-height:1.4;color:#6f6a64">2010 · 1h 46m · Directed by Steven Silver · With Ryan Phillippe and Malin Akerman</p><p style="margin-top:0">Four photographers covering township violence before the 1994 election, two of whom won Pulitzer Prizes. Ryan Phillippe and Taylor Kitsch star.</p><p style="margin-bottom:0"><a href="https://www.amazon.co.uk/s?k=The+Bang+Bang+Club&i=instant-video&tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">The Bang Bang Club on Prime Video</a></p></div></section>
-
-## Streaming and cinemas
-
-Cook Off, a Harare romantic comedy shot in 2017 for about US$8,000, became the first Zimbabwean film on Netflix in 2020. Prime Video went the other way in January 2024, when it stopped commissioning African originals to spend more in Europe.
-
-Cinemas at home have been closing for decades. Central Film Laboratories in Harare, once Africa's largest film lab, shut in 1996. Rainbow City, the country's first multiplex, closed in 2014. Ster-Kinekor left its Westgate site in Harare in 2017. In November 2024 the National Arts Council launched a film strategy for 2025 to 2030, which the government has promised to fund.
 
 <a href="https://www.amazon.co.uk/gp/video/primesignup?tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">Amazon Prime 30-day free trial</a>
 
