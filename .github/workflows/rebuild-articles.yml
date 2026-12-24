@@ -19,6 +19,7 @@ on:
       - 'content/wires/**'
       - 'data/series-*.json'
       - 'scripts/build_static_pages.py'
+      - 'scripts/lib_related.py'
       - 'scripts/build_city_pages.py'
       - 'scripts/build_author_pages.py'
       - 'scripts/fix_article_slugs.py'

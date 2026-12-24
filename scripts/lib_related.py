@@ -105,19 +105,27 @@ def related_rail_html(exclude_site=None, count=4):
 # (pattern, target_url) tuples. First occurrence outside <a>/<h*> tags in
 # each article gets linked. One link per pattern per article.
 AUTOLINK_RULES = [
+    # Markets first, so "Victoria Falls Stock Exchange" is not read as the city
+    (r'\bVictoria Falls Stock Exchange\b', '/vfex/'),
+    (r'\bVFEX\b',            '/vfex/'),
+    (r'\bZimbabwe Stock Exchange\b', '/zse/'),
+    (r'\b(?<!/)ZSE\b(?! Holdings)', '/zse/'),
     # Cities
     (r'\bHarare\b',          '/harare-news'),
     (r'\bBulawayo\b',        '/bulawayo-news'),
     (r'\bMutare\b',          '/mutare-news'),
     (r'\bGweru\b',           '/gweru-news'),
     (r'\bMasvingo\b',        '/masvingo-news'),
-    (r'\bVictoria Falls\b',  '/victoria-falls-news'),
-    # Markets
-    (r'\bZimbabwe Stock Exchange\b', '/zse/'),
-    (r'\b(?<!/)ZSE\b',       '/zse/'),
+    (r'\bVictoria Falls\b(?! Stock)',  '/victoria-falls-news'),
     # Currency
     (r'\b(?:ZiG|Zim Gold)\b','/fx/'),
     (r'\bZWG\b',             '/fx/'),
+    (r'\b[Ee]xchange rates?\b', '/fx/'),
+    (r'\b[Rr]emittances?\b', '/fx/'),
+    # Economy and mining
+    (r'\bReserve Bank of Zimbabwe\b', '/economy'),
+    (r'\b(?:GDP|[Ii]nflation)\b', '/economy'),
+    (r'\b(?:[Gg]old|[Ll]ithium|[Pp]latinum|[Cc]hrome|[Dd]iamond) (?:mine|mines|mining|miners|output|production)\b', '/mining/'),
     # Airports
     (r'\bRobert Gabriel Mugabe International\b', '/airports/harare/'),
     (r'\bHRE\b',             '/airports/harare/'),
@@ -125,7 +133,7 @@ AUTOLINK_RULES = [
     (r'\bBUQ\b',             '/airports/bulawayo/'),
     (r'\bVFA\b',             '/airports/victoria-falls/'),
     # Generic concepts
-    (r'\b(?:remittance|remittances)\b', '/fx/'),
+    (r'\b[Dd]iaspora\b',        '/diaspora/'),
     (r'\bmedical aid\b',     '/moving-to-zimbabwe/healthcare-and-medical-aid.html'),
     (r'\b(?:Cambridge|IGCSE|A[- ]Level) (?:school|exam|curriculum)\b', '/schools/'),
 ]
@@ -142,6 +150,7 @@ def autolink_body(html):
         return html
     parts = _TAG_SPLIT_RE.split(html)
     linked = set()  # patterns already used in this article
+    used_urls = set()  # each destination linked once per article
 
     # Even indices are plain text between tags; odd are the captured tag/anchor/heading
     for i in range(0, len(parts), 2):
@@ -149,7 +158,7 @@ def autolink_body(html):
         if not chunk:
             continue
         for pat_idx, (pattern, url) in enumerate(AUTOLINK_RULES):
-            if pat_idx in linked:
+            if pat_idx in linked or url in used_urls:
                 continue
             m = re.search(pattern, chunk)
             if m:
@@ -159,6 +168,7 @@ def autolink_body(html):
                     + chunk[m.end():]
                 )
                 linked.add(pat_idx)
+                used_urls.add(url)
         parts[i] = chunk
 
     return "".join(parts)
