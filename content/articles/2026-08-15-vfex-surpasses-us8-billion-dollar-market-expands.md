@@ -2,6 +2,7 @@
 title: "VFEX Surpasses US$8 Billion as Dollar Market Expands"
 seo_title: "VFEX Market Cap Tops US$8 Billion | The Mutapa Times"
 date: 2026-08-15T09:00:00.000Z
+modified: 2026-12-24T12:00:00.000Z
 author: Nigel Njini Chapwanya
 category: Business
 image:
@@ -18,6 +19,8 @@ hero_image_credit: ""
 read_minutes: 4
 ---
 The Victoria Falls Stock Exchange (VFEX) has surpassed the US$8 billion market-capitalisation mark, highlighting the rapid expansion of Zimbabwe's US dollar-denominated equities market and the growing shift of major companies away from the Zimbabwe Stock Exchange (ZSE).
+
+**Update, 24 December 2026:** VFEX was valued at US$8.48 billion at the close on 23 December, still above the US$8 billion mark it first crossed in August. The VFEX All Share index closed at 244.97 that day, down from 259.30 on 14 August, so the market has grown in value while prices have eased. Figures are from VFEX market data.
 
 The milestone comes after VFEX changed how it calculates the market capitalisation of cross-listed companies. From August 13, the exchange began using a company's full global issued share base multiplied by its VFEX share price, rather than counting only the shares registered on the local exchange.
 
