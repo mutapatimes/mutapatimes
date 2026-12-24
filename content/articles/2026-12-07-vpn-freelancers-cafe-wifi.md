@@ -17,7 +17,7 @@ partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
 
-Zimbabwe has a large and growing class of remote workers who are paid in US dollars or pounds by clients abroad, many of them in London or Johannesburg. Load-shedding means many of them work wherever the power is on, which often means a café in Avondale or a relative's house with a generator and a shared router.
+Zimbabwe had 13.25 million active internet subscriptions at the end of 2025, according to the regulator, POTRAZ, and Starlink carried about a third of the country's fixed internet traffic. Among the people relying on those connections are freelancers paid in US dollars or pounds by clients abroad, many of them in London or Johannesburg. Load-shedding means many of them work wherever the power is on, which often means a café in Avondale or a relative's house with a generator and a shared router.
 
 Each of those networks is run by someone else. Whoever runs the network can, in principle, see which websites the devices on their network connect to and when. On a poorly configured network, another customer at the next table may be able to see the same.
 
