@@ -992,6 +992,10 @@ def publish():
     for folder in folders:
         for path in Path(folder).glob('*.html'):
             decorate(path,menu)
+    # Article previews opt in to the full site header; other previews stay bare.
+    for path in Path('preview').glob('*.html'):
+        if 'name="mt-preview" content="article"' in path.read_text():
+            decorate(path,menu)
     for url in PAGES:
         path = Path(url.strip('/'),'index.html')
         decorate(path,menu)
