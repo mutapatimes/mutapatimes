@@ -2,10 +2,7 @@
  * Partner ads (CJ). Reads /data/ads.json (built by scripts/build_cj_ads.py
  * from the CJ export) and places a small number of labelled units:
  *
- *   Articles   header leaderboard (desktop), gallery card after paragraph 4,
- *              wide banner in long reads, sticky margin rail on wide
- *              screens, and a closing unit before "More to read" (a Booking.com
- *              search widget on travel stories).
+ *   Articles   one NordVPN lifestyle card after paragraph 4.
  *   Home       billboard after the lead, sidebar half-page,
  *              leaderboard before the footer.
  *   Travel     /flights, /airports, /diaspora, Victoria Falls: Booking.com
@@ -292,52 +289,8 @@
     // NordVPN lifestyle photo card, with the same copy as the home feed; reserved before other slots.
     var life = pick(['lifestyle']);
 
-    // 1. Header band (desktop)
-    if (wide && !D.querySelector('[data-ad-header="off"]')) {
-      var hu = pick(['leaderboard']);
-      if (hu) art.parentNode.insertBefore(unitBlock(hu, 'header', 'mtp--band', 728), art);
-    }
-
-    // 2. Gallery card after paragraph 4
-    if (paras.length >= 6) {
-      if (life) { insertAfter(articleStory(life, 'inbody'), paras[3]); life = null; }
-      else {
-        var cu = mobile ? pick(['mrec', 'card', 'mobile']) : pick(['mrec', 'card']);
-        if (cu) insertAfter(unitBlock(cu, 'inbody', 'mtp--card', 336), paras[3]);
-      }
-    }
-
-    // 3. Wide banner in long reads (~60% through)
-    if (paras.length >= 10) {
-      var at = paras[Math.floor(paras.length * 0.6)];
-      var iu = mobile ? pick(['card', 'mrec', 'panorama']) : pick(['panorama', 'billboard', 'card']);
-      if (iu && at) insertAfter(interlude(iu, 'interlude', mobile ? 340 : 760), at);
-    }
-
-    // 3b. Single-brand pages: one more banner late in a long read
-    if (solo && paras.length >= 16) {
-      var late = paras[Math.floor(paras.length * 0.85)];
-      var lu = mobile ? pick(['mobile', 'card', 'mrec']) : pick(['billboard', 'panorama', 'leaderboard']);
-      if (lu && late && !nearAd(late)) insertAfter(unitBlock(lu, 'late', 'mtp--card mtp--wide', mobile ? 340 : 728), late);
-    }
-
-    // 4. Closing unit before "More to read"
-    var anchor = D.querySelector('.more-to-read') || D.querySelector('.article-share');
-    if (anchor) {
-      var dest = destination();
-      var closing = (ctx.travel && !sensitive) ? widgetBlock('multi', dest, 'end') : null;
-      if (!closing) {
-        if (life) { closing = articleStory(life, 'end'); life = null; }
-        else {
-          var eu = pick(mobile ? ['mrec', 'card', 'mobile'] : ['mrec', 'card']);
-          if (eu) closing = unitBlock(eu, 'end', 'mtp--card', 336);
-        }
-      }
-      if (closing) anchor.parentNode.insertBefore(closing, anchor);
-    }
-
-    // 5. Sticky margin rail (wide screens; the house rail keeps priority)
-    setTimeout(function () { rail(art); }, 1500);
+    // Articles have one partner unit: the NordVPN lifestyle card after paragraph 4.
+    if (life && paras.length) insertAfter(articleStory(life, 'inbody'), paras[Math.min(3, paras.length - 1)]);
   }
 
   function articleStory(u, slot) {

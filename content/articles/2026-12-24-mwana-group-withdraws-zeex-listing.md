@@ -1,30 +1,36 @@
 ---
-title: "Mwana Group Withdraws ZEEX Offer and Turns to Private Investors"
+title: "Mwana Group Refunds ZEEX Investors in Full and Turns to Private Capital"
 seo_title: "Mwana Group Withdraws US$1m ZEEX Offer, Refunds Investors | The Mutapa Times"
 date: 2026-12-24T12:00:00.000Z
 author: Mutapa Times Staff
 category: Business
 image: /img/uploads/mwana-zeex-withdrawal/factory.jpg
-summary: "Zimbabwe's only own-brand filter maker has withdrawn its US$1 million ZEEX offer and is refunding investors in full. It will raise money privately to grow its factory and start assembling tractors."
+summary: "Zimbabwe's only own-brand filter maker is returning all the money from its US$1 million ZEEX offer. It will raise private capital to grow its factory and start assembling tractors."
 meta_description: "Mwana Group has withdrawn its US$1 million ZEEX share offer and is refunding investors from escrow. The Msasa filter maker will raise growth capital through private placements."
 featured: true
 headline_position: 1
 source_type: original
 spotlight: false
-feature_story: false
+feature_story: true
 draft: true
-longform: false
+longform: true
 hero_eyebrow: ""
 hero_image_credit: "Filter production in Msasa. Photo: Mwana Group"
 read_minutes: 5
 ---
-Mwana Group has withdrawn its US$1 million share offer on the Zimbabwe Entrepreneurship Exchange (ZEEX) and is returning all the money to investors. In a notice dated 24 December, the board said subscriptions had come in below US$500,000, the least it needed to start the work the offer was meant to fund. It chose to refund in full and raise growth capital through private placements instead of listing with part of the money.
+Mwana Group is returning all the money raised in its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX) and will raise its growth capital privately. In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund. The board concluded that giving the money back was fairer to investors than a listing that was only partly funded.
 
 [CEO QUOTE: why the board chose a full refund over a partly funded listing]
 
 ## Refunds
 
-Subscription money sits in an escrow account at CABS, run jointly by Corpserve Registrars and Mwana, and none of it was released to the company. Money from investors abroad is held separately by the sponsoring broker, InvestIQ Oak Wealth. Corpserve began paying refunds on 24 December and expects to finish before the end of the year. Each refund goes back to the account the money came from, and investors who applied through a stockbroker will hear from their broker.
+Investors' money never left escrow. It sits in an account at CABS run jointly by Corpserve Registrars and Mwana, and money from investors abroad is held by the sponsoring broker, InvestIQ Oak Wealth. Corpserve began paying refunds on 24 December and expects to finish before the end of the year. Each refund goes back to the account the money came from, and investors who applied through a stockbroker will hear from their broker.
+
+## Offer
+
+Mwana was the first company to bring an offer to ZEEX, which Finance Minister Mthuli Ncube launched in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the diaspora, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
+
+<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/notice.jpg" alt="Mwana Group notice withdrawing its prospectus, 24 December 2026" loading="lazy" decoding="async" style="width:100%;max-width:560px;height:auto;display:block;border:1px solid #e4dfd8"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana Group's notice to the public, 24 December 2026</figcaption></figure>
 
 ## Business behind the offer
 
@@ -38,22 +44,16 @@ Filters are the core of the business. Mwana makes them for trucks and farm machi
 
 <figure style="margin:1.6em 0;display:flex;gap:12px;flex-wrap:wrap"><img src="/img/uploads/mwana-zeex-withdrawal/lubricants.jpg" alt="Mwana Lubricants 15W40 engine oil" loading="lazy" decoding="async" style="flex:1 1 240px;min-width:0;width:100%;max-width:314px;height:auto;display:block"><img src="/img/uploads/mwana-zeex-withdrawal/workshop.jpg" alt="Vehicles being serviced at the Mwana Engineering workshop" loading="lazy" decoding="async" style="flex:1 1 240px;min-width:0;width:100%;max-width:314px;height:auto;display:block"><figcaption style="flex-basis:100%;font-size:13px;color:#8a8580">Mwana engine oil and its workshop. Photos: Mwana Group</figcaption></figure>
 
-Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the Central Vehicle Registry. Mwana puts the cost of servicing and repairing one at about US$1,200 a year, which would make the heavy-vehicle aftermarket worth more than US$120 million a year. Mwana is aiming for 1% of that by 2030. Another 25,688 vehicles were registered for the first time in the last quarter of 2025.
+Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the Central Vehicle Registry, and Mwana puts the cost of servicing and repairing one at about US$1,200 a year. That would make the heavy-vehicle aftermarket worth more than US$120 million a year, and Mwana is aiming for 1% of it by 2030. Another 25,688 vehicles were registered for the first time in the last quarter of 2025.
 
-Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Last year Mwana also wrote off stock bought in its first years, a clean-up it says will not need repeating, and it was back in profit in the first half of 2026 on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. Mwana also hosts an international schools rugby festival at Prince Edward, Mutenda's old school. It has about 25 staff and five outlets, with branches in Chiredzi and Bulawayo opened this year.
+Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Mwana cleared out old stock from its early years last year and was back in profit in the first half of 2026, on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. It has about 25 staff and five outlets, and opened branches in Chiredzi and Bulawayo this year. Mwana also hosts an international schools rugby festival at Prince Edward, Mutenda's old school.
 
 [CEO QUOTE: what the business looks like today and where demand is strongest]
 
 ## Plans
 
-The money was meant to take filter output from 20 a day to 1,000. Mwana says it misses more than 95% of the sales it could make because it cannot afford to hold enough stock, and the largest share of the money, US$300,000, was set aside for parts inventory. The rest was for new branches and a tractor plant. Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has built tractors since the 1960s, to assemble its own ED80 tractor in Zimbabwe, starting with about a tenth of each tractor made locally. A separate agreement with the University of Zimbabwe aims to build a Zimbabwean engine to power it.
+Mwana will now look to private investors for the money the offer was meant to raise. The first goal is to take filter output from 20 a day to 1,000. Mwana says it misses more than 95% of the sales it could make because it cannot afford to hold enough stock, which is why the biggest single item in its budget, US$300,000, was parts inventory. The rest is for new branches and a tractor plant.
+
+Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has built tractors since the 1960s, to assemble its own ED80 tractor in Zimbabwe. Chinese engineers are to train Mwana's staff, and the company expects to build 500 to 1,000 tractors a year, starting with about a tenth of each one made locally and aiming for 60% by 2030. A separate agreement with the University of Zimbabwe aims to build a Zimbabwean engine to power it.
 
 [CEO QUOTE: what happens next with private placements, the factory and the tractor plan]
-
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/notice.jpg" alt="Mwana Group notice withdrawing its prospectus, 24 December 2026" loading="lazy" decoding="async" style="width:100%;max-width:560px;height:auto;display:block;border:1px solid #e4dfd8"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana Group's notice to the public, 24 December 2026</figcaption></figure>
-
-## Offer
-
-Mwana offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100 for individuals. The offer opened on 2 November and was extended on 27 November by 21 days, after the route for investors in the diaspora was approved only three days earlier. In its notice the board said investors had also questioned the valuation and forecasts, and worried the shares would be hard to trade. The founding Mutenda Family Trust, which would have kept 68.45%, had agreed not to sell for five years.
-
-Finance Minister Mthuli Ncube launched ZEEX in July for small and growing businesses, and Mwana was the first company to bring an offer to it. Commentators on X said many investors first had to learn what ZEEX was before they could weigh Mwana. The board thanked its investors and ZSE Holdings for their support.

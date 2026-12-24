@@ -767,7 +767,8 @@ def story_ending(raw):
 
 def replace_ending(doc, raw):
     marker = '<div id="feature-story-slot-rail"'
-    if not raw.startswith('/articles/') or marker not in doc:
+    preview = raw.startswith('/preview/') and 'name="mt-preview" content="article"' in doc
+    if not (raw.startswith('/articles/') or preview) or marker not in doc:
         return doc
     before, tail = doc.split(marker,1)
     tail = re.sub(r'^[^>]*></div>', '', tail)
