@@ -17,7 +17,9 @@ partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
 
-A sports correspondent covering a continental football tournament spends three weeks moving between his hotel and the stadium press box. He files match reports through his paper's publishing system and keeps his interview recordings in a cloud drive. In the evenings he works on a story about a transfer that no rival has yet. Every piece of that work passes through Wi-Fi networks run by a hotel chain or a tournament organiser, shared with hundreds of other reporters.
+Reporters on the road file most of their work over networks they do not control, from tournament press centres to hotel rooms shared with rival outlets. Those networks can give a story away before it is published.
+
+Take a sports correspondent covering a continental football tournament, who spends three weeks moving between his hotel and the stadium press box. He files match reports through his paper's publishing system and keeps his interview recordings in a cloud drive. In the evenings he works on a story about a transfer that no rival has yet. Every piece of that work passes through Wi-Fi networks run by a hotel chain or a tournament organiser, shared with hundreds of other reporters.
 
 The content of the pages he opens is protected by HTTPS. The list of services and sites he connects to is not, and on a shared network that list can be seen by whoever runs it or has broken into it. For a reporter chasing an exclusive, a trail of visits to one club's officials and one agent's company is enough to tell a sharp-eyed rival what he is working on.
 

@@ -17,7 +17,9 @@ partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
 
-A second-year accounting student in a university hostel does almost everything on one laptop and one phone. Her lecture notes live in a cloud drive and her assignments go in through the university portal. Her bank and mobile money apps sit on the same phone, and on Sunday evenings she calls home over WhatsApp. All of it travels over a hostel Wi-Fi network that she shares with a couple of hundred other students and that nobody seems to manage.
+University hostels in Zimbabwe run on shared Wi-Fi, and for most students that network now carries their coursework and their money. It is also one of the easiest places to have a password stolen.
+
+A typical case is a second-year accounting student who does almost everything on one laptop and one phone. Her lecture notes live in a cloud drive and her assignments go in through the university portal. Her bank and mobile money apps sit on the same phone, and on Sunday evenings she calls home over WhatsApp. All of it travels over a hostel Wi-Fi network that she shares with a couple of hundred other students and that nobody seems to manage.
 
 Shared networks of that kind are convenient and leaky. Anyone on the same network with free software and some curiosity can see which services the devices around them are connecting to, and a badly configured router can expose far more. The more common trick is simpler. Someone sets up a hotspot with a name close to the real one, such as the hostel's name with "Free" added, and waits for phones to join it. Every login typed over that connection passes through a laptop belonging to someone else.
 

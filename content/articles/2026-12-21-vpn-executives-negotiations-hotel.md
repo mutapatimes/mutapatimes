@@ -17,7 +17,9 @@ partner_url: "https://www.tkqlhce.com/click-101759706-15640654"
 partner_label: "In partnership with"
 ---
 
-A finance director flies in for a week of negotiations over a mining asset. In the evenings he works from his room on the hotel's Wi-Fi, reporting to the board and reading up on the other bidders. The other side's advisers are staying in the same hotel.
+Implats agreed this month to pay US$220 million for Sibanye-Stillwater's half of Mimosa, the platinum mine on the Great Dyke, taking full control. Deals of that size are often worked out over several days in hotels, where the Wi-Fi is shared with everyone else staying there, the other side included.
+
+Consider a finance director who flies in for a week of negotiations over a mining asset. In the evenings he works from his room on the hotel's Wi-Fi, reporting to the board and reading up on the other bidders. The other side's advisers are staying in the same hotel.
 
 The information in play is commercial. A buyer's price limit is worth a great deal to a counterparty, and hotels are known places to collect it. In 2014 the security company Kaspersky described a campaign it named DarkHotel, in which attackers used hotel Wi-Fi networks in Asia to target senior executives, pushing fake software updates to their laptops as they signed in.
 
