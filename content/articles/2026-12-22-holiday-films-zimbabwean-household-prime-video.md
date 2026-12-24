@@ -4,7 +4,7 @@ date: 2026-12-22T12:00:00.000Z
 author: The Mutapa Times
 category: Culture
 image: /img/uploads/holiday-films-prime/lead.jpg
-summary: Eight films shot in Zimbabwe or starring Zimbabweans, all on Prime Video in the UK.
+summary: Ten films shot in Zimbabwe or made with Zimbabweans, all on Prime Video in the UK.
 featured: false
 source_type: original
 spotlight: false
@@ -14,7 +14,7 @@ longform: true
 hero_image_credit: "Posters: IMDb"
 read_minutes: 5
 ---
-Each of these eight films has a Zimbabwean link, through its setting or its cast. All are on Prime Video in the UK: most are included with Prime and four cost about £3.49 to rent. Availability was checked on 22 December 2026.
+Each of these ten films has a Zimbabwean link, through its setting or the people who made it. All are on Prime Video in the UK: most are included with Prime and four cost about £3.49 to rent. Availability was checked on 22 December 2026.
 
 ### King Solomon's Mines
 
@@ -53,6 +53,16 @@ Neria, made in Harare in 1993, beat Terminator 2 to become the most successful l
 ### Black Panther
 
 <section class="film-pick" style="display:flex;gap:20px;align-items:flex-start;margin:0 0 1.2em"><figure style="margin:0;flex:none;width:130px"><img src="/img/uploads/holiday-films-prime/black-panther.jpg" alt="Black Panther poster" width="130" height="192" loading="lazy" decoding="async" style="width:130px;height:auto;display:block"><figcaption style="font-size:11px;color:#8a8580;margin-top:4px">Poster: IMDb</figcaption></figure><div><p style="margin:0 0 8px;font-size:14px;line-height:1.4;color:#6f6a64">2018 · 2h 14m · Directed by Ryan Coogler · With Chadwick Boseman and Michael B. Jordan</p><p style="margin-top:0">Danai Gurira, who grew up in Harare, plays Okoye, general of Wakanda's army. The film made about US$1.35 billion at cinemas worldwide. Suitable for the whole family. To rent.</p><p style="margin-bottom:0"><a href="https://www.amazon.co.uk/s?k=Black+Panther+2018&i=instant-video&tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">Black Panther on Prime Video</a></p></div></section>
+
+### Pride
+
+<section class="film-pick" style="display:flex;gap:20px;align-items:flex-start;margin:0 0 1.2em"><figure style="margin:0;flex:none;width:130px"><img src="/img/uploads/holiday-films-prime/pride.jpg" alt="Pride poster" width="130" height="192" loading="lazy" decoding="async" style="width:130px;height:auto;display:block"><figcaption style="font-size:11px;color:#8a8580;margin-top:4px">Poster: IMDb</figcaption></figure><div><p style="margin:0 0 8px;font-size:14px;line-height:1.4;color:#6f6a64">2007 · 1h 54m · Directed by Sunu Gonera · With Terrence Howard and Bernie Mac</p><p style="margin-top:0">Zimbabwean director Sunu Gonera's first feature. Terrence Howard plays Jim Ellis, the Philadelphia coach who in the 1970s turned a group of teenagers from the city's poorer neighbourhoods into a championship swimming team. Bernie Mac co-stars.</p><p style="margin-bottom:0"><a href="https://www.amazon.co.uk/s?k=Pride+2007+Terrence+Howard&i=instant-video&tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">Pride on Prime Video</a></p></div></section>
+
+Gonera grew up in Zimbabwe during the war and won a scholarship to the University of Cape Town. He worked in banking before he moved into film, where he directed commercials for Nike and Coca-Cola. Lionsgate hired him for Pride in 2006, the year his short film Riding with Sugar screened at Cannes, and he has since worked on series including Snowfall and 13 Reasons Why.
+
+### In My Country
+
+<section class="film-pick" style="display:flex;gap:20px;align-items:flex-start;margin:0 0 1.2em"><figure style="margin:0;flex:none;width:130px"><img src="/img/uploads/holiday-films-prime/in-my-country.jpg" alt="In My Country poster" width="130" height="192" loading="lazy" decoding="async" style="width:130px;height:auto;display:block"><figcaption style="font-size:11px;color:#8a8580;margin-top:4px">Poster: IMDb</figcaption></figure><div><p style="margin:0 0 8px;font-size:14px;line-height:1.4;color:#6f6a64">2004 · 1h 39m · Directed by John Boorman · With Juliette Binoche and Samuel L. Jackson</p><p style="margin-top:0">Juliette Binoche and Samuel L. Jackson as journalists covering South Africa's Truth and Reconciliation Commission. Sunu Gonera has a credit on the film, three years before he directed Pride.</p><p style="margin-bottom:0"><a href="https://www.amazon.co.uk/s?k=In+My+Country+2004&i=instant-video&tag=mutapatimes-21" target="_blank" rel="sponsored nofollow noopener">In My Country on Prime Video</a></p></div></section>
 
 ### Happiness Is a Four-Letter Word
 
