@@ -31,7 +31,7 @@ Mwana was the first company to bring an offer to ZEEX, which Finance Minister Mt
 
 Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda founded it in 2019 after 15 years abroad. After Prince Edward School in Harare he went to Japan, where he studied bio-business at Tokyo University of Agriculture and took a master's at Sophia University. He then joined Mitsubishi Fuso, Daimler's Asian truck brand, as market manager for South Africa and Morocco. He later ran service and parts for 42 African countries from Nairobi. He came home, he wrote in the prospectus, to rebuild a local motor industry, and he tells that story in Kukunda, the autobiography he launched in Harare in February.
 
-This writer first met Mutenda on a webinar during the offer's press tour, hosted by InvestIQ Oak and Daniel of +263 Accountant. He began by admitting he had not prepared for the call. Once he got going, he took the audience from the headline numbers down to the smallest workings of the business, with an energy that kept the room listening. His pitch was about more than one company. He described a Zimbabwe where local manufacturers like Mwana create the jobs and drive the country's growth, and he made it easy to believe in both the business and the man running it.
+This writer first met Mutenda on a webinar during the offer's press tour, hosted by InvestIQ Oak and Daniel of +263 Accountant. He opened by saying he had not prepared. A few minutes in, he was going through the company's figures in fine detail and answering questions on how each part of the business works, with a lot of energy and humour. He talked about a Zimbabwe where local factories like his create the jobs and drive growth. This writer came away believing in the business and in him.
 
 <figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/factory.jpg" alt="Workers making filters at Mwana Group in Msasa" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Filter production in Msasa. Photo: Mwana Group</figcaption></figure>
 
@@ -57,8 +57,8 @@ Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has buil
 
 ## A founder worth backing
 
-Zimbabwe needs more founders like Mutenda. He left Harare after school, came back with two Japanese degrees and a career running truck businesses across Africa, and chose to build a factory in Msasa instead of a career abroad. The skills he learnt elsewhere now make filters, train mechanics and employ people at home.
+Mutenda could have stayed at Daimler. Instead he came home with two Japanese degrees and years of running truck parts and service across Africa, and put his money and experience into a factory in Msasa. Zimbabwe needs more people who do that.
 
-His work reaches past the company. He chairs the Mwana Development Trust, which backs development projects in Mufakose, the Harare suburb, and Mwana's schools rugby festival at Prince Edward runs World Rugby courses for coaches and match officials alongside the games.
+He also chairs the Mwana Development Trust, which funds development projects in Mufakose in Harare. Mwana's rugby festival at Prince Edward runs World Rugby courses for coaches and referees alongside the matches.
 
-A raise that fell short on a market only a few months old says little about the business behind it. Mwana has a product made at home that customers keep coming back for, and a founder who can make people believe in where he is going. In this paper's view private investors will want a close look, and they will like what they find. This is a founder the country should back, and we wish Mwana well with its next raise.
+ZEEX opened in July and Mwana was the first company to try it. An offer that fell short on a market that new tells investors little about the company. Revenue is growing and Mwana is back in profit, with a tractor deal already signed. In our view private investors will be interested, and Mwana will keep growing with or without a listing. We hope they back him.
