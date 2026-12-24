@@ -4,7 +4,8 @@ seo_title: "Mwana Group Withdraws US$1m ZEEX Offer, Refunds Investors | The Muta
 date: 2026-12-24T12:00:00.000Z
 author: Mutapa Times Staff
 category: Business
-image: /img/uploads/mwana-zeex-withdrawal/factory.jpg
+image: /img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg
+og_image: /img/uploads/mwana-zeex-withdrawal/og-mutenda.jpg
 summary: "Zimbabwe's only own-brand filter maker is returning all the money from its US$1 million ZEEX offer. It will raise private capital to grow its factory and start assembling tractors."
 meta_description: "Mwana Group has withdrawn its US$1 million ZEEX share offer and is refunding investors from escrow. The Msasa filter maker will raise growth capital through private placements."
 featured: true
@@ -15,7 +16,7 @@ feature_story: true
 draft: true
 longform: true
 hero_eyebrow: ""
-hero_image_credit: "Filter production in Msasa. Photo: Mwana Group"
+hero_image_credit: "Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group"
 read_minutes: 5
 ---
 Mwana Group is returning all the money raised in its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX) and will raise its growth capital privately. In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund. The board concluded that giving the money back was fairer to investors than a listing that was only partly funded.
@@ -38,11 +39,11 @@ Mwana is the only company making filters in Zimbabwe under its own brand. Kudakw
 
 This writer first met Mutenda on a webinar during the offer's press tour, hosted by InvestIQ Oak and Daniel of +263 Accountant. He began by admitting he had not prepared for the call. Once he got going, he took the audience from the headline numbers down to the smallest workings of the business, with an energy that kept the room listening. His pitch was about more than one company. He described a Zimbabwe where local manufacturers like Mwana create the jobs and drive the country's growth, and he made it easy to believe in both the business and the man running it.
 
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/filters.jpg" alt="Mwana Group filter range" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana's filter range. Photo: Mwana Group</figcaption></figure>
+<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/factory.jpg" alt="Workers making filters at Mwana Group in Msasa" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Filter production in Msasa. Photo: Mwana Group</figcaption></figure>
 
 Filters are the core of the business. Mwana makes them for trucks and farm machinery, and already exports some to neighbouring countries. It has also been the sole Zimbabwean distributor of DFT truck parts since 2020. It sells its own engine oil too, and its Msasa workshop lets a fleet owner buy a part and have it fitted at the same place. Transport and logistics firms account for about 35% of sales and manufacturers for about 30%, with farms and mines making up the rest.
 
-<figure style="margin:1.6em 0;display:flex;gap:12px;flex-wrap:wrap"><img src="/img/uploads/mwana-zeex-withdrawal/lubricants.jpg" alt="Mwana Lubricants 15W40 engine oil" loading="lazy" decoding="async" style="flex:1 1 240px;min-width:0;width:100%;max-width:314px;height:auto;display:block"><img src="/img/uploads/mwana-zeex-withdrawal/workshop.jpg" alt="Vehicles being serviced at the Mwana Engineering workshop" loading="lazy" decoding="async" style="flex:1 1 240px;min-width:0;width:100%;max-width:314px;height:auto;display:block"><figcaption style="flex-basis:100%;font-size:13px;color:#8a8580">Mwana engine oil and its workshop. Photos: Mwana Group</figcaption></figure>
+<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/filter-fitted.jpg" alt="A Mwana fuel filter fitted to a truck" loading="lazy" decoding="async" style="width:100%;max-width:420px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">A Mwana fuel filter fitted to a truck. Photo: Mwana Group</figcaption></figure>
 
 Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the Central Vehicle Registry, and Mwana puts the cost of servicing and repairing one at about US$1,200 a year. That would make the heavy-vehicle aftermarket worth more than US$120 million a year, and Mwana is aiming for 1% of it by 2030. Another 25,688 vehicles were registered for the first time in the last quarter of 2025.
 
@@ -55,5 +56,7 @@ Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Mwa
 Mwana will now look to private investors for the money the offer was meant to raise. The first goal is to take filter output from 20 a day to 1,000. Mwana says it misses more than 95% of the sales it could make because it cannot afford to hold enough stock, which is why the biggest single item in its budget, US$300,000, was parts inventory. The rest is for new branches and a tractor plant.
 
 Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has built tractors since the 1960s, to assemble its own ED80 tractor in Zimbabwe. Chinese engineers are to train Mwana's staff, and the company expects to build 500 to 1,000 tractors a year, starting with about a tenth of each one made locally and aiming for 60% by 2030. A separate agreement with the University of Zimbabwe aims to build a Zimbabwean engine to power it.
+
+<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
 
 [CEO QUOTE: what happens next with private placements, the factory and the tractor plan]
