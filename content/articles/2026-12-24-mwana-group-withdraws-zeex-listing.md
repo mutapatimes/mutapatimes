@@ -28,7 +28,7 @@ Subscription money sits in an escrow account at CABS, run jointly by Corpserve R
 
 ## Business behind the offer
 
-Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda founded it in 2019 after 15 years abroad. He took a master's degree at Sophia University in Tokyo and joined Mitsubishi Fuso, Daimler's Asian truck brand, as market manager for South Africa and Morocco. He later ran service and parts for 42 African countries from Nairobi. He came home, he wrote in the prospectus, to rebuild a local motor industry, and he tells that story in Kukunda, the autobiography he launched in Harare in February.
+Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda founded it in 2019 after 15 years abroad. After Prince Edward School in Harare he went to Japan, where he studied bio-business at Tokyo University of Agriculture and took a master's at Sophia University. He then joined Mitsubishi Fuso, Daimler's Asian truck brand, as market manager for South Africa and Morocco. He later ran service and parts for 42 African countries from Nairobi. He came home, he wrote in the prospectus, to rebuild a local motor industry, and he tells that story in Kukunda, the autobiography he launched in Harare in February.
 
 <figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/filters.jpg" alt="Mwana Group filter range" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana's filter range. Photo: Mwana Group</figcaption></figure>
 
@@ -38,7 +38,7 @@ Filters are the core of the business. Mwana makes them for trucks and farm machi
 
 Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the Central Vehicle Registry. Mwana puts the cost of servicing and repairing one at about US$1,200 a year, which would make the heavy-vehicle aftermarket worth more than US$120 million a year. Mwana is aiming for 1% of that by 2030. Another 25,688 vehicles were registered for the first time in the last quarter of 2025.
 
-Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Last year Mwana also wrote off stock bought in its first years, a clean-up it says will not need repeating, and it was back in profit in the first half of 2026 on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. It has about 25 staff and five outlets, with branches in Chiredzi and Bulawayo opened this year.
+Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Last year Mwana also wrote off stock bought in its first years, a clean-up it says will not need repeating, and it was back in profit in the first half of 2026 on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. Mwana also hosts an international schools rugby festival at Prince Edward, Mutenda's old school. It has about 25 staff and five outlets, with branches in Chiredzi and Bulawayo opened this year.
 
 [CEO QUOTE: what the business looks like today and where demand is strongest]
 
