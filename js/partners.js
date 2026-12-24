@@ -3,10 +3,10 @@
  * from the CJ export) and places a small number of labelled units:
  *
  *   Articles   header leaderboard (desktop), gallery card after paragraph 4,
- *              parallax interlude in long reads, sticky margin rail on wide
+ *              wide banner in long reads, sticky margin rail on wide
  *              screens, and a closing unit before "More to read" (a Booking.com
  *              search widget on travel stories).
- *   Home       parallax billboard after the lead, sidebar half-page,
+ *   Home       billboard after the lead, sidebar half-page,
  *              leaderboard before the footer.
  *   Travel     /flights, /airports, /diaspora, Victoria Falls: Booking.com
  *              widget and a panorama band.
@@ -205,47 +205,9 @@
 
   function insertAfter(node, ref) { ref.parentNode.insertBefore(node, ref.nextSibling); }
 
-  // Full-bleed parallax band: our photograph moves, the creative is still.
-  var bands = [];
+  // Wide in-page banner (formerly a full-bleed parallax band).
   function interlude(u, slot, maxW) {
-    var pc = DATA.partners[u.p].ctx || [];
-    var travel = pc.indexOf('travel') > -1;
-    var sec = el('section', 'mtp-interlude');
-    var frame = el('div', 'mtp-interlude-frame');
-    var bg = new Image();
-    bg.className = 'mtp-interlude-bg';
-    bg.alt = '';
-    bg.loading = 'lazy';
-    bg.src = travel ? '/img/flights/london-to-victoria-falls.jpg' : '/img/harare-palms.jpg';
-    frame.appendChild(bg);
-    var print = el('div', 'mtp-print');
-    var inner = unitBlock(u, slot, 'mtp--print', maxW);
-    print.appendChild(inner);
-    frame.appendChild(print);
-    sec.appendChild(frame);
-    // Blocked creative: drop the whole band.
-    guard(inner.querySelector('img'), sec);
-    bands.push({ frame: frame, bg: bg });
-    return sec;
-  }
-  function runParallax() {
-    if (reduce || !bands.length) return;
-    var ticking = false;
-    function update() {
-      var vh = W.innerHeight;
-      bands.forEach(function (b) {
-        var r = b.frame.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-        b.bg.style.transform = 'translate3d(0,' + ((p - 0.5) * 120).toFixed(1) + 'px,0) scale(1.08)';
-      });
-      ticking = false;
-    }
-    W.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; W.requestAnimationFrame(update); }
-    }, { passive: true });
-    W.addEventListener('resize', update, { passive: true });
-    update();
+    return unitBlock(u, slot, 'mtp--card mtp--wide', maxW);
   }
 
   // Booking.com search widget, pre-filled where the page names a place.
@@ -345,7 +307,7 @@
       }
     }
 
-    // 3. Parallax interlude in long reads (~60% through)
+    // 3. Wide banner in long reads (~60% through)
     if (paras.length >= 10) {
       var at = paras[Math.floor(paras.length * 0.6)];
       var iu = mobile ? pick(['card', 'mrec', 'panorama']) : pick(['panorama', 'billboard', 'card']);
@@ -702,7 +664,6 @@
       if (article) layoutArticle();
       else if (isHome) layoutHome();
       else layoutTravel();
-      runParallax();
     })
     .catch(function () {});
 })();
