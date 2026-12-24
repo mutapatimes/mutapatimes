@@ -4,7 +4,7 @@ seo_title: "Exclusive: Mwana Founder on the ZEEX Withdrawal and Private Placemen
 date: 2026-12-24T12:00:00.000Z
 author: Tendai Kuwanda
 category: Business
-image: /img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg
+image: /img/uploads/mwana-zeex-withdrawal/mutenda.jpg
 og_image: /img/uploads/mwana-zeex-withdrawal/og-mutenda.jpg
 summary: "Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027."
 meta_description: "Mwana Group has withdrawn its US$1 million ZEEX offer and will raise growth capital through private placements. Its founder says new filter equipment arrives in January and the first tractors in early 2027."
@@ -15,8 +15,8 @@ spotlight: false
 feature_story: true
 draft: true
 longform: true
-hero_eyebrow: ""
 hero_image_credit: "Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group"
+hero_layout: full
 read_minutes: 5
 ---
 "All our plans and targets are still in play," Kudakwashe Mutenda, founder and managing director of Mwana Group, told The Mutapa Times, hours after the company withdrew its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX).
@@ -29,11 +29,21 @@ Mwana is the only company making filters in Zimbabwe under its own brand. Kudakw
 
 This writer first met Mutenda on a webinar during the offer's press tour, hosted by InvestIQ Oak and Daniel of +263 Accountant. He opened by saying he had not prepared. A few minutes in, he was going through the company's figures in fine detail and answering questions on how each part of the business works, with a lot of energy and charm. He talked about a Zimbabwe where local factories like his create the jobs and drive growth. This writer came away believing in the business and in him.
 
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/factory.jpg" alt="Workers making filters at Mwana Group in Msasa" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Filter production in Msasa. Photo: Mwana Group</figcaption></figure>
+<figure class="ed-figure ed-wide">
+  <div class="ed-media">
+    <img src="/img/uploads/mwana-zeex-withdrawal/factory.jpg" alt="Workers making filters at Mwana Group in Msasa" loading="lazy">
+  </div>
+  <figcaption>Filter production in Msasa. Photo: Mwana Group</figcaption>
+</figure>
 
 Filters are the core of the business. Mwana makes them for trucks and farm machinery, and already exports some to neighbouring countries. It has also been the sole Zimbabwean distributor of DFT truck parts since 2020. It sells its own engine oil too, and its Msasa workshop lets a fleet owner buy a part and have it fitted at the same place. Transport and logistics firms account for about 35% of sales and manufacturers for about 30%, with farms and mines making up the rest.
 
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/filter-fitted.jpg" alt="A Mwana fuel filter fitted to a truck" loading="lazy" decoding="async" style="width:100%;max-width:420px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">A Mwana fuel filter fitted to a truck. Photo: Mwana Group</figcaption></figure>
+<figure class="ed-figure ">
+  <div class="ed-media">
+    <img src="/img/uploads/mwana-zeex-withdrawal/filter-fitted.jpg" alt="A Mwana fuel filter fitted to a truck" loading="lazy">
+  </div>
+  <figcaption>A Mwana fuel filter fitted to a truck. Photo: Mwana Group</figcaption>
+</figure>
 
 Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the Central Vehicle Registry, and Mwana puts the cost of servicing and repairing one at about US$1,200 a year. That would make the heavy-vehicle aftermarket worth more than US$120 million a year, and Mwana is aiming for 1% of it by 2030. Another 25,688 vehicles were registered for the first time in the last quarter of 2025.
 
@@ -47,7 +57,12 @@ Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has buil
 
 "The tractor project is also on track, with the first batch of units expected to roll off within quarter 1 of 2027," Mutenda said.
 
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
+<figure class="ed-figure ed-wide">
+  <div class="ed-media">
+    <img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy">
+  </div>
+  <figcaption>How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption>
+</figure>
 
 Mutenda could have stayed at Daimler. Instead he came home with two Japanese degrees and years of running truck parts and service across Africa, and put his money and experience into a factory in Msasa. Zimbabwe needs more people who do that.
 
