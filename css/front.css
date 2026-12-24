@@ -149,3 +149,8 @@
 #fresh-news {position:fixed;z-index:70;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#852130;color:white;padding:12px 20px;border:0;border-radius:24px;cursor:pointer;font:600 14px system-ui;box-shadow:0 3px 12px #0002}
 .feed-label {scroll-margin-top:88px}
 @media(prefers-color-scheme:dark){.desk-list time,.desk-list details,#popular li:before {color:inherit}}
+
+/* Home page photos: a light aged-paper tone. Partner cards keep their own colours. */
+:is(.cover, .paper main) img:not(.mtp img):not([src$=".svg"]) {
+  filter: sepia(.16) saturate(.84) contrast(.94) brightness(1.03);
+}
