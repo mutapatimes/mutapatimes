@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#595148" stroke-width="1.6"/></pattern></defs>
+<g stroke="#302c27" stroke-width="2" fill="#fffaf0" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="30" cy="27" r="22" fill="#edf2ef"/><path d="M10 18L22 15 29 22 38 23 32 33 28 43 22 37 20 29 12 28ZM34 7L49 19 40 18 36 23 30 15Z" fill="url(#h)"/><path fill="none" d="M8 28H52M28 5Q9 28 28 49M15 50Q50 67 58 20M28 54V59M14 59H43"/><path fill="#b64933" d="M37 30L41 34 37 39 33 34Z"/>
+</g></svg>

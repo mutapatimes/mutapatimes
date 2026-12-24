@@ -302,6 +302,20 @@
     'cursor:pointer;text-decoration:none;color:#6b6b66;font-family:Inter,system-ui,-apple-system,sans-serif;' +
     'font-size:10px;font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;white-space:nowrap;}' +
     '.mt-tabbar img{width:29px;height:29px;object-fit:contain;display:block;}' +
+    'body .mt-tabbar.mt-illustrated{justify-content:flex-start;padding-inline:0;--count:3;scroll-padding-inline:56px;scroll-snap-type:x mandatory;}' +
+    'body .mt-tabbar.mt-illustrated>a,body .mt-tabbar.mt-illustrated>button{flex:0 0 calc((100% - 112px) / var(--count));min-width:0;padding-inline:0;scroll-snap-align:start;}' +
+    'body .mt-tabbar.mt-illustrated>:is(:first-child,:last-child){position:sticky;z-index:1;background:#fff;flex-basis:56px;min-width:56px;scroll-snap-align:none;}' +
+    '.mt-illustrated>:first-child{left:0;box-shadow:3px 0 5px #0001;}.mt-illustrated>:last-child{right:0;box-shadow:-4px 0 6px #0002;}' +
+    '@media(min-width:368px){body .mt-tabbar.mt-illustrated{--count:4;}}' +
+    '@media(min-width:432px){body .mt-tabbar.mt-illustrated{--count:5;}}' +
+    '@media(min-width:496px){body .mt-tabbar.mt-illustrated{--count:6;}}' +
+    '@media(min-width:560px){body .mt-tabbar.mt-illustrated{--count:7;}}' +
+    '@media(min-width:624px){body .mt-tabbar.mt-illustrated{--count:8;}}' +
+    '@media(min-width:688px){body .mt-tabbar.mt-illustrated{--count:9;}}' +
+    '@media(min-width:752px){body .mt-tabbar.mt-illustrated{--count:10;}}' +
+    '@media(min-width:816px){body .mt-tabbar.mt-illustrated{--count:11;}}' +
+    '.mt-illustrated>button:before{content:"›";position:absolute;left:0;top:14px;font:18px Georgia;color:#765e50;}' +
+    '.mt-illustrated.at-end>button:before{display:none;}' +
     '.mt-tabbar span{line-height:1;}' +
     '.mt-tabbar .is-active{color:#c41e1e;}' +
     '@media(max-width:820px){.mt-tabbar{display:flex;}' +
@@ -317,6 +331,21 @@
             : {label:'Markets', href:'/markets', match:['/markets','/companies/','/zse/','/vfex/'], icon:'markets.png'},
     edition ? {label:'Cities', href:'/za/cities/', match:['/za/cities/'], icon:'embassy-news.png'}
             : {label:'Originals', href:'/originals', match:['/originals'], icon:'originals.png'},
+    ...(edition ? [] : [
+      {label:'Business', href:'/business/', icon:'business.png'},
+      {label:'Economy', href:'/economy', icon:'economy.png'},
+      {label:'Travel', href:'/travel/', icon:'travel-tab.svg'},
+      {label:'Property', href:'/property', icon:'property-tab.svg'},
+      {label:'Mining', href:'/mining/', icon:'mining.png'},
+      {label:'FX', href:'/fx', icon:'fx-tab.svg'},
+      {label:'Jobs', href:'/jobs', icon:'jobs-tab.svg'},
+      {label:'Embassies', href:'/topics/embassies/', icon:'embassy-news.png'},
+      {label:'Sport', href:'/sport', icon:'sport-tab.svg'},
+      {label:'Flights', href:'/flights/', icon:'flights-tab.svg'},
+      {label:'Schools', href:'/schools/', icon:'schools-tab.svg'},
+      {label:'Diaspora', href:'/diaspora/', icon:'diaspora-tab.svg'},
+      {label:'Briefing', href:'/briefing/', icon:'briefing-tab.svg'},
+    ]),
     { label:'Menu', more:true, icon:'menu.svg' }
   ];
   var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
@@ -329,6 +358,7 @@
     if (t.label==='Home') return path===edition+'/' && !location.hash;
     if (t.label==='Latest' && location.hash==='#latest') return true;
     if (t.cat) return onHome && curCat() === t.cat;
+    if (t.href && !t.match) return path===t.href || path.indexOf(t.href.replace(/\/$/,'')+'/')===0;
     if (t.match) {
       for (var i=0;i<t.match.length;i++){ var x=t.match[i];
         if (x==='/') { if (path==='/' && curCat()==='all') return true; }
@@ -349,7 +379,7 @@
   }
 
   var nav = document.createElement('nav');
-  nav.className = 'mt-tabbar'; nav.setAttribute('aria-label','Primary');
+  nav.className = edition ? 'mt-tabbar' : 'mt-tabbar mt-illustrated'; nav.setAttribute('aria-label','Primary');
   TABS.forEach(function (t) {
     var el = document.createElement(t.more ? 'button' : 'a');
     if (t.more) { el.type = 'button'; }
@@ -381,13 +411,21 @@
     for (var i=0;i<tabs.length;i++) {
       var t = TABS[i], on = false;
       if (t.cat) on = onHome && cat === t.cat;
-      else if (t.match) on = isActive(t);
+      else if (t.href) on = isActive(t);
       tabs[i].classList.toggle('is-active', !!on);
     }
     var a = nav.querySelector('.is-active');
-    if (a && nav.scrollWidth > nav.clientWidth) { try { a.scrollIntoView({ inline:'center', block:'nearest' }); } catch (e) {} }
+    if (a && a!==nav.firstElementChild && nav.scrollWidth > nav.clientWidth) { try { a.scrollIntoView({ inline:'center', block:'nearest' }); } catch (e) {} }
   }
   refreshActive();
+  if (!edition) {
+    function markEnd() {
+      nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+    }
+    nav.addEventListener('scroll', markEnd, {passive:true});
+    window.addEventListener('resize', markEnd);
+    markEnd();
+  }
 
   if (onHome) {
     document.addEventListener('categorychange', refreshActive);
