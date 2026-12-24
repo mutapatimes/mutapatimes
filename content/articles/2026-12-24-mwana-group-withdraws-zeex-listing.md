@@ -1,13 +1,13 @@
 ---
-title: "Mwana Group Refunds ZEEX Investors in Full and Turns to Private Capital"
-seo_title: "Mwana Group Withdraws US$1m ZEEX Offer, Refunds Investors | The Mutapa Times"
+title: "Exclusive: Mwana Founder Says ‘All Our Plans and Targets Are Still in Play’"
+seo_title: "Exclusive: Mwana Founder on the ZEEX Withdrawal and Private Placements | The Mutapa Times"
 date: 2026-12-24T12:00:00.000Z
 author: Tendai Kuwanda
 category: Business
 image: /img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg
 og_image: /img/uploads/mwana-zeex-withdrawal/og-mutenda.jpg
-summary: "Zimbabwe's only own-brand filter maker is returning all the money from its US$1 million ZEEX offer. It will raise private capital to grow its factory and start assembling tractors."
-meta_description: "Mwana Group has withdrawn its US$1 million ZEEX share offer and is refunding investors from escrow. The Msasa filter maker will raise growth capital through private placements."
+summary: "Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027."
+meta_description: "Mwana Group has withdrawn its US$1 million ZEEX offer and will raise growth capital through private placements. Its founder says new filter equipment arrives in January and the first tractors in early 2027."
 featured: true
 headline_position: 1
 source_type: original
@@ -19,9 +19,9 @@ hero_eyebrow: ""
 hero_image_credit: "Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group"
 read_minutes: 5
 ---
-Mwana Group is returning all the money raised in its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX) and will raise its growth capital privately. In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund. The board concluded that giving the money back was fairer to investors than a listing that was only partly funded.
+"All our plans and targets are still in play," Kudakwashe Mutenda, founder and managing director of Mwana Group, told The Mutapa Times, hours after the company withdrew its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX).
 
-[CEO QUOTE: why the board chose a full refund over a partly funded listing]
+In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund, and that investors would get their money back in full. Mutenda said Mwana would now raise the money privately. "We couldn't raise the money publicly, so we opted for private placements, where we already have some promising leads," he said.
 
 ## Offer
 
@@ -43,17 +43,17 @@ Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the C
 
 Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Mwana cleared out old stock from its early years last year and was back in profit in the first half of 2026, on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. It has about 25 staff and five outlets, and opened branches in Chiredzi and Bulawayo this year. Mwana also hosts an international schools rugby festival at Prince Edward, Mutenda's old school.
 
-[CEO QUOTE: what the business looks like today and where demand is strongest]
-
 ## Plans
 
 Mwana will now look to private investors for the money the offer was meant to raise. The first goal is to take filter output from 20 a day to 1,000. Mwana says it misses more than 95% of the sales it could make because it cannot afford to hold enough stock, which is why the biggest single item in its budget, US$300,000, was parts inventory. The rest is for new branches and a tractor plant.
 
+The filter part of that plan is already moving. Mutenda said the new filter manufacturing equipment, which can make 1,000 units in an eight-hour shift, is "on the way to Zimbabwe and expected in January".
+
 Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has built tractors since the 1960s, to assemble its own ED80 tractor in Zimbabwe. Chinese engineers are to train Mwana's staff, and the company expects to build 500 to 1,000 tractors a year, starting with about a tenth of each one made locally and aiming for 60% by 2030. A separate agreement with the University of Zimbabwe aims to build a Zimbabwean engine to power it.
 
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
+"The tractor project is also on track, with the first batch of units expected to roll off within quarter 1 of 2027," Mutenda said.
 
-[CEO QUOTE: what happens next with private placements, the factory and the tractor plan]
+<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
 
 ## A founder worth backing
 
