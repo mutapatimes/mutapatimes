@@ -1398,9 +1398,12 @@ def write_articles_to_cms(api_articles, label="CMS WIRE IMPORT", category_hint=N
         s = re.sub(r"\s+([,.;:])", r"\1", s)
         return s.strip()
 
+    from lib_headline import learn_casing, sentence_case
+    casing = learn_casing([e.get("title", "") for e in index if isinstance(e, dict)])
+
     for a in api_articles:
         url = a.get("url", "")
-        title = _scrub(a.get("title", ""))
+        title = sentence_case(_scrub(a.get("title", "")), casing)
         image = (a.get("image") or "").strip()
         desc = _scrub((a.get("description") or "").strip())
         # source comes through as either a string (Guardian/NYT/etc.) or as
