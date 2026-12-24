@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in and Around Mutare: Hotels and Eastern Highlands Lodges, 2026"
+title: "Where to stay in and around Mutare: hotels and Eastern Highlands lodges, 2026"
 date: 2026-06-02T08:30:00.000Z
 author: Tendai Kuwanda
 category: Travel

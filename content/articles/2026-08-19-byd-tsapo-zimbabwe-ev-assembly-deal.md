@@ -1,5 +1,5 @@
 ---
-title: "BYD, Tsapo Deal Puts Zimbabwe's EV Assembly Ambitions on the Road"
+title: "BYD, Tsapo deal puts Zimbabwe's EV assembly ambitions on the road"
 seo_title: "BYD, Tsapo Sign Zimbabwe EV Assembly Deal | The Mutapa Times"
 date: 2026-08-19T09:00:00.000Z
 author: Nigel Njini Chapwanya

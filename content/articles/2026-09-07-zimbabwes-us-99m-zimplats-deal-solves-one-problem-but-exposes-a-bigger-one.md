@@ -1,5 +1,5 @@
 ---
-title: Zimbabwe’s US$99m Zimplats Deal Solves One Problem — But Exposes a Bigger One
+title: "Zimbabwe’s US$99m Zimplats deal solves one problem — but exposes a bigger one"
 date: 2026-09-07T13:41:00.000Z
 author: "Pauline Nerwande "
 category: Business

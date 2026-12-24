@@ -1,5 +1,5 @@
 ---
-title: "Exclusive: Air Zimbabwe Rebuilds Its Booking Engine Before London, in Silence"
+title: "Exclusive: Air Zimbabwe rebuilds its booking engine before London, in silence"
 date: 2026-06-08T09:00:00.000Z
 author: Tendai Kuwanda
 category: Business

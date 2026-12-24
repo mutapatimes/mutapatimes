@@ -1,5 +1,5 @@
 ---
-title: "INVESCI Backs ZEEX: Zimbabwe's New SME Exchange Lands Its First Institutional Partner"
+title: "INVESCI backs ZEEX: Zimbabwe's new SME exchange lands its first institutional partner"
 date: 2026-06-09T08:00:00.000Z
 author: Bradley Manyika
 category: Business

@@ -108,7 +108,7 @@ def cover():
     return f"""<section class="cover" aria-label="Featured reporting">
       <a href="/articles/{LEAD}.html">
         <div>
-          <h2>Exclusive: Mwana Founder Says ‘All Our Plans and Targets Are Still in Play’</h2>
+          <h2>Exclusive: Mwana founder says ‘all our plans and targets are still in play’</h2>
           <strong>By Tendai Kuwanda</strong>
           <p>Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027.</p>
         </div>

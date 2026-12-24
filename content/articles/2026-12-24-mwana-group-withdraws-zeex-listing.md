@@ -1,5 +1,5 @@
 ---
-title: "Exclusive: Mwana Founder Says ‘All Our Plans and Targets Are Still in Play’"
+title: "Exclusive: Mwana founder says ‘all our plans and targets are still in play’"
 seo_title: "Exclusive: Mwana Founder on the ZEEX Withdrawal and Private Placements | The Mutapa Times"
 date: 2026-12-24T12:00:00.000Z
 author: Tendai Kuwanda

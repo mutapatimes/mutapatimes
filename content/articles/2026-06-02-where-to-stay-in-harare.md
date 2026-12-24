@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in Harare: The Best Hotels and Neighbourhoods in 2026"
+title: "Where to stay in Harare: the best hotels and neighbourhoods in 2026"
 date: 2026-06-02T08:00:00.000Z
 author: Tendai Kuwanda
 category: Travel

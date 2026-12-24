@@ -1,5 +1,5 @@
 ---
-title: "Zimbabwe's Prices Were Flat in August. But Food Got Cheaper in US Dollars"
+title: "Zimbabwe's prices were flat in August. But food got cheaper in US dollars"
 seo_title: "Zimbabwe August 2026 Inflation: Food Cheaper in USD | The Mutapa Times"
 date: 2026-09-06T08:00:00.000Z
 author: Nigel Njini Chapwanya

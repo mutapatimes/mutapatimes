@@ -1,5 +1,5 @@
 ---
-title: "The Tech Stack Will Decide ZEEX. The ZSE Has Been Quietly Building Toward It"
+title: "The tech stack will decide ZEEX. The ZSE has been quietly building toward it"
 date: 2026-06-10T08:00:00.000Z
 author: Bradley Manyika
 category: Business

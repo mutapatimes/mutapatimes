@@ -1,5 +1,5 @@
 ---
-title: "Zimbabwe Moves to Regulate Crypto: Mandatory Registration, $500 Fees and FIU Oversight"
+title: "Zimbabwe moves to regulate crypto: mandatory registration, $500 fees and FIU oversight"
 seo_title: "Zimbabwe's First Crypto Rules: FIU Registration & $500 Fees"
 meta_description: "Zimbabwe now requires crypto businesses to register yearly with the Financial Intelligence Unit and pay $500, or face charges. Inside the country's first virtual-asset rules."
 date: 2026-06-13T09:00:00.000Z

@@ -1,5 +1,5 @@
 ---
-title: "Direct Investors Rise to 54,516, With Buys of About US$30"
+title: "Direct investors rise to 54,516, with buys of about US$30"
 seo_title: "C-Trade and ZSE Direct Investors Rise 12.9% in Q3 2026 | The Mutapa Times"
 date: 2026-12-16T15:05:00.000Z
 author: Mutapa Times Staff

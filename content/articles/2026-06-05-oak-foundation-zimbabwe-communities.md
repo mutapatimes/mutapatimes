@@ -1,5 +1,5 @@
 ---
-title: "Quiet Money, Deep Roots: How the Oak Foundation Backs Zimbabwe's Communities"
+title: "Quiet money, deep roots: how the Oak Foundation backs Zimbabwe's communities"
 seo_title: "How the Oak Foundation Backs Zimbabwe's Communities"
 meta_description: "From Island Hospice to demined fields in Mount Darwin, the Oak Foundation channelled millions into Zimbabwean communities in 2025. A look at what the funding builds."
 date: 2026-06-05T09:00:00.000Z

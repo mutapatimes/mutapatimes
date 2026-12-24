@@ -1,5 +1,5 @@
 ---
-title: "Zimbabwe's New Generation of Financial Educators"
+title: "Zimbabwe's new generation of financial educators"
 seo_title: "Zimbabwe's New Generation of Financial Educators | The Mutapa Times"
 date: 2026-12-16T18:00:00.000Z
 author: Mutapa Times Staff

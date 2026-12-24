@@ -1,5 +1,5 @@
 ---
-title: "Hotel Networks Expose Visiting Reporters' Research"
+title: "Hotel networks expose visiting reporters' research"
 date: 2026-12-11T08:00:00.000Z
 author: NordVPN
 category: Technology

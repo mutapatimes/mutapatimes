@@ -1,5 +1,5 @@
 ---
-title: "Air Zimbabwe Returns to London: Inside the Deal That Reopens the Harare Route"
+title: "Air Zimbabwe returns to London: inside the deal that reopens the Harare route"
 date: 2026-06-07T07:00:00.000Z
 author: Tendai Kuwanda
 category: Business

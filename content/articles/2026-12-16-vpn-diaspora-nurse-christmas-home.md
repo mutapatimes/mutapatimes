@@ -1,5 +1,5 @@
 ---
-title: "Nurses Home for Christmas Face Risks Logging In to UK Banks"
+title: "Nurses home for Christmas face risks logging in to UK banks"
 date: 2026-12-16T08:00:00.000Z
 author: NordVPN
 category: Technology

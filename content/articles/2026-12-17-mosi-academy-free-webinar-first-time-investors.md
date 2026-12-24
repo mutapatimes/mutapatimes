@@ -1,5 +1,5 @@
 ---
-title: "Mosi Academy Holds Free Webinar for First-Time Investors on 22 December"
+title: "Mosi Academy holds free webinar for first-time investors on 22 December"
 seo_title: "Free Webinar on Investing in the ZSE and VFEX, 22 December 2026 | The Mutapa Times"
 date: 2026-12-17T16:00:00.000Z
 author: Mutapa Times Staff

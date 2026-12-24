@@ -1,5 +1,5 @@
 ---
-title: "What Is Red Sphere Finance, the CBZ Arm Now Powering ZEEX Receivables?"
+title: "What is Red Sphere Finance, the CBZ arm now powering ZEEX receivables?"
 date: 2026-06-16T09:00:00.000Z
 author: Bradley Manyika
 category: Business

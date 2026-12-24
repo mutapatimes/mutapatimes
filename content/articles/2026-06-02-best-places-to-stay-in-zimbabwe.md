@@ -1,5 +1,5 @@
 ---
-title: "The Best Places to Stay in Zimbabwe: A City-by-City Guide for 2026"
+title: "The best places to stay in Zimbabwe: a city-by-city guide for 2026"
 date: 2026-06-02T09:00:00.000Z
 author: Tendai Kuwanda
 category: Travel

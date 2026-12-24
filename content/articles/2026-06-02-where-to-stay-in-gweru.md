@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in and Around Gweru: Midlands Hotels and Antelope Park, 2026"
+title: "Where to stay in and around Gweru: Midlands hotels and Antelope Park, 2026"
 date: 2026-06-02T08:50:00.000Z
 author: Tendai Kuwanda
 category: Travel

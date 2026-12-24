@@ -1,5 +1,5 @@
 ---
-title: How the Skeleton of Mutapa Times is Based on Sarah Charlesworth's Work
+title: "How the skeleton of Mutapa Times is based on Sarah Charlesworth's work"
 date: 2020-04-20T00:00:00.000Z
 author: Valentine Eluwasi
 category: Opinion

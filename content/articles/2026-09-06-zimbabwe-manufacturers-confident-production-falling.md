@@ -1,5 +1,5 @@
 ---
-title: "Zimbabwe's Manufacturers Are More Confident. So Why Is Production Falling?"
+title: "Zimbabwe's manufacturers are more confident. So why is production falling?"
 seo_title: "Zimbabwe Manufacturing: Confidence Up, Production Down | The Mutapa Times"
 date: 2026-09-06T09:00:00.000Z
 author: Nigel Njini Chapwanya

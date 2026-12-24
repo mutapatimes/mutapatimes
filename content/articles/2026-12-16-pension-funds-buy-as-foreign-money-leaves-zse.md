@@ -1,5 +1,5 @@
 ---
-title: "Pension Funds Buy as Foreign Money Leaves the ZSE"
+title: "Pension funds buy as foreign money leaves the ZSE"
 seo_title: "Pension Funds Buy, Foreign Investors Sell on the ZSE in Q3 2026 | The Mutapa Times"
 date: 2026-12-16T15:00:00.000Z
 author: Mutapa Times Staff

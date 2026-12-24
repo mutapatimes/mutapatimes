@@ -1,5 +1,5 @@
 ---
-title: "Platinum Securities Takes 58% of ZSE Broker Commission"
+title: "Platinum Securities takes 58% of ZSE broker commission"
 seo_title: "Platinum Securities Earns 58% of ZSE Brokerage Commission in Q3 2026 | The Mutapa Times"
 date: 2026-12-16T15:10:00.000Z
 author: Mutapa Times Staff

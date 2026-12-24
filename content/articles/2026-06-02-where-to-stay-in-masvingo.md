@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in and Around Masvingo: Great Zimbabwe and Lake Mutirikwi, 2026"
+title: "Where to stay in and around Masvingo: Great Zimbabwe and Lake Mutirikwi, 2026"
 date: 2026-06-02T08:40:00.000Z
 author: Tendai Kuwanda
 category: Travel

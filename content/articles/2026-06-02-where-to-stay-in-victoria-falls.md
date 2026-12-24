@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in Victoria Falls: The Best Hotels and Lodges in 2026"
+title: "Where to stay in Victoria Falls: the best hotels and lodges in 2026"
 date: 2026-06-02T08:20:00.000Z
 author: Tendai Kuwanda
 category: Travel

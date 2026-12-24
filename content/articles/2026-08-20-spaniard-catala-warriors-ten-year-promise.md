@@ -1,5 +1,5 @@
 ---
-title: "Spaniard Catalá Handed the Warriors, and a Ten-Year Promise"
+title: "Spaniard Catalá handed the Warriors, and a ten-year promise"
 seo_title: "Jose Catala Named Zimbabwe Warriors Head Coach | The Mutapa Times"
 date: 2026-08-20T08:00:00.000Z
 author: The Mutapa Times Sports Desk

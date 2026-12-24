@@ -1,5 +1,5 @@
 ---
-title: "Where to Stay in Bulawayo: The Best Hotels and Guest Houses in 2026"
+title: "Where to stay in Bulawayo: the best hotels and guest houses in 2026"
 date: 2026-06-02T08:10:00.000Z
 author: Tendai Kuwanda
 category: Travel

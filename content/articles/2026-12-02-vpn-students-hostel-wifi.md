@@ -1,5 +1,5 @@
 ---
-title: "Shared Hostel Wi-Fi Leaves University Students' Logins Exposed"
+title: "Shared hostel Wi-Fi leaves university students' logins exposed"
 date: 2026-12-02T08:00:00.000Z
 author: NordVPN
 category: Technology

@@ -1,5 +1,5 @@
 ---
-title: "VFEX Surpasses US$8 Billion as Dollar Market Expands"
+title: "VFEX surpasses US$8 billion as dollar market expands"
 seo_title: "VFEX Market Cap Tops US$8 Billion | The Mutapa Times"
 date: 2026-08-15T09:00:00.000Z
 modified: 2026-12-24T12:00:00.000Z
