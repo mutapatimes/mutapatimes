@@ -13,7 +13,7 @@ headline_position: 1
 source_type: original
 spotlight: false
 feature_story: true
-draft: true
+draft: false
 longform: true
 hero_image_credit: "Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group"
 hero_layout: full

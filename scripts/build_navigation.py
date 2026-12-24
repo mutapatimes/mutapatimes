@@ -483,7 +483,7 @@ def publish_products(rows):
     by_slug = {a['slug']:a for a in originals}
     editorial_indexes(by_slug)
     featured = json.loads(Path('data/feature-story.json').read_text())
-    picks = ['2026-12-17-zimbabwes-new-generation-of-financial-educators',featured['slug']]
+    picks = ['2026-12-24-mwana-group-withdraws-zeex-listing',featured['slug']]
     features = []
     for slug in dict.fromkeys(picks):
         if slug not in by_slug:

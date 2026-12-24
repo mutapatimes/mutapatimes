@@ -101,15 +101,18 @@ def front(za,items):
 EDUCATORS = '2026-12-17-zimbabwes-new-generation-of-financial-educators'
 
 
+LEAD = '2026-12-24-mwana-group-withdraws-zeex-listing'
+
+
 def cover():
     return f"""<section class="cover" aria-label="Featured reporting">
-      <a href="/articles/{EDUCATORS}.html">
+      <a href="/articles/{LEAD}.html">
         <div>
-          <h2>Zimbabwe’s New Generation of Financial Educators</h2>
-          <strong>By Mutapa Times Staff</strong>
-          <p>Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga are teaching young Zimbabweans how money works, from saving and debt to investing, on their phones and in their own words.</p>
+          <h2>Exclusive: Mwana Founder Says ‘All Our Plans and Targets Are Still in Play’</h2>
+          <strong>By Tendai Kuwanda</strong>
+          <p>Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027.</p>
         </div>
-        <img src="/img/uploads/new-generation/three-educators.jpg" alt="Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga" fetchpriority="high">
+        <img src="/img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg" alt="Kudakwashe Mutenda, founder of Mwana Group" fetchpriority="high">
       </a>
     </section>"""
 
@@ -161,7 +164,7 @@ def archive_selection(doc):
 
 def originals():
     feature = read('data/feature-story.json')
-    pinned = {EDUCATORS, feature['slug']}
+    pinned = {LEAD, feature['slug']}
     links = []
     for row in sorted(read('content/articles/index.json'), key=lambda r:r.get('date') or '', reverse=True):
         if row.get('source_type') != 'original' or row.get('draft') or row['slug'] in pinned:
