@@ -961,6 +961,7 @@ def decorate(path,menu):
         doc = doc.replace('<h2 class="feed-label">','<h2 class="feed-label" id="latest">',1)
     doc = doc.replace('>THE MUTAPA TIMES</h1>','>The Mutapa Times</h1>')
     doc = doc.replace('</head>', '<link rel="stylesheet" href="/css/navigation.css?v=layout2">\n</head>',1)
+    doc = doc.replace('js/nav.js?v=services1', 'js/nav.js?v=tabart1')
     doc = doc.replace('js/articles.js?v=services1', 'js/articles.js?v=wirelinks3')
     path.write_text(reading_edition(doc, raw))
 

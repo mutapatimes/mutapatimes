@@ -298,10 +298,10 @@
     'touch-action:pan-x;scrollbar-width:none;overscroll-behavior-x:contain;}' +
     '.mt-tabbar::-webkit-scrollbar{display:none;}' +
     '.mt-tabbar>a,.mt-tabbar>button{flex:1 0 auto;min-width:62px;display:flex;flex-direction:column;' +
-    'align-items:center;justify-content:center;gap:3px;padding:7px 6px 6px;background:none;border:0;' +
+    'align-items:center;justify-content:center;gap:2px;box-sizing:border-box;height:51px;padding:4px 6px;background:none;border:0;' +
     'cursor:pointer;text-decoration:none;color:#6b6b66;font-family:Inter,system-ui,-apple-system,sans-serif;' +
     'font-size:10px;font-weight:600;letter-spacing:.02em;-webkit-tap-highlight-color:transparent;white-space:nowrap;}' +
-    '.mt-tabbar svg{width:23px;height:23px;display:block;}' +
+    '.mt-tabbar img{width:29px;height:29px;object-fit:contain;display:block;}' +
     '.mt-tabbar span{line-height:1;}' +
     '.mt-tabbar .is-active{color:#c41e1e;}' +
     '@media(max-width:820px){.mt-tabbar{display:flex;}' +
@@ -309,35 +309,15 @@
     'body.mt-has-tabbar .cookie-consent{bottom:calc(52px + env(safe-area-inset-bottom,0px));}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var I = {
-    news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20h14V9.8"/></svg>',
-    econ:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7.5 15v2.5M12 10v7.5M16.5 6v11.5"/></svg>',
-    fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3.2-3.2"/><path d="M20 15.5H7l3.2 3.2"/></svg>',
-    articles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
-    property:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16"/><path d="M14 21V9h5a1 1 0 0 1 1 1v11"/><path d="M7.5 8h2M7.5 12h2M7.5 16h2"/></svg>',
-    jobs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg>',
-    originals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.4 5.9.6-4.4 4 1.3 5.8L12 16.9 6.7 19.3 8 13.5 3.6 9.5l5.9-.6z"/></svg>',
-    verified:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.3l2.4 2.4 4.9-5.4"/></svg>',
-    local:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    business:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/></svg>',
-    tech:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></svg>',
-    health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h3l2-5 3 9 2.5-6 1.5 2H20"/></svg>',
-    sport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3.5 8l5 3M15.5 13l5 3M20.5 8l-5 3M8.5 13l-5 3"/></svg>',
-    culture:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M8.5 14.5s1.5 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/></svg>',
-    environment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18c0-7 6-12 14-12 0 8-5 14-12 14a5 5 0 0 1-2-2z"/><path d="M9 18c2-4.5 5-7 8-8"/></svg>',
-    education:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.4 2.5 5 2.5s5-1.1 5-2.5V11"/><path d="M21 9.5v4.5"/></svg>',
-    markets:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="3.6" height="7" rx="1"/><rect x="15.4" y="10" width="3.6" height="7" rx="1"/><path d="M6.8 4v4M6.8 15v5M17.2 4v6M17.2 17v3"/></svg>',
-    more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>'
-  };
   const edition = location.pathname.startsWith('/za/') ? '/za' : '';
   const TABS = [
-    { label:'Home', href:edition+'/', match:[edition+'/'], icon:I.news },
-    { label:'Latest', href:edition+'/news/', match:[edition+'/news/',edition+'/articles'], icon:I.articles },
-    edition ? {label:'Business', href:'/za/business/', match:['/za/business/'], icon:I.business}
-            : {label:'Markets', href:'/markets', match:['/markets','/companies/','/zse/','/vfex/'], icon:I.markets},
-    edition ? {label:'Cities', href:'/za/cities/', match:['/za/cities/'], icon:I.originals}
-            : {label:'Originals', href:'/originals', match:['/originals'], icon:I.originals},
-    { label:'Menu', more:true, icon:I.more }
+    { label:'Home', href:edition+'/', match:[edition+'/'], icon:'property.png' },
+    { label:'Latest', href:edition+'/news/', match:[edition+'/news/',edition+'/articles'], icon:'news.png' },
+    edition ? {label:'Business', href:'/za/business/', match:['/za/business/'], icon:'business.png'}
+            : {label:'Markets', href:'/markets', match:['/markets','/companies/','/zse/','/vfex/'], icon:'markets.png'},
+    edition ? {label:'Cities', href:'/za/cities/', match:['/za/cities/'], icon:'embassy-news.png'}
+            : {label:'Originals', href:'/originals', match:['/originals'], icon:'originals.png'},
+    { label:'Menu', more:true, icon:'menu.svg' }
   ];
   var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   var onHome = (path === '/');
@@ -376,7 +356,7 @@
     else if (t.cat) { el.href = '/#cat=' + encodeURIComponent(t.cat); }
     else { el.href = t.href; }
     if (!t.more && isActive(t)) el.className = 'is-active';
-    el.innerHTML = t.icon + '<span>' + t.label + '</span>';
+    el.innerHTML = '<img src="/img/nav/' + t.icon + '" alt="" aria-hidden="true" width="29" height="29"><span>' + t.label + '</span>';
     if (t.more) {
       el.addEventListener('click', function () {
         var d = document.querySelector('[data-open-drawer]');

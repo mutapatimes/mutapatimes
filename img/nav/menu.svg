@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <pattern id="ink" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 6 6 0M5 7 7 5" stroke="#29231f" stroke-width="1.6"/>
+    </pattern>
+    <g id="rule" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 5 106 4 112 9 111 19 13 20 8 16Z" fill="url(#ink)" stroke="#342e29" stroke-width="2.6"/>
+      <path d="M8 5Q49 3 107 4L106 15Q49 14 8 16Z" fill="#fcf8ef" stroke="#211d1b" stroke-width="3"/>
+      <path d="m9 13 95-1 3-8 5 6m-6 5 5 4M15 8l33-1m24 0 24 1" fill="none" stroke="#4b4440" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <use href="#rule" transform="translate(0 14) rotate(-1 60 10)"/>
+  <use href="#rule" transform="translate(1 46) rotate(.6 60 10)"/>
+  <path d="m13 55 89 1" stroke="#b33c30" stroke-width="4"/>
+  <use href="#rule" transform="translate(-1 78) rotate(-.5 60 10)"/>
+</svg>
