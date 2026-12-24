@@ -61,7 +61,7 @@ jobs:
 
       - name: Index published Chinese-edition stories
         run: |
-          cp scripts/market_views.py scripts/services.py scripts/build_navigation.py scripts/standardise_za_analytics.py scripts/collect_zh_sources.py scripts/build_zh_news.py scripts/build_zh_pages.py scripts/check_artifact.py "$RUNNER_TEMP/"
+          cp scripts/market_views.py scripts/services.py scripts/build_navigation.py scripts/standardise_za_analytics.py scripts/collect_zh_sources.py scripts/build_zh_news.py scripts/build_zh_pages.py scripts/check_artifact.py scripts/indexnow_ping.py scripts/indexnow_deploy.py "$RUNNER_TEMP/"
           python3 "$RUNNER_TEMP/build_zh_news.py" --collect "$RUNNER_TEMP/zh.json"
 
       - name: Build English homepage listings and news index
@@ -148,3 +148,23 @@ jobs:
 
       - id: deployment
         run: echo "page_url=https://mutapatimes.com/" >> "$GITHUB_OUTPUT"
+
+      # Send new and changed pages to IndexNow (Bing, Yandex, Seznam, Naver).
+      - name: Restore IndexNow state
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/indexnow-state.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: timeout 120 python3 "$RUNNER_TEMP/indexnow_deploy.py" --state "$RUNNER_TEMP/indexnow-state.json"
+
+      - name: Save IndexNow state
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/indexnow-state.json
+          key: indexnow-${{ github.run_id }}
