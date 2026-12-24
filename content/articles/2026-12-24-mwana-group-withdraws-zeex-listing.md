@@ -23,11 +23,7 @@ read_minutes: 5
 
 In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund, and that investors would get their money back in full. Mutenda said Mwana would now raise the money privately. "We couldn't raise the money publicly, so we opted for private placements, where we already have some promising leads," he said.
 
-## Offer
-
 Mwana was set to be the first company on ZEEX, which Finance Minister Mthuli Ncube announced in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the diaspora, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
-
-## Business behind the offer
 
 Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda founded it in 2019 after 15 years abroad. After Prince Edward School in Harare he went to Japan, where he studied bio-business at Tokyo University of Agriculture and took a master's at Sophia University. He then joined Mitsubishi Fuso, Daimler's Asian truck brand, as market manager for South Africa and Morocco. He later ran service and parts for 42 African countries from Nairobi. He came home, he wrote in the prospectus, to rebuild a local motor industry, and he tells that story in Kukunda, the autobiography he launched in Harare in February.
 
@@ -43,8 +39,6 @@ Zimbabwe had about 102,500 registered heavy vehicles in 2023, according to the C
 
 Revenue grew 57% to US$349,000 in 2024 and rose again to US$372,000 in 2025. Mwana cleared out old stock from its early years last year and was back in profit in the first half of 2026, on unaudited figures. The government named it SME of the Year in 2023, a year after naming it the country's most innovative company. It has about 25 staff and five outlets, and opened branches in Chiredzi and Bulawayo this year. Mwana also hosts an international schools rugby festival at Prince Edward, Mutenda's old school.
 
-## Plans
-
 Mwana will now look to private investors for the money the offer was meant to raise. The first goal is to take filter output from 20 a day to 1,000. Mwana says it misses more than 95% of the sales it could make because it cannot afford to hold enough stock, which is why the biggest single item in its budget, US$300,000, was parts inventory. The rest is for new branches and a tractor plant.
 
 The filter part of that plan is already moving. Mutenda said the new filter manufacturing equipment, which can make 1,000 units in an eight-hour shift, is "on the way to Zimbabwe and expected in January".
@@ -54,8 +48,6 @@ Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has buil
 "The tractor project is also on track, with the first batch of units expected to roll off within quarter 1 of 2027," Mutenda said.
 
 <figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
-
-## A founder worth backing
 
 Mutenda could have stayed at Daimler. Instead he came home with two Japanese degrees and years of running truck parts and service across Africa, and put his money and experience into a factory in Msasa. Zimbabwe needs more people who do that.
 

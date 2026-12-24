@@ -19,8 +19,6 @@ In January 2027 Grace Wales Bonner will present her first men's ready-to-wear co
 
 Wales Bonner has probably worked with more African talent than any other designer in fashion today. Her interest in Africa also follows a long Jamaican tradition of looking to the continent for a sense of identity, which Bob Marley later carried around the world. Her move to Hermès could lead to African design being valued far more highly in luxury fashion.
 
-## Her African collaborators
-
 For more than ten years Wales Bonner has commissioned African artists and makers directly and credited them by name. The work covers art, photography, music, sport and craft.
 
 Her collaborations with artists are the most visible. The Ghanaian sculptor Ibrahim Mahama built a monumental installation of stitched jute sacks for her Spring/Summer 2023 show at Pitti Uomo in Florence, and the Cameroonian photographer Samuel Fosso made a series of self-portraits wearing archival Wales Bonner pieces for her 2021 issue of *A Magazine Curated By*. That same issue carried paintings by Lynette Yiadom-Boakye and a contribution from the Ghanaian artist and archivist Adjoa Armah. Two years earlier, her exhibition at the Serpentine in London, *A Time for New Dreams*, had brought in Kapwani Kiwanga's installation *Flowers for Africa* alongside photographs by Liz Johnson Artur.
@@ -59,11 +57,9 @@ She also works closely with craftspeople. Krobo beadmakers in Ghana have made gl
 
 Weavers in Burkina Faso are credited in the same way as a painter at the Serpentine. Few designers can point to a list of African collaborators this long, or one so carefully credited.
 
-## Peter Mabeo
-
 Her longest African partnership is with Peter Mabeo, the furniture designer whose studio in Gaborone works with carpenters and craftspeople across Botswana. Mabeo was born in Botswana and was partly educated in Zimbabwe, and he taught himself the trade before founding Mabeo Furniture in 2006.
 
-The partnership has reached into almost every part of her work. Wales Bonner has no shops of her own and sells instead through dedicated spaces inside Dover Street Market, which Mabeo has furnished so that the rooms where her clothes are sold have the same handmade quality as the clothes themselves. The current installation places his furniture alongside *Midnight Palms*, the campaign Jorge Perez Ortiz photographed in Dakar.
+Mabeo's furniture also shapes how her clothes are sold. Wales Bonner does not have shops of her own. She sells through dedicated spaces inside Dover Street Market, which Mabeo has furnished so that the rooms where her clothes are sold have the same handmade quality as the clothes themselves. The current installation places his furniture alongside *Midnight Palms*, the campaign Jorge Perez Ortiz photographed in Dakar.
 
 <figure class="ed-figure ed-wide">
   <div class="ed-media">
@@ -84,8 +80,6 @@ For *Spirit Movers*, the exhibition she curated at the Museum of Modern Art in N
 
 It is the kind of long partnership Hermès understands, since the house has kept many of its own suppliers for generations.
 
-## Jamaica and Africa
-
 Wales Bonner was born in London to an English mother and a Jamaican father, and her collections often draw on her own background, from Black British style to the music of West Africa. It is reasonable to ask whether her work with Africa is also a way of understanding her own identity.
 
 Many Jamaicans have asked the same question. Most Jamaicans descend from Africans taken across the Atlantic, and for more than a century some have travelled to Africa, or looked to it in politics and religion, to understand where they come from. It is a common subject in the island's politics and music.
@@ -94,13 +88,11 @@ Marcus Garvey, born in St Ann's Bay in 1887, was the first to turn it into a mas
 
 Rastafari, which took shape in Jamaica in the 1930s, carried Garvey's ideas into faith and looked to Ethiopia as Zion. When Haile Selassie visited Kingston in 1966 the crowd that came to meet him overwhelmed the airport, and some Rastafarians did eventually go home, settling at Shashamane in Ethiopia on land the emperor had granted to people of the diaspora.
 
-Bob Marley wrote about Africa throughout his career. He made his first journey to the continent in 1978, visiting Ethiopia and Kenya, and his 1979 album *Survival* was built around African unity, with "Africa Unite" calling on people of African descent everywhere to come together. In 1980 he finally performed in Africa, and by then he had been singing about African liberation for a decade.
+Bob Marley wrote about Africa throughout his career. He made his first journey to the continent in 1978, visiting Ethiopia and Kenya, and his 1979 album *Survival* was built around African unity, with "Africa Unite" calling on people of African descent to come together. In 1980 he finally performed in Africa, and by then he had been singing about African liberation for a decade.
 
 Wales Bonner's work continues this history in a more practical way. Garvey wrote about Africa from Harlem and Marley sang about it from Kingston, while Wales Bonner travels to the continent, hires people and pays them. Many of the artists and craftspeople she has worked with have reached international audiences through her shows and exhibitions.
 
-## Hermès
-
-Hermès is a good fit for her. The house has been run by the same family since Thierry Hermès opened a harness workshop in Paris in 1837, and its most coveted objects are still made by hand in its own workshops. Wales Bonner has spent a decade showing that skilled handwork in Burkina Faso or Botswana deserves the same respect as handwork in Paris, and Hermès has always put its own craftspeople at the centre of the business.
+Hermès is a good fit for her. The house has been run by the same family since Thierry Hermès opened a harness workshop in Paris in 1837, and its most coveted objects are still made by hand in its own workshops. Wales Bonner has spent a decade showing that skilled handwork in Burkina Faso or Botswana deserves the same respect as handwork in Paris, and Hermès has long put its own craftspeople at the centre of the business.
 
 Hermès has also championed African design on its own terms, most visibly in silk. The house chose Africa as its annual theme in 1997, and its carrés that year included Robert Dallet's wildlife scarves *Africa* and *Tanzanie*.
 
@@ -122,7 +114,5 @@ Hermès is known for keeping the same workshops and suppliers for generations. I
 A Hermès store in Africa would be the icing on the cake. Hermès has boutiques across Europe, Asia and the Americas, but its presence in Africa is small for a house of its size. A flagship in Lagos or Johannesburg, designed with African architects, would treat African customers as seriously as African suppliers.
 
 Most of her African partners so far are in West Africa, and East and southern Africa have appeared in her work far less often. Hermès gives her the means to take that network much further across the continent.
-
-## Conclusion
 
 Grace Wales Bonner has brought more African artists and makers into high fashion than any designer of her generation, and she has credited them properly. Her work continues a Jamaican interest in Africa that goes back to Garvey and Marley, and at Hermès she now has the resources of one of the largest luxury houses behind her. Whether that leads to a lasting rise in the standing of African design depends on decisions still to be made in Paris. Her first collection in January will show how much of her African work she brings with her.
