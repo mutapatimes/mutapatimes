@@ -23,15 +23,9 @@ Mwana Group is returning all the money raised in its US$1 million offer on the Z
 
 [CEO QUOTE: why the board chose a full refund over a partly funded listing]
 
-## Refunds
-
-Investors' money never left escrow. It sits in an account at CABS run jointly by Corpserve Registrars and Mwana, and money from investors abroad is held by the sponsoring broker, InvestIQ Oak Wealth. Corpserve began paying refunds on 24 December and expects to finish before the end of the year. Each refund goes back to the account the money came from, and investors who applied through a stockbroker will hear from their broker.
-
 ## Offer
 
 Mwana was the first company to bring an offer to ZEEX, which Finance Minister Mthuli Ncube launched in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the diaspora, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
-
-<figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/notice.jpg" alt="Mwana Group notice withdrawing its prospectus, 24 December 2026" loading="lazy" decoding="async" style="width:100%;max-width:560px;height:auto;display:block;border:1px solid #e4dfd8"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana Group's notice to the public, 24 December 2026</figcaption></figure>
 
 ## Business behind the offer
 
@@ -60,3 +54,11 @@ Mwana has signed with Zhejiang Sifang, a Chinese state-owned maker that has buil
 <figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/tractor-render.jpg" alt="AI-generated illustration of a Mwana-branded tractor" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">How Mwana pictures its tractor, in an AI-generated illustration. Image: Mwana Group</figcaption></figure>
 
 [CEO QUOTE: what happens next with private placements, the factory and the tractor plan]
+
+## A founder worth backing
+
+Zimbabwe needs more founders like Mutenda. He left Harare after school, came back with two Japanese degrees and a career running truck businesses across Africa, and chose to build a factory in Msasa instead of a career abroad. The skills he learnt elsewhere now make filters, train mechanics and employ people at home.
+
+His work reaches past the company. He chairs the Mwana Development Trust, which backs development projects in Mufakose, the Harare suburb, and Mwana's schools rugby festival at Prince Edward runs World Rugby courses for coaches and match officials alongside the games.
+
+A raise that fell short on a market only a few months old says little about the business behind it. Mwana has a product made at home that customers keep coming back for, and a founder who can make people believe in where he is going. In this paper's view private investors will want a close look, and they will like what they find. This is a founder the country should back, and we wish Mwana well with its next raise.
