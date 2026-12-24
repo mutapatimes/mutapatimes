@@ -31,7 +31,7 @@
 .brief-card {scroll-snap-align:start;flex:0 0 calc((100% - 64px)/5);min-width:158px;background:none;color:var(--ink);border:none;padding:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
 .brief-card img {display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-bottom:2px solid #9c251d}
 .brief-card.seen img {border-color:var(--rule)}
-.brief-card strong {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 16px/1.2 Georgia,serif}
+.brief-card strong {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:400 16px/1.2 Georgia,serif}
 .feed-label {padding:12px 0 0;margin:0 20px;border-top:2px solid var(--ink)}
 @media(max-width:940px){
  .front {grid-template-columns:1.4fr 1fr;gap:16px}
