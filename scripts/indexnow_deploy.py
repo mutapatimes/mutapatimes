@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Tell IndexNow (Bing, Yandex, Seznam, Naver) about pages a deploy published.
 
-Run from the deploy workflow after the Pages upload. It reads the sitemap and
-the daily briefing pages in the working tree, and pings a URL when it is new
+Run from the deploy workflow after the Pages upload. It reads the sitemap in
+the working tree and pings a URL when it is new
 or its lastmod date has changed since the last ping. Each URL goes at most
 once a day, so the half-hourly deploys never resend unchanged pages.
 
@@ -38,17 +38,6 @@ def sitemap_urls(path):
     return out
 
 
-def briefing_urls(root):
-    out = {}
-    folder = os.path.join(root, "briefing")
-    if not os.path.isdir(folder):
-        return out
-    for name in os.listdir(folder):
-        m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.html", name)
-        if m:
-            out[f"{BASE}/briefing/{name}"] = m.group(1)
-    return out
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -58,7 +47,6 @@ def main():
     args = ap.parse_args()
 
     pages = sitemap_urls(os.path.join(args.root, "sitemap.xml"))
-    pages.update(briefing_urls(args.root))
 
     try:
         state = json.load(open(args.state))
