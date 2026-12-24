@@ -257,7 +257,13 @@ def render_rate_page(src, dst):
     page_dir = OUT / pair_slug
     page_dir.mkdir(exist_ok=True)
 
-    if dst == "ZWG":
+    if src == "ZWG":
+        title = f"ZWG (ZiG) to {dst} rate today: 1 ZWG = {fmt(r)} {dst}"
+        h1 = f"ZWG (ZiG) to {dst} exchange rate today"
+        desc = (f"Today's Zimbabwe Gold (ZWG, also written ZiG) to {dst_meta['name']} rate: "
+                f"1 ZWG = {fmt(r)} {dst}, and 1 {dst} = {fmt(1/r)} ZWG. "
+                f"Mid-market rate with a conversion table.")
+    elif dst == "ZWG":
         # ZiG in the title captures the common local search term, and the
         # "1 {src} =" phrasing matches queries like "1 gbp to zwg".
         title = f"{src} to ZWG (ZiG) rate today: 1 {src} = {fmt(r, 2)} ZWG"
@@ -318,7 +324,11 @@ def render_rate_page(src, dst):
         f"What is the {src} to {dst} exchange rate today?",
         f"1 {src} = {fmt(r)} {dst} at the mid-market rate as of {as_of}. Rates change every minute on the interbank market, and the rate you actually receive will depend on the provider's spread and fees. See the provider comparison above."
     ))
-    if dst == "ZWG":
+    faqs.append((
+        f"How much is 100 {src} in {dst}?",
+        f"100 {src} is about {fmt(100 * r)} {dst}, and 1,000 {src} is about {fmt(1000 * r)} {dst}, at the mid-market rate on {as_of}."
+    ))
+    if "ZWG" in (src, dst):
         faqs.append((
             "Is ZWG the same as ZiG or Zim Gold?",
             "Yes. ZWG is the ISO 4217 currency code for Zimbabwe Gold (often written as ZiG locally), Zimbabwe's gold-backed currency introduced in April 2024 to replace the old Zimbabwean dollar (ZWL)."
@@ -350,14 +360,22 @@ def render_rate_page(src, dst):
 
     # Related currency links
     related = []
-    for s2 in ["USD","GBP","ZAR","EUR","AUD","CAD","AED"]:
-        if s2 == src or s2 == dst: continue
-        related.append((s2, dst, CURRENCIES[s2]["country"]))
+    if (dst, src) in RATE_PAIRS:
+        related.append((dst, src))
+    for s2, d2 in RATE_PAIRS:
+        if (s2, d2) != (src, dst) and (s2, d2) != (dst, src) and dst in (s2, d2):
+            related.append((s2, d2))
     related_html = ""
-    for s2, d2, country in related:
+    for s2, d2 in related[:8]:
         slug = f"{s2.lower()}-to-{d2.lower()}"
         r2 = rate(s2, d2)
-        related_html += f'<a class="fxc-related-link" href="/fx/{slug}/"><strong>{s2} → {d2}</strong><span>{country} &middot; 1 {s2} = {fmt(r2)} {d2}</span></a>\n'
+        related_html += f'<a class="fxc-related-link" href="/fx/{slug}/"><strong>{s2} → {d2}</strong><span>1 {s2} = {fmt(r2)} {d2}</span></a>\n'
+    payer = src if src in remit["routes"] else None
+    if payer and payer in CURRENCIES:
+        m = CURRENCIES[payer]
+        related_html += f'<a class="fxc-related-link" href="/fx/send-money-from-{m["country_slug"]}-to-zimbabwe/"><strong>Send money from {m["country"]}</strong><span>Providers and fees to Zimbabwe</span></a>\n'
+    related_html += '<a class="fxc-related-link" href="/markets"><strong>ZSE and VFEX</strong><span>Share prices today</span></a>\n'
+    related_html += '<a class="fxc-related-link" href="/economy"><strong>Zimbabwe economy</strong><span>GDP, trade and remittances</span></a>\n'
 
     ld_faq = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity": faq_ld}, ensure_ascii=False)
     ld_breadcrumb = json.dumps({
@@ -442,7 +460,7 @@ def render_rate_page(src, dst):
   </div>
 
   <section class="fxc-related">
-    <h2>Other rates to {dst}</h2>
+    <h2>Related rates</h2>
     <div class="fxc-related-grid">
 {related_html}    </div>
   </section>
@@ -531,7 +549,7 @@ def render_send_money_page(src):
         m = CURRENCIES[code]
         related_html += f'<a class="fxc-related-link" href="/fx/send-money-from-{m["country_slug"]}-to-zimbabwe/"><strong>{m["flag"]} {m["country"]} → ZW</strong><span>Send {code} to Zimbabwe</span></a>\n'
     # Add link to rate page
-    related_html += f'<a class="fxc-related-link" href="/fx/{src.lower()}-to-zwl/"><strong>{src} → ZWG rate</strong><span>Today\'s {src}/ZWG exchange rate</span></a>\n'
+    related_html += f'<a class="fxc-related-link" href="/fx/{src.lower()}-to-zwg/"><strong>{src} → ZWG rate</strong><span>Today\'s {src}/ZWG exchange rate</span></a>\n'
 
     ld_faq = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity": faq_ld}, ensure_ascii=False)
     ld_breadcrumb = json.dumps({
@@ -666,6 +684,7 @@ RATE_PAIRS = [
     ("USD","ZWG"), ("GBP","ZWG"), ("ZAR","ZWG"),
     ("EUR","ZWG"), ("AUD","ZWG"), ("CAD","ZWG"), ("AED","ZWG"),
     ("GBP","USD"), ("ZAR","USD"), ("GBP","ZAR"),
+    ("ZWG","USD"), ("ZWG","ZAR"), ("ZWG","GBP"), ("USD","ZAR"),
 ]
 print(f"Building {len(RATE_PAIRS)} rate pages…")
 for src, dst in RATE_PAIRS:
