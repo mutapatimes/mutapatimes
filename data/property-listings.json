@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T06:00:14.020181+00:00",
+  "fetched_at": "2026-12-24T13:49:17.036648+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -339,15 +339,6 @@
       "baths": ""
     },
     {
-      "title": "House for rent",
-      "url": "https://www.property.co.zw/for-rent/cottages-prn145325",
-      "price": "USD 500",
-      "location": "Braeside, Harare South",
-      "image": "https://www.property.co.zw/uploadedfiles/41/c9/79/41c97987-fee8-4387-8e53-b1996163cc90_thumbnail591.webp",
-      "beds": "1",
-      "baths": ""
-    },
-    {
       "title": "Budiriro Cabs House To Let",
       "url": "https://www.property.co.zw/for-rent/houses-chre261196",
       "price": "USD 350",
@@ -400,8 +391,17 @@
       "image": "https://www.property.co.zw/uploadedfiles/4f/90/c1/4f90c138-0fe8-4e7c-8079-b985c1f5a70f_thumbnail591.webp",
       "beds": "4",
       "baths": "2"
+    },
+    {
+      "title": "Cluster To Let – Newlands",
+      "url": "https://www.property.co.zw/for-rent/townhouses-akp258950",
+      "price": "USD 1,300",
+      "location": "Newlands, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/91/52/79/9152794a-4f45-47b9-a261-a59fc4953c68_thumbnail591.webp",
+      "beds": "3",
+      "baths": "2"
     }
   ],
-  "rentals_fetched_at": "2026-12-24T06:00:15.003005+00:00",
+  "rentals_fetched_at": "2026-12-24T13:49:18.345187+00:00",
   "rentals_source": "https://www.property.co.zw/houses-for-rent"
 }
