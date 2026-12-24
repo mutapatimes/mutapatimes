@@ -7,6 +7,7 @@ image: /img/partners/nordvpn/series/cafe-laptop.jpg
 summary: "Zimbabwe's remote workers earn from clients abroad on networks run by someone else."
 featured: false
 source_type: original
+advertisement: true
 spotlight: false
 feature_story: false
 draft: false

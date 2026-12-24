@@ -169,7 +169,8 @@ def originals():
         path = Path('articles',row['slug']+'.html')
         if not path.is_file() or (row.get('date') or '')[:10] > NOW.date().isoformat():
             continue
-        links.append(f'<a href="/{h(str(path))}">{h(unescape(row["title"]))}</a>')
+        label = '<small>Advertisement</small>' if row.get('format')=='Advertisement' else ''
+        links.append(f'<a href="/{h(str(path))}">{label}{h(unescape(row["title"]))}</a>')
         if len(links)==3:
             break
     credit = 'In partnership with '+feature['partner'] if feature.get('partner') else 'Featured reporting'

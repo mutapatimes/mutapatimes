@@ -7,6 +7,7 @@ image: /img/partners/nordvpn/series/cafe-conversation.jpg
 summary: "Zimbabweans working in Britain spend the holidays logging in to British accounts from networks they do not know."
 featured: false
 source_type: original
+advertisement: true
 spotlight: false
 feature_story: false
 draft: false

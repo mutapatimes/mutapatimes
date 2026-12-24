@@ -7,6 +7,7 @@ image: /img/partners/nordvpn/series/street-phone.jpg
 summary: "For a journalist on assignment, the most sensitive thing about a hotel network is the list of websites it can see."
 featured: false
 source_type: original
+advertisement: true
 spotlight: false
 feature_story: false
 draft: false

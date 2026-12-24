@@ -7,6 +7,7 @@ image: /img/partners/nordvpn/lifestyle-work.jpg
 summary: "Executives on deal trips send commercial secrets through hotel networks that the other side may be watching."
 featured: false
 source_type: original
+advertisement: true
 spotlight: false
 feature_story: false
 draft: false

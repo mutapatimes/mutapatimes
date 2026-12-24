@@ -7,6 +7,7 @@ image: /img/partners/nordvpn/series/student-phone.jpg
 summary: "A hostel network shared by two hundred students is a poor place to type a password, and a VPN closes most of the gap."
 featured: false
 source_type: original
+advertisement: true
 spotlight: false
 feature_story: false
 draft: false

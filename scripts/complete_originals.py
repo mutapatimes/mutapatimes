@@ -93,6 +93,9 @@ def editorial_fields(row, header, featured):
             kind = 'Feature'
         else:
             kind = 'Reporting'
+    if field('advertisement').lower()=='true':
+        kind = 'Advertisement'
+        row['advertisement'] = True
     row['format'] = kind.capitalize()
     row['longform'] = field('longform')=='true' or bool(row.get('longform'))
     if field('read_minutes').isdigit():

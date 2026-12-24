@@ -491,7 +491,7 @@ def publish_products(rows):
         row = by_slug[slug]
         image = row.get('image') or ''
         photo = f'<img src="{h(image)}" alt="">' if image.startswith('/img/') else ''
-        credit = 'In partnership with '+row['partner'] if row.get('partner') else row['format']
+        credit = 'Advertisement' if row.get('format')=='Advertisement' else ('In partnership with '+row['partner'] if row.get('partner') else row['format'])
         features.append(f'<a href="{h(row["url"])}">{photo}<h2>{h(row["title"])}</h2><small>{h(credit)}</small></a>')
     path = Path('originals.html')
     doc = path.read_text()

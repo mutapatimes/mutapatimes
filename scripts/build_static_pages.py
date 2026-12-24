@@ -773,7 +773,7 @@ def _load_related_index():
             continue
         entry = by_slug.setdefault(slug, {"slug": slug})
         entry.update({k: meta.get(k, entry.get(k, "")) for k in
-                      ("title", "date", "category", "author", "summary", "image")})
+                      ("title", "date", "category", "author", "summary", "image", "advertisement")})
         entry["source_type"] = "original"
     fresh = list(by_slug.values())
     fresh.sort(key=lambda e: e.get("date") or "", reverse=True)
@@ -810,7 +810,8 @@ def _render_more_to_read(related):
     for e in related:
         href = f"./{e['slug']}.html"
         title = esc(e.get("title", ""))
-        cat = esc((e.get("category") or "News").strip().upper())
+        cat = esc("Advertisement" if str(e.get("advertisement", "")).lower() == "true"
+                  else (e.get("category") or "News").strip().upper())
         date = format_date(e.get("date", ""))
         cards.append(
             f'    <a class="more-card" href="{href}">'
@@ -1136,6 +1137,7 @@ def build_articles(region="zw", *, md_files=None):
         <a class="series-page-banner-cta" href="{esc(_series_manifest(series_key).get('landing_url') or '#')}" data-series-cta>See all dispatches &rarr;</a>
       </div>""")
 
+        _is_ad = str(meta.get("advertisement", "")).strip().lower() == "true"
         if longform and image:
             # NYT-style longform hero: full-bleed image with headline,
             # eyebrow, byline overlaid. Image credit in bottom corner.
@@ -1158,7 +1160,7 @@ def build_articles(region="zw", *, md_files=None):
             <h1 class="article-longform-title">{esc(title)}</h1>
             <p class="article-longform-deck">{esc(summary)}</p>
             <div class="article-longform-meta">""")
-            _lr_tag = "Long Read" + ("  ·  " + category if category else "")
+            _lr_tag = ("Advertisement" if _is_ad else "Long Read") + ("  ·  " + category if category else "")
             html_parts.append(f'              <span class="article-longform-tag">{esc(_lr_tag)}</span>')
             if author:
                 html_parts.append(f'              <span class="article-longform-author">{_byline_html(author, author_map, depth=depth)}</span>')
@@ -1177,7 +1179,7 @@ def build_articles(region="zw", *, md_files=None):
             html_parts.append(f"""
       <div class="article-header">""")
             if category:
-                html_parts.append(f'        <span class="article-category-tag">{esc(category)}</span>')
+                html_parts.append(f'        <span class="article-category-tag">{esc("Advertisement" if _is_ad else category)}</span>')
             html_parts.append(f'        <h1 class="article-title">{esc(title)}</h1>')
             html_parts.append(f'        <div class="article-meta">')
             if author:
