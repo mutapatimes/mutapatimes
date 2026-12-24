@@ -2,7 +2,7 @@
 title: "Mwana Group Refunds ZEEX Investors in Full and Turns to Private Capital"
 seo_title: "Mwana Group Withdraws US$1m ZEEX Offer, Refunds Investors | The Mutapa Times"
 date: 2026-12-24T12:00:00.000Z
-author: Mutapa Times Staff
+author: Tendai Kuwanda
 category: Business
 image: /img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg
 og_image: /img/uploads/mwana-zeex-withdrawal/og-mutenda.jpg
