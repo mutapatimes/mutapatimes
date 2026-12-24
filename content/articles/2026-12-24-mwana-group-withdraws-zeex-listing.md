@@ -25,7 +25,7 @@ Mwana Group is returning all the money raised in its US$1 million offer on the Z
 
 ## Offer
 
-Mwana was the first company to bring an offer to ZEEX, which Finance Minister Mthuli Ncube launched in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the diaspora, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
+Mwana was set to be the first company on ZEEX, which Finance Minister Mthuli Ncube announced in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the diaspora, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
 
 ## Business behind the offer
 
@@ -61,4 +61,4 @@ Mutenda could have stayed at Daimler. Instead he came home with two Japanese deg
 
 He also chairs the Mwana Development Trust, which funds development projects in Mufakose in Harare. Mwana's rugby festival at Prince Edward runs World Rugby courses for coaches and referees alongside the matches.
 
-ZEEX opened in July and Mwana was the first company to try it. An offer that fell short on a market that new tells investors little about the company. Revenue is growing and Mwana is back in profit, with a tractor deal already signed. In our view private investors will be interested, and Mwana will keep growing with or without a listing. We hope they back him.
+Mwana was meant to open ZEEX, a market announced only in July that has yet to list a company. An offer that fell short there tells investors little about Mwana itself. Revenue is growing and Mwana is back in profit, with a tractor deal already signed. In our view private investors will be interested, and Mwana will keep growing with or without a listing. We hope they back him.
