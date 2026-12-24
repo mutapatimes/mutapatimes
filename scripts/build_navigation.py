@@ -602,6 +602,7 @@ def menus(prefix):
         primary = available(PRIMARY)
         newsroom = [('Home','/'),('Latest news','/news/'),('Embassy news','/topics/embassies/'),('Originals','/originals')]+topics
         newsroom += available([('Topics','/topics/'),('People','/people/'),('Series','/series/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
+        newsroom.append(('Travel','/travel/'))
         drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
         drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)
         drawer += group_menu('More',available([('Academy','/academy/'),('South Africa','/za/')]))
