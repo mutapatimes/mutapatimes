@@ -140,12 +140,12 @@ AUTOLINK_RULES = [
 
 import re
 
-_TAG_SPLIT_RE = re.compile(r'(<a [^>]*>.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<[^>]+>)', re.DOTALL)
+_TAG_SPLIT_RE = re.compile(r'(<span data-no-autolink>[^<]*</span>|<a [^>]*>.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<[^>]+>)', re.DOTALL)
 
 
 def autolink_body(html):
     """Insert cross-site links on first plain-text occurrence of each pattern.
-    Skips text inside existing <a> tags, headings, and attribute values."""
+    Skips data-no-autolink spans and text inside existing <a> tags, headings, and attribute values."""
     if not html:
         return html
     parts = _TAG_SPLIT_RE.split(html)
