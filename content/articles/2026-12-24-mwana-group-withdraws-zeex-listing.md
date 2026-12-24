@@ -28,7 +28,7 @@ Subscription money sits in an escrow account at CABS, run jointly by Corpserve R
 
 ## Business behind the offer
 
-Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda started it in 2019 after 15 years with Daimler, the maker of Mercedes-Benz and Freightliner trucks, in more than ten countries including Japan and Germany. He came home, he wrote in the prospectus, to rebuild a local motor industry.
+Mwana is the only company making filters in Zimbabwe under its own brand. Kudakwashe Mutenda founded it in 2019 after 15 years abroad. He took a master's degree at Sophia University in Tokyo and joined Mitsubishi Fuso, Daimler's Asian truck brand, as market manager for South Africa and Morocco. He later ran service and parts for 42 African countries from Nairobi. He came home, he wrote in the prospectus, to rebuild a local motor industry, and he tells that story in Kukunda, the autobiography he launched in Harare in February.
 
 <figure style="margin:1.6em 0"><img src="/img/uploads/mwana-zeex-withdrawal/filters.jpg" alt="Mwana Group filter range" loading="lazy" decoding="async" style="width:100%;max-width:640px;height:auto;display:block"><figcaption style="font-size:13px;color:#8a8580;margin-top:6px">Mwana's filter range. Photo: Mwana Group</figcaption></figure>
 
