@@ -83,6 +83,8 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Rebuild static pages after CMS edit [automated]"
+            # Build leftovers outside the commit would block a rebase; set them aside.
+            git stash push --include-untracked -q || true
             for i in 1 2 3 4 5; do
               if git push; then
                 echo "Pushed on attempt $i"
