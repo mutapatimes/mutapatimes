@@ -52,14 +52,6 @@
     }
   })();
 
-  // ── Skimlinks (affiliate links; the snippet only works on mutapatimes.com) ──
-  if (!brandPage && /(^|\.)mutapatimes\.com$/.test(location.hostname) && !document.querySelector('script[src*="skimlinks.js"]')) {
-    var skim = document.createElement('script');
-    skim.async = true;
-    skim.src = 'https://s.skimresources.com/js/315166X1804023.skimlinks.js';
-    document.body.appendChild(skim);
-  }
-
   // ── Partner ads (CJ, /js/partners.js) ──
   // Articles, the homepage and travel fronts. Shopify banners stand down on
   // those pages (shopify-ads.js loads after nav.js and checks this flag).
