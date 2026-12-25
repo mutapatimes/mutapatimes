@@ -326,8 +326,7 @@ FOOTER = """<footer class="atlantic-foot">
   gtag('config', 'G-XQPRFK7JTB');
 </script>"""
 
-TRACKING = """<!-- impact.com Universal Tracking Tag (UTT) -->
-<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7333443-d775-4dfb-addf-0aa89ab29f151.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
+TRACKING = """
 <!-- Travelpayouts Drive tracking -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
   (function () {
@@ -381,7 +380,6 @@ def render_corridor(slug, c):
 <html class="no-js" lang="en">
 <head>
     <meta charset="utf-8">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4428529474445353" crossorigin="anonymous"></script>
     <title>{title}</title>
     <link rel="canonical" href="https://mutapatimes.com/flights/{slug}/">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

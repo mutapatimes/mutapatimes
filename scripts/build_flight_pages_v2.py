@@ -139,8 +139,7 @@ HOTELS_RAIL = (
 )
 HOTELS_SCRIPT = '\n<script defer src="/js/harare-hotels.js?v=2"></script>'
 
-TRACKING = """<!-- impact.com Universal Tracking Tag (UTT) -->
-<script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7333443-d775-4dfb-addf-0aa89ab29f151.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
+TRACKING = """
 <!-- Travelpayouts Drive tracking -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
   (function () {
@@ -284,7 +283,6 @@ def page_head(title, canonical, desc, og_desc, schemas_inline, depth=2):
     schemas_html = "\n".join(f'<script type="application/ld+json">{s}</script>' for s in schemas_inline)
     return f"""<head>
     <meta charset="utf-8">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4428529474445353" crossorigin="anonymous"></script>
     <title>{title}</title>
     <link rel="canonical" href="{canonical}">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2083,7 +2081,6 @@ def write_redirect(old_dir, new_url, label):
     (old_dir / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4428529474445353" crossorigin="anonymous"></script>
 <title>Moved — {html.escape(label)} | The Mutapa Times</title>
 <link rel="canonical" href="{new_url}">
 <meta name="robots" content="noindex, follow">
