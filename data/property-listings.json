@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T05:57:02.868226+00:00",
+  "fetched_at": "2026-12-25T13:42:54.858008+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -140,7 +140,7 @@
     },
     {
       "title": "*Back On The Market 5-Bedroom Family Home For Sale",
-      "url": "https://www.property.co.zw/for-sale/townhouses-syr261280",
+      "url": "https://www.property.co.zw/for-sale/houses-syr261280",
       "price": "USD 155,000",
       "location": "Madokero Estate, Harare West",
       "image": "https://www.property.co.zw/uploadedfiles/35/93/aa/3593aa65-33ca-4118-95b0-560d76f3c028_thumbnail591.webp",
@@ -402,6 +402,6 @@
       "baths": "3"
     }
   ],
-  "rentals_fetched_at": "2026-12-25T05:57:04.132240+00:00",
+  "rentals_fetched_at": "2026-12-25T13:42:57.371283+00:00",
   "rentals_source": "https://www.property.co.zw/houses-for-rent"
 }
