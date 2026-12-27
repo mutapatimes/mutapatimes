@@ -22,6 +22,7 @@ PUBLIC = 'https://mutapatimes.com/img/social/2026-w53/'
 SITE = 'https://mutapatimes.com/articles/'
 UP = MT + 'img/uploads/'
 IMG = lambda p: Image.open(MT + p.lstrip('/'))
+BWI = lambda p: IMG(p).convert('L').convert('RGB')
 
 FILMS_URL = SITE + '2026-12-22-holiday-films-zimbabwean-household-prime-video.html'
 MWANA_URL = SITE + '2026-12-24-mwana-group-withdraws-zeex-listing.html'
@@ -146,7 +147,7 @@ YEAR = {  # key: (render fn, caption, url)
     'crypto': (lambda: big_figure_at('US$500', 'Crypto firms in Zimbabwe must register with the FIU each year', 'It is the country\u2019s first full framework for virtual assets, and a shift from the 2018 banking ban.', 'Saturday 13 June 2026', 'Most read in 2026'),
                'Crypto firms in Zimbabwe must now register each year with the Financial Intelligence Unit and pay a US$500 fee. We explained the new rules in June.',
                SITE + '2026-06-13-zimbabwe-crypto-regulation-fiu-registration.html'),
-    'rumbi': (lambda: photo_overlay(IMG('/img/uploads/dr-rumbi/lead.jpg'), 'Meet Dr Rumbi', 'Most read in 2026', (0.5, 0.3),
+    'rumbi': (lambda: photo_overlay(BWI('/img/uploads/dr-rumbi/lead.jpg'), 'Meet Dr Rumbi', 'Most read in 2026', (0.5, 0.3),
                                     sub='The Zimbabwean-British doctor who founded the women\u2019s health venture Glacie Health.'),
               'An afternoon at the Wellcome Collection with Dr Rumbi Mutenga, the Zimbabwean-British doctor who founded Glacie Health. One of our favourite interviews of 2026.',
               SITE + '2026-07-31-meet-dr-rumbi-glacie-health.html'),
@@ -167,16 +168,14 @@ YEAR = {  # key: (render fn, caption, url)
     'zimplats': (lambda: big_figure_at('US$99m', 'Zimbabwe\u2019s settlement with Zimplats eased an export-payment bottleneck', 'It also raised a harder question about the weaknesses behind the delays.', 'Monday 7 September 2026', 'Most read in 2026'),
                  'Zimbabwe\u2019s US$99 million settlement with Zimplats eased an export-payment bottleneck. Our September analysis looked at what it exposed.',
                  SITE + '2026-09-07-zimbabwes-us-99m-zimplats-deal-solves-one-problem-but-exposes-a-bigger-one.html'),
-    'pensions': (lambda: photo_overlay(IMG('/img/uploads/seczim-q3-2026/market-screen.jpg'), 'Pension funds bought 82% of the shares settled on the ZSE', 'Most read in 2026', (0.5, 0.5),
-                                       'Photo: Daniel / Unsplash', 'Foreign holdings in custody fell by about three-quarters between July and September.'),
+    'pensions': (lambda: big_figure_at('82%', 'Pension funds bought 82% of the shares settled on the ZSE', 'Foreign holdings in custody fell by about three-quarters between July and September.', 'Wednesday 16 December 2026', 'Most read in 2026'),
                  'Pension funds bought 82% of the shares settled on the ZSE between July and September, while foreign holdings fell by about three-quarters, according to SECZim.',
                  SITE + '2026-12-16-pension-funds-buy-as-foreign-money-leaves-zse.html'),
     'hyatt': (lambda: photo_overlay(IMG('/img/articles/hyatt-meikles/pool.jpg'), 'Hyatt Regency Harare The Meikles review', 'Most read in 2026', (0.5, 0.5),
                                     'Hyatt Regency Harare The Meikles', 'The 1915 hotel on Africa Unity Square gets five stars.'),
               'The Meikles opened on Africa Unity Square in 1915. Our review of Hyatt Regency Harare The Meikles gave it five stars.',
               SITE + '2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html'),
-    'generation': (lambda: photo_overlay(IMG('/img/uploads/new-generation/three-educators.jpg'), 'Zimbabwe\u2019s new generation of financial educators', 'Most read in 2026', (0.5, 0.3),
-                                         sub='Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga.'),
+    'generation': (lambda: type_card('Zimbabwe\u2019s new generation of financial educators', 'Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga teach young Zimbabweans how money works.', '', 'Most read in 2026'),
                    'Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga teach young Zimbabweans how money works, on their phones and in their own words.',
                    GEN_URL),
     'mwana': (lambda: photo_overlay(IMG('/img/uploads/mwana-zeex-withdrawal/building.jpg'), 'Mwana founder says \u2018all our plans and targets are still in play\u2019', 'Most read in 2026', (0.62, 0.5), 'Photo: Mwana Group'),
@@ -186,7 +185,7 @@ YEAR = {  # key: (render fn, caption, url)
 MWANA = [
     (lambda: photo_overlay(IMG('/img/uploads/mwana-zeex-withdrawal/building.jpg'), 'Mwana founder says \u2018all our plans and targets are still in play\u2019', 'Exclusive', (0.62, 0.5), 'Photo: Mwana Group'),
      'Mwana Group withdrew its US$1 million ZEEX offer on 24 December. Founder Kudakwashe Mutenda told us the plans are unchanged, and the company will raise the money privately.'),
-    (lambda: quote('All our plans and targets are still in play.', 'Kudakwashe Mutenda', 'Founder and managing director, Mwana Group', IMG('/img/uploads/mwana-zeex-withdrawal/mutenda.jpg')),
+    (lambda: photo_quote(BWI('/img/uploads/mwana-zeex-withdrawal/mutenda.jpg'), 'All our plans and targets are still in play.', 'Kudakwashe Mutenda', 'Founder and managing director, Mwana Group', (0.5, 0.2)),
      'Kudakwashe Mutenda spoke to us hours after Mwana Group withdrew its ZEEX offer.'),
     (lambda: paper_engraved(IMG('/img/uploads/mwana-zeex-withdrawal/factory.jpg'), 'The only filter maker in Zimbabwe with its own brand', 'Mwana makes filters for trucks and farm machinery in Msasa, and already exports some to neighbouring countries.', (0.5, 0.5), 'Mwana Group'),
      'Mwana Group makes filters for trucks and farm machinery in Msasa, and sells to transport firms, manufacturers, farms and mines.'),
@@ -257,6 +256,32 @@ SCHED = [
     (D(1, 2, '08:30'), 'art4'), (D(1, 2, '10:00'), 'film8'), (D(1, 2, '12:30'), 'year:zimplats'), (D(1, 2, '15:00'), 'film9'), (D(1, 2, '18:00'), 'year:pensions'), (D(1, 2, '20:00'), 'hyatt2'),
     (D(1, 3, '10:00'), 'film10'), (D(1, 3, '12:30'), 'recap'), (D(1, 3, '15:00'), 'art5'), (D(1, 3, '17:00'), 'hyatt3'),
 ]
+
+# Grid layout. The Instagram grid is laid out like a front page: every row of three mirrors itself,
+# and loud cards (R red, F colour photo) alternate with quiet ones (P black-and-white portrait,
+# N newspaper) in a checkerboard. Rows run R P R / N F N / F N F / P R P. A row is posted in the
+# order left-edge type, centre, right-edge type. The grid is whole whenever the count of posts
+# since the first one is a multiple of three, so the week runs 1 post tonight, 5 on Monday, then 6 a day.
+ROWS = ['RPR', 'NFN', 'FNF', 'PRP']
+KIND = {'R': ['reel:films', 'reel:year', 'year:crypto', 'year:vfex', 'year:generation', 'mwana4', 'year:byd', 'year:zimplats', 'year:pensions', 'hyatt2', 'recap'],
+        'N': ['film1', 'film2', 'film3', 'mwana3'] + [f'film{i}' for i in range(4, 11)],
+        'F': ['mwana1', 'year:venice', 'year:ruka', 'year:airzim', 'year:walesbonner', 'year:hyatt', 'mwana5', 'year:catala', 'hyatt1', 'hyatt3'],
+        'P': ['gen1', 'mwana2', 'gen2', 'year:rumbi', 'art1', 'gen3', 'art2', 'art3', 'art4', 'art5']}
+DAY = ['08:00', '10:00', '12:30', '15:00', '17:30', '19:30']
+SLOTS = [D(12, 27, '23:00')] + [D(12, 28, t) for t in DAY if t != '15:00'] + \
+        [D(m, d, t) for m, d in [(12, 29), (12, 30), (12, 31), (1, 1), (1, 2), (1, 3)] for t in DAY]
+
+
+def curate(sched):
+    keys = sorted(k for _, k in sched)
+    q = {t: list(ks) for t, ks in KIND.items()}
+    assert sorted(sum(q.values(), [])) == keys, set(keys) ^ set(sum(q.values(), []))
+    pattern = ''.join(ROWS[i % 4] for i in range(len(SLOTS) // 3))
+    assert len(pattern) == len(SLOTS) == len(keys)
+    return [(when, q[t].pop(0)) for when, t in zip(SLOTS, pattern)]
+
+
+SCHED = curate(SCHED)
 
 TAGS = {'film': '#Zimbabwe #Film', 'year': '#Zimbabwe', 'mwana': '#Zimbabwe #ZEEX', 'gen': '#Zimbabwe #PersonalFinance', 'reel': '#Zimbabwe', 'hyatt': '#Zimbabwe #Harare', 'art': '#Zimbabwe #BiennaleArte2026', 'recap': '#Zimbabwe'}
 RECAP = ['venice', 'ruka', 'rumbi', 'walesbonner', 'vfex', 'catala', 'pensions', 'hyatt', 'generation']
