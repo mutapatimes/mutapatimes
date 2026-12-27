@@ -258,14 +258,14 @@ SCHED = [
 ]
 
 # Grid layout. The Instagram grid is laid out like a front page: every row of three mirrors itself,
-# and loud cards (R red, F colour photo) alternate with quiet ones (P black-and-white portrait,
-# N newspaper) in a checkerboard. Rows run R P R / N F N / F N F / P R P. A row is posted in the
+# R red, F colour photo, P black-and-white portrait, N newspaper. A row is posted in the
 # order left-edge type, centre, right-edge type. The grid is whole whenever the count of posts
 # since the first one is a multiple of three, so the week runs 1 post tonight, 5 on Monday, then 6 a day.
-ROWS = ['RPR', 'NFN', 'FNF', 'PRP']
-KIND = {'R': ['reel:films', 'reel:year', 'year:crypto', 'year:vfex', 'year:generation', 'mwana4', 'year:byd', 'year:zimplats', 'year:pensions', 'hyatt2', 'recap'],
+# Rows with red alternate with rows without it, so no two neighbouring rows both have red.
+ROWS = ['RPR', 'NFN', 'RNR', 'PFP', 'RPR', 'NFN', 'RNR', 'PFP', 'NRN', 'FPF', 'PRP', 'FNF', 'NRN', 'FPF']
+KIND = {'R': ['reel:films', 'reel:year', 'year:crypto', 'year:vfex', 'year:generation', 'year:zimplats', 'mwana4', 'year:byd', 'year:pensions', 'hyatt2', 'recap'],
         'N': ['film1', 'film2', 'film3', 'mwana3'] + [f'film{i}' for i in range(4, 11)],
-        'F': ['mwana1', 'year:venice', 'year:ruka', 'year:airzim', 'year:walesbonner', 'year:hyatt', 'mwana5', 'year:catala', 'hyatt1', 'hyatt3'],
+        'F': ['mwana1', 'year:venice', 'year:ruka', 'year:hyatt', 'mwana5', 'hyatt1', 'year:airzim', 'year:walesbonner', 'year:catala', 'hyatt3'],
         'P': ['gen1', 'mwana2', 'gen2', 'year:rumbi', 'art1', 'gen3', 'art2', 'art3', 'art4', 'art5']}
 DAY = ['08:00', '10:00', '12:30', '15:00', '17:30', '19:30']
 SLOTS = [D(12, 27, '23:00')] + [D(12, 28, t) for t in DAY if t != '15:00'] + \
@@ -276,7 +276,7 @@ def curate(sched):
     keys = sorted(k for _, k in sched)
     q = {t: list(ks) for t, ks in KIND.items()}
     assert sorted(sum(q.values(), [])) == keys, set(keys) ^ set(sum(q.values(), []))
-    pattern = ''.join(ROWS[i % 4] for i in range(len(SLOTS) // 3))
+    pattern = ''.join(ROWS)
     assert len(pattern) == len(SLOTS) == len(keys)
     return [(when, q[t].pop(0)) for when, t in zip(SLOTS, pattern)]
 
