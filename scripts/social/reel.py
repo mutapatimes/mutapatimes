@@ -175,16 +175,32 @@ def render(segments, out, tr=0.4):
     return out
 
 
+def cover_slide(big, line, small, ico):
+    """Red title card. It is the reel's first frame, so Instagram uses it as the grid cover."""
+    im = RED_BG.copy(); d = ImageDraw.Draw(im)
+    C = _fr.CREAM
+    f = font('serif', 150, 900)
+    while max(d.textlength(w, font=f) for w in big.split('\n')) > W - 2 * M - 120 and f.size > 80:
+        f = font('serif', f.size - 6, 900)
+    y = 760
+    for ln in big.split('\n'):
+        d.text((W // 2, y), ln, font=f, fill=C, anchor='ma'); y += int(f.size * 1.1)
+    d.text((W // 2, y + 30), line, font=font('italic', 64), fill=C, anchor='ma')
+    d.text((W // 2, 620), small, font=font('sans', 30, 500), fill=C, anchor='ma')
+    im = _fr.frame(im, C, C, ico, C, inset=110)
+    return lambda t: im
+
+
 def build_all(out_dir):
     from week_2026_53 import FILMS
-    films = [(3.0, cold_open('Holiday films', 'Ten with a Zimbabwean link'))]
+    films = [(1.2, cover_slide('Holiday\nfilms', 'with a Zimbabwean link', 'Ten to watch', 'travel')), (3.0, cold_open('Holiday films', 'Ten with a Zimbabwean link'))]
     for i, (poster, title, meta, line, avail) in enumerate(FILMS):
         films.append((3.4, poster_slide(poster, i + 1, title, line, 3.4)))
     films.append((2.0, end_card()))
     render(films, os.path.join(out_dir, 'reel-films.mp4'))
 
     I = lambda p: Image.open(MT + p.lstrip('/'))
-    year = [(3.0, cold_open('Most read', 'Our stories of 2026'))]
+    year = [(1.2, cover_slide('2026', 'Our most read stories', 'The Mutapa Times', 'briefing')), (3.0, cold_open('Most read', 'Our stories of 2026'))]
     for img, focus, title in [
         ('/img/uploads/venice-biennale-shumba-maasai.jpg', (0.5, 0.35), 'Shumba Maasai in Venice'),
         ('/img/uploads/ruka-launch/media/community.jpg', (0.5, 0.4), 'Henkel Ventures co-leads Ruka\u2019s US$4.5m round'),
