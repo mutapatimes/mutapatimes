@@ -112,7 +112,7 @@ def cover():
           <strong>By Tendai Kuwanda</strong>
           <p>Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027.</p>
         </div>
-        <img src="/img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg" alt="Kudakwashe Mutenda, founder of Mwana Group" fetchpriority="high">
+        <img src="/img/uploads/mwana-zeex-withdrawal/building.jpg" alt="Mwana Group's building in Msasa, Harare" fetchpriority="high">
       </a>
     </section>"""
 
