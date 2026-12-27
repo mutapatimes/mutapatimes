@@ -4,8 +4,8 @@ seo_title: "Exclusive: Mwana Founder on the ZEEX Withdrawal and Private Placemen
 date: 2026-12-24T12:00:00.000Z
 author: Tendai Kuwanda
 category: Business
-image: /img/uploads/mwana-zeex-withdrawal/mutenda.jpg
-og_image: /img/uploads/mwana-zeex-withdrawal/og-mutenda.jpg
+image: /img/uploads/mwana-zeex-withdrawal/building.jpg
+og_image: /img/uploads/mwana-zeex-withdrawal/og-building.jpg
 summary: "Kudakwashe Mutenda says Mwana Group's plans are unchanged after its US$1 million ZEEX offer fell short. New filter equipment arrives in January and the first tractors are due early in 2027."
 meta_description: "Mwana Group has withdrawn its US$1 million ZEEX offer and will raise growth capital through private placements. Its founder says new filter equipment arrives in January and the first tractors in early 2027."
 featured: true
@@ -15,13 +15,20 @@ spotlight: false
 feature_story: true
 draft: false
 longform: true
-hero_image_credit: "Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group"
+hero_image_credit: "Mwana Group in Msasa, Harare. Photo: Mwana Group"
 hero_layout: full
 read_minutes: 5
 ---
 "All our plans and targets are still in play," Kudakwashe Mutenda, founder and managing director of Mwana Group, told The Mutapa Times, hours after the company withdrew its US$1 million offer on the Zimbabwe Entrepreneurship Exchange (ZEEX).
 
 In a notice dated 24 December, the board said subscriptions had come in below US$500,000, short of what it needed to start the work the offer was meant to fund, and that investors would get their money back in full. Mutenda said Mwana would now raise the money privately. "We couldn't raise the money publicly, so we opted for private placements, where we already have some promising leads," he said.
+
+<figure class="ed-figure ed-wide">
+  <div class="ed-media">
+    <img src="/img/uploads/mwana-zeex-withdrawal/mutenda-wide.jpg" alt="Kudakwashe Mutenda, founder and managing director of Mwana Group" loading="lazy">
+  </div>
+  <figcaption>Kudakwashe Mutenda, founder and managing director of Mwana Group. Photo: Mwana Group</figcaption>
+</figure>
 
 Mwana was set to be the first company on ZEEX, which Finance Minister Mthuli Ncube announced in July for small and growing businesses. It offered 20 million new shares at 5 US cents each, 10.88% of the enlarged company, with a minimum of US$100. The offer opened on 2 November and was extended by 21 days so that investors in the <span data-no-autolink>diaspora</span>, whose route in was approved only on 24 November, could take part. In its notice the board said some investors had questioned the valuation and forecasts, and worried the shares would be hard to trade. Commentators on X noted that many investors were still learning what ZEEX was. The board thanked its investors and ZSE Holdings for their support.
 
