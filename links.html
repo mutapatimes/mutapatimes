@@ -132,7 +132,6 @@
       <!-- Recent posts grid — pulls bio-grid.json populated by generate_rss.py -->
       <section class="links-grid-section">
         <h2 class="links-section-title">From the grid</h2>
-        <p class="links-section-deck">Tap any card to read the full story or open the page.</p>
         <div class="links-grid" id="linksGrid">
           <p class="links-loading">Loading recent posts&hellip;</p>
         </div>
@@ -149,7 +148,7 @@
     <script>
       // Inline render — small enough to keep here, avoids an extra fetch
       // for the script. The grid data is in /data/bio-grid.json which
-      // generate_rss.py refreshes on every cron tick.
+      // scripts/social week scripts write it; each tile appears once its post time has passed.
       (function () {
         var grid = document.getElementById('linksGrid');
         if (!grid) return;
@@ -188,7 +187,8 @@
             return r.json();
           })
           .then(function (data) {
-            var tiles = (data && data.tiles) || [];
+            var now = new Date();
+            var tiles = ((data && data.tiles) || []).filter(function (t) { return !t.pubDate || new Date(t.pubDate) <= now; });
             if (!tiles.length) {
               grid.innerHTML = '<p class="links-loading">Nothing posted yet. Check back soon.</p>';
               return;

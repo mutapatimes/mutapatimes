@@ -3,6 +3,7 @@ import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ink import *
 from formats import MT
+import frame as _fr
 
 W, H, FPS = 1080, 1920, 30
 M = 80
@@ -10,6 +11,7 @@ TOP, BOT = 250, 1920 - 360
 UP = MT + 'img/uploads/'
 WHITE = (255, 255, 255)
 PAPER_BG = grain(Image.new('RGB', (W, H), PAPER), 4)
+RED_BG = grain(Image.new('RGB', (W, H), WINE), 5)
 
 
 def ease(t):
@@ -114,30 +116,26 @@ def photo_slide(img, focus, label, title, dur):
         fr = src.crop((ox, oy, ox + W, oy + H))
         a = np.asarray(fr).astype(np.float32) * (1 - shade[..., None])
         im = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(im)
-        wordmark(d, (M, TOP - 100), 46, fill=WHITE)
         f = font('serif', 78, 400)
         lines = wrap(d, title, f, W - 2 * M); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.08)
         y = BOT - len(lines) * lh
-        d.rectangle((M, y - 96, M + 64, y - 90), fill=WINE)
         d.text((M, y - 78), label, font=font('italic', 40), fill=WHITE)
         reveal(d, title, f, M, y, W - 2 * M, t, 0.25, WHITE, (40, 36, 36))
-        return im
+        return _fr.frame(im, inset=110)
     return fn
 
 
 def figure_slide(fig, line, dur):
     def fn(t):
-        im = PAPER_BG.copy(); d = ImageDraw.Draw(im)
-        wordmark(d, (M, TOP - 100), 46); d.line((M, TOP - 28, W - M, TOP - 28), fill=INK, width=2)
-        d.text((M, TOP + 30), 'Our 2026', font=font('italic', 44), fill=WINE)
+        im = RED_BG.copy(); d = ImageDraw.Draw(im)
+        d.text((M + 40, TOP + 30), 'Most read in 2026', font=font('italic', 44), fill=_fr.CREAM)
         size = 300
-        while d.textlength(fig, font=font('serif', size, 900)) > W - 2 * M and size > 120:
+        while d.textlength(fig, font=font('serif', size, 900)) > W - 2 * M - 80 and size > 120:
             size -= 8
         p = seg(t, 0.1, 0.7)
-        d.text((M - 8, 640 + (1 - p) * 40), fig, font=font('serif', size, 900), fill=mix(PAPER, INK, p))
-        d.rectangle((M, 1040, M + int(120 * seg(t, 0.5, 0.9)), 1046), fill=WINE)
-        reveal(d, line, font('serif', 60, 700), M, 1090, W - 2 * M, t, 0.7, INK, PAPER)
-        return im
+        d.text((M + 32, 640 + (1 - p) * 40), fig, font=font('serif', size, 900), fill=mix(WINE, _fr.CREAM, p))
+        reveal(d, line, font('serif', 60, 700), M + 40, 1060, W - 2 * M - 80, t, 0.7, _fr.CREAM, WINE)
+        return _fr.frame(im, _fr.CREAM, _fr.CREAM, None, _fr.CREAM, inset=110)
     return fn
 
 
@@ -186,7 +184,7 @@ def build_all(out_dir):
     render(films, os.path.join(out_dir, 'reel-films.mp4'))
 
     I = lambda p: Image.open(MT + p.lstrip('/'))
-    year = [(3.0, cold_open('Our 2026', 'Stories from our year'))]
+    year = [(3.0, cold_open('Most read', 'Our stories of 2026'))]
     for img, focus, title in [
         ('/img/uploads/venice-biennale-shumba-maasai.jpg', (0.5, 0.35), 'Shumba Maasai in Venice'),
         ('/img/uploads/ruka-launch/media/community.jpg', (0.5, 0.4), 'Henkel Ventures co-leads Ruka\u2019s US$4.5m round'),
@@ -194,7 +192,7 @@ def build_all(out_dir):
         ('/img/uploads/dr-rumbi/lead.jpg', (0.28, 0.3), 'Meet Dr Rumbi'),
         ('/img/articles/wales-bonner/grace-wales-bonner-liz-johnson-artur.jpg', (0.5, 0.25), 'Grace Wales Bonner is African design\u2019s greatest advocate'),
     ]:
-        year.append((3.4, photo_slide(I(img), focus, 'Our 2026', title, 3.4)))
+        year.append((3.4, photo_slide(I(img), focus, 'Most read in 2026', title, 3.4)))
     year.append((3.4, figure_slide('US$8bn', 'The VFEX passed US$8 billion in market value', 3.4)))
     for img, focus, title in [
         ('/img/uploads/catala-warriors-jersey.jpg', (0.5, 0.45), 'Spaniard Catal\u00e1 handed the Warriors, and a ten-year promise'),
@@ -202,6 +200,6 @@ def build_all(out_dir):
         ('/img/uploads/new-generation/three-educators.jpg', (0.5, 0.3), 'Zimbabwe\u2019s new generation of financial educators'),
         ('/img/uploads/mwana-zeex-withdrawal/building.jpg', (0.62, 0.5), 'Mwana founder says \u2018all our plans and targets are still in play\u2019'),
     ]:
-        year.append((3.4, photo_slide(I(img), focus, 'Our 2026', title, 3.4)))
+        year.append((3.4, photo_slide(I(img), focus, 'Most read in 2026', title, 3.4)))
     year.append((2.2, end_card('Thank you for reading')))
     render(year, os.path.join(out_dir, 'reel-year.mp4'))

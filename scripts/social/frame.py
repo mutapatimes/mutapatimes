@@ -28,7 +28,8 @@ def icon(name, size, color=None):
     return Image.fromarray(rgba.astype(np.uint8), 'RGBA')
 
 
-def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, width=2):
+def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, width=2, inset=None):
+    FI = inset or globals()['FI']
     d = ImageDraw.Draw(im); w, h = im.size; cx = w // 2
     f = font('italic', 44, 400); tw = d.textlength('The Mutapa Times', font=f); gap = 26
     d.line((FI, FI, cx - tw / 2 - gap, FI), fill=line, width=width)

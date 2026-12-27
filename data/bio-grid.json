@@ -1,486 +1,822 @@
 {
-  "fetched_at": "2026-12-20T16:43:07+00:00",
-  "count": 60,
-  "tiles": [
-    {
-      "kind": "news",
-      "title": "Zimbabwe’s biggest bank says it closed SA office ‘voluntarily’",
-      "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwes-biggest-bank-says-it-closed-sa-office-voluntarily",
-      "image": "https://mutapatimes.com/img/cards/news/38540fa3f465.png",
-      "pubDate": "2026-12-20T13:04:16+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Graeme Cremer retires from all cricket",
-      "link": "https://mutapatimes.com/articles/2026-12-20-graeme-cremer-retires-from-all-cricket",
-      "image": "https://mutapatimes.com/img/cards/news/e48682569350.png",
-      "pubDate": "2026-12-20T04:40:58+00:00",
-      "category": "Sport"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwean Whizkid Shines In Australia With 98.4 ATAR, Becomes College Dux",
-      "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwean-whizkid-shines-in-australia-with-984-atar-becomes",
-      "image": "https://mutapatimes.com/img/cards/news/683bc3809adf.png",
-      "pubDate": "2026-12-20T04:39:39+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwean Whizkid Shines In Australia With 98.4 ATAR, Becomes College Dux",
-      "link": "https://mutapatimes.com/news/2026-12-20-zimbabwean-whizkid-shines-in-australia-with-98-4-atar-becomes-college-dux-d07852",
-      "image": "https://mutapatimes.com/img/cards/news/5de7b12d36e8.png",
-      "pubDate": "2026-12-20T04:39:39+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "news",
-      "title": "ZIFA PAYS TRIBUTE TO FORMER PSL CHIEF CASHIER KAMANGA",
-      "link": "https://mutapatimes.com/articles/2026-12-20-zifa-pays-tribute-to-former-psl-chief-cashier-kamanga",
-      "image": "https://mutapatimes.com/img/cards/news/1db4c3f692be.png",
-      "pubDate": "2026-12-20T04:39:07+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Glass half-full: Chirengende’s whirlwind rugby year",
-      "link": "https://mutapatimes.com/articles/2026-12-20-glass-half-full-chirengendes-whirlwind-rugby-year",
-      "image": "https://mutapatimes.com/img/cards/news/3fcde79b345a.png",
-      "pubDate": "2026-12-20T04:33:27+00:00",
-      "category": "Sport"
-    },
-    {
-      "kind": "news",
-      "title": "Glass half-full: Chirengende’s whirlwind rugby year",
-      "link": "https://mutapatimes.com/news/2026-12-20-glass-half-full-chirengende-s-whirlwind-rugby-year-9d8246",
-      "image": "https://mutapatimes.com/img/cards/news/b3688ffa8c84.png",
-      "pubDate": "2026-12-20T04:33:27+00:00",
-      "category": "Sports"
-    },
-    {
-      "kind": "news",
-      "title": "The Greek /Hellenic community of Zimbabwe",
-      "link": "https://mutapatimes.com/articles/2026-12-20-the-greek-hellenic-community-of-zimbabwe",
-      "image": "https://mutapatimes.com/img/cards/news/7f1a1329f519.png",
-      "pubDate": "2026-12-20T04:30:59+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Investing in basic cattle handling facilities: A guide for Zimbabwe’s smallholder farmers! Talking Farming",
-      "link": "https://mutapatimes.com/articles/2026-12-20-investing-in-basic-cattle-handling-facilities-a-guide-for-zi",
-      "image": "https://mutapatimes.com/img/cards/news/e993d4a4430b.png",
-      "pubDate": "2026-12-20T04:30:45+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Kim Jayde’s Christmas wish? Family, food and leaving bad vibes behind",
-      "link": "https://mutapatimes.com/articles/2026-12-20-kim-jaydes-christmas-wish-family-food-and-leaving-bad-vibes",
-      "image": "https://mutapatimes.com/img/cards/news/55c2a6bda7ad.png",
-      "pubDate": "2026-12-20T04:27:10+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "Kim Jayde’s Christmas wish? Family, food and leaving bad vibes behind",
-      "link": "https://mutapatimes.com/news/2026-12-20-kim-jayde-s-christmas-wish-family-food-and-leaving-bad-vibes-behind-968839",
-      "image": "https://mutapatimes.com/img/cards/news/5bd8e87c6e6c.png",
-      "pubDate": "2026-12-20T04:27:10+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "news",
-      "title": "How Young Zimbabweans Are Building Successful Careers Despite High Unemployment Rates",
-      "link": "https://mutapatimes.com/articles/2026-12-20-how-young-zimbabweans-are-building-successful-careers-despit",
-      "image": "https://mutapatimes.com/img/cards/news/4ff4dfa45e67.png",
-      "pubDate": "2026-12-20T04:24:01+00:00",
-      "category": "Business"
-    },
-    {
-      "kind": "news",
-      "title": "How Young Zimbabweans Are Building Successful Careers Despite High Unemployment Rates",
-      "link": "https://mutapatimes.com/news/2026-12-20-how-young-zimbabweans-are-building-successful-careers-despite-high-unemployment-3d34bb",
-      "image": "https://mutapatimes.com/img/cards/news/ca2c808b37c5.png",
-      "pubDate": "2026-12-20T04:24:01+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe attains WHO’s highest medicines, vaccines regulatory status",
-      "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwe-attains-whos-highest-medicines-vaccines-regulatory",
-      "image": "https://mutapatimes.com/img/cards/news/114d2364abea.png",
-      "pubDate": "2026-12-20T04:22:41+00:00",
-      "category": "Health"
-    },
-    {
-      "kind": "news",
-      "title": "Zimbabwe attains WHO’s highest medicines, vaccines regulatory status",
-      "link": "https://mutapatimes.com/news/2026-12-20-zimbabwe-attains-who-s-highest-medicines-vaccines-regulatory-status-e9b166",
-      "image": "https://mutapatimes.com/img/cards/news/b0c262c2eff6.png",
-      "pubDate": "2026-12-20T04:22:41+00:00",
-      "category": "News"
-    },
-    {
-      "kind": "economy",
-      "title": "Zim current account 2025 Q4: $821M. Trailing four quarters: $1.9B.",
-      "link": "https://mutapatimes.com/economy?d=2026-12-20",
-      "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-20",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Economy"
-    },
-    {
-      "kind": "fx",
-      "title": "Zim FX snapshot 20 Dec 2026: 1 USD = 26.35 ZWG · best from UK £100 → $124.78 via Wise",
-      "link": "https://mutapatimes.com/fx?d=2026-12-20",
-      "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-20",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "FX"
-    },
-    {
-      "kind": "weather",
-      "title": "Zim weather 20 Dec: Harare light drizzle · high 33° / low 21°",
-      "link": "https://mutapatimes.com/weather?d=2026-12-20",
-      "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-20",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Weather"
-    },
-    {
-      "kind": "jobs",
-      "title": "Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)",
-      "link": "https://mutapatimes.com/jobs#junior-social-media-assistant",
-      "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-social-media-assistant.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Internship"
-    },
-    {
-      "kind": "jobs",
-      "title": "Junior Editorial Coordinator — The Mutapa Times (Remote · 3 days/week · 3 months)",
-      "link": "https://mutapatimes.com/jobs#junior-editorial-coordinator",
-      "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-editorial-coordinator.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Internship"
-    },
-    {
-      "kind": "jobs",
-      "title": "Junior Data Analyst — The Mutapa Times (Remote · 3 days/week · 3 months)",
-      "link": "https://mutapatimes.com/jobs#junior-data-analyst",
-      "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-data-analyst.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Internship"
-    },
-    {
-      "kind": "jobs",
-      "title": "Business Development Associate — The Mutapa Times (Remote · 3 days/week · 3 months)",
-      "link": "https://mutapatimes.com/jobs#business-development-associate",
-      "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Internship"
-    },
-    {
-      "kind": "jobs",
-      "title": "CeSHHAR Zimbabwe — Field Research Officer",
-      "link": "https://vacancymail.co.zw/jobs/field-research-officer-70659/",
-      "image": "https://mutapatimes.com/img/cards/jobs/c47f6e135c52.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CeSHHAR Zimbabwe — Clinical Research Assistant- Data Collection",
-      "link": "https://vacancymail.co.zw/jobs/clinical-research-assistant-data-collection-70658/",
-      "image": "https://mutapatimes.com/img/cards/jobs/5d6c90583153.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CeSHHAR Zimbabwe — Clinical Research Coordinator",
-      "link": "https://vacancymail.co.zw/jobs/clinical-research-coordinator-70657/",
-      "image": "https://mutapatimes.com/img/cards/jobs/fd03a2d126f1.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CeSHHAR Zimbabwe — Research Nurse- Midwife x7",
-      "link": "https://vacancymail.co.zw/jobs/research-nurse-midwife-x7-70656/",
-      "image": "https://mutapatimes.com/img/cards/jobs/68fef5e5f812.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Loans Clerk",
-      "link": "https://vacancymail.co.zw/jobs/loans-clerk-70655/",
-      "image": "https://mutapatimes.com/img/cards/jobs/9195ed92c0e4.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Laptop Repair, Refurbishment & Quality Control Technician",
-      "link": "https://vacancymail.co.zw/jobs/laptop-repair-refurbishment-quality-control-technician-70654/",
-      "image": "https://mutapatimes.com/img/cards/jobs/9cce51f8a698.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Associated Belts and Bearings — Systems Administrator-Junior / Middle-Level",
-      "link": "https://vacancymail.co.zw/jobs/systems-administrator-junior-middle-level-70653/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e327c48d5f08.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Royal Villah Lodge — Bartender",
-      "link": "https://vacancymail.co.zw/jobs/bartender-70652/",
-      "image": "https://mutapatimes.com/img/cards/jobs/b8da541ebc1f.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Adult RApe Clinic — Media and Communications Officer",
-      "link": "https://vacancymail.co.zw/jobs/media-and-communications-officer-70651/",
-      "image": "https://mutapatimes.com/img/cards/jobs/4e177f31cfa9.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Maranatha Preparatory Schools — Grade 6 & 7 Teacher (Zimsec & Cambridge)",
-      "link": "https://vacancymail.co.zw/jobs/grade-6-7-teacher-zimsec-cambridge-70650/",
-      "image": "https://mutapatimes.com/img/cards/jobs/fb219840ec6a.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Development Aid from People to People Zimbabwe(DAPP) — INVITATION TO TENDER (ITT) SUPPLY AND DELIVERY OF ONE (1) GOODS TRANSPORT VAN / BOX VAN",
-      "link": "https://vacancymail.co.zw/jobs/invitation-to-tender-itt-supply-and-delivery-of-one-1-goods-transport-van-box-van-70649/",
-      "image": "https://mutapatimes.com/img/cards/jobs/c78fefa3f0e3.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "BOOST Fellowship — Career Opportunity for Recent Graduates - Enactus Zimbabwe Alumni (Psychology, Sociology and Business Management)",
-      "link": "https://vacancymail.co.zw/jobs/career-opportunity-for-recent-graduates-enactus-zimbabwe-alumni-psychology-sociology-and-business-management-70648/",
-      "image": "https://mutapatimes.com/img/cards/jobs/420eade788c0.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Cake Fairy ~~ 0 — Cake Decorator (Cake Fairy Byo)",
-      "link": "https://vacancymail.co.zw/jobs/cake-decorator-cake-fairy-byo-70647/",
-      "image": "https://mutapatimes.com/img/cards/jobs/c8213f4251b5.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Cresta Hotels — Culinary Arts Graduate Trainee",
-      "link": "https://vacancymail.co.zw/jobs/culinary-arts-graduate-trainee-70646/",
-      "image": "https://mutapatimes.com/img/cards/jobs/732403082897.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Cresta Hotels — Quality Assurance Graduate Trainee",
-      "link": "https://vacancymail.co.zw/jobs/quality-assurance-graduate-trainee-70645/",
-      "image": "https://mutapatimes.com/img/cards/jobs/66e5c7ea0b02.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Green Fuel — PARKS, GARDENS AND AMENITIES MANAGER",
-      "link": "https://vacancymail.co.zw/jobs/parks-gardens-and-amenities-manager-70644/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e3ab30bb5ae0.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Green Fuel — BOILERMAKERS & WELDERS",
-      "link": "https://vacancymail.co.zw/jobs/boilermakers-welders-70643/",
-      "image": "https://mutapatimes.com/img/cards/jobs/7eeeefaddc39.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sales & Marketing Executives",
-      "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70642/",
-      "image": "https://mutapatimes.com/img/cards/jobs/2d1dbed8aacf.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sales & Marketing Executives",
-      "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70641/",
-      "image": "https://mutapatimes.com/img/cards/jobs/5b306268060c.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Accounting Graduate Trainee",
-      "link": "https://vacancymail.co.zw/jobs/accounting-graduate-trainee-70640/",
-      "image": "https://mutapatimes.com/img/cards/jobs/65099ec9cdb4.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Operations Supervisor",
-      "link": "https://vacancymail.co.zw/jobs/operations-supervisor-70639/",
-      "image": "https://mutapatimes.com/img/cards/jobs/7cbfb3b6d24d.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Khayah Cement Limited — Human Resources Officer",
-      "link": "https://vacancymail.co.zw/jobs/human-resources-officer-70638/",
-      "image": "https://mutapatimes.com/img/cards/jobs/070266729fd3.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "ZIMOCO — Assistant Operations Manager",
-      "link": "https://vacancymail.co.zw/jobs/assistant-operations-manager-70637/",
-      "image": "https://mutapatimes.com/img/cards/jobs/4d34e2cc18ec.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CIMAS — Information System Audit Manager",
-      "link": "https://vacancymail.co.zw/jobs/information-system-audit-manager-70636/",
-      "image": "https://mutapatimes.com/img/cards/jobs/c3bf8c6967c2.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CIMAS — Forensic Officer - Analytics",
-      "link": "https://vacancymail.co.zw/jobs/forensic-officer-analytics-70635/",
-      "image": "https://mutapatimes.com/img/cards/jobs/5b7423a887f0.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Tongaat Hulett — Operations Engineer (Front-End)",
-      "link": "https://vacancymail.co.zw/jobs/operations-engineer-front-end-70634/",
-      "image": "https://mutapatimes.com/img/cards/jobs/45dd95f752df.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "CHARTERED INSTITUTE OF CUSTOMER MANAGEMENT ~~ 0 — Creative marketing specialist / Graphic designer",
-      "link": "https://vacancymail.co.zw/jobs/creative-marketing-specialist-graphic-designer-70633/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e1d27b0a7389.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Driver",
-      "link": "https://vacancymail.co.zw/jobs/driver-70632/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e551706615b3.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Personal Assistant",
-      "link": "https://vacancymail.co.zw/jobs/personal-assistant-70631/",
-      "image": "https://mutapatimes.com/img/cards/jobs/a4927c105c90.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Cake Fairy ~~ 0 — Shop Assistants and Merchandiser (Cake Fairy Byo)",
-      "link": "https://vacancymail.co.zw/jobs/shop-assistants-and-merchandiser-cake-fairy-byo-70630/",
-      "image": "https://mutapatimes.com/img/cards/jobs/d56fe20b5983.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Corporate 24 Hospital Group — General Manager",
-      "link": "https://vacancymail.co.zw/jobs/general-manager-70629/",
-      "image": "https://mutapatimes.com/img/cards/jobs/db3fa39761ab.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Social Media Manager",
-      "link": "https://vacancymail.co.zw/jobs/social-media-manager-70628/",
-      "image": "https://mutapatimes.com/img/cards/jobs/4415abc46d67.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Club Promoters",
-      "link": "https://vacancymail.co.zw/jobs/club-promoters-70627/",
-      "image": "https://mutapatimes.com/img/cards/jobs/6270815f1bcf.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Sandvik — Foreman - Mechanical",
-      "link": "https://vacancymail.co.zw/jobs/foreman-mechanical-70626/",
-      "image": "https://mutapatimes.com/img/cards/jobs/e73566598cda.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "UNOPS - United Nations Office for Project Services — Driver",
-      "link": "https://vacancymail.co.zw/jobs/driver-70625/",
-      "image": "https://mutapatimes.com/img/cards/jobs/0c595b0101c0.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "ZB Financial Holdings Limited — TOPP Graduates",
-      "link": "https://vacancymail.co.zw/jobs/topp-graduates-70624/",
-      "image": "https://mutapatimes.com/img/cards/jobs/36a0111e1ffc.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Peace Security — SHEQ Officer",
-      "link": "https://vacancymail.co.zw/jobs/sheq-officer-70623/",
-      "image": "https://mutapatimes.com/img/cards/jobs/108da8967b68.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    },
-    {
-      "kind": "jobs",
-      "title": "Blackshark Protection Services — SECURITY OFFICER",
-      "link": "https://vacancymail.co.zw/jobs/security-officer-70622/",
-      "image": "https://mutapatimes.com/img/cards/jobs/73ce12a65578.png",
-      "pubDate": "2026-12-19T22:00:00+00:00",
-      "category": "Jobs"
-    }
-  ]
+ "fetched_at": "2026-12-27T20:18:50+00:00",
+ "count": 102,
+ "tiles": [
+  {
+   "kind": "week",
+   "category": "Hotel review",
+   "title": "Hyatt Regency Harare The Meikles review",
+   "link": "https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=hyatt3",
+   "image": "https://mutapatimes.com/img/social/2026-w53/hyatt3.jpg",
+   "pubDate": "2027-01-03T15:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Pardon Mapondera: gone but not forgotten at Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-14-pardon-mapondera-pavilion-of-zimbabwe-venice-biennale.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=art5",
+   "image": "https://mutapatimes.com/img/social/2026-w53/art5.jpg",
+   "pubDate": "2027-01-03T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Our most read stories of 2026",
+   "link": "https://mutapatimes.com/originals.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=recap",
+   "image": "https://mutapatimes.com/img/social/2026-w53/recap-cover.jpg",
+   "pubDate": "2027-01-03T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film10",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film10.jpg",
+   "pubDate": "2027-01-03T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Hotel review",
+   "title": "Hyatt Regency Harare The Meikles review",
+   "link": "https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=hyatt2",
+   "image": "https://mutapatimes.com/img/social/2026-w53/hyatt2.jpg",
+   "pubDate": "2027-01-02T18:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Pension funds buy as foreign money leaves the ZSE",
+   "link": "https://mutapatimes.com/articles/2026-12-16-pension-funds-buy-as-foreign-money-leaves-zse.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-pensions",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-pensions.jpg",
+   "pubDate": "2027-01-02T16:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film9",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film9.jpg",
+   "pubDate": "2027-01-02T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Zimbabwe’s US$99m Zimplats deal solves one problem — but exposes a bigger one",
+   "link": "https://mutapatimes.com/articles/2026-09-07-zimbabwes-us-99m-zimplats-deal-solves-one-problem-but-exposes-a-bigger-one.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-zimplats",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-zimplats.jpg",
+   "pubDate": "2027-01-02T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film8",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film8.jpg",
+   "pubDate": "2027-01-02T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Gideon Gomo: from stone to bronze, the ancestral algorithm at Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-14-gideon-gomo-pavilion-of-zimbabwe-venice-biennale.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=art4",
+   "image": "https://mutapatimes.com/img/social/2026-w53/art4.jpg",
+   "pubDate": "2027-01-02T06:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Hotel review",
+   "title": "Hyatt Regency Harare The Meikles review",
+   "link": "https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=hyatt1",
+   "image": "https://mutapatimes.com/img/social/2026-w53/hyatt1.jpg",
+   "pubDate": "2027-01-01T18:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "BYD, Tsapo deal puts Zimbabwe's EV assembly ambitions on the road",
+   "link": "https://mutapatimes.com/articles/2026-08-19-byd-tsapo-zimbabwe-ev-assembly-deal.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-byd",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-byd.jpg",
+   "pubDate": "2027-01-01T16:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Spaniard Catalá handed the Warriors, and a ten-year promise",
+   "link": "https://mutapatimes.com/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-catala",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-catala.jpg",
+   "pubDate": "2027-01-01T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film7",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film7.jpg",
+   "pubDate": "2027-01-01T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Exclusive",
+   "title": "Exclusive: Mwana founder says ‘all our plans and targets are still in play’",
+   "link": "https://mutapatimes.com/articles/2026-12-24-mwana-group-withdraws-zeex-listing.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=mwana5",
+   "image": "https://mutapatimes.com/img/social/2026-w53/mwana5.jpg",
+   "pubDate": "2027-01-01T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Franklyn Dzingai: family albums and the neural commons at Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-14-franklyn-dzingai-pavilion-of-zimbabwe-venice-biennale.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=art3",
+   "image": "https://mutapatimes.com/img/social/2026-w53/art3.jpg",
+   "pubDate": "2027-01-01T06:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Zimbabwe's new generation of financial educators",
+   "link": "https://mutapatimes.com/articles/2026-12-17-zimbabwes-new-generation-of-financial-educators.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-generation",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-generation.jpg",
+   "pubDate": "2026-12-31T18:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Video",
+   "title": "Our most read stories of 2026",
+   "link": "https://mutapatimes.com/originals.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=reel-year",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-venice.jpg",
+   "pubDate": "2026-12-31T15:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Hyatt Regency Harare The Meikles review",
+   "link": "https://mutapatimes.com/articles/2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-hyatt",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-hyatt.jpg",
+   "pubDate": "2026-12-31T12:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "VFEX surpasses US$8 billion as dollar market expands",
+   "link": "https://mutapatimes.com/articles/2026-08-15-vfex-surpasses-us8-billion-dollar-market-expands.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-vfex",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-vfex.jpg",
+   "pubDate": "2026-12-31T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film6",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film6.jpg",
+   "pubDate": "2026-12-31T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Exclusive",
+   "title": "Exclusive: Mwana founder says ‘all our plans and targets are still in play’",
+   "link": "https://mutapatimes.com/articles/2026-12-24-mwana-group-withdraws-zeex-listing.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=mwana4",
+   "image": "https://mutapatimes.com/img/social/2026-w53/mwana4.jpg",
+   "pubDate": "2026-12-31T06:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Felix Shumba: charcoal and the practice of disappearance at Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-14-felix-shumba-pavilion-of-zimbabwe-venice-biennale.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=art2",
+   "image": "https://mutapatimes.com/img/social/2026-w53/art2.jpg",
+   "pubDate": "2026-12-30T19:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Video",
+   "title": "Ten holiday films with a Zimbabwean link",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=reel-films",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film1.jpg",
+   "pubDate": "2026-12-30T17:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Grace Wales Bonner is African design's greatest advocate",
+   "link": "https://mutapatimes.com/articles/2026-06-22-wales-bonner-africa-hermes-padenga.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-walesbonner",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-walesbonner.jpg",
+   "pubDate": "2026-12-30T15:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "New generation",
+   "title": "Zimbabwe's new generation of financial educators",
+   "link": "https://mutapatimes.com/articles/2026-12-17-zimbabwes-new-generation-of-financial-educators.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=gen3",
+   "image": "https://mutapatimes.com/img/social/2026-w53/gen3.jpg",
+   "pubDate": "2026-12-30T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Zimbabwe moves to regulate crypto: mandatory registration, $500 fees and FIU oversight",
+   "link": "https://mutapatimes.com/articles/2026-06-13-zimbabwe-crypto-regulation-fiu-registration.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-crypto",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-crypto.jpg",
+   "pubDate": "2026-12-30T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film5",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film5.jpg",
+   "pubDate": "2026-12-30T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Exclusive",
+   "title": "Exclusive: Mwana founder says ‘all our plans and targets are still in play’",
+   "link": "https://mutapatimes.com/articles/2026-12-24-mwana-group-withdraws-zeex-listing.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=mwana3",
+   "image": "https://mutapatimes.com/img/social/2026-w53/mwana3.jpg",
+   "pubDate": "2026-12-30T06:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Eva Raath: a slow archive of stitched memory at Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-14-eva-raath-pavilion-of-zimbabwe-venice-biennale.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=art1",
+   "image": "https://mutapatimes.com/img/social/2026-w53/art1.jpg",
+   "pubDate": "2026-12-29T19:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film4",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film4.jpg",
+   "pubDate": "2026-12-29T17:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Meet Dr Rumbi",
+   "link": "https://mutapatimes.com/articles/2026-07-31-meet-dr-rumbi-glacie-health.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-rumbi",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-rumbi.jpg",
+   "pubDate": "2026-12-29T15:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "New generation",
+   "title": "Zimbabwe's new generation of financial educators",
+   "link": "https://mutapatimes.com/articles/2026-12-17-zimbabwes-new-generation-of-financial-educators.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=gen2",
+   "image": "https://mutapatimes.com/img/social/2026-w53/gen2.jpg",
+   "pubDate": "2026-12-29T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Air Zimbabwe returns to London: inside the deal that reopens the Harare route",
+   "link": "https://mutapatimes.com/articles/2026-06-07-air-zimbabwe-returns-to-london-plus-ultra-acmi.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-airzim",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-airzim.jpg",
+   "pubDate": "2026-12-29T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film3",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film3.jpg",
+   "pubDate": "2026-12-29T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Exclusive",
+   "title": "Exclusive: Mwana founder says ‘all our plans and targets are still in play’",
+   "link": "https://mutapatimes.com/articles/2026-12-24-mwana-group-withdraws-zeex-listing.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=mwana2",
+   "image": "https://mutapatimes.com/img/social/2026-w53/mwana2.jpg",
+   "pubDate": "2026-12-29T06:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film2",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film2.jpg",
+   "pubDate": "2026-12-28T17:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Henkel Ventures co-leads Ruka's $4.5m round",
+   "link": "https://mutapatimes.com/articles/2026-05-14-henkel-ventures-co-leads-rukas-4-5m-round.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-ruka",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-ruka.jpg",
+   "pubDate": "2026-12-28T15:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "New generation",
+   "title": "Zimbabwe's new generation of financial educators",
+   "link": "https://mutapatimes.com/articles/2026-12-17-zimbabwes-new-generation-of-financial-educators.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=gen1",
+   "image": "https://mutapatimes.com/img/social/2026-w53/gen1.jpg",
+   "pubDate": "2026-12-28T13:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Most read in 2026",
+   "title": "Shumba Maasai in Venice",
+   "link": "https://mutapatimes.com/articles/2026-05-13-shumba-maasai-venice-biennale-zimbabwean-cultural-interventions.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=year-venice",
+   "image": "https://mutapatimes.com/img/social/2026-w53/year-venice.jpg",
+   "pubDate": "2026-12-28T10:30:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Holiday films",
+   "title": "Holiday films with a Zimbabwean link, on Prime Video",
+   "link": "https://mutapatimes.com/articles/2026-12-22-holiday-films-zimbabwean-household-prime-video.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=film1",
+   "image": "https://mutapatimes.com/img/social/2026-w53/film1.jpg",
+   "pubDate": "2026-12-28T08:00:00+00:00"
+  },
+  {
+   "kind": "week",
+   "category": "Exclusive",
+   "title": "Exclusive: Mwana founder says ‘all our plans and targets are still in play’",
+   "link": "https://mutapatimes.com/articles/2026-12-24-mwana-group-withdraws-zeex-listing.html?utm_source=instagram&utm_medium=social&utm_campaign=2026-w53&utm_content=mwana1",
+   "image": "https://mutapatimes.com/img/social/2026-w53/mwana1.jpg",
+   "pubDate": "2026-12-28T06:00:00+00:00"
+  },
+  {
+   "kind": "news",
+   "title": "Zimbabwe’s biggest bank says it closed SA office ‘voluntarily’",
+   "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwes-biggest-bank-says-it-closed-sa-office-voluntarily",
+   "image": "https://mutapatimes.com/img/cards/news/38540fa3f465.png",
+   "pubDate": "2026-12-20T13:04:16+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Graeme Cremer retires from all cricket",
+   "link": "https://mutapatimes.com/articles/2026-12-20-graeme-cremer-retires-from-all-cricket",
+   "image": "https://mutapatimes.com/img/cards/news/e48682569350.png",
+   "pubDate": "2026-12-20T04:40:58+00:00",
+   "category": "Sport"
+  },
+  {
+   "kind": "news",
+   "title": "Zimbabwean Whizkid Shines In Australia With 98.4 ATAR, Becomes College Dux",
+   "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwean-whizkid-shines-in-australia-with-984-atar-becomes",
+   "image": "https://mutapatimes.com/img/cards/news/683bc3809adf.png",
+   "pubDate": "2026-12-20T04:39:39+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Zimbabwean Whizkid Shines In Australia With 98.4 ATAR, Becomes College Dux",
+   "link": "https://mutapatimes.com/news/2026-12-20-zimbabwean-whizkid-shines-in-australia-with-98-4-atar-becomes-college-dux-d07852",
+   "image": "https://mutapatimes.com/img/cards/news/5de7b12d36e8.png",
+   "pubDate": "2026-12-20T04:39:39+00:00",
+   "category": "News"
+  },
+  {
+   "kind": "news",
+   "title": "ZIFA PAYS TRIBUTE TO FORMER PSL CHIEF CASHIER KAMANGA",
+   "link": "https://mutapatimes.com/articles/2026-12-20-zifa-pays-tribute-to-former-psl-chief-cashier-kamanga",
+   "image": "https://mutapatimes.com/img/cards/news/1db4c3f692be.png",
+   "pubDate": "2026-12-20T04:39:07+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Glass half-full: Chirengende’s whirlwind rugby year",
+   "link": "https://mutapatimes.com/articles/2026-12-20-glass-half-full-chirengendes-whirlwind-rugby-year",
+   "image": "https://mutapatimes.com/img/cards/news/3fcde79b345a.png",
+   "pubDate": "2026-12-20T04:33:27+00:00",
+   "category": "Sport"
+  },
+  {
+   "kind": "news",
+   "title": "Glass half-full: Chirengende’s whirlwind rugby year",
+   "link": "https://mutapatimes.com/news/2026-12-20-glass-half-full-chirengende-s-whirlwind-rugby-year-9d8246",
+   "image": "https://mutapatimes.com/img/cards/news/b3688ffa8c84.png",
+   "pubDate": "2026-12-20T04:33:27+00:00",
+   "category": "Sports"
+  },
+  {
+   "kind": "news",
+   "title": "The Greek /Hellenic community of Zimbabwe",
+   "link": "https://mutapatimes.com/articles/2026-12-20-the-greek-hellenic-community-of-zimbabwe",
+   "image": "https://mutapatimes.com/img/cards/news/7f1a1329f519.png",
+   "pubDate": "2026-12-20T04:30:59+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Investing in basic cattle handling facilities: A guide for Zimbabwe’s smallholder farmers! Talking Farming",
+   "link": "https://mutapatimes.com/articles/2026-12-20-investing-in-basic-cattle-handling-facilities-a-guide-for-zi",
+   "image": "https://mutapatimes.com/img/cards/news/e993d4a4430b.png",
+   "pubDate": "2026-12-20T04:30:45+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Kim Jayde’s Christmas wish? Family, food and leaving bad vibes behind",
+   "link": "https://mutapatimes.com/articles/2026-12-20-kim-jaydes-christmas-wish-family-food-and-leaving-bad-vibes",
+   "image": "https://mutapatimes.com/img/cards/news/55c2a6bda7ad.png",
+   "pubDate": "2026-12-20T04:27:10+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "Kim Jayde’s Christmas wish? Family, food and leaving bad vibes behind",
+   "link": "https://mutapatimes.com/news/2026-12-20-kim-jayde-s-christmas-wish-family-food-and-leaving-bad-vibes-behind-968839",
+   "image": "https://mutapatimes.com/img/cards/news/5bd8e87c6e6c.png",
+   "pubDate": "2026-12-20T04:27:10+00:00",
+   "category": "News"
+  },
+  {
+   "kind": "news",
+   "title": "How Young Zimbabweans Are Building Successful Careers Despite High Unemployment Rates",
+   "link": "https://mutapatimes.com/articles/2026-12-20-how-young-zimbabweans-are-building-successful-careers-despit",
+   "image": "https://mutapatimes.com/img/cards/news/4ff4dfa45e67.png",
+   "pubDate": "2026-12-20T04:24:01+00:00",
+   "category": "Business"
+  },
+  {
+   "kind": "news",
+   "title": "How Young Zimbabweans Are Building Successful Careers Despite High Unemployment Rates",
+   "link": "https://mutapatimes.com/news/2026-12-20-how-young-zimbabweans-are-building-successful-careers-despite-high-unemployment-3d34bb",
+   "image": "https://mutapatimes.com/img/cards/news/ca2c808b37c5.png",
+   "pubDate": "2026-12-20T04:24:01+00:00",
+   "category": "News"
+  },
+  {
+   "kind": "news",
+   "title": "Zimbabwe attains WHO’s highest medicines, vaccines regulatory status",
+   "link": "https://mutapatimes.com/articles/2026-12-20-zimbabwe-attains-whos-highest-medicines-vaccines-regulatory",
+   "image": "https://mutapatimes.com/img/cards/news/114d2364abea.png",
+   "pubDate": "2026-12-20T04:22:41+00:00",
+   "category": "Health"
+  },
+  {
+   "kind": "news",
+   "title": "Zimbabwe attains WHO’s highest medicines, vaccines regulatory status",
+   "link": "https://mutapatimes.com/news/2026-12-20-zimbabwe-attains-who-s-highest-medicines-vaccines-regulatory-status-e9b166",
+   "image": "https://mutapatimes.com/img/cards/news/b0c262c2eff6.png",
+   "pubDate": "2026-12-20T04:22:41+00:00",
+   "category": "News"
+  },
+  {
+   "kind": "economy",
+   "title": "Zim current account 2025 Q4: $821M. Trailing four quarters: $1.9B.",
+   "link": "https://mutapatimes.com/economy?d=2026-12-20",
+   "image": "https://mutapatimes.com/img/cards/economy-snapshot.png?v=2026-12-20",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Economy"
+  },
+  {
+   "kind": "fx",
+   "title": "Zim FX snapshot 20 Dec 2026: 1 USD = 26.35 ZWG · best from UK £100 → $124.78 via Wise",
+   "link": "https://mutapatimes.com/fx?d=2026-12-20",
+   "image": "https://mutapatimes.com/img/cards/fx-snapshot.png?v=2026-12-20",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "FX"
+  },
+  {
+   "kind": "weather",
+   "title": "Zim weather 20 Dec: Harare light drizzle · high 33° / low 21°",
+   "link": "https://mutapatimes.com/weather?d=2026-12-20",
+   "image": "https://mutapatimes.com/img/cards/weather-snapshot.png?v=2026-12-20",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Weather"
+  },
+  {
+   "kind": "jobs",
+   "title": "Junior Social Media Assistant — The Mutapa Times (Remote · 3 days/week · 3 months)",
+   "link": "https://mutapatimes.com/jobs#junior-social-media-assistant",
+   "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-social-media-assistant.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Internship"
+  },
+  {
+   "kind": "jobs",
+   "title": "Junior Editorial Coordinator — The Mutapa Times (Remote · 3 days/week · 3 months)",
+   "link": "https://mutapatimes.com/jobs#junior-editorial-coordinator",
+   "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-editorial-coordinator.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Internship"
+  },
+  {
+   "kind": "jobs",
+   "title": "Junior Data Analyst — The Mutapa Times (Remote · 3 days/week · 3 months)",
+   "link": "https://mutapatimes.com/jobs#junior-data-analyst",
+   "image": "https://mutapatimes.com/img/cards/jobs/internship-junior-data-analyst.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Internship"
+  },
+  {
+   "kind": "jobs",
+   "title": "Business Development Associate — The Mutapa Times (Remote · 3 days/week · 3 months)",
+   "link": "https://mutapatimes.com/jobs#business-development-associate",
+   "image": "https://mutapatimes.com/img/cards/jobs/internship-business-development-associate.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Internship"
+  },
+  {
+   "kind": "jobs",
+   "title": "CeSHHAR Zimbabwe — Field Research Officer",
+   "link": "https://vacancymail.co.zw/jobs/field-research-officer-70659/",
+   "image": "https://mutapatimes.com/img/cards/jobs/c47f6e135c52.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CeSHHAR Zimbabwe — Clinical Research Assistant- Data Collection",
+   "link": "https://vacancymail.co.zw/jobs/clinical-research-assistant-data-collection-70658/",
+   "image": "https://mutapatimes.com/img/cards/jobs/5d6c90583153.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CeSHHAR Zimbabwe — Clinical Research Coordinator",
+   "link": "https://vacancymail.co.zw/jobs/clinical-research-coordinator-70657/",
+   "image": "https://mutapatimes.com/img/cards/jobs/fd03a2d126f1.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CeSHHAR Zimbabwe — Research Nurse- Midwife x7",
+   "link": "https://vacancymail.co.zw/jobs/research-nurse-midwife-x7-70656/",
+   "image": "https://mutapatimes.com/img/cards/jobs/68fef5e5f812.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Loans Clerk",
+   "link": "https://vacancymail.co.zw/jobs/loans-clerk-70655/",
+   "image": "https://mutapatimes.com/img/cards/jobs/9195ed92c0e4.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Laptop Repair, Refurbishment & Quality Control Technician",
+   "link": "https://vacancymail.co.zw/jobs/laptop-repair-refurbishment-quality-control-technician-70654/",
+   "image": "https://mutapatimes.com/img/cards/jobs/9cce51f8a698.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Associated Belts and Bearings — Systems Administrator-Junior / Middle-Level",
+   "link": "https://vacancymail.co.zw/jobs/systems-administrator-junior-middle-level-70653/",
+   "image": "https://mutapatimes.com/img/cards/jobs/e327c48d5f08.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Royal Villah Lodge — Bartender",
+   "link": "https://vacancymail.co.zw/jobs/bartender-70652/",
+   "image": "https://mutapatimes.com/img/cards/jobs/b8da541ebc1f.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Adult RApe Clinic — Media and Communications Officer",
+   "link": "https://vacancymail.co.zw/jobs/media-and-communications-officer-70651/",
+   "image": "https://mutapatimes.com/img/cards/jobs/4e177f31cfa9.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Maranatha Preparatory Schools — Grade 6 & 7 Teacher (Zimsec & Cambridge)",
+   "link": "https://vacancymail.co.zw/jobs/grade-6-7-teacher-zimsec-cambridge-70650/",
+   "image": "https://mutapatimes.com/img/cards/jobs/fb219840ec6a.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Development Aid from People to People Zimbabwe(DAPP) — INVITATION TO TENDER (ITT) SUPPLY AND DELIVERY OF ONE (1) GOODS TRANSPORT VAN / BOX VAN",
+   "link": "https://vacancymail.co.zw/jobs/invitation-to-tender-itt-supply-and-delivery-of-one-1-goods-transport-van-box-van-70649/",
+   "image": "https://mutapatimes.com/img/cards/jobs/c78fefa3f0e3.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "BOOST Fellowship — Career Opportunity for Recent Graduates - Enactus Zimbabwe Alumni (Psychology, Sociology and Business Management)",
+   "link": "https://vacancymail.co.zw/jobs/career-opportunity-for-recent-graduates-enactus-zimbabwe-alumni-psychology-sociology-and-business-management-70648/",
+   "image": "https://mutapatimes.com/img/cards/jobs/420eade788c0.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Cake Fairy ~~ 0 — Cake Decorator (Cake Fairy Byo)",
+   "link": "https://vacancymail.co.zw/jobs/cake-decorator-cake-fairy-byo-70647/",
+   "image": "https://mutapatimes.com/img/cards/jobs/c8213f4251b5.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Cresta Hotels — Culinary Arts Graduate Trainee",
+   "link": "https://vacancymail.co.zw/jobs/culinary-arts-graduate-trainee-70646/",
+   "image": "https://mutapatimes.com/img/cards/jobs/732403082897.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Cresta Hotels — Quality Assurance Graduate Trainee",
+   "link": "https://vacancymail.co.zw/jobs/quality-assurance-graduate-trainee-70645/",
+   "image": "https://mutapatimes.com/img/cards/jobs/66e5c7ea0b02.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Green Fuel — PARKS, GARDENS AND AMENITIES MANAGER",
+   "link": "https://vacancymail.co.zw/jobs/parks-gardens-and-amenities-manager-70644/",
+   "image": "https://mutapatimes.com/img/cards/jobs/e3ab30bb5ae0.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Green Fuel — BOILERMAKERS & WELDERS",
+   "link": "https://vacancymail.co.zw/jobs/boilermakers-welders-70643/",
+   "image": "https://mutapatimes.com/img/cards/jobs/7eeeefaddc39.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Sales & Marketing Executives",
+   "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70642/",
+   "image": "https://mutapatimes.com/img/cards/jobs/2d1dbed8aacf.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Sales & Marketing Executives",
+   "link": "https://vacancymail.co.zw/jobs/sales-marketing-executives-70641/",
+   "image": "https://mutapatimes.com/img/cards/jobs/5b306268060c.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Accounting Graduate Trainee",
+   "link": "https://vacancymail.co.zw/jobs/accounting-graduate-trainee-70640/",
+   "image": "https://mutapatimes.com/img/cards/jobs/65099ec9cdb4.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Operations Supervisor",
+   "link": "https://vacancymail.co.zw/jobs/operations-supervisor-70639/",
+   "image": "https://mutapatimes.com/img/cards/jobs/7cbfb3b6d24d.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Khayah Cement Limited — Human Resources Officer",
+   "link": "https://vacancymail.co.zw/jobs/human-resources-officer-70638/",
+   "image": "https://mutapatimes.com/img/cards/jobs/070266729fd3.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "ZIMOCO — Assistant Operations Manager",
+   "link": "https://vacancymail.co.zw/jobs/assistant-operations-manager-70637/",
+   "image": "https://mutapatimes.com/img/cards/jobs/4d34e2cc18ec.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CIMAS — Information System Audit Manager",
+   "link": "https://vacancymail.co.zw/jobs/information-system-audit-manager-70636/",
+   "image": "https://mutapatimes.com/img/cards/jobs/c3bf8c6967c2.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CIMAS — Forensic Officer - Analytics",
+   "link": "https://vacancymail.co.zw/jobs/forensic-officer-analytics-70635/",
+   "image": "https://mutapatimes.com/img/cards/jobs/5b7423a887f0.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Tongaat Hulett — Operations Engineer (Front-End)",
+   "link": "https://vacancymail.co.zw/jobs/operations-engineer-front-end-70634/",
+   "image": "https://mutapatimes.com/img/cards/jobs/45dd95f752df.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "CHARTERED INSTITUTE OF CUSTOMER MANAGEMENT ~~ 0 — Creative marketing specialist / Graphic designer",
+   "link": "https://vacancymail.co.zw/jobs/creative-marketing-specialist-graphic-designer-70633/",
+   "image": "https://mutapatimes.com/img/cards/jobs/e1d27b0a7389.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Driver",
+   "link": "https://vacancymail.co.zw/jobs/driver-70632/",
+   "image": "https://mutapatimes.com/img/cards/jobs/e551706615b3.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Personal Assistant",
+   "link": "https://vacancymail.co.zw/jobs/personal-assistant-70631/",
+   "image": "https://mutapatimes.com/img/cards/jobs/a4927c105c90.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Cake Fairy ~~ 0 — Shop Assistants and Merchandiser (Cake Fairy Byo)",
+   "link": "https://vacancymail.co.zw/jobs/shop-assistants-and-merchandiser-cake-fairy-byo-70630/",
+   "image": "https://mutapatimes.com/img/cards/jobs/d56fe20b5983.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Corporate 24 Hospital Group — General Manager",
+   "link": "https://vacancymail.co.zw/jobs/general-manager-70629/",
+   "image": "https://mutapatimes.com/img/cards/jobs/db3fa39761ab.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Social Media Manager",
+   "link": "https://vacancymail.co.zw/jobs/social-media-manager-70628/",
+   "image": "https://mutapatimes.com/img/cards/jobs/4415abc46d67.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Club Promoters",
+   "link": "https://vacancymail.co.zw/jobs/club-promoters-70627/",
+   "image": "https://mutapatimes.com/img/cards/jobs/6270815f1bcf.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Sandvik — Foreman - Mechanical",
+   "link": "https://vacancymail.co.zw/jobs/foreman-mechanical-70626/",
+   "image": "https://mutapatimes.com/img/cards/jobs/e73566598cda.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "UNOPS - United Nations Office for Project Services — Driver",
+   "link": "https://vacancymail.co.zw/jobs/driver-70625/",
+   "image": "https://mutapatimes.com/img/cards/jobs/0c595b0101c0.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "ZB Financial Holdings Limited — TOPP Graduates",
+   "link": "https://vacancymail.co.zw/jobs/topp-graduates-70624/",
+   "image": "https://mutapatimes.com/img/cards/jobs/36a0111e1ffc.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Peace Security — SHEQ Officer",
+   "link": "https://vacancymail.co.zw/jobs/sheq-officer-70623/",
+   "image": "https://mutapatimes.com/img/cards/jobs/108da8967b68.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  },
+  {
+   "kind": "jobs",
+   "title": "Blackshark Protection Services — SECURITY OFFICER",
+   "link": "https://vacancymail.co.zw/jobs/security-officer-70622/",
+   "image": "https://mutapatimes.com/img/cards/jobs/73ce12a65578.png",
+   "pubDate": "2026-12-19T22:00:00+00:00",
+   "category": "Jobs"
+  }
+ ]
 }
