@@ -59,15 +59,25 @@ def _centred(d, text, f, y, width, fill, leading=1.08):
     return y
 
 
+def _block_h(d, text, f, width, leading):
+    asc, desc = f.getmetrics()
+    return len(wrap(d, text, f, width)) * int((asc + desc) * leading)
+
+
 def red_figure(fig, line1, line2, date, label=None, ico=None):
+    """A modest figure above the headline, the block centred in the frame."""
     im = red_base(); d = ImageDraw.Draw(im)
     d.text((W // 2, 112), date + (f'  \u00b7  {label}' if label else ''), font=font('sans', 24, 500), fill=CREAM, anchor='ma')
-    size = 320
-    while d.textlength(fig, font=font('serif', size, 900)) > W - 2 * M - 40 and size > 120:
-        size -= 8
-    d.text((W // 2, 330 + (320 - size) // 2), fig, font=font('serif', size, 900), fill=CREAM, anchor='ma')
-    y = _centred(d, line1, font('serif', 56, 700), 760, W - 2 * M - 60, CREAM) + 26
-    _centred(d, line2, font('sans', 30), y, W - 2 * M - 100, (246, 214, 210), 1.35)
+    ff = font('serif', 170, 700)
+    f1, f2 = font('serif', 52, 700), font('sans', 29)
+    w1, w2 = W - 2 * M - 80, W - 2 * M - 140
+    fh = ff.getbbox(fig)[3] - ff.getbbox(fig)[1]
+    total = fh + 64 + _block_h(d, line1, f1, w1, 1.1) + 24 + _block_h(d, line2, f2, w2, 1.4)
+    y = (H - total) // 2 + 10
+    d.text((W // 2, y - ff.getbbox(fig)[1]), fig, font=ff, fill=CREAM, anchor='la' if False else 'ma')
+    y += fh + 64
+    y = _centred(d, line1, f1, y, w1, CREAM, 1.1) + 24
+    _centred(d, line2, f2, y, w2, (246, 214, 210), 1.4)
     return frame(im, CREAM, CREAM, ico, CREAM)
 
 
@@ -86,6 +96,6 @@ def red_text(title, dek, label=None, ico=None):
 def red_cover(big, line, date, ico=None):
     im = red_base(); d = ImageDraw.Draw(im)
     d.text((W // 2, 150), date, font=font('sans', 26, 500), fill=CREAM, anchor='ma')
-    d.text((W // 2, 360), big, font=font('serif', 340, 900), fill=CREAM, anchor='ma')
-    d.text((W // 2, 790), line, font=font('italic', 72), fill=CREAM, anchor='ma')
+    d.text((W // 2, 470), big, font=font('serif', 210, 700), fill=CREAM, anchor='ma')
+    d.text((W // 2, 760), line, font=font('italic', 64), fill=CREAM, anchor='ma')
     return frame(im, CREAM, CREAM, ico, CREAM)

@@ -129,11 +129,11 @@ def figure_slide(fig, line, dur):
     def fn(t):
         im = RED_BG.copy(); d = ImageDraw.Draw(im)
         d.text((M + 40, TOP + 30), 'Most read in 2026', font=font('italic', 44), fill=_fr.CREAM)
-        size = 300
-        while d.textlength(fig, font=font('serif', size, 900)) > W - 2 * M - 80 and size > 120:
+        size = 190
+        while d.textlength(fig, font=font('serif', size, 700)) > W - 2 * M - 80 and size > 120:
             size -= 8
         p = seg(t, 0.1, 0.7)
-        d.text((M + 32, 640 + (1 - p) * 40), fig, font=font('serif', size, 900), fill=mix(WINE, _fr.CREAM, p))
+        d.text((M + 32, 760 + (1 - p) * 40), fig, font=font('serif', size, 700), fill=mix(WINE, _fr.CREAM, p))
         reveal(d, line, font('serif', 60, 700), M + 40, 1060, W - 2 * M - 80, t, 0.7, _fr.CREAM, WINE)
         return _fr.frame(im, _fr.CREAM, _fr.CREAM, None, _fr.CREAM, inset=110)
     return fn
@@ -179,7 +179,7 @@ def cover_slide(big, line, small, ico):
     """Red title card. It is the reel's first frame, so Instagram uses it as the grid cover."""
     im = RED_BG.copy(); d = ImageDraw.Draw(im)
     C = _fr.CREAM
-    f = font('serif', 150, 900)
+    f = font('serif', 130, 700)
     while max(d.textlength(w, font=f) for w in big.split('\n')) > W - 2 * M - 120 and f.size > 80:
         f = font('serif', f.size - 6, 900)
     y = 760
