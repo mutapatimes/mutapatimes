@@ -195,6 +195,19 @@ GEN = [
      'Rutendo Horonga covers inflation, currency moves and fuel prices as families feel them. She has worked on C-Trade and as an investment analyst in Mauritius.'),
 ]
 
+HYATT_URL = SITE + '2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html'
+HY = lambda f: IMG('/img/articles/hyatt-meikles/' + f)
+HYATT = [
+    (lambda: photo_overlay(HY('room-south.jpg'), 'South tower rooms look across Africa Unity Square', 'Hotel review', (0.55, 0.5),
+                           'Photo: Hyatt Regency Harare The Meikles', 'Floors nine to twelve have reopened, with the lower floors to follow.'),
+     'South tower rooms at Hyatt Regency Harare The Meikles look across Africa Unity Square. The hotel will have 286 rooms when the work is finished.'),
+    (lambda: big_figure_at('1915', 'The Meikles has stood on Africa Unity Square since 1915', 'It reopened in May 2024 as the first Hyatt in Zimbabwe, after a US$30 million refurbishment.', 'Tuesday 8 December 2026', 'Hotel review'),
+     'John, Thomas and Stewart Meikle opened The Meikles in 1915. It reopened in May 2024 as Hyatt Regency Harare The Meikles, the first Hyatt in Zimbabwe.'),
+    (lambda: photo_overlay(HY('room-north.jpg'), 'North tower rooms look over the old town', 'Hotel review', (0.45, 0.5),
+                           'Photo: Hyatt Regency Harare The Meikles', 'Warm walls and leather-topped mahogany desks.'),
+     'North tower rooms at The Meikles have warm walls, mahogany desks and windows over the old town. The old Mirabel room next door is now The Kitchen, an all-day restaurant.'),
+]
+
 # Schedule (CAT). kind: card id; posts become CSV rows.
 D = lambda m, d, hm: datetime(2026 if m == 12 else 2027, m, d, int(hm[:2]), int(hm[3:]))
 SCHED = [
@@ -206,12 +219,12 @@ SCHED = [
     (D(12, 30, '15:00'), 'gen3'), (D(12, 30, '17:30'), 'year:walesbonner'), (D(12, 30, '19:30'), 'reel:films'),
     (D(12, 31, '08:00'), 'mwana4'), (D(12, 31, '10:00'), 'film6'), (D(12, 31, '12:30'), 'year:vfex'),
     (D(12, 31, '14:30'), 'year:hyatt'), (D(12, 31, '17:00'), 'reel:year'), (D(12, 31, '20:00'), 'year:generation'),
-    (D(1, 1, '10:00'), 'mwana5'), (D(1, 1, '12:30'), 'film7'), (D(1, 1, '15:00'), 'year:catala'), (D(1, 1, '18:00'), 'year:byd'),
-    (D(1, 2, '10:00'), 'film8'), (D(1, 2, '12:30'), 'year:zimplats'), (D(1, 2, '15:00'), 'year:pensions'), (D(1, 2, '18:00'), 'film9'),
-    (D(1, 3, '10:00'), 'film10'), (D(1, 3, '12:30'), 'recap'),
+    (D(1, 1, '10:00'), 'mwana5'), (D(1, 1, '12:30'), 'film7'), (D(1, 1, '15:00'), 'year:catala'), (D(1, 1, '18:00'), 'year:byd'), (D(1, 1, '20:00'), 'hyatt1'),
+    (D(1, 2, '10:00'), 'film8'), (D(1, 2, '12:30'), 'year:zimplats'), (D(1, 2, '15:00'), 'film9'), (D(1, 2, '18:00'), 'year:pensions'), (D(1, 2, '20:00'), 'hyatt2'),
+    (D(1, 3, '10:00'), 'film10'), (D(1, 3, '12:30'), 'recap'), (D(1, 3, '17:00'), 'hyatt3'),
 ]
 
-TAGS = {'film': '#Zimbabwe #Film', 'year': '#Zimbabwe', 'mwana': '#Zimbabwe #ZEEX', 'gen': '#Zimbabwe #PersonalFinance', 'reel': '#Zimbabwe', 'recap': '#Zimbabwe'}
+TAGS = {'film': '#Zimbabwe #Film', 'year': '#Zimbabwe', 'mwana': '#Zimbabwe #ZEEX', 'gen': '#Zimbabwe #PersonalFinance', 'reel': '#Zimbabwe', 'hyatt': '#Zimbabwe #Harare', 'recap': '#Zimbabwe'}
 RECAP = ['venice', 'ruka', 'rumbi', 'walesbonner', 'vfex', 'catala', 'pensions', 'hyatt', 'generation']
 
 
@@ -226,6 +239,8 @@ def render_all():
         cards[f'mwana{i+1}'] = (fn(), cap, MWANA_URL, 'Mwana Group, The Mutapa Times')
     for i, (fn, cap) in enumerate(GEN):
         cards[f'gen{i+1}'] = (fn(), cap, GEN_URL, 'Zimbabwe\u2019s new generation of financial educators')
+    for i, (fn, cap) in enumerate(HYATT):
+        cards[f'hyatt{i+1}'] = (fn(), cap, HYATT_URL, 'Hyatt Regency Harare The Meikles')
     cards['recap-cover'] = (cover_card('2026', 'Our year in stories', 'Sunday 3 January 2027'), '', SITE, 'Our year in stories')
     paths = {}
     for k, (im, cap, url, alt) in cards.items():
