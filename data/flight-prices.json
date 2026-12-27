@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-26",
+  "fetched_at": "2026-12-27",
   "source": "Travelpayouts Data API (v3 prices_for_dates, v2 latest, v1 monthly, v1 calendar)",
   "status": "ok",
   "corridors": {
@@ -81,6 +81,15 @@
           "stops": 1,
           "duration": null,
           "currency": ""
+        },
+        {
+          "price": 445,
+          "airline": "BA",
+          "departure_at": "2027-08-07",
+          "return_at": "",
+          "stops": 1,
+          "duration": 2265,
+          "currency": ""
         }
       ],
       "by_airline": [
@@ -112,6 +121,15 @@
           "currency": ""
         },
         {
+          "price": 445,
+          "airline": "BA",
+          "departure_at": "2027-08-07",
+          "return_at": "",
+          "stops": 1,
+          "duration": 2265,
+          "currency": ""
+        },
+        {
           "price": 519,
           "airline": "AZ",
           "departure_at": "2027-01-14",
@@ -119,22 +137,13 @@
           "stops": 3,
           "duration": 2850,
           "currency": ""
-        },
-        {
-          "price": 531,
-          "airline": "Farera",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1860,
-          "currency": ""
         }
       ],
       "endpoints_tried": [
         {
           "endpoint": "v3",
           "origin": "LON",
-          "n": 4,
+          "n": 5,
           "error": null
         },
         {
@@ -152,13 +161,13 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 21,
+          "n": 20,
           "error": null
         },
         {
           "endpoint": "v3",
           "origin": "LHR",
-          "n": 4,
+          "n": 5,
           "error": null
         },
         {
@@ -176,11 +185,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 21,
+          "n": 20,
           "error": null
         }
       ],
-      "observations": 49
+      "observations": 48
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -297,7 +306,7 @@
           "currency": ""
         },
         {
-          "price": 7374,
+          "price": 7388,
           "airline": "Tickets",
           "departure_at": "",
           "return_at": "",
@@ -306,7 +315,7 @@
           "currency": ""
         },
         {
-          "price": 7848,
+          "price": 7864,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -406,7 +415,7 @@
           "currency": ""
         },
         {
-          "price": 3360,
+          "price": 3367,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -415,8 +424,8 @@
           "currency": ""
         },
         {
-          "price": 3462,
-          "airline": "Farera",
+          "price": 3457,
+          "airline": "Trip.com",
           "departure_at": "",
           "return_at": "",
           "stops": 0,
@@ -424,7 +433,7 @@
           "currency": ""
         },
         {
-          "price": 4262,
+          "price": 4271,
           "airline": "Gotogate",
           "departure_at": "",
           "return_at": "",
@@ -446,7 +455,7 @@
         {
           "endpoint": "v3",
           "origin": "JNB",
-          "n": 5,
+          "n": 6,
           "error": null
         },
         {
@@ -464,11 +473,11 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 11,
+          "n": 12,
           "error": null
         }
       ],
-      "observations": 19
+      "observations": 20
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -591,7 +600,7 @@
           "currency": ""
         },
         {
-          "price": 1987,
+          "price": 1991,
           "airline": "Turna.com",
           "departure_at": "",
           "return_at": "",
@@ -609,7 +618,7 @@
           "currency": ""
         },
         {
-          "price": 2038,
+          "price": 2042,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -618,7 +627,7 @@
           "currency": ""
         },
         {
-          "price": 2372,
+          "price": 2377,
           "airline": "Trip.com",
           "departure_at": "",
           "return_at": "",
@@ -694,7 +703,7 @@
       "currency": "GBP",
       "currency_sym": "£",
       "cheapest_overall": {
-        "price": 1016,
+        "price": 1018,
         "airline": "Wingie",
         "departure_at": "",
         "return_at": "",
@@ -716,7 +725,7 @@
       ],
       "by_airline": [
         {
-          "price": 1016,
+          "price": 1018,
           "airline": "Wingie",
           "departure_at": "",
           "return_at": "",
