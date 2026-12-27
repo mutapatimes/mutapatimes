@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ink import *
 from formats import W, H, M, base, footer, quote, MT
 from overlay import photo_overlay, photo_quote, paper_engraved, big_figure
+import frame
+from frame import red_figure, red_text, red_cover
 
 OUT = os.path.join(MT, 'img/social/2026-w53')
 CSV_OUT = os.path.join(MT, 'data/social/metricool-2026-w53.csv')
@@ -43,7 +45,6 @@ def film_card(poster, n, title, meta, line, avail):
     y = text_block(d, (tx, y), meta, font('sans', 22, 500), tw, fill=GREY, leading=1.35)
     d.text((M, 152 + ph + 8), 'Poster: IMDb', font=font('sans', 16), fill=GREY)
     y = 152 + ph + 64
-    d.rectangle((M, y, M + 64, y + 6), fill=WINE); y += 30
     y = text_block(d, (M, y), line, fit_block(d, line, 'serif', 400, W - 2 * M, 200, 44, 30), W - 2 * M, leading=1.25) + 12
     d.text((M, y), avail, font=font('sans', 22, 500), fill=GREY)
     footer(d, W, H)
@@ -57,7 +58,7 @@ def type_card(title, dek, date, label):
     d.line((M, 130, W - M, 130), fill=INK, width=3); d.line((M, 138, W - M, 138), fill=INK, width=1)
     f = fit_block(d, title, 'serif', 900, W - 2 * M, 640, 112)
     y = text_block(d, (M, 200), title, f, W - 2 * M, leading=1.02) + 34
-    d.line((M, y, M + 120, y), fill=WINE, width=6); y += 40
+    y += 10
     text_block(d, (M, y), dek, font('serif', 36, 400), W - 2 * M, leading=1.3, max_lines=5)
     footer(d, W, H)
     return im
@@ -70,7 +71,6 @@ def cover_card(big, line, date):
     d.text((W // 2, 222), date, font=font('sans', 24, 500), fill=INK, anchor='ma')
     d.text((W // 2, 420), big, font=font('serif', 340, 900), fill=INK, anchor='ma')
     d.text((W // 2, 840), line, font=font('italic', 64), fill=WINE, anchor='ma')
-    d.line((W // 2 - 60, 950, W // 2 + 60, 950), fill=WINE, width=6)
     footer(d, W, H)
     return im
 
@@ -80,6 +80,17 @@ def big_figure_at(fig, line1, line2, date, label):
     d = ImageDraw.Draw(im)
     d.text((W - M, 76), label, font=font('italic', 30), fill=WINE, anchor='ra')
     return im
+
+
+# Text-only cards are red, with the frame.
+big_figure_at = red_figure
+type_card = lambda title, dek, date, label: red_text(title, dek, label)
+cover_card = red_cover
+
+# Section illustration in the bottom of each frame.
+ICONS = {'venice': 'diaspora', 'ruka': 'diaspora', 'airzim': 'flights', 'crypto': 'fx', 'rumbi': 'diaspora',
+         'walesbonner': 'diaspora', 'vfex': 'fx', 'byd': 'jobs', 'catala': 'sport', 'zimplats': 'fx', 'pensions': 'fx',
+         'hyatt': 'travel', 'generation': 'schools', 'mwana': 'property', 'gen': 'schools', 'recap': 'briefing'}
 
 
 # ---------------------------------------------------------------- content
@@ -234,13 +245,18 @@ def render_all():
     for i, (poster, t, meta, line, avail) in enumerate(FILMS):
         cards[f'film{i+1}'] = (film_card(poster, i + 1, t, meta, line, avail), FILM_CAPTIONS[i], FILMS_URL, f'{t} poster with its Zimbabwean link')
     for k, (fn, cap, url) in YEAR.items():
+        frame.ICON = ICONS[k]
         cards[f'year:{k}'] = (fn(), cap, url, 'The Mutapa Times, our stories of 2026')
+    frame.ICON = 'property'
     for i, (fn, cap) in enumerate(MWANA):
         cards[f'mwana{i+1}'] = (fn(), cap, MWANA_URL, 'Mwana Group, The Mutapa Times')
+    frame.ICON = 'schools'
     for i, (fn, cap) in enumerate(GEN):
         cards[f'gen{i+1}'] = (fn(), cap, GEN_URL, 'Zimbabwe\u2019s new generation of financial educators')
+    frame.ICON = 'travel'
     for i, (fn, cap) in enumerate(HYATT):
         cards[f'hyatt{i+1}'] = (fn(), cap, HYATT_URL, 'Hyatt Regency Harare The Meikles')
+    frame.ICON = 'briefing'
     cards['recap-cover'] = (cover_card('2026', 'Our year in stories', 'Sunday 3 January 2027'), '', SITE, 'Our year in stories')
     paths = {}
     for k, (im, cap, url, alt) in cards.items():

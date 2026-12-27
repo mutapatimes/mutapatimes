@@ -72,7 +72,6 @@ def photo_lead(title, credit, img, w=W, h=H, treat='halftone', kicker='Exclusive
     y = ph_h + 10
     d.text((w - M, y), credit, font=font('sans', 17), fill=GREY, anchor='ra')
     y += 46
-    d.rectangle((M, y, M + 64, y + 6), fill=WINE); y += 28
     d.text((M, y), kicker, font=font('italic', 32), fill=WINE); y += 54
     bottom = h - 120 - (200 if h > 1600 else 0)
     f = fit_block(d, title, 'serif', 700, w - 2 * M, bottom - y, 84)
@@ -185,7 +184,7 @@ def type_only(title, dek, source, w=W, h=H):
     y = 190
     f = fit_block(d, title, 'serif', 900, w - 2 * M, 760, 136)
     y = text_block(d, (M, y), title, f, w - 2 * M, leading=1.02) + 30
-    d.line((M, y, M + 120, y), fill=WINE, width=6); y += 36
+    y += 12
     y = text_block(d, (M, y), dek, font('serif', 34, 400), w - 2 * M, fill=INK, leading=1.3, max_lines=5) + 26
     d.text((M, y), f'Source: {source}', font=font('sans', 22, 500), fill=GREY)
     footer(d, w, h)

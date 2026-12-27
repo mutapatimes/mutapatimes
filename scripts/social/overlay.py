@@ -2,6 +2,7 @@ import os
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ink import *
 from formats import *
+import frame as _fr
 UP = MT + 'img/uploads/'
 WHITE = (255, 255, 255)
 
@@ -15,17 +16,18 @@ def shade(im, start=0.30, strength=0.93, top=False):
     a = np.asarray(im).astype(np.float32) * (1 - g[..., None])
     return Image.fromarray(a.astype(np.uint8))
 
+MM = 104  # text inset inside the frame
+
 def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=None, w=W, h=H):
     im = shade(cover(img, w, h, focus), top=True); d = ImageDraw.Draw(im)
-    wordmark(d, (M, 56), 40, fill=WHITE)
-    y_end = h - 96
+    y_end = h - 150
     if credit:
-        d.text((w - M, h - 54), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
-    f = fit_block(d, title, 'serif', 400, w - 2 * M, 330, 76)
-    lines = wrap(d, title, f, w - 2 * M); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.08)
+        d.text((w - MM, h - 92), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
+    f = fit_block(d, title, 'serif', 400, w - 2 * MM, 330, 76)
+    lines = wrap(d, title, f, w - 2 * MM); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.08)
     sub_h = 0
     if sub:
-        sf = font('sans', 26, 400); sl = wrap(d, sub, sf, w - 2 * M)[:2]; sub_h = len(sl) * 36 + 18
+        sf = font('sans', 26, 400); sl = wrap(d, sub, sf, w - 2 * MM)[:2]; sub_h = len(sl) * 36 + 18
     y = y_end - len(lines) * lh - sub_h
     top = max(0, y - (130 if label else 60) - 160)
     a = np.asarray(im).astype(np.float32)
@@ -33,33 +35,30 @@ def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=Non
     ramp[top:top + 160, 0] = np.linspace(0, 0.5, 160)[: max(0, min(160, h - top))]
     ramp[top + 160:, 0] = 0.5
     im = Image.fromarray((a * (1 - ramp[..., None])).astype(np.uint8)); d = ImageDraw.Draw(im)
-    wordmark(d, (M, 56), 40, fill=WHITE)
     if credit:
-        d.text((w - M, h - 54), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
+        d.text((w - MM, h - 92), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
     if label:
-        d.rectangle((M, y - 70, M + 56, y - 64), fill=WINE)
-        d.text((M, y - 54), label, font=font('italic', 30), fill=WHITE)
+        d.text((MM, y - 54), label, font=font('italic', 30), fill=WHITE)
     for ln in lines:
-        d.text((M, y), ln, font=f, fill=WHITE); y += lh
+        d.text((MM, y), ln, font=f, fill=WHITE); y += lh
     if sub:
         y += 12
         for ln in sl:
-            d.text((M, y), ln, font=sf, fill=(232, 226, 220)); y += 36
-    return im
+            d.text((MM, y), ln, font=sf, fill=(232, 226, 220)); y += 36
+    return _fr.frame(im)
 
 def photo_quote(img, text, name, role, focus=(0.5, 0.3), w=W, h=H):
     im = shade(cover(img, w, h, focus), 0.32, 0.88, top=True); d = ImageDraw.Draw(im)
-    wordmark(d, (M, 56), 40, fill=WHITE)
-    f = fit_block(d, text, 'italic', 400, w - 2 * M, 380, 64)
-    lines = wrap(d, text, f, w - 2 * M); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.1)
-    y = h - 110 - 70 - len(lines) * lh
-    d.text((M - 4, y - 150), '\u201c', font=font('serif', 220, 700), fill=(230, 70, 70))
+    f = fit_block(d, text, 'italic', 400, w - 2 * MM, 380, 64)
+    lines = wrap(d, text, f, w - 2 * MM); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.1)
+    y = h - 150 - 80 - len(lines) * lh
+    d.text((MM - 4, y - 150), '\u201c', font=font('serif', 220, 700), fill=(230, 70, 70))
     for ln in lines:
-        d.text((M, y), ln, font=f, fill=WHITE); y += lh
+        d.text((MM, y), ln, font=f, fill=WHITE); y += lh
     y += 18
-    d.text((M, y), name, font=font('sans', 26, 600), fill=WHITE)
-    d.text((M, y + 36), role, font=font('sans', 22), fill=(220, 214, 208))
-    return im
+    d.text((MM, y), name, font=font('sans', 26, 600), fill=WHITE)
+    d.text((MM, y + 36), role, font=font('sans', 22), fill=(220, 214, 208))
+    return _fr.frame(im)
 
 def paper_engraved(img, title, fact, focus=(0.5, 0.5), label=None):
     im = base(); d = ImageDraw.Draw(im)
@@ -67,7 +66,7 @@ def paper_engraved(img, title, fact, focus=(0.5, 0.5), label=None):
     im.paste(engrave(cover(img, W, ph_h, focus), 6), (0, 0))
     y = ph_h + 48
     if label:
-        d.rectangle((M, y, M + 64, y + 6), fill=WINE); d.text((M, y + 22), label, font=font('italic', 32), fill=WINE); y += 82
+        d.text((M, y), label, font=font('italic', 32), fill=WINE); y += 60
     y = text_block(d, (M, y), title, fit_block(d, title, 'serif', 700, W - 2 * M, 150, 64), W - 2 * M, leading=1.06) + 14
     text_block(d, (M, y), fact, font('sans', 26), W - 2 * M, fill=GREY, leading=1.35, max_lines=3)
     footer(d, W, H)
@@ -82,7 +81,7 @@ def big_figure(fig, line1, line2, date):
         size -= 8
     d.text((M - 8, 250 + (300 - size) // 2), fig, font=font('serif', size, 900), fill=INK)
     y = 640
-    d.rectangle((M, y, M + 120, y + 6), fill=WINE); y += 40
+    y += 10
     y = text_block(d, (M, y), line1, font('serif', 54, 700), W - 2 * M, leading=1.08) + 18
     text_block(d, (M, y), line2, font('sans', 30), W - 2 * M, fill=GREY, leading=1.35)
     footer(d, W, H)
