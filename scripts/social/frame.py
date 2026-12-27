@@ -3,7 +3,7 @@ in the bottom rule, plus red text-only cards."""
 import os
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ink import *
-from formats import W, H, M
+from formats import W, H, M, MT
 
 NAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets/nav/')
 FI = 54                      # frame inset
@@ -59,43 +59,86 @@ def _centred(d, text, f, y, width, fill, leading=1.08):
     return y
 
 
-def _block_h(d, text, f, width, leading):
-    asc, desc = f.getmetrics()
-    return len(wrap(d, text, f, width)) * int((asc + desc) * leading)
+X0, X1 = 112, W - 112
+DEEP = (152, 10, 22)        # tone-on-tone illustration
+SOFT = (244, 206, 200)      # secondary type on red
+HAIR = (205, 104, 104)      # hairlines on red
+
+
+def _left(d, text, f, x, y, width, fill, leading=1.12):
+    asc, desc = f.getmetrics(); lh = int((asc + desc) * leading)
+    for ln in wrap(d, text, f, width):
+        d.text((x, y), ln, font=f, fill=fill); y += lh
+    return y
+
+
+HARARE = ['img/break-1.jpg', 'img/break-4.jpg']
+
+
+def harare(im, seed, band, step=11):
+    """A Harare building photo in deep-red halftone across the bottom of a red card, fading out upwards."""
+    import zlib, os
+    w, h = im.size
+    src = Image.open(os.path.join(MT, HARARE[zlib.crc32(seed.encode()) % len(HARARE)])).convert('L')
+    src = cover(src.convert('RGB'), w, band, (0.5, 0.35)).convert('L')
+    from PIL import ImageOps
+    src = ImageOps.autocontrast(src, cutoff=2)
+    a = np.asarray(src).astype(np.float32) / 255.0
+    lay = Image.new('L', (w, band), 0); ld = ImageDraw.Draw(lay)
+    for y in range(0, band, step):
+        fade = min(1.0, (y / band) * 2.2)
+        for x in range(0, w, step):
+            r = (1 - a[y, x]) ** 0.8 * step * 0.72 * fade
+            if r > 0.6:
+                ld.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    im.paste(Image.new('RGB', (w, band), (118, 4, 14)), (0, h - band), lay)
+    return im
+
+
+def _red_page(date, label, ico):
+    """Red ground, deep-red illustration cropped off the lower right, header band with a hairline."""
+    im = red_base()
+    harare(im, date + (label or ''), 700)
+    d = ImageDraw.Draw(im)
+    if date:
+        d.text((X0, 112), date, font=font('sans', 22, 500), fill=CREAM)
+    if label:
+        d.text((X1, 106), label, font=font('serif', 30), fill=CREAM, anchor='ra')
+    d.line((X0, 156, X1, 156), fill=HAIR, width=1)
+    return im, d
 
 
 def red_figure(fig, line1, line2, date, label=None, ico=None):
-    """A modest figure above the headline, the block centred in the frame."""
-    im = red_base(); d = ImageDraw.Draw(im)
-    d.text((W // 2, 112), date + (f'  \u00b7  {label}' if label else ''), font=font('sans', 24, 500), fill=CREAM, anchor='ma')
-    ff = font('serif', 170, 700)
-    f1, f2 = font('serif', 52, 700), font('sans', 29)
-    w1, w2 = W - 2 * M - 80, W - 2 * M - 140
-    fh = ff.getbbox(fig)[3] - ff.getbbox(fig)[1]
-    total = fh + 64 + _block_h(d, line1, f1, w1, 1.1) + 24 + _block_h(d, line2, f2, w2, 1.4)
-    y = (H - total) // 2 + 10
-    d.text((W // 2, y - ff.getbbox(fig)[1]), fig, font=ff, fill=CREAM, anchor='la' if False else 'ma')
-    y += fh + 64
-    y = _centred(d, line1, f1, y, w1, CREAM, 1.1) + 24
-    _centred(d, line2, f2, y, w2, (246, 214, 210), 1.4)
-    return frame(im, CREAM, CREAM, ico, CREAM)
+    im, d = _red_page(date, label, ico)
+    size = 280
+    while d.textlength(fig, font=font('serif', size, 400)) > X1 - X0 and size > 120:
+        size -= 6
+    ff = font('serif', size, 400)
+    top = ff.getbbox(fig)[1]
+    d.text((X0 - 6, 236 - top), fig, font=ff, fill=CREAM)
+    y = 236 + (ff.getbbox(fig)[3] - top) + 56
+    d.line((X0, y, X1, y), fill=HAIR, width=1); y += 40
+    colw = 300; hw = X1 - X0 - colw - 48
+    y1 = _left(d, line1, font('serif', 46, 400), X0, y, hw, CREAM, 1.16)
+    y2 = _left(d, line2, font('sans', 23, 400), X1 - colw, y + 8, colw, SOFT, 1.45)
+    d.line((X1 - colw - 24, y + 6, X1 - colw - 24, max(y1, y2) - 10), fill=HAIR, width=1)
+    return frame(im, CREAM, CREAM, None, CREAM)
 
 
-def red_text(title, dek, label=None, ico=None):
-    im = red_base(); d = ImageDraw.Draw(im)
-    if label:
-        d.text((W // 2, 130), label, font=font('italic', 36), fill=CREAM, anchor='ma')
-    f = fit_block(d, title, 'serif', 700, W - 2 * M - 80, 620, 104)
-    lines = wrap(d, title, f, W - 2 * M - 80); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.04)
-    y = (H - len(lines) * lh) // 2 - 110
-    y = _centred(d, title, f, y, W - 2 * M - 80, CREAM, 1.04) + 40
-    _centred(d, dek, font('serif', 36, 400), y, W - 2 * M - 120, (246, 214, 210), 1.3)
-    return frame(im, CREAM, CREAM, ico, CREAM)
+def red_text(title, dek, label=None, ico=None, date=''):
+    im, d = _red_page(date, label, ico)
+    f = fit_block(d, title, 'serif', 400, X1 - X0, 560, 96)
+    y = _left(d, title, f, X0, 236, X1 - X0, CREAM, 1.06) + 40
+    d.line((X0, y, X0 + 420, y), fill=HAIR, width=1); y += 36
+    _left(d, dek, font('serif', 34, 400), X0, y, 640, SOFT, 1.3)
+    return frame(im, CREAM, CREAM, None, CREAM)
 
 
 def red_cover(big, line, date, ico=None):
-    im = red_base(); d = ImageDraw.Draw(im)
-    d.text((W // 2, 150), date, font=font('sans', 26, 500), fill=CREAM, anchor='ma')
-    d.text((W // 2, 470), big, font=font('serif', 210, 700), fill=CREAM, anchor='ma')
-    d.text((W // 2, 760), line, font=font('italic', 64), fill=CREAM, anchor='ma')
-    return frame(im, CREAM, CREAM, ico, CREAM)
+    im, d = _red_page(date, None, ico)
+    ff = font('serif', 360, 400); top = ff.getbbox(big)[1]
+    d.text((X0 - 10, 250 - top), big, font=ff, fill=CREAM)
+    y = 250 + ff.getbbox(big)[3] - top + 60
+    d.line((X0, y, X1, y), fill=HAIR, width=1); y += 40
+    d.text((X0, y), line, font=font('serif', 60, 400), fill=CREAM)
+    return frame(im, CREAM, CREAM, None, CREAM)

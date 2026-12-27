@@ -32,7 +32,7 @@ GEN_URL = SITE + '2026-12-17-zimbabwes-new-generation-of-financial-educators.htm
 # ---------------------------------------------------------------- formats
 def film_card(poster, n, title, meta, line, avail):
     im = base(); d = ImageDraw.Draw(im)
-    d.text((M, 64), 'Holiday films with a Zimbabwean link', font=font('italic', 32), fill=WINE)
+    d.text((M, 64), 'Holiday films with a Zimbabwean link', font=font('serif', 32), fill=WINE)
     d.text((W - M, 72), f'{n} of 10', font=font('sans', 22, 500), fill=GREY, anchor='ra')
     d.line((M, 120, W - M, 120), fill=INK, width=2)
     p = Image.open(UP + 'holiday-films-prime/' + poster).convert('RGB')
@@ -56,7 +56,7 @@ def film_card(poster, n, title, meta, line, avail):
 def type_card(title, dek, date, label):
     im = base(w=W, h=H, bg=NEWS, g=7); d = ImageDraw.Draw(im)
     d.text((M, 80), date, font=font('sans', 24, 500), fill=INK)
-    d.text((W - M, 76), label, font=font('italic', 30), fill=WINE, anchor='ra')
+    d.text((W - M, 76), label, font=font('serif', 30), fill=WINE, anchor='ra')
     d.line((M, 130, W - M, 130), fill=INK, width=3); d.line((M, 138, W - M, 138), fill=INK, width=1)
     f = fit_block(d, title, 'serif', 900, W - 2 * M, 640, 112)
     y = text_block(d, (M, 200), title, f, W - 2 * M, leading=1.02) + 34
@@ -72,7 +72,7 @@ def cover_card(big, line, date):
     d.line((M, 190, W - M, 190), fill=INK, width=3); d.line((M, 198, W - M, 198), fill=INK, width=1)
     d.text((W // 2, 222), date, font=font('sans', 24, 500), fill=INK, anchor='ma')
     d.text((W // 2, 420), big, font=font('serif', 340, 900), fill=INK, anchor='ma')
-    d.text((W // 2, 840), line, font=font('italic', 64), fill=WINE, anchor='ma')
+    d.text((W // 2, 840), line, font=font('serif', 64), fill=WINE, anchor='ma')
     footer(d, W, H)
     return im
 
@@ -80,13 +80,13 @@ def cover_card(big, line, date):
 def big_figure_at(fig, line1, line2, date, label):
     im = big_figure(fig, line1, line2, date)
     d = ImageDraw.Draw(im)
-    d.text((W - M, 76), label, font=font('italic', 30), fill=WINE, anchor='ra')
+    d.text((W - M, 76), label, font=font('serif', 30), fill=WINE, anchor='ra')
     return im
 
 
 # Text-only cards are red, with the frame.
 big_figure_at = red_figure
-type_card = lambda title, dek, date, label: red_text(title, dek, label)
+type_card = lambda title, dek, date, label: red_text(title, dek, label, date=date)
 cover_card = red_cover
 
 # Section illustration in the bottom of each frame.
@@ -175,7 +175,7 @@ YEAR = {  # key: (render fn, caption, url)
                                     'Hyatt Regency Harare The Meikles', 'The 1915 hotel on Africa Unity Square gets five stars.'),
               'The Meikles opened on Africa Unity Square in 1915. Our review of Hyatt Regency Harare The Meikles gave it five stars.',
               SITE + '2026-12-08-hyatt-regency-harare-the-meikles-hotel-review.html'),
-    'generation': (lambda: type_card('Zimbabwe\u2019s new generation of financial educators', 'Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga teach young Zimbabweans how money works.', '', 'Most read in 2026'),
+    'generation': (lambda: type_card('Zimbabwe\u2019s new generation of financial educators', 'Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga teach young Zimbabweans how money works.', 'Thursday 17 December 2026', 'Most read in 2026'),
                    'Daniel Nharaunda, Takunda Gwapedza and Rutendo Horonga teach young Zimbabweans how money works, on their phones and in their own words.',
                    GEN_URL),
     'mwana': (lambda: photo_overlay(IMG('/img/uploads/mwana-zeex-withdrawal/building.jpg'), 'Mwana founder says \u2018all our plans and targets are still in play\u2019', 'Most read in 2026', (0.62, 0.5), 'Photo: Mwana Group'),

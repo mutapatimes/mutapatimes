@@ -31,7 +31,7 @@ def front_page(stories, w=W, h=H):
     d.line((M, y, w - M, y), fill=INK, width=3); d.line((M, y + 7, w - M, y + 7), fill=INK, width=1)
     f = font('sans', 22, 500)
     d.text((M, y + 20), DATE, font=f, fill=INK)
-    d.text((w - M, y + 20), 'Today in Zimbabwe', font=font('italic', 26), fill=WINE, anchor='ra')
+    d.text((w - M, y + 20), 'Today in Zimbabwe', font=font('serif', 26), fill=WINE, anchor='ra')
     y += 60; d.line((M, y, w - M, y), fill=INK, width=1)
     lead = stories[0]
     ph_h = 340 if h < 1600 else 560
@@ -72,7 +72,7 @@ def photo_lead(title, credit, img, w=W, h=H, treat='halftone', kicker='Exclusive
     y = ph_h + 10
     d.text((w - M, y), credit, font=font('sans', 17), fill=GREY, anchor='ra')
     y += 46
-    d.text((M, y), kicker, font=font('italic', 32), fill=WINE); y += 54
+    d.text((M, y), kicker, font=font('serif', 32), fill=WINE); y += 54
     bottom = h - 120 - (200 if h > 1600 else 0)
     f = fit_block(d, title, 'serif', 700, w - 2 * M, bottom - y, 84)
     text_block(d, (M, y), title, f, w - 2 * M, leading=1.06)
@@ -89,7 +89,7 @@ def quote(text, name, role, img, w=W, h=H):
     y = ph_h + 20
     d.text((M - 6, y - 40), '\u201c', font=font('serif', 260, 700), fill=WINE)
     y += 120
-    f = fit_block(d, text, 'italic', 400, w - 2 * M, 360, 80)
+    f = fit_block(d, text, 'serif', 400, w - 2 * M, 360, 80)
     y = text_block(d, (M, y), text, f, w - 2 * M, leading=1.1) + 26
     d.text((M, y), name, font=font('sans', 28, 600), fill=INK); y += 40
     d.text((M, y), role, font=font('sans', 23, 400), fill=GREY)
@@ -104,7 +104,7 @@ def number(w=W, h=H):
     last_d, last = pts[-1]; prev = pts[-2][1]
     ch = (last - prev) / prev * 100
     im = base(w, h); d = ImageDraw.Draw(im)
-    d.text((M, 70), 'ZSE All Share at the close', font=font('italic', 44), fill=INK)
+    d.text((M, 70), 'ZSE All Share at the close', font=font('serif', 44), fill=INK)
     from datetime import date
     dd = date.fromisoformat(last_d)
     d.text((M, 132), dd.strftime('%A %-d %B %Y'), font=font('sans', 24, 500), fill=GREY)
@@ -161,7 +161,7 @@ def map_locator(title, place, lon, lat, sub, w=W, h=H):
     for r, a in ((46, 60), (30, 110)):
         d.ellipse((px - r, py - r, px + r, py + r), outline=WINE, width=3)
     d.ellipse((px - 13, py - 13, px + 13, py + 13), fill=WINE)
-    lf = font('italic', 52); sf = font('sans', 22, 500)
+    lf = font('serif', 52); sf = font('sans', 22, 500)
     lx = px - 60 - max(d.textlength(place, font=lf), d.textlength(sub, font=sf)); ly = py + 40
     d.rectangle((lx - 14, ly - 6, px - 46, ly + 104), fill=NEWS)
     d.line((px - 46, ly + 20, px - 18, py + 8), fill=WINE, width=2)

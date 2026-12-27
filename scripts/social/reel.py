@@ -40,7 +40,7 @@ def reveal(d, text, f, x, y, width, t, a, fill, bg, per=0.05, leading=1.08):
 
 
 def stamp_img(text):
-    f = font('italic', 58)
+    f = font('serif', 58)
     tw = int(ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f))
     st = Image.new('RGBA', (tw + 90, 150), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
     sd.rounded_rectangle((6, 6, tw + 84, 144), radius=6, outline=WINE, width=6)
@@ -119,22 +119,24 @@ def photo_slide(img, focus, label, title, dur):
         f = font('serif', 78, 400)
         lines = wrap(d, title, f, W - 2 * M); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.08)
         y = BOT - len(lines) * lh
-        d.text((M, y - 78), label, font=font('italic', 40), fill=WHITE)
+        d.text((M, y - 78), label, font=font('serif', 40), fill=WHITE)
         reveal(d, title, f, M, y, W - 2 * M, t, 0.25, WHITE, (40, 36, 36))
         return _fr.frame(im, inset=110)
     return fn
 
 
 def figure_slide(fig, line, dur):
+    base, _ = _red_reel('fx', 'Most read in 2026')
+
     def fn(t):
-        im = RED_BG.copy(); d = ImageDraw.Draw(im)
-        d.text((M + 40, TOP + 30), 'Most read in 2026', font=font('italic', 44), fill=_fr.CREAM)
-        size = 190
-        while d.textlength(fig, font=font('serif', size, 700)) > W - 2 * M - 80 and size > 120:
+        im = base.copy(); d = ImageDraw.Draw(im)
+        size = 260
+        while d.textlength(fig, font=font('serif', size, 400)) > W - 300 and size > 120:
             size -= 8
         p = seg(t, 0.1, 0.7)
-        d.text((M + 32, 760 + (1 - p) * 40), fig, font=font('serif', size, 700), fill=mix(WINE, _fr.CREAM, p))
-        reveal(d, line, font('serif', 60, 700), M + 40, 1060, W - 2 * M - 80, t, 0.7, _fr.CREAM, WINE)
+        d.text((146, 560 + (1 - p) * 40), fig, font=font('serif', size, 400), fill=mix(WINE, _fr.CREAM, p))
+        d.line((150, 900, W - 150, 900), fill=_fr.HAIR, width=1)
+        reveal(d, line, font('serif', 58, 400), 150, 950, W - 300, t, 0.7, _fr.CREAM, WINE)
         return _fr.frame(im, _fr.CREAM, _fr.CREAM, None, _fr.CREAM, inset=110)
     return fn
 
@@ -175,19 +177,29 @@ def render(segments, out, tr=0.4):
     return out
 
 
+def _red_reel(ico, label):
+    im = RED_BG.copy()
+    _fr.harare(im, (label or '') + (ico or ''), 880)
+    d = ImageDraw.Draw(im)
+    d.line((150, 330, W - 150, 330), fill=_fr.HAIR, width=1)
+    if label:
+        d.text((W - 150, 280), label, font=font('serif', 36), fill=_fr.CREAM, anchor='ra')
+    return im, d
+
+
 def cover_slide(big, line, small, ico):
     """Red title card. It is the reel's first frame, so Instagram uses it as the grid cover."""
-    im = RED_BG.copy(); d = ImageDraw.Draw(im)
-    C = _fr.CREAM
-    f = font('serif', 130, 700)
-    while max(d.textlength(w, font=f) for w in big.split('\n')) > W - 2 * M - 120 and f.size > 80:
-        f = font('serif', f.size - 6, 900)
-    y = 760
+    im, d = _red_reel(ico, small)
+    f = font('serif', 200 if '\n' in big else 330, 400)
+    while max(d.textlength(w, font=f) for w in big.split('\n')) > W - 300 and f.size > 80:
+        f = font('serif', f.size - 6, 400)
+    y = 420
     for ln in big.split('\n'):
-        d.text((W // 2, y), ln, font=f, fill=C, anchor='ma'); y += int(f.size * 1.1)
-    d.text((W // 2, y + 30), line, font=font('italic', 64), fill=C, anchor='ma')
-    d.text((W // 2, 620), small, font=font('sans', 30, 500), fill=C, anchor='ma')
-    im = _fr.frame(im, C, C, ico, C, inset=110)
+        d.text((146, y), ln, font=f, fill=_fr.CREAM); y += int(f.size * 1.05)
+    y += 70
+    d.line((150, y, W - 150, y), fill=_fr.HAIR, width=1)
+    d.text((150, y + 44), line, font=font('serif', 58, 400), fill=_fr.CREAM)
+    im = _fr.frame(im, _fr.CREAM, _fr.CREAM, None, _fr.CREAM, inset=110)
     return lambda t: im
 
 
@@ -200,7 +212,7 @@ def build_all(out_dir):
     render(films, os.path.join(out_dir, 'reel-films.mp4'))
 
     I = lambda p: Image.open(MT + p.lstrip('/'))
-    year = [(1.2, cover_slide('2026', 'Our most read stories', 'The Mutapa Times', 'briefing')), (3.0, cold_open('Most read', 'Our stories of 2026'))]
+    year = [(1.2, cover_slide('2026', 'Our most read stories', 'Most read', 'briefing')), (3.0, cold_open('Most read', 'Our stories of 2026'))]
     for img, focus, title in [
         ('/img/uploads/venice-biennale-shumba-maasai.jpg', (0.5, 0.35), 'Shumba Maasai in Venice'),
         ('/img/uploads/ruka-launch/media/community.jpg', (0.5, 0.4), 'Henkel Ventures co-leads Ruka\u2019s US$4.5m round'),

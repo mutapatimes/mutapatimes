@@ -38,7 +38,7 @@ def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=Non
     if credit:
         d.text((w - MM, h - 92), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
     if label:
-        d.text((MM, y - 54), label, font=font('italic', 30), fill=WHITE)
+        d.text((MM, y - 54), label, font=font('serif', 30), fill=WHITE)
     for ln in lines:
         d.text((MM, y), ln, font=f, fill=WHITE); y += lh
     if sub:
@@ -49,7 +49,7 @@ def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=Non
 
 def photo_quote(img, text, name, role, focus=(0.5, 0.3), w=W, h=H):
     im = shade(cover(img, w, h, focus), 0.32, 0.88, top=True); d = ImageDraw.Draw(im)
-    f = fit_block(d, text, 'italic', 400, w - 2 * MM, 380, 64)
+    f = fit_block(d, text, 'serif', 400, w - 2 * MM, 380, 64)
     lines = wrap(d, text, f, w - 2 * MM); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.1)
     y = h - 150 - 80 - len(lines) * lh
     d.text((MM - 4, y - 150), '\u201c', font=font('serif', 220, 700), fill=(230, 70, 70))
@@ -66,7 +66,7 @@ def paper_engraved(img, title, fact, focus=(0.5, 0.5), label=None):
     im.paste(engrave(cover(img, W, ph_h, focus), 6), (0, 0))
     y = ph_h + 48
     if label:
-        d.text((M, y), label, font=font('italic', 32), fill=WINE); y += 60
+        d.text((M, y), label, font=font('serif', 32), fill=WINE); y += 60
     y = text_block(d, (M, y), title, fit_block(d, title, 'serif', 700, W - 2 * M, 150, 64), W - 2 * M, leading=1.06) + 14
     text_block(d, (M, y), fact, font('sans', 26), W - 2 * M, fill=GREY, leading=1.35, max_lines=3)
     footer(d, W, H)
