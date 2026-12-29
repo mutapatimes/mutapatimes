@@ -5,6 +5,7 @@ date: 2026-12-29T12:00:00.000Z
 author: Mutapa Times Staff
 category: Business
 image: /img/uploads/coreen-madanha/portrait.jpg
+image_mobile: /img/uploads/coreen-madanha/portrait-mobile.jpg
 og_image: /img/uploads/coreen-madanha/og-portrait.jpg
 summary: "InvestIQ Oak Wealth climbed from 19th to 12th in ZSE brokerage commissions in a year. Its founder wants a place in the top five by 2030, and her young firm has already helped design a way for the public to finance cars for working drivers."
 source_type: original
