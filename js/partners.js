@@ -605,6 +605,7 @@
       });
       DATA = data;
       var forced = D.querySelector('[data-partner]');
+      if (forced && forced.getAttribute('data-partner') === 'none') return;
       solo = (forced && forced.getAttribute('data-partner')) || (data.pages && data.pages[pageKey]) || null;
       if (solo && !data.units.some(function (u) { return u.p === solo; })) solo = null;
       // Hand-placed slots in the copy: <figure class="mtp-slot" data-brand="nordpass" data-slots="mrec,card">
