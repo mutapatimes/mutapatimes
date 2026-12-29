@@ -75,7 +75,7 @@ def _left(d, text, f, x, y, width, fill, leading=1.12):
 HARARE = ['img/break-1.jpg', 'img/break-4.jpg']
 
 
-def harare(im, seed, band, step=11):
+def harare(im, seed, band, step=11, color=(118, 4, 14)):
     """A Harare building photo in deep-red halftone across the bottom of a red card, fading out upwards."""
     import zlib, os
     w, h = im.size
@@ -91,7 +91,7 @@ def harare(im, seed, band, step=11):
             r = (1 - a[y, x]) ** 0.8 * step * 0.72 * fade
             if r > 0.6:
                 ld.ellipse((x - r, y - r, x + r, y + r), fill=255)
-    im.paste(Image.new('RGB', (w, band), (118, 4, 14)), (0, h - band), lay)
+    im.paste(Image.new('RGB', (w, band), color), (0, h - band), lay)
     return im
 
 
@@ -142,3 +142,23 @@ def red_cover(big, line, date, ico=None):
     d.line((X0, y, X1, y), fill=HAIR, width=1); y += 40
     d.text((X0, y), line, font=font('serif', 60, 400), fill=CREAM)
     return frame(im, CREAM, CREAM, None, CREAM)
+
+
+PAPER_HAIR = (196, 186, 172)
+
+
+def paper_text(title, dek, label=None, date=''):
+    """The red text card's paper twin: newsprint ground, ink type, Harare in pale halftone."""
+    im = grain(Image.new('RGB', (W, H), NEWS), 6)
+    harare(im, date + (label or ''), 700, color=(226, 218, 204))
+    d = ImageDraw.Draw(im)
+    if date:
+        d.text((X0, 112), date, font=font('sans', 22, 500), fill=INK)
+    if label:
+        d.text((X1, 106), label, font=font('serif', 30), fill=WINE, anchor='ra')
+    d.line((X0, 156, X1, 156), fill=PAPER_HAIR, width=1)
+    f = fit_block(d, title, 'serif', 400, X1 - X0, 560, 96)
+    y = _left(d, title, f, X0, 236, X1 - X0, INK, 1.06) + 40
+    d.line((X0, y, X0 + 420, y), fill=PAPER_HAIR, width=1); y += 36
+    _left(d, dek, font('serif', 34, 400), X0, y, 640, GREY, 1.3)
+    return frame(im, INK, INK, None, INK)

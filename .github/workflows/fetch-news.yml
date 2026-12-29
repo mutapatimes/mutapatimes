@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Pillow (needed transitively by build_news_pages too)
-        run: pip install --quiet Pillow
+      - name: Install Pillow and numpy (cards; build_news_pages needs Pillow too)
+        run: pip install --quiet Pillow numpy
 
       - name: Fetch Zimbabwe news
         env:
@@ -46,6 +46,9 @@ jobs:
       - name: Render branded card per feed item (cached by URL hash)
         run: python3 scripts/build_feed_cards.py
 
+      - name: X feed with the new cards (x-feed.xml, Metricool autolist)
+        run: python3 scripts/social/x_feed.py || echo "x feed skipped"
+
       - name: Render 9:16 story cards (mixed business + property + jobs)
         run: python3 scripts/build_story_cards.py
 
@@ -74,7 +77,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ content/articles/ news/ briefing/ articles/ img/cards/news/ img/cards/stories/ stories/ jobs-landing/ property-landing/ harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html sitemap.xml news-sitemap.xml js/region.js robots.txt
+          git add x-feed.xml img/social/x/ data/ content/articles/ news/ briefing/ articles/ img/cards/news/ img/cards/stories/ stories/ jobs-landing/ property-landing/ harare-news.html bulawayo-news.html mutare-news.html gweru-news.html masvingo-news.html victoria-falls-news.html sitemap.xml news-sitemap.xml js/region.js robots.txt
           if ! git diff --cached --quiet; then
             git commit -m "Update news data + feed cards [automated]"
             for i in 1 2 3 4 5; do
