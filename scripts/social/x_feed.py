@@ -189,6 +189,14 @@ def outlet(it):
     return re.sub(r'^www[.]', '', it['source'])
 
 
+def fact_line(it):
+    """One sentence from the story for the post text, so the post, card and preview differ."""
+    line = no_domains(first_sentence(it['desc'], 220))
+    if line and on_topic(line, it['title']) and words(line) != words(it['title']):
+        return line
+    return ''
+
+
 def card(it):
     date = it['date'].astimezone(timezone(timedelta(hours=2))).strftime('%A %-d %B %Y')
     photo, credit = None, None
@@ -224,7 +232,11 @@ def link_card(it):
         photo, credit, sub = it['photo']
         return photo_overlay(photo, it['title'], label=it['label'], credit=None, sub=sub, w=LW, h=LH, inset=36)
     date = it['date'].astimezone(timezone(timedelta(hours=2))).strftime('%A %-d %B %Y')
-    return link_text(it['title'], it.get('dek', ''), label=it['label'], date=date, style=it['style'])
+    # Headline only: the post has the fact line, and X lays its caption over the lower edge.
+    dek = it.get('dek', '')
+    if dek.startswith('Reported by'):
+        date += '  ·  ' + dek.rstrip('.')
+    return link_text(it['title'], '', label=it['label'], date=date, style=it['style'])
 
 
 def attr(v):
@@ -310,7 +322,7 @@ def grid(heading, cards):
 
 def story_page(it, items, idx, origs):
     """mutapatimes.com/x/<key>.html: the story on our site, the card as its preview."""
-    img = f"{BASE}/img/social/x/{it['key']}-link.jpg"
+    img = f"{BASE}/img/social/x/{it['key']}-link2.jpg"
     page = f"{BASE}/x/{it['key']}.html"
     b = idx.get(story_id(it['url'])) if not it['original'] else None
     summary = (b or {}).get('summary') or first_sentence(it['desc']) or ''
@@ -319,7 +331,9 @@ def story_page(it, items, idx, origs):
     out_url = (b or {}).get('url') or it['url']
     head = page_head(f"{it['title']} | The Mutapa Times", summary[:200] or it['title'], page, 'article', img,
                      depth=1, robots='noindex, follow', og_w=LW, og_h=LH)
-    body = [f'<p>{escape(summary)}</p>'] if summary else []
+    # X prints twitter:title over the card; the card already shows the headline.
+    head = re.sub(r'(<meta name="twitter:title" content=")[^"]*', r'\1The Mutapa Times', head, count=1)
+    body =[f'<p>{escape(summary)}</p>'] if summary else []
     if it['original']:
         body.append(f'<p class="xs-out"><a href="{attr(it["link"])}">Full article</a></p>')
     else:
@@ -363,7 +377,7 @@ def write_feed(items):
         out += ['    <item>',
                 f"      <title>{escape(it['title'])}</title>",
                 f"      <link>{page}</link>",
-                f"      <description>{escape(no_domains(it['title']) + via + ' ' + TAGS[it['label']])}</description>",
+                f"      <description>{escape((fact_line(it) or no_domains(it['title'])) + via + ' ' + TAGS[it['label']])}</description>",
                 f"      <pubDate>{format_datetime(it['date'])}</pubDate>",
                 f'      <guid isPermaLink="true">{page}</guid>',
                 f"      <category>{escape(it['label'])}</category>",
@@ -394,13 +408,13 @@ def main():
         if not os.path.exists(path) or it['key'] not in state:
             it['prev'] = last_text
             card(it).convert('RGB').save(path, 'JPEG', quality=86, optimize=True, progressive=True)
-            link_card(it).convert('RGB').save(path[:-4] + '-link.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
+            link_card(it).convert('RGB').save(path[:-4] + '-link2.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
             state[it['key']] = {'style': it['style'], 'date': it['date'].isoformat()}
             made += 1
-        elif not os.path.exists(path[:-4] + '-link.jpg'):
+        elif not os.path.exists(path[:-4] + '-link2.jpg'):
             it['prev'] = 'red' if state[it['key']]['style'] == 'paper' else None
             card(it)
-            link_card(it).convert('RGB').save(path[:-4] + '-link.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
+            link_card(it).convert('RGB').save(path[:-4] + '-link2.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
         if state[it['key']]['style'] != 'photo':
             last_text = state[it['key']]['style']
         it['size'] = os.path.getsize(path)
@@ -411,7 +425,7 @@ def main():
     cutoff = datetime.now().timestamp() - 14 * 86400
     for folder in (OUT, PAGES):
         for f in os.listdir(folder):
-            if f.rsplit('.', 1)[0].replace('-link', '') not in keep and os.path.getmtime(os.path.join(folder, f)) < cutoff:
+            if f.rsplit('.', 1)[0].replace('-link2', '').replace('-link', '') not in keep and os.path.getmtime(os.path.join(folder, f)) < cutoff:
                 os.remove(os.path.join(folder, f))
     old = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
     state = {k: v for k, v in state.items() if v['date'] >= old}

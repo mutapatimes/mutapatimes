@@ -46,7 +46,7 @@ def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=Non
         y += 12
         for ln in sl:
             d.text((MM, y), ln, font=sf, fill=(232, 226, 220)); y += 36
-    return _fr.frame(im, inset=inset)
+    return _fr.frame(im, inset=inset, url=inset is None)
 
 def photo_quote(img, text, name, role, focus=(0.5, 0.3), w=W, h=H):
     im = shade(cover(img, w, h, focus), 0.32, 0.88, top=True); d = ImageDraw.Draw(im)

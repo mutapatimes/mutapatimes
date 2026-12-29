@@ -29,7 +29,7 @@ def icon(name, size, color=None):
     return Image.fromarray(rgba.astype(np.uint8), 'RGBA')
 
 
-def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, width=2, inset=None):
+def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, width=2, inset=None, url=True):
     FI = inset or globals()['FI']
     d = ImageDraw.Draw(im); w, h = im.size; cx = w // 2
     f = font('italic', 44, 400); tw = d.textlength('The Mutapa Times', font=f); gap = 26
@@ -44,7 +44,7 @@ def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, wid
         d.line((FI, h - FI, cx - ic.width / 2 - gap, h - FI), fill=line, width=width)
         d.line((cx + ic.width / 2 + gap, h - FI, w - FI, h - FI), fill=line, width=width)
         im.paste(ic, (cx - ic.width // 2, h - FI - ic.height // 2), ic)
-    elif URL:
+    elif URL and url:
         uf = font('sans', 32, 500); uw = d.textlength(URL, font=uf)
         d.line((FI, h - FI, cx - uw / 2 - gap, h - FI), fill=line, width=width)
         d.line((cx + uw / 2 + gap, h - FI, w - FI, h - FI), fill=line, width=width)
@@ -191,4 +191,4 @@ def link_text(title, dek, label=None, date='', style='red'):
     if dek:
         y += 22; d.line((x0, y, x0 + 300, y), fill=hair, width=1); y += 22
         _left(d, dek, font('serif', 28, 400), x0, y, 760, sub, 1.25)
-    return frame(im, ink, ink, None, ink, inset=36)
+    return frame(im, ink, ink, None, ink, inset=36, url=False)
