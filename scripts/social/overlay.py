@@ -18,12 +18,13 @@ def shade(im, start=0.30, strength=0.93, top=False):
 
 MM = 104  # text inset inside the frame
 
-def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=None, w=W, h=H):
+def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=None, w=W, h=H, inset=None):
     im = shade(cover(img, w, h, focus), top=True); d = ImageDraw.Draw(im)
-    y_end = h - 150
+    wide = w > h
+    y_end = h - (100 if wide else 150)
     if credit:
         d.text((w - MM, h - 92), credit, font=font('sans', 17), fill=(220, 214, 208), anchor='ra')
-    f = fit_block(d, title, 'serif', 400, w - 2 * MM, 330, 76)
+    f = fit_block(d, title, 'serif', 400, w - 2 * MM, 200 if wide else 330, 64 if wide else 76)
     lines = wrap(d, title, f, w - 2 * MM); asc, desc = f.getmetrics(); lh = int((asc + desc) * 1.08)
     sub_h = 0
     if sub:
@@ -45,7 +46,7 @@ def photo_overlay(img, title, label=None, focus=(0.5, 0.4), credit=None, sub=Non
         y += 12
         for ln in sl:
             d.text((MM, y), ln, font=sf, fill=(232, 226, 220)); y += 36
-    return _fr.frame(im)
+    return _fr.frame(im, inset=inset)
 
 def photo_quote(img, text, name, role, focus=(0.5, 0.3), w=W, h=H):
     im = shade(cover(img, w, h, focus), 0.32, 0.88, top=True); d = ImageDraw.Draw(im)

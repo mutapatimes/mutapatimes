@@ -31,7 +31,7 @@ from ink import Image
 from formats import MT, clean
 from overlay import photo_overlay
 import frame as _frame
-from frame import red_text, paper_text
+from frame import red_text, paper_text, link_text, LW, LH
 _frame.URL = 'mutapatimes.com'
 from build_briefing import share_url as briefing_url, story_id
 from build_static_pages import page_head, page_nav, page_footer
@@ -199,13 +199,24 @@ def card(it):
     if photo is not None and min(photo.size) >= 600:
         it['style'] = 'photo'
         sub = None if it['original'] or not it['source'] else f"Reported by {outlet(it)}"
+        it['photo'] = (photo, credit, sub)
         return photo_overlay(photo, it['title'], label=it['label'], credit=credit, sub=sub)
     dek = first_sentence(it['desc'])
     if not on_topic(dek, it['title']):
         dek = f"Reported by {outlet(it)}." if it['source'] and not it['original'] else ''
     # Text cards take turns, red then paper, so two red cards never run together, even with a photo between them.
     it['style'] = 'paper' if it['prev'] == 'red' else 'red'
+    it['dek'] = dek
     return (paper_text if it['style'] == 'paper' else red_text)(it['title'], dek, label=it['label'], date=date)
+
+
+def link_card(it):
+    """1200x630 twin of the card for link previews."""
+    if it.get('photo'):
+        photo, credit, sub = it['photo']
+        return photo_overlay(photo, it['title'], label=it['label'], credit=None, sub=sub, w=LW, h=LH, inset=36)
+    date = it['date'].astimezone(timezone(timedelta(hours=2))).strftime('%A %-d %B %Y')
+    return link_text(it['title'], it.get('dek', ''), label=it['label'], date=date, style=it['style'])
 
 
 def attr(v):
@@ -291,7 +302,7 @@ def grid(heading, cards):
 
 def story_page(it, items, idx, origs):
     """mutapatimes.com/x/<key>.html: the story on our site, the card as its preview."""
-    img = f"{BASE}/img/social/x/{it['key']}.jpg"
+    img = f"{BASE}/img/social/x/{it['key']}-link.jpg"
     page = f"{BASE}/x/{it['key']}.html"
     b = idx.get(story_id(it['url'])) if not it['original'] else None
     summary = (b or {}).get('summary') or first_sentence(it['desc']) or ''
@@ -299,7 +310,7 @@ def story_page(it, items, idx, origs):
         summary = ''
     out_url = (b or {}).get('url') or it['url']
     head = page_head(f"{it['title']} | The Mutapa Times", summary[:200] or it['title'], page, 'article', img,
-                     depth=1, robots='noindex, follow', og_w=1080, og_h=1350)
+                     depth=1, robots='noindex, follow', og_w=LW, og_h=LH)
     body = [f'<p>{escape(summary)}</p>'] if summary else []
     if it['original']:
         body.append(f'<p class="xs-out"><a href="{attr(it["link"])}">Full article</a></p>')
@@ -373,8 +384,13 @@ def main():
         if not os.path.exists(path) or it['key'] not in state:
             it['prev'] = last_text
             card(it).convert('RGB').save(path, 'JPEG', quality=86, optimize=True, progressive=True)
+            link_card(it).convert('RGB').save(path[:-4] + '-link.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
             state[it['key']] = {'style': it['style'], 'date': it['date'].isoformat()}
             made += 1
+        elif not os.path.exists(path[:-4] + '-link.jpg'):
+            it['prev'] = 'red' if state[it['key']]['style'] == 'paper' else None
+            card(it)
+            link_card(it).convert('RGB').save(path[:-4] + '-link.jpg', 'JPEG', quality=86, optimize=True, progressive=True)
         if state[it['key']]['style'] != 'photo':
             last_text = state[it['key']]['style']
         it['size'] = os.path.getsize(path)
@@ -385,7 +401,7 @@ def main():
     cutoff = datetime.now().timestamp() - 14 * 86400
     for folder in (OUT, PAGES):
         for f in os.listdir(folder):
-            if f.rsplit('.', 1)[0] not in keep and os.path.getmtime(os.path.join(folder, f)) < cutoff:
+            if f.rsplit('.', 1)[0].replace('-link', '') not in keep and os.path.getmtime(os.path.join(folder, f)) < cutoff:
                 os.remove(os.path.join(folder, f))
     old = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
     state = {k: v for k, v in state.items() if v['date'] >= old}

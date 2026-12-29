@@ -168,3 +168,27 @@ def paper_text(title, dek, label=None, date=''):
     d.line((X0, y, X0 + 420, y), fill=PAPER_HAIR, width=1); y += 36
     _left(d, dek, font('serif', 34, 400), X0, y, 640, GREY, 1.3)
     return frame(im, INK, INK, None, INK)
+
+
+LW, LH = 1200, 630           # link preview: X, Threads, LinkedIn, Facebook
+
+
+def link_text(title, dek, label=None, date='', style='red'):
+    """The red or paper text card at 1.91:1 for link previews."""
+    red = style == 'red'
+    ground, ink, sub, hair = (WINE, CREAM, SOFT, HAIR) if red else (NEWS, INK, GREY, PAPER_HAIR)
+    im = grain(Image.new('RGB', (LW, LH), ground), 6)
+    harare(im, date + (label or ''), 330, step=9, color=(118, 4, 14) if red else (226, 218, 204))
+    d = ImageDraw.Draw(im); x0, x1 = 96, LW - 96
+    if date:
+        d.text((x0, 86), date, font=font('sans', 20, 500), fill=ink)
+    if label:
+        d.text((x1, 80), label, font=font('serif', 28), fill=ink if red else WINE, anchor='ra')
+    d.line((x0, 122, x1, 122), fill=hair, width=1)
+    room = 330 if dek else 380
+    f = fit_block(d, title, 'serif', 400, x1 - x0, room, 78, minsize=40)
+    y = _left(d, title, f, x0, 158, x1 - x0, ink, 1.06)
+    if dek:
+        y += 22; d.line((x0, y, x0 + 300, y), fill=hair, width=1); y += 22
+        _left(d, dek, font('serif', 28, 400), x0, y, 760, sub, 1.25)
+    return frame(im, ink, ink, None, ink, inset=36)
