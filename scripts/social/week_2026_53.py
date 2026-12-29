@@ -418,13 +418,13 @@ def write_csv(paths):
         rows.append(row(f'{cap}\n\n{ig_tail}', when, img, ['Instagram']))
         rows.append(row(f'{cap}\n\n{utm(url, "social", key)}\n\n{tag}', when, img, [p for p in ALL if p != 'Instagram']))
         tiles.append((when, key, article_title(url), utm(url, 'instagram', key), PUBLIC + fn))
-        # Two Stories a day, from the day's first two non-film posts. The link sticker is added in the Instagram app.
+        # Two Stories a day, from the day's first two non-film posts. Stories have no caption; the link sticker is added in the Instagram app.
         day = when.date()
         if kind != 'film' and len(story_days.setdefault(day, [])) < 2:
             sfn = 'story-' + fn
             story_card(Image.open(os.path.join(OUT, fn))).convert('RGB').save(os.path.join(OUT, sfn), quality=88, optimize=True)
             story_days[day].append(key)
-            r = row(f'{cap}\n\n{url}', when + timedelta(minutes=45), [(PUBLIC + sfn, alt)], ['Instagram'])
+            r = row('', when + timedelta(minutes=45), [(PUBLIC + sfn, alt)], ['Instagram'])
             r['Instagram Post Type'] = 'STORY'
             rows.append(r)
     os.makedirs(os.path.dirname(CSV_OUT), exist_ok=True)
