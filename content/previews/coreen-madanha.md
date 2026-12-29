@@ -14,7 +14,7 @@ longform: true
 hero_image_credit: "Coreen Madanha, managing director of InvestIQ Oak Wealth"
 read_minutes: 8
 site_header: true
-ad_partner: none
+ad_partner: nordvpn
 ad_header: off
 ---
 When Coreen Madanha left EFE Securities in August 2023 after 13 years, she planned to open a laundromat. A former client talked her out of it.
