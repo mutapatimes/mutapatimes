@@ -21,7 +21,7 @@ SOURCES = {
     'japan': ('Embassy of Japan', 'www.zw.emb-japan.go.jp'),
 }
 LOCAL = re.compile(r'\b(Zimbabwe\w*|Harare|Bulawayo|Matabeleland|Mashonaland|Manicaland|Mutare|Victoria Falls|Masvingo|Zambezi|Mnangagwa|ZANU-PF|Chitungwiza|Gweru)\b', re.I)
-SKIP = re.compile(r'\b(holiday hours|embassy closed|embassy closure|closure notice|security alert|demonstration alert|travel advisory|contact us|visa services|office hours|passport services|ambassador biography|death of|condolences)\b', re.I)
+SKIP = re.compile(r'\b(holiday hours|embassy closed|embassy closure|closure notice|security alert|demonstration alert|travel advisory|contact us|visa services|office hours|passport services|ambassador biography|death of|condolences|about us|bilateral relations|embassy holidays|useful links)\b', re.I)
 CATEGORIES = {
     'Education': 'education|universit|student|scholarship|school|training|erasmus|fellowship',
     'Health': 'health|hospital|vaccine|malaria|hiv|cholera',
@@ -61,6 +61,9 @@ def parse(key, raw):
 def candidate(key, entry, now):
     title, url, stamp, context = entry
     title = ' '.join(title.split())
+    title = re.sub(r'\s*[|\u2013-]\s*(Embassy of Japan in Zimbabwe|Embassy of [A-Z][\w ]+ in Zimbabwe)\s*$', '', title)
+    if len(title.split()) < 4:  # site sections such as "Links" or "About Us", not news
+        return
     host = urlsplit(SOURCES[key][1]).hostname or 'news.google.com'
     if not url.startswith('https://'+host+'/') or re.search(r'[\s<>"\\]', url):
         return
