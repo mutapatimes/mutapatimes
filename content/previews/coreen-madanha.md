@@ -23,6 +23,11 @@ That left it one hundredth of a percentage point behind Old Mutual Securities. M
 
 “I miss your services. Why do you not start your own stockbroking firm?” the former client asked her, Madanha told [MarcoPolis](https://marcopolis.net/zimbabwe-investment-opportunities-insights-from-coreen-madanha-of-investiq-oak-wealth.htm) in September.
 
+<figure class="ed-figure ed-wide">
+  <a href="https://mosimarket.com/summit?src=mutapa-madanha-banner"><div class="ed-media"><img src="/img/uploads/coreen-madanha/summit-banner.jpg" alt="Coreen Madanha speaks at the Zimbabwe Opportunity Summit 2027, Friday 15 January" width="1200" height="675" loading="lazy"></div></a>
+  <figcaption>Zimbabwe Opportunity Summit, Friday 15 January. <a href="https://mosimarket.com/summit?src=mutapa-madanha-caption">Tickets</a></figcaption>
+</figure>
+
 The firm was licensed in January 2025 and [admitted to the ZSE](https://www.zse.co.zw/wp-content/uploads/2025/02/Investiq-Oak-Wealth-Private-Limited-Memo-To-the-Market-February-2025.pdf) on 13 February. It operates in a market dominated by two firms. Platinum Securities and Akribos Securities took nearly three-quarters of commissions in the September quarter, leaving the other 20 to share the rest. Rankings can shift quickly: Platinum was 21st a year earlier.
 
 Commissions are only part of the picture. This year InvestIQ also took on corporate work, sponsoring a share offer by Mwana Group, an automotive company in Msasa, on the new Zimbabwe Entrepreneurship Exchange, and structuring a vehicle financing scheme for Quest Financial Services on the Financial Securities Exchange.
@@ -50,3 +55,5 @@ Madanha’s ambitions extend beyond Harare. She wants clients to be able to buy 
 The top five will be harder to reach than 12th. Morgan & Co, in fifth place, earned 3.91 per cent of commissions in the September quarter, almost seven times InvestIQ’s share. That points to the institutions that place the largest orders, though Madanha told the *Gazette* that the industry tended to overlook the individuals within them who decide where the money goes.
 
 She has reason to value individual relationships. One of them is why InvestIQ exists.
+
+Madanha speaks at the Zimbabwe Opportunity Summit, hosted by That +263 Accountant with Keter Capital, on Friday 15 January at The Venue in Avondale, Harare. [Tickets](https://mosimarket.com/summit?src=mutapa-madanha-cta) cost US$100 in person and US$25 for the live stream.
