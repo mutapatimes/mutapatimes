@@ -192,6 +192,9 @@ def outlet(it):
 def fact_line(it):
     """One sentence from the story for the post text, so the post, card and preview differ."""
     line = no_domains(first_sentence(it['desc'], 220))
+    if re.search(r'(\.\.\.|…)$', line):  # cut off by the outlet
+        return ''
+    line = re.sub(r'^([A-Z]{2,})\b', lambda m: m.group(1).capitalize() if len(m.group(1)) > 3 or m.group(1) == 'THE' else m.group(1), line)
     if line and on_topic(line, it['title']) and words(line) != words(it['title']):
         return line
     return ''
