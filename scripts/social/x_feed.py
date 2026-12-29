@@ -12,13 +12,14 @@ Card per item:
 - anything else, sensitive stories included: a text card. Red and paper take
   turns so two red cards never run together.
 
-Each item links to mutapatimes.com/x/<key>.html, a share page whose preview is
-the card and which forwards to the story (originals) or to its entry in the
-daily briefing (wire stories). Cards are cached in img/social/x/.
+Each item links to mutapatimes.com/x/<key>.html, a page on our site with the
+story, a link out to the publisher, more business news, our own reporting, the
+partner ad and the newsletter. Its preview is the card. Cards are cached in
+img/social/x/.
 
     python3 scripts/social/x_feed.py
 """
-import hashlib, io, json, os, re, sys, urllib.request
+import glob, hashlib, io, json, os, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
 from email.utils import format_datetime, parsedate_to_datetime
 from xml.sax.saxutils import escape
@@ -32,7 +33,8 @@ from overlay import photo_overlay
 import frame as _frame
 from frame import red_text, paper_text
 _frame.URL = 'mutapatimes.com'
-from build_briefing import share_url as briefing_url
+from build_briefing import share_url as briefing_url, story_id
+from build_static_pages import page_head, page_nav, page_footer
 from lib_story_image import pick_image
 
 BASE = 'https://mutapatimes.com'
@@ -162,7 +164,7 @@ def collect():
                     continue
             if any(same_story(title, x['title']) for x in items):
                 continue
-            items.append({'title': title, 'link': link, 'source': src, 'label': label, 'desc': desc, 'date': dt,
+            items.append({'title': title, 'link': link, 'url': url, 'source': src, 'label': label, 'desc': desc, 'date': dt,
                           'original': original, 'image': a.get('image') if original else None})
     items.sort(key=lambda x: x['date'], reverse=True)
     return items[:MAX_ITEMS]
@@ -210,23 +212,118 @@ def attr(v):
     return escape(v, {'"': '&quot;'})
 
 
-def share_page(it):
-    """mutapatimes.com/x/<key>.html: the card as the link preview, then on to the story."""
+def briefing_index():
+    idx = {}
+    for path in sorted(glob.glob(os.path.join(MT, 'data/briefing/*.json'))):
+        try:
+            for i in json.load(open(path, encoding='utf-8')).get('items', []):
+                idx.setdefault(i['id'], i)
+        except (OSError, ValueError, KeyError):
+            continue
+    return idx
+
+
+def originals(n=4):
+    rows = json.load(open(os.path.join(MT, 'content/articles/index.json'), encoding='utf-8'))
+    rows = [r for r in rows if not r.get('outbound') and r.get('source_type') != 'wire' and r.get('slug')]
+    rows.sort(key=lambda r: r.get('date') or '', reverse=True)
+    biz = [r for r in rows if (r.get('category') or '').lower() in ('business', 'economy', 'markets', 'policy')]
+    return (biz + [r for r in rows if r not in biz])[:n]
+
+
+BRANDS = ('nordvpn', 'nordpass', 'sucuri')
+
+
+def partner_unit(key):
+    """One business-context partner creative (CJ units from data/ads.json), chosen per page."""
+    try:
+        data = json.load(open(os.path.join(MT, 'data/ads.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    today = datetime.now(timezone.utc).date().isoformat()
+    units = [u for u in data.get('units', []) if u.get('p') in BRANDS and u.get('slot') in ('card', 'mrec')
+             and (not u.get('until') or u['until'] >= today) and u.get('img') and u.get('href')]
+    if not units:
+        return ''
+    u = units[int(key[:6], 16) % len(units)]
+    name = data['partners'][u['p']]['name']
+    sep = '&' if '?' in u['href'] else '?'
+    return (f'<aside class="xs-partner" aria-label="Partner: {attr(name)}"><p class="xs-partner-label">Partner</p>'
+            f'<a href="{attr(u["href"])}{sep}sid=x-{key}" target="_blank" rel="sponsored noopener">'
+            f'<img src="{attr(u["img"])}" width="{u["w"]}" height="{u["h"]}" alt="{attr(name)}" loading="lazy"></a>'
+            f'<p class="xs-partner-by">Presented by {escape(name)}</p></aside>')
+
+
+def human(dt):
+    d = dt.astimezone(timezone(timedelta(hours=2)))
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+STYLE = """<style>
+.xs{max-width:760px;margin:0 auto;padding:28px 20px 8px;color:#201c1c}
+.xs-kicker{font:500 14px/1.4 Inter,system-ui,sans-serif;color:#ae101d;margin:0 0 12px}
+.xs h1{font:400 clamp(30px,5vw,44px)/1.12 var(--roman,Georgia,serif);margin:0 0 14px}
+.xs-meta{font:15px/1.4 Inter,system-ui,sans-serif;color:#6b6462;margin:0 0 22px}
+.xs-card{display:block;width:100%;max-width:440px;height:auto;margin:0 0 26px;border:1px solid #e4dfdc}
+.xs .article-body p{font:400 20px/1.55 var(--roman,Georgia,serif);margin:0 0 18px}
+.xs-out a{font:600 16px/1.4 Inter,system-ui,sans-serif;color:#201c1c;text-decoration:underline;text-underline-offset:4px}
+.xs-brief{font:15px/1.4 Inter,system-ui,sans-serif;margin:26px 0 0;padding-top:14px;border-top:1px solid #e4dfdc}
+.xs-brief a{color:#201c1c}
+.xs-more{max-width:1100px;margin:0 auto;padding:8px 20px 24px}
+.xs h1,.xs-out a{overflow-wrap:anywhere}
+.xs-card{max-width:min(440px,100%)}
+.xs-partner{margin:30px 0 6px;padding:14px 0;border-top:1px solid #e4dfdc;border-bottom:1px solid #e4dfdc}
+.xs-partner img{display:block;max-width:100%;height:auto}
+.xs-partner-label,.xs-partner-by{font:13px/1.4 Inter,system-ui,sans-serif;color:#6b6462;margin:0 0 8px}
+.xs-partner-by{margin:8px 0 0}
+</style>"""
+
+
+def grid(heading, cards):
+    if not cards:
+        return ''
+    rows = ''.join(f'<a class="more-card" href="{attr(h)}"><span class="more-card-cat">{escape(c)}</span>'
+                   f'<h3 class="more-card-title">{escape(t)}</h3><span class="more-card-date">{escape(d)}</span></a>'
+                   for h, c, t, d in cards)
+    return (f'<aside class="more-to-read" aria-label="{attr(heading)}"><h2 class="more-to-read-heading">{escape(heading)}</h2>'
+            f'<div class="more-to-read-grid">{rows}</div></aside>')
+
+
+def story_page(it, items, idx, origs):
+    """mutapatimes.com/x/<key>.html: the story on our site, the card as its preview."""
     img = f"{BASE}/img/social/x/{it['key']}.jpg"
-    t, l = attr(it['title']), attr(it['link'])
-    html = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>{t} | The Mutapa Times</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{l}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="The Mutapa Times">
-<meta property="og:title" content="{t}"><meta property="og:url" content="{BASE}/x/{it['key']}.html">
-<meta property="og:image" content="{img}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mutapatimes">
-<meta name="twitter:title" content="{t}"><meta name="twitter:image" content="{img}">
-<meta http-equiv="refresh" content="0; url={l}">
-</head><body><p><a href="{l}">{t}</a></p><script>location.replace({json.dumps(it['link'])})</script></body></html>
-"""
+    page = f"{BASE}/x/{it['key']}.html"
+    b = idx.get(story_id(it['url'])) if not it['original'] else None
+    summary = (b or {}).get('summary') or first_sentence(it['desc']) or ''
+    if summary and not on_topic(summary, it['title']):
+        summary = ''
+    out_url = (b or {}).get('url') or it['url']
+    head = page_head(f"{it['title']} | The Mutapa Times", summary[:200] or it['title'], page, 'article', img,
+                     depth=1, robots='noindex, follow', og_w=1080, og_h=1350)
+    body = [f'<p>{escape(summary)}</p>'] if summary else []
+    if it['original']:
+        body.append(f'<p class="xs-out"><a href="{attr(it["link"])}">Full article</a></p>')
+    else:
+        body.append(f'<p class="xs-out"><a href="{attr(out_url)}" target="_blank" rel="noopener">Full report at {escape(outlet(it))}</a></p>')
+    meta = 'The Mutapa Times' if it['original'] else f"Reported by {escape(outlet(it))}"
+    brief = ''
+    if not it['original'] and it['link'].startswith(f'{BASE}/briefing/'):
+        brief = f'<p class="xs-brief"><a href="{attr(it["link"])}">Zimbabwe news, {escape(human(it["date"]))}</a></p>'
+    more = [(f"/x/{o['key']}.html", o['label'], o['title'], human(o['date'])) for o in items if o is not it][:6]
+    ours = [(f"/articles/{r['slug']}.html", r.get('category') or 'News', r.get('title', ''), human(parse_date(r.get('date')) or it['date']))
+            for r in origs]
+    html = '\n'.join([
+        head, STYLE, page_nav(active='articles', depth=1),
+        '<main>',
+        '<div class="xs"><article class="xs-story">',
+        f'<p class="xs-kicker">{escape(it["label"])} · {escape(human(it["date"]))}</p>',
+        f'<h1>{escape(it["title"])}</h1>',
+        f'<p class="xs-meta">{meta}</p>',
+        f'<img class="xs-card" src="/img/social/x/{it["key"]}.jpg" width="1080" height="1350" alt="{attr(it["title"])}">',
+        '<div class="article-body">', *body, '</div>', partner_unit(it['key']), brief,
+        '</article></div>',
+        '<div class="xs-more">', grid('Business news', more), grid('Our reporting', ours), '</div>',
+        '</main>', page_footer(depth=1)])
     open(os.path.join(PAGES, it['key'] + '.html'), 'w', encoding='utf-8').write(html)
 
 
@@ -281,8 +378,10 @@ def main():
         if state[it['key']]['style'] != 'photo':
             last_text = state[it['key']]['style']
         it['size'] = os.path.getsize(path)
-        share_page(it)
         keep.add(it['key'])
+    idx, origs = briefing_index(), originals()
+    for it in items:
+        story_page(it, items, idx, origs)
     cutoff = datetime.now().timestamp() - 14 * 86400
     for folder in (OUT, PAGES):
         for f in os.listdir(folder):
