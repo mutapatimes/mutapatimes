@@ -159,7 +159,8 @@ def card(it):
         photo = None
     if photo is not None and min(photo.size) >= 600:
         it['style'] = 'photo'
-        return photo_overlay(photo, it['title'], label=it['label'], credit=credit)
+        sub = None if it['original'] else (f"Reported by {re.sub(r'^www[.]', '', it['source'])}" if it['source'] else None)
+        return photo_overlay(photo, it['title'], label=it['label'], credit=credit, sub=sub)
     dek = first_sentence(it['desc'])
     if not on_topic(dek, it['title']):
         dek = f"Reported by {re.sub(r'^www[.]', '', it['source'])}." if it['source'] and not it['original'] else ''
