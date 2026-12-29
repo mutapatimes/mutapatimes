@@ -322,7 +322,10 @@
   // ── Reader location (for partner copy) ─────────────────────────────
   // City and country, cached for a day. ipapi.co first (the site already
   // uses it), then Cloudflare's own trace for the country alone.
-  var GEO_KEY = 'mutapa_partner_geo';
+  var GEO_KEY = 'mutapa_partner_geo2';
+  // Mobile networks and VPNs locate a reader at the operator's gateway (UK phones show as London),
+  // so their city is dropped and the copy names the country instead.
+  var NO_CITY = /\b(EE|Vodafone|Hutchison|Three|Telefonica|O2|Sky Mobile|Lyca|giffgaff|Tesco Mobile|Virgin Mobile|T-Mobile|Verizon Wireless|AT&T Mobility|Mobile|Wireless|Cellular|NordVPN|Proton|Mullvad|Surfshark|ExpressVPN|Private Internet Access|M247|Datacamp|Clouvider|DigitalOcean|Amazon|Google|Microsoft|OVH|Hetzner|Leaseweb|Choopa|Vultr|Akamai|Cloudflare|iCloud Private Relay)\b/i;
   var COUNTRY = { GB: 'the UK', US: 'the US', IE: 'Ireland', ZA: 'South Africa', SE: 'Sweden',
     DE: 'Germany', AU: 'Australia', CA: 'Canada', NZ: 'New Zealand', NL: 'the Netherlands',
     AE: 'the UAE', BW: 'Botswana', ZM: 'Zambia', NA: 'Namibia', MZ: 'Mozambique' };
@@ -346,6 +349,7 @@
       .then(function (d) {
         if (!d || d.error || !d.country_code) return trace();
         var city = String(d.city || '').replace(/^City of /, '').replace(/\s*\(.*$/, '');
+        if (NO_CITY.test(String(d.org || '') + ' ' + String(d.asn || ''))) city = '';
         return { cc: d.country_code, city: city.length <= 24 ? city : '' };
       })
       .catch(trace)
