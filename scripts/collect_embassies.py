@@ -18,6 +18,7 @@ SOURCES = {
     'china': ('Embassy of China', 'zw.china-embassy.gov.cn/eng/xwdt'),
     'eu': ('EU Delegation to Zimbabwe', 'www.eeas.europa.eu/delegations/zimbabwe'),
     'us': ('US Embassy in Zimbabwe', 'zw.usembassy.gov'),
+    'japan': ('Embassy of Japan', 'www.zw.emb-japan.go.jp'),
 }
 LOCAL = re.compile(r'\b(Zimbabwe\w*|Harare|Bulawayo|Matabeleland|Mashonaland|Manicaland|Mutare|Victoria Falls|Masvingo|Zambezi|Mnangagwa|ZANU-PF|Chitungwiza|Gweru)\b', re.I)
 SKIP = re.compile(r'\b(holiday hours|embassy closed|embassy closure|closure notice|security alert|demonstration alert|travel advisory|contact us|visa services|office hours|passport services|ambassador biography|death of|condolences)\b', re.I)
