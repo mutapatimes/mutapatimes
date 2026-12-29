@@ -25,11 +25,6 @@ That left it one hundredth of a percentage point behind Old Mutual Securities. M
 
 “I miss your services. Why do you not start your own stockbroking firm?” the former client asked her, Madanha told [MarcoPolis](https://marcopolis.net/zimbabwe-investment-opportunities-insights-from-coreen-madanha-of-investiq-oak-wealth.htm) in September.
 
-<figure class="ed-figure ed-wide">
-  <a href="https://mosimarket.com/summit?src=mutapa-madanha-banner"><div class="ed-media"><img src="/img/uploads/coreen-madanha/summit-banner.jpg" alt="Coreen Madanha speaks at the Zimbabwe Opportunity Summit 2027, Friday 15 January" width="1200" height="675" loading="lazy"></div></a>
-  <figcaption>Zimbabwe Opportunity Summit, Friday 15 January. <a href="https://mosimarket.com/summit?src=mutapa-madanha-caption">Tickets</a></figcaption>
-</figure>
-
 The firm was licensed in January 2025 and [admitted to the ZSE](https://www.zse.co.zw/wp-content/uploads/2025/02/Investiq-Oak-Wealth-Private-Limited-Memo-To-the-Market-February-2025.pdf) on 13 February. It operates in a market dominated by two firms. Platinum Securities and Akribos Securities took nearly three-quarters of commissions in the September quarter, leaving the other 20 to share the rest. Rankings can shift quickly: Platinum was 21st a year earlier.
 
 Commissions are only part of the picture. This year InvestIQ also took on corporate work, sponsoring a share offer by Mwana Group, an automotive company in Msasa, on the new Zimbabwe Entrepreneurship Exchange, and structuring a vehicle financing scheme for Quest Financial Services on the Financial Securities Exchange.
@@ -41,6 +36,11 @@ Her hires include Bartholomew Mswaka, a former managing director of HSBC Securit
 She entered a difficult industry. In the last quarter of 2024, 13 of Zimbabwe’s 22 brokers earned too little in commissions to cover operating costs and 11 made operating losses, according to the regulator. Conditions have since improved: 20 of the 22 made operating profits in the September 2026 quarter.
 
 InvestIQ’s own position has strengthened. The regulator put its capital adequacy at 2.53 times the required minimum at the end of September, up from 1.39 times a year earlier. The figure does not show the firm’s earnings.
+
+<figure class="ed-figure">
+  <a href="https://mosimarket.com/summit?src=mutapa-madanha-banner"><div class="ed-media"><img src="/img/uploads/coreen-madanha/summit-banner.jpg" alt="Coreen Madanha speaks at the Zimbabwe Opportunity Summit 2027, Friday 15 January" width="1200" height="675" loading="lazy"></div></a>
+  <figcaption>Zimbabwe Opportunity Summit, Friday 15 January. <a href="https://mosimarket.com/summit?src=mutapa-madanha-caption">Tickets</a></figcaption>
+</figure>
 
 Much of its effort has gone into research and investor education. It publishes daily market summaries, a weekly review and a monthly review, alongside *The Acorn Report*, a Thursday note whose name nods to the oak in Oak Wealth. One November issue noted that some listed companies were growing sales but not profits: Caledonia Mining’s quarterly revenue rose 10.5 per cent while profit after tax fell 39 per cent, and Zimre Holdings’ nine-month income rose 19 per cent as profit fell 20 per cent.
 
