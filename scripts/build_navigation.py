@@ -722,6 +722,18 @@ def reading_pool():
     return feature, sorted(rows, reverse=True)
 
 
+_PAID = None
+
+
+def paid_originals():
+    """Partner and advertisement pieces, labelled wherever they are listed."""
+    global _PAID
+    if _PAID is None:
+        _PAID = {f.stem for f in Path('content/articles').glob('*.md')
+                 if re.search(r'^partner: *\S|^format: *"?Advertisement', f.read_text(encoding='utf-8'), re.M)}
+    return _PAID
+
+
 def story_ending(raw):
     slug = Path(raw).stem
     feature, rows = reading_pool()
@@ -731,11 +743,13 @@ def story_ending(raw):
         other_series, other_entities, other_topics = contexts[item[1]]
         return (bool(series and series == other_series), len(entities & other_entities),
                 len(topics & other_topics), item[0])
+    paid = paid_originals()
     picks = []
     for published, other, title in sorted(rows,key=score,reverse=True):
         if other == slug:
             continue
-        picks.append(f'<a href="/articles/{h(other)}.html"><h3>{h(title)}</h3>'
+        ad = '<small class="end-ad">Advertisement</small>' if other in paid else ''
+        picks.append(f'<a href="/articles/{h(other)}.html">{ad}<h3>{h(title)}</h3>'
                      f'<time datetime="{published}">{published.day} {published:%b %Y}</time></a>')
         if len(picks)==3:
             break

@@ -162,6 +162,10 @@ def archive_selection(doc):
     </section>'''
 
 
+PAID = {f.stem for f in Path('content/articles').glob('*.md')
+        if re.search(r'^partner: *\S|^format: *"?Advertisement', f.read_text(encoding='utf-8'), re.M)}
+
+
 def originals():
     feature = read('data/feature-story.json')
     pinned = {LEAD, feature['slug']}
@@ -172,7 +176,7 @@ def originals():
         path = Path('articles',row['slug']+'.html')
         if not path.is_file() or (row.get('date') or '')[:10] > NOW.date().isoformat():
             continue
-        label = '<small>Advertisement</small>' if row.get('format')=='Advertisement' else ''
+        label = '<small>Advertisement</small>' if row.get('format')=='Advertisement' or row['slug'] in PAID else ''
         links.append(f'<a href="/{h(str(path))}">{label}{h(unescape(row["title"]))}</a>')
         if len(links)==3:
             break
