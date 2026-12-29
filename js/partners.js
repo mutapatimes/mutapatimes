@@ -365,7 +365,8 @@
     if (!u.geo || !g || !g.cc) return null;
     var zw = g.cc === 'ZW';
     var v = u.geo[zw ? 'zw' : 'abroad'];
-    var place = g.city || (zw ? 'Harare' : countryName(g.cc));
+    // Zimbabwe without a known town keeps the standard copy rather than guessing Harare.
+    var place = g.city || (zw ? '' : countryName(g.cc));
     if (!v || !place) return null;
     var fill = function (t) { return t && fillSite(t, site).replace(/\{place\}/g, place); };
     return { key: zw ? 'zw' : 'abroad', headline: fill(v.headline || u.headline), line: fill(v.line || u.line) };
