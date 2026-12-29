@@ -18,6 +18,8 @@ than the same window so the articles list never links to a removed page.
 """
 import glob
 import os
+from pathlib import Path
+import json
 import re
 import shutil
 import sys
@@ -49,6 +51,9 @@ def main():
         shutil.rmtree(d, ignore_errors=True)
 
     md = glob.glob("content/**/*.md", recursive=True)
+    paid = sorted(Path(f).stem for f in glob.glob("content/articles/*.md")
+                  if re.search(r'^partner: *\S|^format: *"?Advertisement', Path(f).read_text(encoding="utf-8"), re.M))
+    Path(os.environ.get("RUNNER_TEMP", "."), "paid-originals.json").write_text(json.dumps(paid))
     for f in md:
         os.remove(f)
 

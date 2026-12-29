@@ -5,6 +5,7 @@ from functools import lru_cache
 from html import escape as h, unescape
 import json
 import math
+import os
 from pathlib import Path
 import re
 import urllib.request
@@ -731,6 +732,9 @@ def paid_originals():
     if _PAID is None:
         _PAID = {f.stem for f in Path('content/articles').glob('*.md')
                  if re.search(r'^partner: *\S|^format: *"?Advertisement', f.read_text(encoding='utf-8'), re.M)}
+        saved = Path(os.environ.get('RUNNER_TEMP', '.'), 'paid-originals.json')
+        if not _PAID and saved.exists():
+            _PAID = set(json.loads(saved.read_text()))
     return _PAID
 
 
