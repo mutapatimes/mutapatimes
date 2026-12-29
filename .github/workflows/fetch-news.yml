@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Pillow and numpy (cards; build_news_pages needs Pillow too)
-        run: pip install --quiet Pillow numpy
+        run: pip install --quiet Pillow numpy pyyaml requests
 
       - name: Fetch Zimbabwe news
         env:

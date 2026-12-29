@@ -1,0 +1,338 @@
+# Illustration library topics for wire news and social cards.
+#
+# Each topic is a SUBJECT, never an event: objects, places, light. Scenes must
+# not call for text, signs, flags, emblems, uniforms or faces (the generator
+# adds those bans to every prompt). Keywords are matched against the headline
+# and summary by scripts/lib_story_image.py; weight 2 words are strong signals.
+#
+# exclude: words that rule a topic out ("gold medal" is not gold mining).
+# variants: different compositions of the same subject so the feed does not
+# repeat. pilot: true marks the first batch generated for style review.
+
+topics:
+  platinum-mining:
+    pilot: true
+    keywords: {platinum: 2, pgm: 2, pgms: 2, palladium: 2, "great dyke": 2, mine: 1, mining: 1, ore: 1, smelter: 1}
+    variants:
+      - open-pit mine terraces in red earth with a few small haul trucks, low hills of the Great Dyke behind, morning light
+      - a conveyor belt and processing plant towers on a dry plateau under a wide pale sky
+      - close view of grey metallic ore rocks and a miner's hard hat resting on a crate, no person
+
+  gold-mining:
+    exclude: [medal, medals, olympic, olympics, championship, games, athlete]
+    keywords: {gold: 2, "gold output": 2, fidelity: 1, bullion: 2, mine: 1, mining: 1, artisanal: 1}
+    variants:
+      - a headframe of a small gold mine against granite kopjes at golden hour
+      - a few rough gold nuggets on a wooden table beside a weighing scale
+      - a river valley with panning dishes resting on rocks, no people
+
+  lithium-mining:
+    pilot: true
+    keywords: {lithium: 2, spodumene: 2, "battery minerals": 2, "critical minerals": 2, petalite: 2}
+    variants:
+      - pale lithium ore stockpiles and a small processing plant in dry bushveld
+      - a cutaway illustration of a battery cell beside pale mineral rocks
+      - a pile of pale grey and pink lithium ore rocks with a small yellow excavator behind
+
+  diamonds:
+    exclude: [league, jubilee, anniversary]
+    keywords: {diamond: 2, diamonds: 2, marange: 2, murowa: 2}
+    variants:
+      - rough uncut diamonds scattered on dark cloth with soft side light
+      - a sorting table with small stones and a jeweller's loupe
+
+  chrome-coal-energy-minerals:
+    keywords: {coal: 2, chrome: 2, hwange: 1, coke: 1, "coal mine": 2}
+    variants:
+      - coal stockpiles and a railway siding with hopper wagons at dusk
+      - dark mineral heaps beside a conveyor under heavy clouds
+
+  tobacco:
+    pilot: true
+    keywords: {tobacco: 2, "golden leaf": 2, tima: 2, "auction floors": 2, "tobacco farmers": 2, curing: 1}
+    variants:
+      - rows of green tobacco plants in a field with a curing barn in the distance
+      - close view of a bundle of dried golden-brown tobacco leaves tied at the stem, hanging from a wooden pole
+      - stacked bales wrapped in hessian on an auction floor, empty, high roof light
+
+  maize-grain:
+    keywords: {maize: 2, grain: 2, wheat: 2, harvest: 1, gmb: 2, "food security": 1, crop: 1, crops: 1, pfumvudza: 2}
+    variants:
+      - tall maize field under a big sky with a granary silo on the horizon
+      - golden wheat field with a centre-pivot irrigation arm
+      - sacks of grain stacked beside a grain silo
+
+  cattle-livestock:
+    exclude: ["no beef", feud, rumours]
+    keywords: {cattle: 2, livestock: 2, beef: 2, goats: 2, "tick-borne": 2, dipping: 1, herd: 1}
+    variants:
+      - a small herd of cattle grazing in open savanna with acacia trees
+      - a cattle dip tank and wooden kraal in late afternoon light
+
+  horticulture-exports:
+    keywords: {horticulture: 2, avocado: 2, avocados: 2, citrus: 2, blueberries: 2, macadamia: 2, flowers: 1, "fresh produce": 2}
+    variants:
+      - an orchard of avocado trees with crates of fruit at the end of a row
+      - citrus fruit in wooden crates ready for packing
+
+  sugar:
+    keywords: {sugar: 2, sugarcane: 2, "sugar cane": 2, hippo valley: 2, triangle: 1, chiredzi: 1}
+    variants:
+      - green sugarcane fields stretching to low hills with an irrigation canal
+      - a sugar mill chimney behind cane fields at sunset
+
+  currency-fx:
+    pilot: true
+    keywords: {zig: 2, "zimbabwe gold": 2, currency: 2, "exchange rate": 2, forex: 2, "foreign currency": 2, dollarisation: 2, "us dollar": 1, "parallel market": 2, devaluation: 2}
+    variants:
+      - an abstract arrangement of banknotes without readable markings and coins on a desk, soft light
+      - a stylised line chart drawn as a hand-painted curve over pale paper with coins below
+      - a market stall counter with a cash tin and scattered coins
+
+  banking-finance:
+    keywords: {bank: 1, banks: 1, banking: 2, lending: 2, loans: 1, rbz: 2, "reserve bank": 2, "monetary policy": 2, interest: 1, deposits: 1, fintech: 1}
+    variants:
+      - a quiet banking hall with tall columns and marble floor, empty
+      - a stack of ledgers, a pen and a calculator on a wooden desk
+
+  public-finance:
+    pilot: true
+    keywords: {budget: 2, debt: 2, arrears: 2, treasury: 2, "finance ministry": 2, imf: 2, "world bank": 2, afdb: 2, fiscal: 2, tax: 1, zimra: 2, revenue: 1, bonds: 1}
+    variants:
+      - an open ledger book with columns of abstract marks, coins and a fountain pen
+      - a tall stack of paper files tied with string on a government desk, window light
+      - a balance scale with coins on each pan against a plain background
+
+  stock-market:
+    keywords: {zse: 2, vfex: 2, "stock exchange": 2, shares: 1, listed: 1, dividend: 2, ipo: 2, investors: 1, equities: 2}
+    variants:
+      - a stylised rising and falling chart line painted across a city skyline silhouette
+      - an abstract trading screen glow on an empty desk at dusk
+
+  trade-shipping:
+    keywords: {exports: 1, imports: 1, trade: 1, afcfta: 2, freight: 2, logistics: 2, port: 1, beira: 2, cargo: 2, "trade deficit": 2}
+    variants:
+      - stacked shipping containers at a dry port with a gantry crane
+      - a long freight train crossing savanna at sunset
+
+  roads-infrastructure:
+    pilot: true
+    keywords: {road: 2, roads: 2, highway: 2, dualisation: 2, "beitbridge-harare": 2, bridge: 1, interchange: 2, tarred: 2, infrastructure: 1, construction: 1}
+    variants:
+      - a newly surfaced two-lane highway curving through mopane bush toward low hills
+      - a road construction scene with a grader and fresh tar, no workers visible
+      - a concrete bridge spanning a dry riverbed in winter light
+
+  rail:
+    keywords: {rail: 2, railway: 2, nrz: 2, train: 1, trains: 1, locomotive: 2}
+    variants:
+      - a railway line running straight across grassland toward the horizon
+      - an old railway station platform with a clock and empty benches, no signs
+
+  power-electricity:
+    exclude: [elephant, elephants, wildlife, swim, fishing, kapenta]
+    keywords: {electricity: 2, power: 1, zesa: 2, zetdc: 2, "load shedding": 2, "load-shedding": 2, grid: 1, kariba: 1, megawatts: 2, mw: 1, hydro: 2}
+    variants:
+      - power transmission pylons marching across hills at dusk
+      - a hydroelectric dam wall with water spilling through, wide view
+      - a single bare light bulb glowing against a dark wall
+
+  solar-renewables:
+    keywords: {solar: 2, renewable: 2, renewables: 2, "clean energy": 2, panels: 1, "green energy": 2, wind: 1}
+    variants:
+      - rows of solar panels in a field with dry grass and acacia trees
+      - solar panels on a corrugated roof of a rural homestead under bright sky
+
+  fuel-energy:
+    keywords: {fuel: 2, petrol: 2, diesel: 2, zera: 2, "fuel price": 2, oil: 1, lpg: 2, gas: 1, pipeline: 2}
+    variants:
+      - a roadside fuel station canopy at night with empty forecourt, no branding
+      - a fuel tanker truck on an open road at dawn
+
+  water-dams:
+    keywords: {water: 1, dam: 2, dams: 2, borehole: 2, boreholes: 2, sanitation: 1, irrigation: 2, zinwa: 2}
+    variants:
+      - a wide dam reservoir with calm water and hills reflected
+      - a borehole hand pump in a village clearing with a bucket beside it
+      - irrigation channels running between green crop rows
+
+  drought-climate:
+    keywords: {drought: 2, "el nino": 2, "el niño": 2, climate: 2, "climate change": 2, heatwave: 2, "dry spell": 2}
+    variants:
+      - cracked dry earth under a hazy hot sky with a lone baobab
+      - a shrinking water hole with dry grass around it
+
+  weather-rain:
+    keywords: {rain: 2, rains: 2, rainfall: 2, storm: 1, storms: 1, "rainy season": 2, forecast: 1, msd: 2, weather: 1}
+    variants:
+      - heavy rain clouds gathering over farmland with shafts of light
+      - rain falling on a red dirt road with puddles reflecting sky
+
+  tourism-victoria-falls:
+    pilot: true
+    keywords: {"victoria falls": 2, tourism: 2, tourists: 2, tourist: 2, zta: 2, hospitality: 1, hotel: 1, hotels: 1, safari: 2, lodge: 1}
+    variants:
+      - Victoria Falls spray rising above the gorge with a rainbow, wide view
+      - a safari lodge deck overlooking a river at sunset, empty chairs
+      - the Zambezi river with a small boat at golden hour, distant
+
+  wildlife-conservation:
+    pilot: true
+    keywords: {wildlife: 2, conservation: 2, rangers: 2, ranger: 2, poaching: 1, elephants: 2, elephant: 2, rhino: 2, lions: 2, zimparks: 2, hwange: 1, "national park": 2}
+    variants:
+      - elephants walking across a dry riverbed at dusk
+      - a rhino grazing in tall grass under acacia trees
+      - a ranger's 4x4 vehicle parked by a waterhole at dawn, no people
+
+  heritage-culture:
+    keywords: {heritage: 2, "great zimbabwe": 2, museum: 2, culture: 1, cultural: 1, arts: 1, festival: 1, hifa: 2, sculpture: 2}
+    variants:
+      - the dry-stone walls of an ancient stone enclosure among granite boulders, no people
+      - stone sculptures in a garden under jacaranda trees
+      - an empty gallery wall with abstract paintings and soft light
+
+  music-entertainment:
+    keywords: {music: 2, album: 2, musician: 1, concert: 2, film: 1, entertainment: 1, sungura: 2, dancehall: 2}
+    variants:
+      - an empty stage with instruments and warm stage lights
+      - a mbira and a guitar resting on a wooden bench
+
+  health-clinic:
+    keywords: {health: 1, hospital: 2, clinic: 2, clinics: 2, doctors: 1, nurses: 1, medicine: 2, medicines: 2, pharmacy: 2, vaccine: 2, hiv: 1, malaria: 1, healthcare: 2}
+    variants:
+      - a rural clinic building with a veranda and a water tank under a tree
+      - medicine bottles and a stethoscope on a clean white surface
+      - an empty hospital corridor with light from windows
+
+  education-schools:
+    keywords: {school: 2, schools: 2, education: 2, students: 1, teachers: 1, university: 2, exams: 2, zimsec: 2, scholarship: 2, learners: 1}
+    variants:
+      - an empty classroom with wooden desks and a chalkboard, no writing
+      - a stack of exercise books and pencils on a school desk
+      - a university building facade with trees and a lawn, no signs
+
+  research-science:
+    pilot: true
+    keywords: {study: 2, studies: 2, research: 2, researchers: 2, scientists: 2, science: 1, survey: 1, report: 1, data: 1, findings: 2}
+    variants:
+      - an open notebook with hand-drawn charts beside a microscope
+      - a microscope, test tubes in a rack and an open notebook on a laboratory bench
+      - a magnifying glass resting on printed charts and a stack of research papers
+
+  technology-telecoms:
+    keywords: {technology: 2, tech: 1, digital: 1, internet: 2, broadband: 2, starlink: 2, mobile: 1, econet: 2, netone: 2, telecoms: 2, ai: 1, startup: 2, startups: 2, fintech: 1}
+    variants:
+      - a mobile phone tower on a hill at sunset
+      - a smartphone lying on a wooden table with a soft glow, blank screen
+      - fibre optic cables glowing in an abstract pattern
+
+  mobile-money-remittances:
+    keywords: {ecocash: 2, "mobile money": 2, remittances: 2, remittance: 2, diaspora: 1, "money transfer": 2, wise: 1, mukuru: 2}
+    variants:
+      - a phone and a few coins on a market counter, blank screen
+      - an envelope and a phone on a table, abstract arrows drawn on paper behind
+
+  aviation-air-travel:
+    keywords: {airline: 2, airlines: 2, "air zimbabwe": 2, flights: 2, flight: 1, airport: 2, aviation: 2, "fastjet": 2, runway: 2}
+    variants:
+      - a passenger jet with no livery taking off into an evening sky
+      - an airport terminal window overlooking a runway at dawn, empty seats
+
+  border-travel:
+    keywords: {beitbridge: 2, border: 2, "border post": 2, "cross-border": 2, buses: 1, bus: 1, travellers: 1, passports: 2, visa: 2, migrants: 1}
+    variants:
+      - a long-distance coach on an open highway at dawn, no markings
+      - a stack of travel bags and a suitcase beside a road under a shade tree, no people
+
+  housing-property:
+    keywords: {housing: 2, property: 2, properties: 1, "real estate": 2, houses: 2, mortgage: 2, stands: 1, rentals: 2, construction: 1, developers: 1}
+    variants:
+      - a row of new suburban houses with red roofs under jacaranda trees
+      - a half-built brick house with scaffolding at golden hour, no workers
+
+  harare-city:
+    keywords: {harare: 1, city: 1, council: 1, cbd: 2, urban: 1, municipality: 1, bulawayo: 1, mutare: 1, gweru: 1}
+    variants:
+      - a city skyline of mid-rise buildings framed by purple jacaranda trees
+      - a wide city avenue with flowering trees and few distant cars
+      - a city skyline silhouette at dusk with warm window lights
+
+  parliament-government:
+    keywords: {parliament: 2, bill: 1, legislation: 2, minister: 1, ministry: 1, cabinet: 2, government: 1, policy: 1, gazette: 2, statutory: 2}
+    variants:
+      - a classical government building with columns under a clear sky, no flags
+      - a gavel and stacked documents on a polished wooden table
+
+  manufacturing-industry:
+    keywords: {manufacturing: 2, factory: 2, industry: 1, industrial: 1, production: 1, cement: 2, steel: 2, beverages: 1, plant: 1, capacity: 1}
+    variants:
+      - a factory hall with machinery and light through high windows, no workers
+      - an industrial site with chimneys and warehouses at dawn
+
+  retail-consumer:
+    keywords: {retail: 2, supermarket: 2, supermarkets: 2, prices: 1, consumers: 2, inflation: 2, "basket": 1, shops: 1, shoppers: 1}
+    variants:
+      - a market stall with tomatoes, onions and leafy greens in baskets
+      - supermarket shelves with unbranded goods in neat rows
+      - a shopping basket with bread, milk and vegetables, no labels
+
+  informal-trade-markets:
+    keywords: {vendors: 2, "informal sector": 2, informal: 1, mbare: 2, market: 1, traders: 1, smes: 2, sme: 2}
+    variants:
+      - a busy open-air market of colourful umbrellas seen from above, figures tiny
+      - crates of fruit and vegetables under a market canopy
+
+  jobs-labour:
+    keywords: {jobs: 2, employment: 2, unemployment: 2, workers: 1, wages: 2, salaries: 2, labour: 2, "civil servants": 2, pensions: 2, nssa: 2}
+    variants:
+      - an empty office desk with a chair, a lamp and paperwork at dusk
+      - a row of work helmets and gloves hanging on hooks
+
+  investment-business:
+    keywords: {investment: 2, investors: 1, deal: 1, partnership: 1, company: 1, firm: 1, acquisition: 2, merger: 2, expansion: 1, revenue: 1, profit: 2, results: 1}
+    variants:
+      - a boardroom table with empty chairs and a city view through tall windows
+      - a handshake shown only as two sleeves over a table, no faces, minimal
+
+  sport-football:
+    keywords: {warriors: 2, football: 2, soccer: 2, psl: 2, zifa: 2, afcon: 2, goal: 1, striker: 1, "dynamos": 2, "caps united": 2, highlanders: 2}
+    variants:
+      - an empty football stadium at dusk with floodlights on
+      - a football resting on a white line on green grass
+
+  sport-cricket:
+    keywords: {cricket: 2, chevrons: 2, "test match": 2, odi: 2, t20: 2, wicket: 2, batsman: 1}
+    variants:
+      - a cricket bat and ball on green grass beside the stumps
+      - an empty cricket ground with a pavilion under blue sky
+
+  sport-rugby-athletics:
+    keywords: {rugby: 2, sables: 2, athletics: 2, marathon: 2, olympics: 2, boxing: 1, golf: 2, tennis: 2, swimming: 2}
+    variants:
+      - a rugby ball on a grass pitch with goalposts behind
+      - an empty running track curving under evening light
+
+  food-cooking:
+    exclude: [economy, economic, inflation, prices]
+    keywords: {recipe: 2, sadza: 2, cuisine: 2, restaurant: 2, chef: 1, dining: 2}
+    variants:
+      - a plate of sadza with greens and stew on a wooden table, top view
+      - a clay cooking pot over a wood fire outdoors
+
+  religion-church:
+    keywords: {church: 2, churches: 2, religious: 2, faith: 2, christmas: 1, easter: 1, mosque: 2}
+    variants:
+      - a small rural church building under a large tree at sunrise
+      - rows of empty wooden pews with light through windows
+
+  environment-pollution:
+    keywords: {pollution: 2, environment: 2, environmental: 2, waste: 2, plastic: 2, ema: 2, recycling: 2, deforestation: 2, emissions: 2}
+    variants:
+      - a river with clear water running through green reeds
+      - a recycling yard of sorted bottles and cans under blue sky
+
+  diaspora-uk:
+    keywords: {uk: 1, britain: 1, london: 1, "united kingdom": 2, diaspora: 1, abroad: 1}
+    variants:
+      - a London terraced street in soft rain, no signs
+      - an airport departures window at dusk overlooking a plane, no livery

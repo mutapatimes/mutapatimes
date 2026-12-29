@@ -1,0 +1,86 @@
+# Named places and people that may get a real Wikimedia Commons photo.
+#
+# Only names listed here are looked up, matched whole-word in the headline.
+# First choice is the lead image of the Wikipedia article `wiki` (default: the
+# name), if it is freely licensed on Commons. Fallback is a Commons search for
+# `query` (default: the name), accepting files whose title contains every word
+# of `must` (default: the name).
+#
+# places: used for any story, including sensitive ones.
+# people: portraits only for non-sensitive stories (see lib_story_image.py),
+#         so a face never sits beside an allegation, crime or death.
+
+places:
+  Harare: {wiki: false, query: "Harare, Zimbabwe", must: Harare}  # wiki lead is a hotel
+  Bulawayo: {query: "Bulawayo city", must: Bulawayo}
+  Mutare: {query: "Mutare", must: Mutare}
+  Gweru: {query: "Gweru", must: Gweru}
+  Masvingo: {query: "Masvingo", must: Masvingo}
+  Kwekwe: {}
+  Kadoma: {}
+  Chinhoyi: {}
+  Marondera: {}
+  Bindura: {}
+  Chitungwiza: {}
+  Chiredzi: {}
+  Zvishavane: {}
+  Beitbridge: {query: "Beitbridge", must: Beitbridge}
+  Victoria Falls: {wiki: Victoria Falls, query: "Victoria Falls waterfall", must: "Victoria Falls"}
+  Victoria Falls Bridge: {}
+  Hwange National Park: {query: "Hwange National Park", must: Hwange}
+  Kariba: {wiki: Lake Kariba, query: "Lake Kariba", must: Kariba}
+  Lake Kariba: {}
+  Kariba Dam: {}
+  Zambezi: {wiki: Zambezi, query: "Zambezi river", must: Zambezi}
+  Mana Pools: {}
+  Gonarezhou: {}
+  Great Zimbabwe: {query: "Great Zimbabwe ruins", must: "Great Zimbabwe"}
+  Matobo: {wiki: Matobo National Park, query: "Matobo Hills", must: Matobo}
+  Matopos: {wiki: Matobo National Park, query: "Matobo Hills", must: Matobo}
+  Nyanga: {}
+  Chimanimani: {}
+  Eastern Highlands: {query: "Eastern Highlands Zimbabwe", must: Highlands}
+  Domboshava: {}
+  Lake Chivero: {}
+  Lake Mutirikwi: {}
+  Tokwe-Mukosi: {wiki: Tokwe-Mukosi Dam, query: "Tokwe Mukosi dam", must: Tokwe}
+  Birchenough Bridge: {}
+  Mbare: {}
+  Africa Unity Square: {}
+  Eastgate Centre: {wiki: "Eastgate Centre, Harare", query: "Eastgate Centre Harare", must: Eastgate}
+  Great Dyke: {wiki: Great Dyke, query: "Great Dyke Zimbabwe", must: "Great Dyke"}
+  Lake Kyle: {wiki: Lake Mutirikwi, query: "Lake Mutirikwi", must: Mutirikwi}
+  Johannesburg: {query: "Johannesburg skyline", must: Johannesburg}
+  Cape Town: {query: "Cape Town Table Mountain", must: "Cape Town"}
+  Pretoria: {query: "Pretoria Union Buildings", must: Pretoria}
+  Durban: {query: "Durban beachfront", must: Durban}
+  Lusaka: {query: "Lusaka city", must: Lusaka}
+  Gaborone: {query: "Gaborone city", must: Gaborone}
+  Maputo: {query: "Maputo city", must: Maputo}
+  Beira: {wiki: "Beira, Mozambique", query: "Beira Mozambique", must: Beira}
+  Livingstone: {wiki: "Livingstone, Zambia", query: "Livingstone Zambia", must: Livingstone}
+
+people:
+  Emmerson Mnangagwa: {}
+  Mnangagwa: {wiki: Emmerson Mnangagwa, query: "Emmerson Mnangagwa", must: Mnangagwa}
+  Constantino Chiwenga: {}
+  Mthuli Ncube: {}
+  Nelson Chamisa: {}
+  Robert Mugabe: {}
+  Morgan Tsvangirai: {}
+  Joshua Nkomo: {}
+  Strive Masiyiwa: {}
+  Kirsty Coventry: {}
+  Sikandar Raza: {}
+  Marvellous Nakamba: {}
+  Knowledge Musona: {}
+  Peter Ndlovu: {}
+  Oliver Mtukudzi: {}
+  Thomas Mapfumo: {}
+  Tsitsi Dangarembga: {}
+  NoViolet Bulawayo: {}
+  Cyril Ramaphosa: {}
+  Ramaphosa: {wiki: Cyril Ramaphosa, query: "Cyril Ramaphosa", must: Ramaphosa}
+  Hakainde Hichilema: {}
+  Duma Boko: {}
+  Daniel Chapo: {}
