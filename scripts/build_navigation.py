@@ -989,7 +989,7 @@ def publish():
             if lead:
                 FRONT_PHOTOS[lead[1]] = lead[2]
     folders = ['', 'za','articles','za/articles','authors','mining','schools','zse','vfex','diaspora',
-               'fx','flights','airports','sport','moving-to-zimbabwe','cooking','news','za/news']
+               'fx','flights','airports','sport','moving-to-zimbabwe','cooking','news','za/news','x']
     for guide in [*Path('fx').glob('*/index.html'),*Path('flights').glob('*/index.html'),*Path('airports').glob('*/index.html')]:
         decorate(guide, menu)
     for folder in folders:
