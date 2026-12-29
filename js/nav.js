@@ -1,3 +1,7 @@
+function centreTab(bar, tab) {
+  var b = bar.getBoundingClientRect(), t = tab.getBoundingClientRect();
+  bar.scrollLeft += (t.left + t.width / 2) - (b.left + b.width / 2);
+}
 /*
  * Site-wide nav handlers:
  *   • Hamburger button → slide-in drawer
@@ -413,7 +417,7 @@
       tabs[i].classList.toggle('is-active', !!on);
     }
     var a = nav.querySelector('.is-active');
-    if (a && a!==nav.firstElementChild && nav.scrollWidth > nav.clientWidth) { try { a.scrollIntoView({ inline:'center', block:'nearest' }); } catch (e) {} }
+    if (a && a!==nav.firstElementChild && nav.scrollWidth > nav.clientWidth) centreTab(nav, a);
   }
   refreshActive();
   if (onHome) {
@@ -561,7 +565,7 @@
     sync();
     var active = mn.querySelector('a.active');
     if (active && (mn.scrollWidth - mn.clientWidth) > 4) {
-      try { active.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+      centreTab(mn, active);
     }
   })();
 
