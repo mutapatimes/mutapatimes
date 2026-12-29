@@ -260,7 +260,7 @@ SCHED = [
 # Grid layout. The Instagram grid is laid out like a front page: every row of three mirrors itself,
 # R red, F colour photo, P black-and-white portrait, N newspaper. A row is posted in the
 # order left-edge type, centre, right-edge type. The grid is whole whenever the count of posts
-# since the first one is a multiple of three, so the week runs 1 post tonight, 5 on Monday, then 6 a day.
+# since the first one is a multiple of three, so each day posts whole rows.
 # Rows with red alternate with rows without it, so no two neighbouring rows both have red.
 ROWS = ['RPR', 'NFN', 'RNR', 'PFP', 'RPR', 'NFN', 'RNR', 'PFP', 'NRN', 'FPF', 'PRP', 'FNF', 'NRN', 'FPF']
 KIND = {'R': ['reel:films', 'reel:year', 'year:crypto', 'year:vfex', 'year:generation', 'year:zimplats', 'mwana4', 'year:byd', 'year:pensions', 'hyatt2', 'recap'],
@@ -268,8 +268,10 @@ KIND = {'R': ['reel:films', 'reel:year', 'year:crypto', 'year:vfex', 'year:gener
         'F': ['mwana1', 'year:venice', 'year:ruka', 'year:hyatt', 'mwana5', 'hyatt1', 'year:airzim', 'year:walesbonner', 'year:catala', 'hyatt3'],
         'P': ['gen1', 'mwana2', 'gen2', 'year:rumbi', 'art1', 'gen3', 'art2', 'art3', 'art4', 'art5']}
 DAY = ['08:00', '10:00', '12:30', '15:00', '17:30', '19:30']
-SLOTS = [D(12, 27, '23:00')] + [D(12, 28, t) for t in DAY if t != '15:00'] + \
-        [D(m, d, t) for m, d in [(12, 29), (12, 30), (12, 31), (1, 1), (1, 2), (1, 3)] for t in DAY]
+# Posting started on 29 Dec: one row of three that evening, 6 a day to 4 Jan, one row on 5 Jan.
+SLOTS = [D(12, 29, t) for t in ['17:30', '19:30', '21:00']] + \
+        [D(m, d, t) for m, d in [(12, 30), (12, 31), (1, 1), (1, 2), (1, 3), (1, 4)] for t in DAY] + \
+        [D(1, 5, t) for t in DAY[:3]]
 
 
 def curate(sched):
@@ -328,7 +330,7 @@ def row(text, when_cat, images, platforms, video=False, tiktok_title=''):
         COLS = METRICOOL_COLUMNS
     r = {c: '' for c in COLS}
     utc = when_cat - timedelta(hours=2)
-    r.update({'Text': text, 'Date': utc.strftime('%Y-%m-%d'), 'Time': utc.strftime('%H:%M:%S'), 'Draft': 'true'})
+    r.update({'Text': text, 'Date': utc.strftime('%Y-%m-%d'), 'Time': utc.strftime('%H:%M:%S'), 'Draft': 'false'})
     for p in ["Facebook", "Twitter/X", "LinkedIn", "GBP", "Instagram", "Pinterest", "TikTok", "Youtube", "Threads", "Bluesky"]:
         r[p] = 'true' if p in platforms else 'false'
     for i, (u, alt) in enumerate(images[:10], 1):
@@ -397,7 +399,7 @@ def write_csv(paths):
                    'year': ('Our most read stories of 2026, from Venice to Msasa.', 'https://mutapatimes.com/originals.html', 'Our most read stories of 2026')}[name]
             media = [(PUBLIC + f'reel-{name}.mp4', cap[2])]
             rows.append(row(f'{cap[0]}\n\n{ig_tail}', when, media, ['Instagram'], video=True))
-            rows.append(row(f'{cap[0]}\n\n{utm(cap[1], "social", key)}\n\n{tag}', when, media, ['Facebook', 'TikTok'], video=True, tiktok_title=cap[2]))
+            rows.append(row(f'{cap[0]}\n\n{utm(cap[1], "social", key)}\n\n{tag}', when, media, ['Facebook', 'TikTok', 'LinkedIn'], video=True, tiktok_title=cap[2]))
             tiles.append((when, key, cap[2], utm(cap[1], 'instagram', key), PUBLIC + ('year-venice.jpg' if name == 'year' else 'film1.jpg')))
             continue
         if key == 'recap':
