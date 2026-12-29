@@ -25,7 +25,9 @@ sys.path.insert(0, os.path.join(HERE, '..'))
 from ink import Image
 from formats import MT, clean
 from overlay import photo_overlay
+import frame as _frame
 from frame import red_text, paper_text
+_frame.URL = 'mutapatimes.com'
 from build_news_pages import make_slug
 from lib_story_image import pick_image
 

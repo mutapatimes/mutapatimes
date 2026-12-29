@@ -10,6 +10,7 @@ FI = 54                      # frame inset
 RED_LINE = (226, 62, 68)     # frame rule on photos
 CREAM = (255, 244, 236)
 ICON = None                  # set per card by the week script
+URL = None                   # web address set into the bottom rule (x_feed sets it)
 
 
 def icon(name, size, color=None):
@@ -43,6 +44,11 @@ def frame(im, line=RED_LINE, mark=(255, 255, 255), ico=None, ico_color=None, wid
         d.line((FI, h - FI, cx - ic.width / 2 - gap, h - FI), fill=line, width=width)
         d.line((cx + ic.width / 2 + gap, h - FI, w - FI, h - FI), fill=line, width=width)
         im.paste(ic, (cx - ic.width // 2, h - FI - ic.height // 2), ic)
+    elif URL:
+        uf = font('sans', 32, 500); uw = d.textlength(URL, font=uf)
+        d.line((FI, h - FI, cx - uw / 2 - gap, h - FI), fill=line, width=width)
+        d.line((cx + uw / 2 + gap, h - FI, w - FI, h - FI), fill=line, width=width)
+        d.text((cx, h - FI), URL, font=uf, fill=mark, anchor='mm')
     else:
         d.line((FI, h - FI, w - FI, h - FI), fill=line, width=width)
     return im
