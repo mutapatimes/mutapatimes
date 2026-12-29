@@ -25,6 +25,7 @@ PREVIEWS = [
     ("content/previews/dr-rumbi.md", "preview/dr-rumbi-4c1f9a7e30d2.html"),
     ("content/previews/digital-frontline.md", "preview/digital-frontline-a341229cb9d8.html"),
     ("content/previews/digital-frontline-personal.md", "preview/digital-frontline-personal-31444389ee0b.html"),
+    ("content/previews/coreen-madanha.md", "preview/coreen-madanha-b83e5d1f7a29.html"),
 ]
 
 
