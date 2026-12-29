@@ -177,6 +177,14 @@ def fetch(url):
     return Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert('RGB')
 
 
+DOMAIN = re.compile(r"\s*\(?(?:via\s+)?(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|info|news|africa|co\.zw|co\.uk|co\.za|org\.zw|gov\.zw|ac\.zw)\b\)?", re.I)
+
+
+def no_domains(t):
+    """X turns domain-like text into links and cards the first one; keep tweets to our link only."""
+    return re.sub(r"\s+[-|]\s*$", "", DOMAIN.sub("", t)).strip()
+
+
 def outlet(it):
     return re.sub(r'^www[.]', '', it['source'])
 
@@ -347,13 +355,15 @@ def write_feed(items):
            f'    <lastBuildDate>{now}</lastBuildDate>',
            f'    <atom:link href="{BASE}/x-feed.xml" rel="self" type="application/rss+xml"/>']
     for it in items:
-        via = '' if it['original'] else (f" (via {outlet(it)})" if it['source'] else '')
+        # No outlet name in the text: X links anything that looks like a domain and
+        # builds the card from the first link, which sent readers to the publisher.
+        via = ''
         page = f"{BASE}/x/{it['key']}.html"
         img = f"{BASE}/img/social/x/{it['key']}.jpg"
         out += ['    <item>',
                 f"      <title>{escape(it['title'])}</title>",
                 f"      <link>{page}</link>",
-                f"      <description>{escape(it['title'] + via + ' ' + TAGS[it['label']])}</description>",
+                f"      <description>{escape(no_domains(it['title']) + via + ' ' + TAGS[it['label']])}</description>",
                 f"      <pubDate>{format_datetime(it['date'])}</pubDate>",
                 f'      <guid isPermaLink="true">{page}</guid>',
                 f"      <category>{escape(it['label'])}</category>",
