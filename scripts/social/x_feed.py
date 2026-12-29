@@ -1,16 +1,20 @@
-"""X (Twitter) news feed with the new cards.
+"""X (Twitter) feed: business, policy and economics news with the new cards.
 
-Reads the fresh news in data/spotlight.json and the section feeds, renders one
-4:5 card per item in the house look, and writes x-feed.xml for a Metricool RSS
-autolist that posts to X as items arrive.
+Reads fresh news from data/business.json, data/policy.json and the business and
+economy stories in data/spotlight.json, renders one 4:5 card per item in the
+house look, and writes x-feed.xml for a Metricool RSS autolist that posts to X
+as items arrive.
 
 Card per item:
 - an original with its own photo, or a wire story with a rights-safe photo
   from lib_story_image.pick_image (Commons, Wikipedia, reviewed library):
   the photo in the red hairline frame with the headline over it;
-- anything else, sensitive stories included: the red text card.
+- anything else, sensitive stories included: a text card. Red and paper take
+  turns so two red cards never run together.
 
-Cards are cached by link in img/social/x/, so each run renders only new items.
+Each item links to mutapatimes.com/x/<key>.html, a share page whose preview is
+the card and which forwards to the story (originals) or to its entry in the
+daily briefing (wire stories). Cards are cached in img/social/x/.
 
     python3 scripts/social/x_feed.py
 """
@@ -28,19 +32,33 @@ from overlay import photo_overlay
 import frame as _frame
 from frame import red_text, paper_text
 _frame.URL = 'mutapatimes.com'
-from build_news_pages import make_slug
+from build_briefing import share_url as briefing_url
 from lib_story_image import pick_image
 
 BASE = 'https://mutapatimes.com'
 OUT = os.path.join(MT, 'img/social/x')
+PAGES = os.path.join(MT, 'x')
 FEED = os.path.join(MT, 'x-feed.xml')
 STATE = os.path.join(MT, 'data/social/x-feed-state.json')
 MAX_AGE = timedelta(days=2)
 MAX_ITEMS = 30
-SECTIONS = ['business', 'technology', 'entertainment', 'sports', 'science', 'health']
-LABEL = {'business': 'Business', 'technology': 'Technology', 'entertainment': 'Culture', 'sports': 'Sport',
-         'science': 'Science', 'health': 'Health', 'spotlight': 'News'}
-TAGS = {'business': '#Zimbabwe #Business', 'technology': '#Zimbabwe #Tech', 'sports': '#Zimbabwe #Sport'}
+SECTIONS = ['spotlight', 'business', 'policy']
+TAGS = {'Business': '#Zimbabwe #Business', 'Economy': '#Zimbabwe #Economy', 'Policy': '#Zimbabwe #Policy',
+        'Markets': '#Zimbabwe #ZSE', 'Original': '#Zimbabwe'}
+
+ZW = re.compile(r"zimbabwe|\bzim\b|harare|bulawayo|mutare|gweru|masvingo|victoria falls|kariba|hwange|\bzse\b|vfex|zeex|zanu|"
+                r"mnangagwa|chamisa|zimra|\brbz\b|\bzig\b|\bzwg\b|chitungwiza|beitbridge|econet|ecocash|delta corporation|zimplats|"
+                r"innscor|zimstat|zesa|zinara|tobacco", re.I)
+MARKETS = re.compile(r"\b(?:\bzse\b|vfex|zeex|shares?\b|stock|listing|\bipo\b|dividend|investor|bond|fund\b|index)", re.I)
+ECONOMY = re.compile(r"\b(?:econom|inflation|\bgdp\b|currency|\bzig\b|\bzwg\b|exchange rate|\brbz\b|reserve bank|interest rate|"
+                     r"budget|treasury|debt|\bimf\b|world bank|remittance|price|fuel|wage|salar|jobs|unemploy)", re.I)
+BUSINESS = re.compile(r"\b(?:business|compan|firm\b|corporat|profit|revenue|earnings|invest|mining|mine\b|lithium|gold|platinum|"
+                      r"export|import|trade|tariff|tax|zimra|bank|fintech|telecom|econet|energy|power|zesa|solar|agricultur|"
+                      r"tobacco|farm|tourism|property|real estate|construction|manufactur|startup|deal|merger|acqui|"
+                      r"contract|tender|billion|million|us\$)", re.I)
+POLICY = re.compile(r"\b(?:\bpolicy|minister|ministry|government|cabinet|parliament|\bbill\b|\blaw\b|regulat|licen[cs]e|ban\b|"
+                    r"court|reform|statutory|gazette|sanction|\bsadc\b|council)", re.I)
+STOP = set('the a an and or of in on for to with at by from as is are was were its it this that after over into new says said'.split())
 
 
 def parse_date(s):
@@ -60,11 +78,6 @@ def parse_date(s):
 def source_name(a):
     s = a.get('source')
     return ((s.get('name') if isinstance(s, dict) else s) or '').strip()
-
-
-ZW = re.compile(r"zimbabwe|\bzim\b|harare|bulawayo|mutare|gweru|masvingo|victoria falls|kariba|hwange|\bzse\b|vfex|zanu|mnangagwa|chamisa|"
-                r"\bwarriors\b|chevrons|zimra|\brbz\b|\bzig\b|\bzwg\b|chitungwiza|beitbridge|musina|econet|delta corporation|zimplats", re.I)
-STOP = set('the a an and or of in on for to with at by from as is are was were its it this that after over into new says said'.split())
 
 
 def headline(t):
@@ -92,10 +105,35 @@ def same_story(a, b):
     return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.5
 
 
+def first_sentence(t, n=150):
+    t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
+    m = re.match(r'(.{40,%d}?[.!?])\s' % n, t + ' ')
+    return m.group(1) if m else ''
+
+
+def on_topic(desc, title):
+    """A dek only when it is about the story, not the outlet's own tagline."""
+    return len(words(desc) & words(title)) >= 1 and not re.match(r'(?i)(latest|breaking|read more|click)', desc)
+
+
+def beat(title, desc, section):
+    """Markets, Economy, Business or Policy; None for anything else."""
+    text = f'{title} {first_sentence(desc)}'
+    if MARKETS.search(title):
+        return 'Markets'
+    if ECONOMY.search(text):
+        return 'Economy'
+    if section == 'policy' or POLICY.search(title):
+        return 'Policy' if (section == 'policy' or POLICY.search(title)) and not BUSINESS.search(title) else 'Business'
+    if section == 'business' or BUSINESS.search(text):
+        return 'Business'
+    return None
+
+
 def collect():
     now = datetime.now(timezone.utc)
     items, seen = [], set()
-    for sec in ['spotlight'] + SECTIONS:
+    for sec in SECTIONS:
         p = os.path.join(MT, 'data', sec + '.json')
         if not os.path.exists(p):
             continue
@@ -106,29 +144,28 @@ def collect():
             if not url or not title or url in seen or not dt or now - dt > MAX_AGE:
                 continue
             seen.add(url)
-            original = a.get('cms') or url.startswith('article.html')
-            if original:
-                slug = url.split('slug=', 1)[-1]
-                link, src, label = f'{BASE}/articles/{slug}.html', 'The Mutapa Times', 'Original'
-            else:
-                link = f"{BASE}/news/{make_slug({'title': title, 'url': url, 'publishedAt': a.get('publishedAt') or ''})}"
-                src, label = source_name(a), LABEL[sec]
-            title = headline(title)
             desc = (a.get('description') or '').strip()
-            if not original and not (ZW.search(title) or (ZW.search(first_sentence(desc)) and on_topic(first_sentence(desc), title))):
+            title = headline(title)
+            label = beat(title, desc, sec)
+            if not label:
                 continue
+            original = bool(a.get('cms') or url.startswith('article.html'))
+            if original:
+                link, src = f"{BASE}/articles/{url.split('slug=', 1)[-1]}.html", 'The Mutapa Times'
+            else:
+                fs = first_sentence(desc)
+                # The business and policy feeds are already Zimbabwe news; spotlight is checked.
+                if sec == 'spotlight' and not (ZW.search(title) or (ZW.search(fs) and on_topic(fs, title))):
+                    continue
+                link, src = briefing_url(a), source_name(a)
+                if not link:
+                    continue
             if any(same_story(title, x['title']) for x in items):
                 continue
-            items.append({'title': title, 'link': link, 'source': src, 'label': label, 'section': sec,
-                          'desc': desc, 'date': dt, 'original': bool(original),
-                          'image': a.get('image') if original else None})
+            items.append({'title': title, 'link': link, 'source': src, 'label': label, 'desc': desc, 'date': dt,
+                          'original': original, 'image': a.get('image') if original else None})
     items.sort(key=lambda x: x['date'], reverse=True)
     return items[:MAX_ITEMS]
-
-
-def on_topic(desc, title):
-    """A dek only when it is about the story, not the outlet's own tagline."""
-    return len(words(desc) & words(title)) >= 1 and not re.match(r'(?i)(latest|breaking|read more|click)', desc)
 
 
 def fetch(url):
@@ -138,10 +175,8 @@ def fetch(url):
     return Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert('RGB')
 
 
-def first_sentence(t, n=150):
-    t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t)).strip()
-    m = re.match(r'(.{40,%d}?[.!?])\s' % n, t + ' ')
-    return m.group(1) if m else ''
+def outlet(it):
+    return re.sub(r'^www[.]', '', it['source'])
 
 
 def card(it):
@@ -161,15 +196,38 @@ def card(it):
         photo = None
     if photo is not None and min(photo.size) >= 600:
         it['style'] = 'photo'
-        sub = None if it['original'] else (f"Reported by {re.sub(r'^www[.]', '', it['source'])}" if it['source'] else None)
+        sub = None if it['original'] or not it['source'] else f"Reported by {outlet(it)}"
         return photo_overlay(photo, it['title'], label=it['label'], credit=credit, sub=sub)
     dek = first_sentence(it['desc'])
     if not on_topic(dek, it['title']):
-        dek = f"Reported by {re.sub(r'^www[.]', '', it['source'])}." if it['source'] and not it['original'] else ''
-    it['dek'] = dek
+        dek = f"Reported by {outlet(it)}." if it['source'] and not it['original'] else ''
     # Text cards take turns, red then paper, so two red cards never run together, even with a photo between them.
     it['style'] = 'paper' if it['prev'] == 'red' else 'red'
     return (paper_text if it['style'] == 'paper' else red_text)(it['title'], dek, label=it['label'], date=date)
+
+
+def attr(v):
+    return escape(v, {'"': '&quot;'})
+
+
+def share_page(it):
+    """mutapatimes.com/x/<key>.html: the card as the link preview, then on to the story."""
+    img = f"{BASE}/img/social/x/{it['key']}.jpg"
+    t, l = attr(it['title']), attr(it['link'])
+    html = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{t} | The Mutapa Times</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{l}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="The Mutapa Times">
+<meta property="og:title" content="{t}"><meta property="og:url" content="{BASE}/x/{it['key']}.html">
+<meta property="og:image" content="{img}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mutapatimes">
+<meta name="twitter:title" content="{t}"><meta name="twitter:image" content="{img}">
+<meta http-equiv="refresh" content="0; url={l}">
+</head><body><p><a href="{l}">{t}</a></p><script>location.replace({json.dumps(it['link'])})</script></body></html>
+"""
+    open(os.path.join(PAGES, it['key'] + '.html'), 'w', encoding='utf-8').write(html)
 
 
 def write_feed(items):
@@ -177,21 +235,22 @@ def write_feed(items):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
            '  <channel>', '    <title>The Mutapa Times</title>', f'    <link>{BASE}</link>',
-           '    <description>News from and about Zimbabwe.</description>', '    <language>en</language>',
+           '    <description>Zimbabwe business, economy and policy news.</description>', '    <language>en</language>',
            f'    <lastBuildDate>{now}</lastBuildDate>',
            f'    <atom:link href="{BASE}/x-feed.xml" rel="self" type="application/rss+xml"/>']
     for it in items:
-        via = '' if it['original'] else (f" (via {it['source']})" if it['source'] else '')
-        tag = TAGS.get(it['section'], '#Zimbabwe')
+        via = '' if it['original'] else (f" (via {outlet(it)})" if it['source'] else '')
+        page = f"{BASE}/x/{it['key']}.html"
         img = f"{BASE}/img/social/x/{it['key']}.jpg"
         out += ['    <item>',
                 f"      <title>{escape(it['title'])}</title>",
-                f"      <link>{escape(it['link'])}</link>",
-                f"      <description>{escape(it['title'] + via + ' ' + tag)}</description>",
+                f"      <link>{page}</link>",
+                f"      <description>{escape(it['title'] + via + ' ' + TAGS[it['label']])}</description>",
                 f"      <pubDate>{format_datetime(it['date'])}</pubDate>",
-                f"      <guid isPermaLink=\"true\">{escape(it['link'])}</guid>",
+                f'      <guid isPermaLink="true">{page}</guid>',
                 f"      <category>{escape(it['label'])}</category>",
-                f'      <media:content url="{img}" medium="image" type="image/jpeg"/>',
+                f'      <media:content url="{img}" medium="image" type="image/jpeg" width="1080" height="1350"/>',
+                f'      <media:thumbnail url="{img}"/>',
                 f'      <enclosure url="{img}" type="image/jpeg" length="{it["size"]}"/>',
                 '    </item>']
     out += ['  </channel>', '</rss>', '']
@@ -200,6 +259,7 @@ def write_feed(items):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(PAGES, exist_ok=True)
     items = collect()
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     keep, made = set(), 0
@@ -221,11 +281,13 @@ def main():
         if state[it['key']]['style'] != 'photo':
             last_text = state[it['key']]['style']
         it['size'] = os.path.getsize(path)
-        keep.add(it['key'] + '.jpg')
+        share_page(it)
+        keep.add(it['key'])
     cutoff = datetime.now().timestamp() - 14 * 86400
-    for f in os.listdir(OUT):
-        if f not in keep and os.path.getmtime(os.path.join(OUT, f)) < cutoff:
-            os.remove(os.path.join(OUT, f))
+    for folder in (OUT, PAGES):
+        for f in os.listdir(folder):
+            if f.rsplit('.', 1)[0] not in keep and os.path.getmtime(os.path.join(folder, f)) < cutoff:
+                os.remove(os.path.join(folder, f))
     old = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
     state = {k: v for k, v in state.items() if v['date'] >= old}
     json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
