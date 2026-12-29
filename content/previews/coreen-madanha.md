@@ -1,5 +1,5 @@
 ---
-title: "Coreen Madanha wants InvestIQ among Zimbabwe’s top five brokers by 2030"
+title: "InvestIQ’s Coreen Madanha wants a top-five brokerage by 2030"
 seo_title: "Coreen Madanha and InvestIQ Oak Wealth's Climb up the ZSE Rankings | The Mutapa Times"
 date: 2026-12-29T12:00:00.000Z
 author: Mutapa Times Staff
@@ -13,6 +13,7 @@ draft: true
 longform: true
 hero_image_credit: "Coreen Madanha, managing director of InvestIQ Oak Wealth"
 read_minutes: 8
+site_header: true
 ---
 Coreen Madanha runs InvestIQ Oak Wealth, one of the newest stockbrokers on the Zimbabwe Stock Exchange. The firm started trading in February 2025. Within 19 months it had climbed from 19th to 12th place among the country's 22 brokers, measured by their share of commissions.
 

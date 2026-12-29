@@ -52,6 +52,10 @@ def render(src_rel, out_rel):
     p = []
     p.append(B.page_head(f"{title} | The Mutapa Times (preview)", summary, canonical,
                          "article", og_image, depth=depth, robots="noindex, nofollow", pfx=""))
+    if str(meta.get("site_header", "")).lower() == "true":
+        # Opt in to the deploy-time site header and article styling (build_navigation).
+        p[-1] = p[-1].replace("</head>", '<meta name="mt-preview" content="article">\n</head>', 1) if "</head>" in p[-1] else p[-1] + '\n<meta name="mt-preview" content="article">'
+
     if editorial:
         # Editorial template: scroll-driven lead, statement, pinned steps, full-screen video.
         p.append('  <link rel="stylesheet" href="/css/editorial.css?v=6">\n'
