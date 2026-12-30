@@ -105,7 +105,7 @@ def news():
             continue
         if not re.search(r'Zimbabwe|Zim\b|Harare|Bulawayo|Sables|Warriors|Chevrons|ZIFA|Highlanders|Dynamos|Scottland|Caps United|ZimCric|PSL|Mighty Warriors',title,re.I) and not any(n.lower() in title.lower() for names in PLAYERS.values() for n in names):
             continue
-        if re.search('cricket|ODI|Chevrons|T20|wickets|batsman|batter|\bICC\b',title,re.I): code='Cricket'
+        if re.search(r'cricket|\bODIs?\b|Chevrons|T20|wickets|batsman|batter|\bICC\b',title,re.I): code='Cricket'
         elif re.search('rugby|Sables|sevens|Cheetahs',title,re.I): code='Rugby'
         elif re.search('soccer|football|Warriors|ZIFA|goalkeeper|Highlanders|Dynamos|Scottland|PSL|AFCON|CAPS United',title,re.I): code='Football'
         elif any(n.lower() in title.lower() for group in PLAYERS.values() for n in group):

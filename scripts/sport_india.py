@@ -9,6 +9,7 @@ from sport_desk import DATA, BCCI, read
 def refresh(get):
     path=DATA/'india.json'
     rows=read(path) if path.exists() else {}
+    found=set()
     for suffix in ('','?status=results'):
         html=get(BCCI+suffix).replace(r'\"','"')
         for m in re.finditer(r'\{"id":"[0-9]+","gid":"[a-f0-9-]+","competitionId":"9062"',html):
@@ -23,11 +24,13 @@ def refresh(get):
             utc=x['startDateTimeUtc']
             dt=datetime.fromisoformat(utc.replace('Z','+00:00'))
             if dt.year!=2027 or not dt.tzinfo: continue
+            found.add(key)
             result=rows.get(key,{}).get('result','')
             final=x.get('resultString') or ''
             if dt<datetime.now(timezone.utc) and re.search(r'\b(won by|tied|abandoned|no result)\b',final,re.I):
                 result=final[:150]
             rows[key]=dict(utc=utc,venue=x['groundName'],url='https://www.bcci.tv'+url,result=result)
+    if not found:raise ValueError("No fixtures found on BCCI. Keeping the previous schedule.")
     if len(rows)!=3:raise ValueError('Incomplete BCCI schedule')
     path.write_text(json.dumps(rows,sort_keys=True,indent=2)+'\n')
 

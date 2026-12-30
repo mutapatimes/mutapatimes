@@ -53,5 +53,5 @@ if __name__=='__main__':
         listing=dest/'frames.txt'
         listing.write_text(''.join(f"file '{key}-1080x1920.png'\nduration 4\n" for key in keys)+f"file '{keys[-1]}-1080x1920.png'\n")
         filters=f"fps=24,fade=in:0:6,fade=out:{96*len(keys)-7}:6,format=yuv420p"
-        subprocess.run([exe,'-loglevel','error','-f','concat','-i',str(listing),'-vf',filters,'-preset','veryfast','-c:v','libx264','-movflags','+faststart','-y',str(dest/(tour+'.mp4'))],check=True)
+        subprocess.run([exe,'-loglevel','error','-f','concat','-i',str(listing),'-vf',filters,'-frames:v',str(96*len(keys)),'-preset','veryfast','-c:v','libx264','-movflags','+faststart','-y',str(dest/(tour+'.mp4'))],check=True)
         listing.unlink()
