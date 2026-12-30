@@ -104,7 +104,7 @@
 
   function cappedNote() {
     var p = el("p", "sport-capped");
-    p.textContent = "Live top 5 shown. Full table coming soon.";
+    p.textContent = "Partial table from TheSportsDB.";
     return p;
   }
 
@@ -177,6 +177,11 @@
       if (d.table && d.table.length) {
         app.appendChild(tableEl(d.table, "full"));
         if (d.capped) app.appendChild(cappedNote());
+        if (slug==='castle-lager-psl' && d.season==='2026') {
+          var finalLink=el('a','sport-back','All 18 clubs · Final 2026 standings →');
+          finalLink.href='/sport/football';
+          app.appendChild(finalLink);
+        }
       } else {
         app.appendChild(el("p", "sport-empty", "Standings updating…"));
       }

@@ -143,7 +143,7 @@ def hubnav():
 def page(key,title,desc,body):
     slug='/sport'+('/'+key if key else '')
     depth=int(bool(key))
-    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+'/img/sport-fixture.png',depth=depth,robots='noindex, follow' if key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
+    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+'/img/sport-desk.png',depth=depth,robots='noindex, follow' if key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
     h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=1"></head>')
     h+='<main class="mtdesk">'+hubnav()+body+'</main>'
@@ -163,12 +163,18 @@ def tours():
     return '<div class="mttours">'+''.join(link(k,f'<small>{label}</small><strong>{TOURS[k][1]}</strong><span>{txt} →</span>') for k,label,txt in [
         (CAF,'Football · Group E','Warriors points calculator'),(RWC,'Rugby · Australia','Sables kick-off times'),(CWC,'Cricket · Zimbabwe','Venues and travel guides')])+'</div>'
 
-def league():
+def league(full=False):
     d=read(DATA/'castle-lager-psl.json')
     html='<h2>Castle Lager PSL · '+e(d['season'])+'</h2>'
-    if d['table']:
-        html+=table('Club P W D L GD Pts',[[r[k] for k in ('team','played','win','draw','loss','gd','points')] for r in d['table']])
-    html+='<p>Showing '+str(len(d['table']))+' clubs from TheSportsDB · Feed checked '+e(d['updated'][:10])+'.</p>'
+    if d['season']=='2026':
+        archive=read(DATA/'psl-final-2026.json')
+        results=[[name,w+t+l,w,t,l,gf-ga,w*3+t] for name,w,t,l,gf,ga in archive['rows']]
+        html+=table('Club P W D L GD Pts',results if full else results[:5])
+        html+=('<p>Final standings · <a href="'+archive['source']+'">RSSSF</a>. Includes the awarded MWOS win over Manica Diamonds.</p>' if full else '<p>'+link('football','All 18 clubs · Final standings →')+'</p>')
+    else:
+        if d['table']:
+            html+=table('Club P W D L GD Pts',[[r[k] for k in ('team','played','win','draw','loss','gd','points')] for r in d['table']])
+        html+='<p>Showing '+str(len(d['table']))+' clubs from TheSportsDB · Feed checked '+e(d['updated'][:10])+'.</p>'
     for k in ['castle-lager-psl','dstv-premiership','premier-league']:
         f=DATA/(k+'.json')
         if f.exists():
@@ -202,6 +208,8 @@ def build():
     march = link(CAF,'March · Warriors qualifying scenarios →') if now.date().isoformat()<'2027-03-23' else link(CAF,'Warriors qualifying archive →')
     lead+='<div class="mtsplit"><div><h2>On the calendar</h2>'+panel(future[:3])+march+'</div>'
     lead+='<div><h2>Latest coverage</h2>'+stories(arts[:3])+'</div></div>'
+    if any(g['result'] for g in gs):
+        lead+='<h2>Latest results</h2>'+panel([g for g in reversed(gs) if g['result']][:3])
     lead+='<h2>Zimbabwe in 2027</h2>'+tours()
     lead+='<h2>Fixtures &amp; results</h2><div class="mtfilters">'+''.join(f'<button data-filter="{k}" aria-pressed="{str(not k).lower()}">{n}</button>' for k,n in [('', 'All dates'),(INDIA,'India series'),(RWC,'Rugby World Cup'),(CWC,'Cricket World Cup')])+'</div>'
     lead+='<div id="mtschedule">'+''.join(f'<div data-tour="{g["tour"]}">{panel([g])}</div>' for g in gs)+'</div><p>Schedules from the BCCI, ICC and Rugby World Cup. Calendar entries without a confirmed start time are all-day reminders.</p>'
@@ -209,7 +217,7 @@ def build():
     lead+='<h2>From our archive</h2><a class="mtarchive" href="/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html"><img loading="lazy" src="/img/uploads/catala-warriors-jersey.jpg" alt="Catalá with the Warriors jersey">Spaniard Catalá handed the Warriors, and a ten-year promise</a>'
     lead+='<h2>More from the sports pages</h2>'+stories(arts[3:12])
     page('', 'Zimbabwe sport, fixtures and results','Follow Zimbabwe cricket, rugby and football with World Cup calendars, Warriors qualifying results, league tables and player news.',lead)
-    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.','<h1>Football</h1>'+link(CAF,'Warriors · AFCON group table →')+league()+recent('Football'))
+    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.','<h1>Football</h1>'+link(CAF,'Warriors · AFCON group table →')+league(full=True)+recent('Football'))
     page('zimbabweans-abroad','Zimbabweans abroad and player news','Track coverage of Zimbabwean cricketers, footballers and rugby players.','<h1>Player watch</h1>'+tracked(arts))
     for k,(sport,name,desc,url) in TOURS.items():
         batch=[g for g in gs if g['tour']==k]

@@ -23,6 +23,8 @@ jobs:
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
         run: python3 scripts/fetch_sport.py
 
+      - run: python3 -m pip install --quiet Pillow imageio-ffmpeg
+
       - name: Check India series against BCCI
         continue-on-error: true
         run: python3 scripts/sport_india.py
@@ -49,7 +51,6 @@ jobs:
 
       - name: Prepare fixture artwork for the sports desk
         run: |
-          python3 -m pip install --quiet Pillow
           python3 scripts/sport_cards.py "$RUNNER_TEMP/fixtures"
       - uses: actions/upload-artifact@v4
         with:
