@@ -250,7 +250,7 @@ html body .city-page .city-section-heading {color:#201c1c!important}
 /* City pages: news feed and a right-hand column, as on the sport data pages */
 .city-page .city-cols {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 56px;align-items:start}
 .city-page .city-main {min-width:0}
-.city-page .city-side {position:sticky;top:16px;padding-top:36px}
+.city-page .city-side {padding-top:36px}
 .city-page .city-side-pic {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0 0 4px}
 .city-page .city-side h2 {font:700 13px/1.3 Arial,sans-serif;color:#201c1c;letter-spacing:0;margin:30px 0 0;padding:0 0 9px;border-bottom:2px solid #201c1c}
 .city-page .city-side > h2:first-child {margin-top:0}
@@ -262,9 +262,18 @@ html body .city-page .city-section-heading {color:#201c1c!important}
 .city-page .city-side-list {list-style:none;margin:0;padding:0}
 .city-page .city-side-list a {display:block;padding:10px 0;border-bottom:1px solid #d8cec4;font:400 17px/1.25 Georgia,serif;color:#201c1c;text-decoration:none}
 .city-page .city-side-list a:hover {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.city-page .city-side-block[hidden] {display:none}
+.city-page .city-jobs small,.city-page .city-homes small {display:block;margin-top:3px;font:13px/1.35 Arial,sans-serif;color:#575750}
+.city-page .city-homes {list-style:none;margin:0;padding:0}
+.city-page .city-homes a {display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #d8cec4;color:#201c1c;text-decoration:none}
+.city-page .city-homes img {width:96px;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee9e1}
+.city-page .city-homes b {display:block;font:400 17px/1.25 Georgia,serif}
+.city-page .city-homes a:hover b {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.city-page .city-side-more {margin:10px 0 0;font:14px/1.4 Arial,sans-serif}
+.city-page .city-side-more a {color:#201c1c;text-decoration:underline;text-decoration-color:#8c887e;text-underline-offset:4px}
 @media (max-width:900px) {
  .city-page .city-cols {grid-template-columns:1fr}
- .city-page .city-side {position:static;padding-top:8px}
+ .city-page .city-side {padding-top:8px}
  .city-page .city-side-pic {display:none}
 }
 .city-page .city-article--pinned {border:0;border-top:1px solid #201c1c;border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}

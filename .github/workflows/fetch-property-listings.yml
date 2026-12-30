@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/property-listings.json img/cards/properties/ img/cards/stories/ stories/ property-landing/
+          git add data/property-listings.json data/property-cities.json img/cards/properties/ img/cards/stories/ stories/ property-landing/
           if ! git diff --cached --quiet; then
             git commit -m "Update property listings + cards [automated]"
             for i in 1 2 3 4 5; do

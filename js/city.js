@@ -68,6 +68,59 @@
     if (cur.wind_speed_10m != null) put('cityWxWind', Math.round(cur.wind_speed_10m) + ' km/h');
   }
 
+  // ── Jobs and homes in this city (right-hand column) ─────────────
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+  function loadLocal() {
+    var main = document.querySelector('.city-page');
+    var jobsBox = document.getElementById('cityJobs');
+    var homesBox = document.getElementById('cityHomes');
+    if (!main || (!jobsBox && !homesBox)) return;
+    var name = main.getAttribute('data-city-name');
+    var slug = main.getAttribute('data-city-slug');
+    if (jobsBox) {
+      fetch('/data/jobs.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var rows = ((d && d.jobs) || []).filter(function (j) {
+            return j.title && j.url && String(j.location || '').toLowerCase().indexOf(name.toLowerCase()) > -1;
+          }).sort(function (a, b) { return String(b.first_seen || '').localeCompare(String(a.first_seen || '')); });
+          var seen = {};
+          rows = rows.filter(function (j) {
+            var k = j.title.toLowerCase().replace(/\W+/g, '');
+            if (seen[k]) return false;
+            seen[k] = 1;
+            return true;
+          }).slice(0, 5);
+          if (!rows.length) return;
+          jobsBox.innerHTML = '<h2>Jobs in ' + esc(name) + '</h2><ul class="city-side-list city-jobs">' +
+            rows.map(function (j) {
+              var meta = [j.company, j.type].filter(Boolean).join(' · ');
+              return '<li><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) +
+                (meta ? '<small>' + esc(meta) + '</small>' : '') + '</a></li>';
+            }).join('') + '</ul><p class="city-side-more"><a href="/jobs">All jobs</a></p>';
+          jobsBox.hidden = false;
+        }).catch(function () {});
+    }
+    if (homesBox) {
+      fetch('/data/property-cities.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var rows = ((d && d.cities && d.cities[slug]) || []).slice(0, 4);
+          if (!rows.length) return;
+          homesBox.innerHTML = '<h2>Homes for sale</h2><ul class="city-homes">' +
+            rows.map(function (h) {
+              var place = String(h.location || '').split(',')[0].trim() || name;
+              var price = String(h.price || '').replace(/^USD\s*/, 'US$');
+              var meta = [price, h.beds ? h.beds + (h.beds === '1' ? ' bed' : ' beds') : ''].filter(Boolean).join(' · ');
+              return '<li><a href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
+                '<img src="' + esc(h.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' +
+                '<span><b>' + esc(place) + '</b><small>' + esc(meta) + '</small></span></a></li>';
+            }).join('') + '</ul><p class="city-side-more"><a href="/property">All property</a></p>';
+          homesBox.hidden = false;
+        }).catch(function () {});
+    }
+  }
+
   function loadWeather() {
     var main = document.querySelector('.city-page');
     if (!main) return;
@@ -272,6 +325,7 @@
 
   function init() {
     loadWeather();
+    loadLocal();
     wireChips();
     wireSearch();
     refreshArticles();

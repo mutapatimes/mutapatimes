@@ -215,7 +215,40 @@ def main():
         json.dump(output, f, indent=2, ensure_ascii=False)
 
     print(f"  Wrote {OUTPUT_FILE} ({len(listings)} listings)")
+    fetch_city_listings()
     print("\n=== DONE ===")
+
+
+# City pages (/mutare-news etc.) show a few homes for sale in that city, any price.
+CITY_FILE = os.path.join(DATA_DIR, "property-cities.json")
+CITY_SLUGS = {"harare": "Harare", "bulawayo": "Bulawayo", "mutare": "Mutare",
+              "gweru": "Gweru", "masvingo": "Masvingo", "victoria-falls": "Victoria Falls"}
+PER_CITY = 6
+
+
+def fetch_city_listings():
+    try:
+        with open(CITY_FILE) as old:
+            out = json.load(old).get("cities", {})
+    except (OSError, ValueError):
+        out = {}
+    for slug, name in CITY_SLUGS.items():
+        url = f"{SITE_BASE}/houses-for-sale/{slug}"
+        try:
+            rows = [r for r in extract_listings(fetch_html(url))
+                    if name.lower() in (r.get("location") or "").lower()
+                    and r.get("image") and r.get("price")]
+        except Exception as e:  # keep the last good list for this city
+            print(f"  {name}: fetch failed ({e})")
+            continue
+        if rows:
+            out[slug] = [{k: r.get(k, "") for k in ("url", "price", "location", "image", "beds")}
+                         for r in rows[:PER_CITY]]
+        print(f"  {name:<16} {len(rows)} homes")
+    with open(CITY_FILE, "w") as f:
+        json.dump({"fetched_at": datetime.now(timezone.utc).isoformat(), "cities": out},
+                  f, indent=1, ensure_ascii=False)
+    print(f"  Wrote {CITY_FILE}")
 
 
 if __name__ == "__main__":

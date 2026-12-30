@@ -147,6 +147,9 @@ def render_side(city, other_cities, pfx):
            f'loading="lazy" decoding="async">') if photo else ""
     prov = PROVINCES.get(city["slug"])
     prov_row = f'<div><dt>Province</dt><dd>{esc(prov)}</dd></div>' if prov else ""
+    # Jobs and homes for this city, filled by js/city.js (Zimbabwe data only).
+    local = ('<section id="cityJobs" class="city-side-block" hidden></section>'
+             '<section id="cityHomes" class="city-side-block" hidden></section>') if not pfx else ""
     others = "".join(
         f'<li><a href="{pfx}/{c["slug"]}-news">{esc(c["name"])}</a></li>' for c in other_cities)
     return (
@@ -158,6 +161,7 @@ def render_side(city, other_cities, pfx):
         f'<div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div>'
         f'<div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div>'
         f'</dl>'
+        f'{local}'
         f'<h2>Cities</h2><ul class="city-side-list">{others}</ul>'
         f'</aside>'
     )
@@ -533,7 +537,7 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 <script defer src="/js/vendor/modernizr-3.8.0.min.js"></script>
 {region_js}<script defer src="/js/stories.js"></script>
 <script defer src="/js/nav.js"></script>
-{sponsors_script}<script defer src="/js/city.js?v=side1"></script>
+{sponsors_script}<script defer src="/js/city.js?v=side2"></script>
 {hotels_script}<script>
 if ('serviceWorker' in navigator) {{
   window.addEventListener('load', function() {{ navigator.serviceWorker.register('/sw.js'); }});
