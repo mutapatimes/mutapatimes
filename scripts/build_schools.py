@@ -757,247 +757,216 @@ f'''    <a class="sd-card" href="./{s["slug"]}.html"
 
 # --- Build detail pages ----------------------------------------------------
 
+# Site footer, shared with the city pages; falls back to the short footer.
+def _site_footer():
+    try:
+        page = (ROOT / "harare-news.html").read_text()
+        a = page.index('<footer class="atlantic-foot">')
+        b = page.index("</footer>", a) + len("</footer>")
+        ga = FOOTER[FOOTER.index("</footer>") + len("</footer>"):]
+        return page[a:b] + ga
+    except (OSError, ValueError):
+        return FOOTER
+SITE_FOOTER = _site_footer()
+
+
+def _km(a, b):
+    r = math.radians
+    dlat, dlon = r(b["lat"] - a["lat"]), r(b["lon"] - a["lon"])
+    h = math.sin(dlat / 2) ** 2 + math.cos(r(a["lat"])) * math.cos(r(b["lat"])) * math.sin(dlon / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def _kind(s):
+    """Short factual description from the ATS categories."""
+    words = []
+    if s["gender"] in ("Boys", "Girls"):
+        words.append(s["gender"] + "'")
+    elif s["gender"] == "Co-ed":
+        words.append("co-educational")
+    if s["section"]:
+        words.append(s["section"].lower().replace(" & ", " and "))
+    b = s["boarding"].lower()
+    if b == "boarding":
+        words.append("boarding")
+    elif "weekly" in b:
+        words.append("weekly boarding and day")
+    elif b == "day":
+        words.append("day")
+    text = " ".join(words) if words else "independent"
+    return text[0].upper() + text[1:] + " school"
+
+
+DETAIL_CSS = """
+body { background: #fffcf7 !important; }
+.sc { --ink:#201c1c; --meta:#575750; --hair:#d8cec4; max-width:1152px; margin:0 auto; padding:28px 20px 72px; color:var(--ink); text-align:left; }
+.sc a { color:inherit; }
+main.sc p.sc-path { margin:0 0 18px; padding:0; font:14px/1.4 Georgia,serif; text-align:left; letter-spacing:0; text-transform:none; }
+.sc-path a { color:var(--meta); text-decoration:none; }
+.sc-path a:hover { color:var(--ink); text-decoration:underline; }
+.sc-head { max-width:860px; padding:0 0 26px; }
+.sc-head h1 { font:400 clamp(40px,5vw,64px)/1 Georgia,serif; letter-spacing:-.04em; margin:0 0 14px; color:var(--ink); }
+.sc-stand { font:400 clamp(19px,1.7vw,22px)/1.45 Georgia,serif; margin:0; max-width:760px; color:var(--ink); }
+.sc-cols { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:0 56px; align-items:start; border-top:1px solid var(--ink); }
+.sc-main, .sc-side { min-width:0; }
+.sc h2 { font:700 13px/1.3 Arial,sans-serif; letter-spacing:0; text-transform:none; color:var(--ink); margin:34px 0 0; padding:0 0 9px; border-bottom:2px solid var(--ink); }
+.sc-pic { margin:34px 0 0; }
+.sc-pic img { display:block; max-width:100%; max-height:280px; width:auto; height:auto; }
+.sc-pic figcaption, .sc-note { margin:8px 0 0; font:12px/1.45 Arial,sans-serif; color:var(--meta); }
+.sc-pic figcaption a, .sc-note a { color:var(--meta); }
+.sc-body { font:400 18px/1.6 Georgia,serif; margin:14px 0 0; max-width:66ch; }
+.sc-map { margin:14px 0 0; aspect-ratio:16/10; border:1px solid var(--hair); background:#efe9df; }
+.sc-map iframe { display:block; width:100%; height:100%; border:0; }
+.sc-list { list-style:none; margin:0; padding:0; }
+.sc-list a { display:block; padding:11px 0; border-bottom:1px solid var(--hair); font:400 17px/1.25 Georgia,serif; text-decoration:none; color:var(--ink); }
+.sc-list a:hover { text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.sc-list small { display:block; margin:3px 0 0; font:13px/1.35 Arial,sans-serif; color:var(--meta); }
+.sc-facts { margin:0; }
+.sc-facts div { display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid var(--hair); font:14px/1.35 Arial,sans-serif; }
+.sc-facts dt { font-weight:400; color:var(--meta); }
+.sc-facts dd { margin:0; text-align:right; color:var(--ink); }
+.sc-more { margin:12px 0 0; font:14px/1.4 Arial,sans-serif; }
+.sc-more a { text-decoration:underline; text-decoration-color:#8c887e; text-underline-offset:4px; }
+@media (max-width:900px) {
+  .sc-cols { grid-template-columns:1fr; }
+}
+"""
+
+
 def render_detail(s):
-    cats = s["categories"]
-    section = s["section"] or "Independent"
-    gender = s["gender"] or "—"
-    boarding = s["boarding"] or "—"
+    name = html.escape(s["name"])
+    city = html.escape(s["city"])
+    wp = WP.get(s["name"], {}) or {}
 
-    title_full = s["name"]
-    short = title_full.replace(" School","").replace(" Preparatory","").strip()
+    summary = (wp.get("summary") or "").strip()
+    if len(summary) > 600:
+        summary = summary[:600].rsplit(".", 1)[0] + "."
+    where = s['city'] if s['city'] == s['province'] else f"{s['city']}, {s['province']}"
+    stand = f"{_kind(s)} in {where}."
 
-    # Standfirst — generic, factual
-    desc_parts = []
-    if section and section != "Independent":
-        desc_parts.append(section.lower())
-    if boarding and boarding != "—":
-        desc_parts.append(boarding.lower())
-    if gender and gender != "—":
-        desc_parts.append(gender.lower())
-    type_phrase = " · ".join(desc_parts) if desc_parts else "independent"
-    stand = f"{html.escape(s['name'])} is a member of the Association of Trust Schools, Zimbabwe's independent school federation. Located in {html.escape(s['city'])}, {html.escape(s['province'])}."
+    # Facts: ATS roster first, then the Wikipedia infobox.
+    facts = [("Town", s["city"]), ("Province", s["province"])]
+    if s["section"]:
+        facts.append(("Section", s["section"]))
+    if s["boarding"]:
+        facts.append(("Boarding", s["boarding"]))
+    if s["gender"] or wp.get("gender"):
+        facts.append(("Intake", s["gender"] or wp.get("gender")))
+    for key, label in (("established", "Founded"), ("denomination", "Affiliation"), ("type", "Type"),
+                       ("motto", "Motto"), ("head", wp.get("head_title") or "Head"),
+                       ("enrollment", "Pupils"), ("enrolment", "Pupils"), ("houses", "Houses"),
+                       ("colours", "Colours"), ("colors", "Colours"), ("grades", "Grades")):
+        val = wp.get(key)
+        if val and label not in dict(facts):
+            facts.append((label, str(val)))
+    facts.append(("Association of Trust Schools", "Member"))
+    facts_html = "".join(f"<div><dt>{html.escape(k)}</dt><dd>{html.escape(str(v))}</dd></div>" for k, v in facts)
 
-    # Quick facts grid
-    qf = [("Location", f"{html.escape(s['city'])}, {html.escape(s['province'])}")]
-    if section and section != "Independent":
-        qf.append(("Section", html.escape(section)))
-    if boarding and boarding != "—":
-        qf.append(("Status", html.escape(boarding)))
-    if gender and gender != "—":
-        qf.append(("Intake", html.escape(gender)))
-    qf.append(("ATS member", "Yes"))
+    # Photo: the Wikimedia download (with its credit) or an uploaded image.
+    img = wp.get("image") or {}
+    pic = ""
+    if img.get("local"):
+        credit = " · ".join(html.escape(x) for x in (img.get("artist"), img.get("license")) if x)
+        pic = (f'<figure class="sc-pic"><img src="..{img["local"]}" alt="{name}" loading="eager">'
+               f'<figcaption><a href="{img.get("commons_page", "")}" rel="noopener" target="_blank">Wikimedia Commons</a>'
+               f'{" · " + credit if credit else ""}</figcaption></figure>')
+    elif image_for(s["slug"]):
+        pic = f'<figure class="sc-pic"><img src="{image_for(s["slug"])}" alt="{name}" loading="eager"></figure>'
 
-    qf_html = '\n'.join(
-        f'        <div class="sd-fact"><p class="sd-fact-label">{lbl}</p><p class="sd-fact-value">{val}</p></div>'
-        for lbl, val in qf
-    )
-
-    # Coordinates / map
-    bbox_pad = 0.01
-    bbox = f"{s['lon']-bbox_pad},{s['lat']-bbox_pad},{s['lon']+bbox_pad},{s['lat']+bbox_pad}"
+    pad = 0.01
+    bbox = f"{s['lon']-pad},{s['lat']-pad},{s['lon']+pad},{s['lat']+pad}"
     osm_url = f"https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={s['lat']},{s['lon']}"
     osm_link = f"https://www.openstreetmap.org/?mlat={s['lat']}&mlon={s['lon']}#map=16/{s['lat']}/{s['lon']}"
 
-    # Related coverage
-    arts = matching_articles(s["name"], max_n=4)
+    arts = matching_articles(s["name"], max_n=5)
+    news_html = ""
     if arts:
-        rel_items = '\n'.join(
-            f'        <li><a href="/articles/{a["file"]}.html">{html.escape(a["title"])}</a> <span style="color:var(--text-light)">&mdash; {a["date"]}</span></li>'
+        items = "".join(
+            f'<li><a href="/articles/{a["file"]}.html">{html.escape(a["title"])}<small>{a["date"]}</small></a></li>'
             for a in arts)
-        rel_html = f'''      <h2>Recent coverage</h2>
-      <ul>
-{rel_items}
-      </ul>'''
-    else:
-        rel_html = ''
+        news_html = f'<h2>In the news</h2><ul class="sc-list">{items}</ul>'
 
-    # Boarding / section narrative
-    narrative_parts = []
-    if "Boarding" in cats:
-        narrative_parts.append("<p>This school offers boarding. Boarding schools in Zimbabwe vary considerably in pastoral care infrastructure, distance from medical care, and the day-to-day routine — these are questions to ask on a site visit rather than to assume from a brochure.</p>")
-    elif "Weekly Boarding" in cats:
-        narrative_parts.append("<p>This school offers weekly boarding (typically Sunday evening to Friday afternoon), with pupils returning home at weekends.</p>")
-    if "Primary" in cats and "Senior" not in cats:
-        narrative_parts.append("<p>This is a primary school. Pupils typically continue to a separate senior school for IGCSE and A-Level.</p>")
-    if "Senior" in cats and "Primary" not in cats:
-        narrative_parts.append("<p>This is a senior school covering IGCSE and A-Level. Many ATS senior schools follow the Cambridge curriculum; some sit ZIMSEC. Confirm directly with the school.</p>")
+    near = sorted((o for o in schools if o["slug"] != s["slug"]), key=lambda o: _km(s, o))[:6]
+    near_html = "".join(
+        f'<li><a href="{o["slug"]}.html">{html.escape(o["name"])}'
+        f'<small>{html.escape(o["city"])} · {max(1, round(_km(s, o)))} km</small></a></li>' for o in near)
 
-    narrative = "\n".join(narrative_parts) if narrative_parts else ""
+    sources = ['<a href="https://atszim.org/school-directory/" rel="noopener" target="_blank">Association of Trust Schools</a>']
+    if wp.get("wikipedia"):
+        sources.append(f'<a href="{wp["wikipedia"]}" rel="noopener" target="_blank">Wikipedia</a>')
+    sources.append(f'<a href="{osm_link}" rel="noopener" target="_blank">OpenStreetMap</a>')
 
-    # --- Wikipedia-enriched profile ---
-    wp = WP.get(s["name"], {})
-    profile_facts = []
-    if wp:
-        # Pull fields we want to surface, in display order
-        ORDER = [
-            ("established", "Founded"),
-            ("denomination", "Affiliation"),
-            ("type", "Type"),
-            ("gender", "Intake"),
-            ("motto", "Motto"),
-            ("head", "Head"),
-            ("enrollment", "Enrolment"),
-            ("enrolment", "Enrolment"),
-            ("houses", "Houses"),
-            ("colours", "Colours"),
-            ("colors", "Colours"),
-            ("grades", "Grades"),
-        ]
-        seen_labels = set()
-        for key, label in ORDER:
-            if label in seen_labels: continue
-            val = wp.get(key)
-            if not val: continue
-            # Drop labels we already have from ATS data (Intake)
-            if label == "Intake" and gender_label(cats):
-                continue
-            # If we have a head_title that differs from "Head", relabel
-            if label == "Head" and wp.get("head_title"):
-                label = wp["head_title"]
-            profile_facts.append((label, val))
-            seen_labels.add(label)
-
-    profile_html = ""
-    if wp:
-        rows = ""
-        for lbl, val in profile_facts:
-            rows += f'        <div class="sd-profile-row"><dt>{html.escape(lbl)}</dt><dd>{html.escape(val)}</dd></div>\n'
-        summary = wp.get("summary", "").strip()
-        summary_html = ""
-        if summary:
-            # Truncate at sentence boundary
-            if len(summary) > 600:
-                cut = summary[:600].rsplit(".", 1)[0] + "."
-                summary = cut
-            summary_html = f'<p>{html.escape(summary)}</p>'
-        profile_html = f'''      <h2>School profile</h2>
-{summary_html}
-      <dl class="sd-profile">
-{rows}      </dl>
-      <p class="sd-profile-credit">Profile data: <a href="{wp.get("wikipedia")}" rel="noopener" target="_blank">Wikipedia</a>. Figures with dates (e.g. enrolment) are from the year shown and have not been re-verified.</p>'''
-
-    # Wikipedia hero image (only if free-licensed and downloaded)
-    img_data = wp.get("image") if wp else None
-    hero_img_html = ""
-    if img_data and img_data.get("local"):
-        attribution_bits = []
-        if img_data.get("artist"): attribution_bits.append(html.escape(img_data["artist"]))
-        if img_data.get("license"): attribution_bits.append(html.escape(img_data["license"]))
-        attribution = " &middot; ".join(attribution_bits) if attribution_bits else "Wikimedia Commons"
-        hero_img_html = f'''<figure class="sd-hero-img">
-    <img src="..{img_data["local"]}" alt="{html.escape(s["name"])}" loading="eager">
-    <figcaption class="sd-hero-img-cap">Photo: <a href="{img_data["commons_page"]}" rel="noopener" target="_blank">Wikimedia Commons</a> &middot; {attribution}</figcaption>
-  </figure>'''
-
-    desc_meta = f"{html.escape(s['name'])}: an ATS member school in {html.escape(s['city'])}, Zimbabwe. Location, type, and a direct line to verify fees and admissions with the school."
+    desc_meta = html.escape(f"{s['name']}: {stand[0].lower() + stand[1:]}")
 
     ld_school = json.dumps({
-        "@context":"https://schema.org","@type":"School",
+        "@context": "https://schema.org", "@type": "School",
         "name": s["name"],
         "url": f"https://mutapatimes.com/schools/{s['slug']}.html",
-        "address": {"@type":"PostalAddress","addressLocality": s["city"], "addressRegion": s["province"], "addressCountry":"ZW"},
-        "geo": {"@type":"GeoCoordinates","latitude": s["lat"], "longitude": s["lon"]},
-        "memberOf": {"@type":"Organization","name":"Association of Trust Schools (Zimbabwe)","url":"https://atszim.org/"}
+        "address": {"@type": "PostalAddress", "addressLocality": s["city"], "addressRegion": s["province"], "addressCountry": "ZW"},
+        "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lon"]},
+        "memberOf": {"@type": "Organization", "name": "Association of Trust Schools (Zimbabwe)", "url": "https://atszim.org/"}
     }, ensure_ascii=False)
     ld_breadcrumb = json.dumps({
-        "@context":"https://schema.org","@type":"BreadcrumbList",
-        "itemListElement":[
-            {"@type":"ListItem","position":1,"name":"Home","item":"https://mutapatimes.com/"},
-            {"@type":"ListItem","position":2,"name":"Schools directory","item":"https://mutapatimes.com/schools/"},
-            {"@type":"ListItem","position":3,"name": s["name"],"item": f"https://mutapatimes.com/schools/{s['slug']}.html"}
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mutapatimes.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Schools", "item": "https://mutapatimes.com/schools/"},
+            {"@type": "ListItem", "position": 3, "name": s["name"], "item": f"https://mutapatimes.com/schools/{s['slug']}.html"}
         ]
     }, ensure_ascii=False)
 
-    out = f'''<!doctype html>
+    profile = f'<h2>Profile</h2><p class="sc-body">{html.escape(summary)}</p>' if summary else ""
+
+    return f"""<!doctype html>
 <html class="no-js" lang="en">
 <head>
-    <title>{html.escape(s["name"])} — {html.escape(s["city"])} | Schools directory | The Mutapa Times</title>
+    <title>{name}, {city} | Schools | The Mutapa Times</title>
     <link rel="canonical" href="https://mutapatimes.com/schools/{s["slug"]}.html">
 {HEAD_COMMON}
     <meta name="description" content="{desc_meta}">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{html.escape(s["name"])} — Zimbabwe schools directory">
+    <meta property="og:title" content="{name}, {city}">
     <meta property="og:description" content="{desc_meta}">
     <meta property="og:url" content="https://mutapatimes.com/schools/{s["slug"]}.html">
     <meta property="og:site_name" content="The Mutapa Times">
-    <meta name="twitter:title" content="{html.escape(s["name"])} — Zimbabwe schools directory">
+    <meta name="twitter:title" content="{name}, {city}">
     <meta name="twitter:description" content="{desc_meta}">
 <script type="application/ld+json">{ld_school}</script>
 <script type="application/ld+json">{ld_breadcrumb}</script>
-<style>{CSS}</style>
+<style>{DETAIL_CSS}</style>
 </head>
 <body>
 {TOPBAR}
-<main>
-  <header class="sd-detail-head">
-    <p class="sd-detail-eyebrow"><a href="./" style="color:inherit;text-decoration:none">Schools directory</a> &middot; ATS member school</p>
-    <p class="sd-detail-loc">{html.escape(s["city"])}, {html.escape(s["province"])}</p>
-    <h1 class="sd-detail-title">{html.escape(s["name"])}</h1>
-    <p class="sd-detail-stand">{stand}</p>
-    <hr class="sd-detail-rule">
+<main class="sc">
+  <p class="sc-path"><a href="./">Schools</a></p>
+  <header class="sc-head">
+    <h1>{name}</h1>
+    <p class="sc-stand">{html.escape(stand)}</p>
   </header>
-  {hero_img_html}
-  <div class="sd-detail-facts">
-{qf_html}
-  </div>
-  <div class="sd-prose">
-{profile_html}
-    <h2>What we know</h2>
-    <p>{html.escape(s["name"])} is listed as a member of the
-      <a href="https://atszim.org/school-directory/" rel="noopener" target="_blank">Association
-      of Trust Schools</a>, the body that federates Zimbabwe's independent
-      schools. ATS membership requires schools to meet a set of governance
-      and operational standards.</p>
-{narrative}
-    <h2>Location</h2>
-    <p>The school sits at coordinates
-      <a href="{osm_link}" rel="noopener" target="_blank">{s["lat"]:.4f}°, {s["lon"]:.4f}°</a>
-      in {html.escape(s["city"])}, {html.escape(s["province"])}.</p>
-  </div>
-  <div class="sd-mapwrap">
-    <div class="sd-map">
-      <iframe loading="lazy" src="{osm_url}" title="Map of {html.escape(s['name'])}"></iframe>
+  <div class="sc-cols">
+    <div class="sc-main">
+      {profile}
+      <h2>Location</h2>
+      <div class="sc-map"><iframe loading="lazy" src="{osm_url}" title="Map of {name}"></iframe></div>
+      {news_html}
     </div>
-    <p class="sd-map-cap">Map: OpenStreetMap. <a href="{osm_link}" rel="noopener" target="_blank">Open full map</a>.</p>
+    <aside class="sc-side" aria-label="{name}">
+      {pic}
+      <h2>{name}</h2>
+      <dl class="sc-facts">{facts_html}</dl>
+      <h2>Nearby schools</h2>
+      <ul class="sc-list">{near_html}</ul>
+      <p class="sc-more"><a href="./">All schools</a></p>
+      <p class="sc-note">Sources: {", ".join(sources)}</p>
+    </aside>
   </div>
-  <div class="sd-prose">
-{rel_html}
-    <h2>Verifying fees and admissions</h2>
-    <p>School fees in Zimbabwe change every term, and the currency mix
-      (USD, ZiG, both) is school-specific. We do not publish fee, pass-rate
-      or boarding capacity numbers in this directory because they go stale
-      fast and we cannot keep them honest. <strong>Contact the school
-      directly</strong> for the current quoted fee, the currency of
-      payment, and any boarding, uniform and capital levies.</p>
-  </div>
-  <aside class="sd-cta" aria-label="For school administrators">
-    <p class="sd-cta-label">For the school</p>
-    <p>If you are affiliated with {html.escape(s["name"])} and want to add
-      a description, website, contact details, or a logo to this listing &mdash;
-      or correct anything above &mdash; email
-      <a href="mailto:news@mutapatimes.com?subject=Schools%20directory%3A%20{html.escape(s['name'])}">news@mutapatimes.com</a>.</p>
-    <p>The Mutapa Times does not charge for directory listings or
-      editorial updates.</p>
-  </aside>
-  <section class="sd-sources" aria-label="Sources">
-    <h2>Sources</h2>
-    <ul>
-      <li><a href="https://atszim.org/school-directory/" rel="noopener" target="_blank">Association of Trust Schools &mdash; school directory</a> (member roster, location)</li>
-      <li><a href="{osm_link}" rel="noopener" target="_blank">OpenStreetMap</a> (location verification)</li>
-      {('<li><a href="' + wp["wikipedia"] + '" rel="noopener" target="_blank">Wikipedia &mdash; ' + html.escape(s["name"]) + '</a> (school profile, infobox figures' + (', hero photo' if img_data and img_data.get('local') else '') + ')</li>') if wp else ''}
-    </ul>
-    <p class="sd-sources-note">Last reviewed {data["fetched"]}. This page
-      is editorial &mdash; The Mutapa Times receives no payment from listed
-      schools.</p>
-  </section>
-  <p class="sd-back"><a href="./">&larr; Back to schools directory</a></p>
 </main>
-{FOOTER}
+{SITE_FOOTER}
 </body>
 </html>
-'''
-    return out
+"""
+
 
 # --- Run -------------------------------------------------------------------
 hub = render_hub(schools)

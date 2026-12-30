@@ -21,7 +21,7 @@ def gather_targets():
     paths += sorted((ROOT / "airports").rglob("index.html"))
     paths += sorted((ROOT / "flights").rglob("index.html"))
     paths += sorted((ROOT / "cooking").rglob("index.html"))
-    paths += sorted((ROOT / "schools").glob("*.html"))
+    paths += [ROOT / "schools" / "index.html"]  # school pages have their own side column
     paths += sorted((ROOT / "zse").glob("*.html"))
     paths += sorted((ROOT / "vfex").glob("*.html"))
     paths += sorted((ROOT / "mining").glob("*.html"))
