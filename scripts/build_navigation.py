@@ -636,7 +636,7 @@ COVER_ICONS.update({
 
 
 NAV_ART = {'Originals': 'originals', 'News': 'news', 'Business': 'business', 'Markets': 'markets',
-           'Embassy news': 'embassy-news', 'Economy': 'economy', 'Mining': 'mining', 'Property': 'property'}
+           'Sport': 'sport', 'Embassy news': 'embassy-news', 'Economy': 'economy', 'Mining': 'mining', 'Property': 'property'}
 
 
 def cover_icon(label):

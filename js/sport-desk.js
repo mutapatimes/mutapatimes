@@ -12,7 +12,7 @@
       t.dataset.cat ||= t.textContent;
       t.textContent = enabled ? local.format(new Date(t.dateTime)) : t.dataset.cat;
     });
-    zone.textContent = enabled ? 'Show Zimbabwe time' : 'Show my local time';
+    zone.textContent = enabled ? 'Zimbabwe time' : 'Local time';
     zone.setAttribute('aria-pressed',String(enabled));
   }
   try {showLocal(localStorage.getItem('mtsport-time')==='local');} catch {}
@@ -41,7 +41,7 @@
         d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes($('mtsearch').value.trim().toLowerCase());
         if(!d.hidden)count++;
       });
-      $('mtcount').textContent=count+' players with coverage';
+      $('mtcount').textContent=count+(count===1?' player':' players');
     };
     $('mtsearch').oninput();
   }
@@ -52,7 +52,7 @@
   if (!byId('items')) return;
   const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const entries = Array.from(byId('items').querySelectorAll('a'), a =>
-    ({a, year:a.firstElementChild.textContent.slice(0,4), title:normal(a.textContent)}));
+    ({a, year:a.dataset.year, title:normal(a.textContent)}));
   function show(limit=24) {
     const terms=normal(byId('term').value.trim()).split(/\s+/);
     const year=byId('year').value;
@@ -62,7 +62,7 @@
       if(match) total++;
       item.a.hidden=!match || total>limit;
     }
-    byId('count').textContent=total ? 'Showing '+Math.min(limit,total)+' of '+total : 'No releases found. Try another year or keyword.';
+    byId('count').textContent=total ? Math.min(limit,total)+' of '+total : '0 releases';
     byId('more').hidden=total<=limit;
     byId('more').onclick=()=>show(limit+24);
   }
