@@ -512,7 +512,7 @@ def publish_products(rows):
 
 # Section fronts lead with their own reporting; data and directories follow.
 DESK_LEADS = [
-    ('economy.html','Economy news','<!-- ZSE end-of-day Market Activity',
+    ('economy.html','Latest news','<!-- Economy news -->',
      r'econom\w*|inflation|gdp|budget|treasury|ministry of finance|rbz|reserve bank|zig|zwg|currency|exchange rates?|imf|world bank|debt|monetary|fiscal|remittances?|exports?|imports?|trade (?:deficit|balance|surplus)|interest rates?|mthuli|foreign direct investment|fdi'),
     ('mining/index.html','Mining news','<div class="mn-stats" role="list">',
      r'mining|mines?|miners?|gold (?:mines?|mining|miners?|output|production|deliveries|prices?|sales)|fidelity gold|lithium|platinum (?:mines?|mining|miners?|output|production|group metals|prices?)|pgms?|diamonds?|chrome|coal|nickel|zimplats|mimosa|caledonia|bikita|arcadia|unki|minerals?|smelt\w*|bindura|hwange colliery|sabi star'),
@@ -565,7 +565,7 @@ def desk_leads(rows):
                 continue
             seen.append(words)
             picks.append(r)
-            if len(picks)==7:
+            if len(picks)==(30 if name=='economy.html' else 7):
                 break
         if len(picks)<3:
             print('Too few stories for',label)
