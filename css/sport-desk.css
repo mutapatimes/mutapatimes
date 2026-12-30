@@ -156,3 +156,13 @@ body .mtdesk a.mtarchive,body .mtdesk .mtreads a,body .mtdesk .mtgames a,body .m
   .mthero--photo:after{background:linear-gradient(0deg,#16110ff2 0%,#16110fcc 42%,#16110f33 75%,transparent)}
   .mttours .mtpic{margin-bottom:10px}
 }
+
+/* Match states */
+.mtdesk .mtstate{font:600 12px/1 Arial,sans-serif;font-style:normal;color:var(--wine);margin-left:6px;letter-spacing:0}
+.mtdesk .mtstate:empty{display:none}
+.mtdesk .mtstate.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:mtpulse 1.6s ease-in-out infinite}
+.mthero .mtstate{color:#fffcf7;background:var(--wine);padding:4px 7px;margin-left:8px}
+.mtclock{margin:6px 0 0}
+.mtclock .mtstate{font-size:13px}
+@keyframes mtpulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.mtdesk .mtstate.live:before{animation:none}}

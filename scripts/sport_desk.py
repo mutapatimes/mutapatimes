@@ -59,6 +59,65 @@ def pic(art, cls='mtpic', eager=False):
     return (f'<picture class="{cls}">{tall}<img src="/img/sport/{art}-900.jpg" srcset="/img/sport/{art}-900.jpg 900w, /img/sport/{art}-1800.jpg 1800w" '
             f'sizes="(max-width:740px) 100vw, 1240px" alt="{ALT[art]}" {load} decoding="async"></picture>')
 
+HOURS = {INDIA:9, CWC:9, RWC:2, CAF:2}
+CODE = {INDIA:'Cricket', CWC:'Cricket', RWC:'Rugby', CAF:'Football'}
+COUNTRY = {INDIA:'IN', CWC:'ZW', RWC:'AU', CAF:'ZW'}
+HOST = {INDIA:'India', CWC:'Zimbabwe'}
+ORGANISER = {INDIA:'Board of Control for Cricket in India', CWC:'International Cricket Council', RWC:'World Rugby', CAF:'Confederation of African Football'}
+
+def clock_attrs(g):
+    if not g['timed']:
+        return ''
+    end = g['start'] + timedelta(hours=HOURS[g['tour']])
+    utc = lambda d: d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return f' data-start="{utc(g["start"])}" data-end="{utc(end)}"' + (' data-done' if g['result'] else '')
+
+def event_ld(g, desc):
+    team = lambda n: {'@type':'SportsTeam','name':n}
+    venue, _, city = g['venue'].partition(', ')
+    ev = {'@type':'SportsEvent','name':f"Zimbabwe v {g['opp']} · {g['kind']}",'description':desc,
+          'startDate': g['start'].isoformat() if g['timed'] else g['start'].date().isoformat(),
+          'eventStatus':'https://schema.org/EventScheduled','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode',
+          'sport':CODE[g['tour']],'url':BASE_URL+'/sport/'+g['key'],
+          'image':[BASE_URL+'/img/sport/'+ART[g['tour']]+'-1800.jpg'],
+          'location':{'@type':'Place','name':venue if city else g['venue'],'address':{'@type':'PostalAddress','addressLocality':city or g['venue'],'addressCountry':COUNTRY[g['tour']]}},
+          'organizer':{'@type':'Organization','name':ORGANISER[g['tour']]},
+          'superEvent':{'@type':'SportsEvent','name':TOURS[g['tour']][1]}}
+    if g['timed']:
+        ev['endDate'] = (g['start'] + timedelta(hours=HOURS[g['tour']])).isoformat()
+    host = HOST.get(g['tour'])
+    if host == 'Zimbabwe' or g['opp'] == host:
+        ev['homeTeam'], ev['awayTeam'] = (team('Zimbabwe'), team(g['opp'])) if host == 'Zimbabwe' else (team(g['opp']), team('Zimbabwe'))
+    else:
+        ev['competitor'] = [team('Zimbabwe'), team(g['opp'])]
+    return ev
+
+def ld(events):
+    data = events[0] if len(events) == 1 else {'@graph': events}
+    data = {'@context':'https://schema.org', **data}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+STRIP_CSS = ('<style>.mtsport-strip{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;width:min(1240px,94%);margin:10px auto 0;padding:10px 0;'
+             'border-bottom:1px solid #ae101d;font:14px/1.35 Arial,sans-serif;color:#201c1c;text-decoration:none}'
+             '.mtsport-strip b{font:400 19px/1.2 Georgia,serif;letter-spacing:-.02em}.mtsport-strip span{color:#575750}'
+             '.mtsport-strip .mtstate{color:#ae101d;font-weight:600}.mtsport-strip .mtstate.live:before{content:"";display:inline-block;width:7px;height:7px;'
+             'border-radius:50%;background:#ae101d;margin-right:6px;vertical-align:1px}.mtsport-strip:hover b{color:#ae101d}</style>')
+
+def home_strip(gs, now):
+    path = ROOT/'index.html'
+    if not path.exists():
+        return
+    html = re.sub(r'<!--mtsport-->.*?<!--/mtsport-->', '', path.read_text(), flags=re.S)
+    near = [g for g in gs if g['timed'] and g['start'] - timedelta(hours=36) <= now <= g['start'] + timedelta(hours=HOURS[g['tour']] + 18)]
+    if near and '<main>' in html:
+        g = near[0]
+        state = e(g['result']) if g['result'] else ''
+        snippet = (f'<!--mtsport-->{STRIP_CSS}<a class="mtsport-strip" href="/sport/{g["key"]}"{clock_attrs(g)} data-window="36">'
+                   f'<span>{CODE[g["tour"]]} · {e(g["kind"])}</span><b>Zimbabwe v {e(g["opp"])}</b>'
+                   f'<span class="mtstate">{state}</span></a><script defer src="/js/sport-clock.js?v=1"></script><!--/mtsport-->')
+        html = html.replace('<main>', '<main>' + snippet, 1)
+    path.write_text(html)
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -102,7 +161,7 @@ def link(key,txt):
 
 def row(g):
     title='Zimbabwe v '+e(g['opp'])
-    return link(g['key'],f'<span>{stamp(g)}</span><strong>{title}</strong><span>{e(g["result"] or g["venue"])}</span>')
+    return f'<a href="/sport/{g["key"]}"{clock_attrs(g)}><span>{stamp(g)} <em class="mtstate"></em></span><strong>{title}</strong><span>{e(g["result"] or g["venue"])}</span></a>'
 
 def panel(gs):
     return '<div class="mtgames">'+''.join(row(g) for g in gs)+'</div>'
@@ -160,9 +219,9 @@ def page(key,title,desc,body,og=None):
     depth=int(bool(key))
     h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" or key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
-    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=4"></head>')
+    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=5"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
-    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-desk.js?v=3"></script>',pfx='',region='zw')
+    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-clock.js?v=1"></script><script defer src="/js/sport-desk.js?v=3"></script>',pfx='',region='zw')
     (ROOT/(slug[1:]+'.html')).write_text(h)
 
 def group():
@@ -240,7 +299,7 @@ def build():
     if future:
         g=future[0]
         art=ART[g['tour']]
-        hero=f'''<section class="mthero mthero--photo {g['tour']}">{pic(art,'mthero-pic',True)}<div><small>{TOURS[g['tour']][1]} · {g['kind']}</small>
+        hero=f'''<section class="mthero mthero--photo {g['tour']}"{clock_attrs(g)}>{pic(art,'mthero-pic',True)}<div><small>{TOURS[g['tour']][1]} · {g['kind']} <em class="mtstate"></em></small>
         <h2>Zimbabwe <i>v</i> {g['opp']}</h2><p>{stamp(g)}<br>{e(g['venue'])}</p>
         {link(g['key'],'Match centre →')}</div></section>'''
     lead='<nav class="mt-path" aria-label="Breadcrumb"><a href="/">Zimbabwe</a></nav><h1>Sport</h1>'+actions+hero
@@ -256,13 +315,14 @@ def build():
     lead+=latest
     lead+='<h2>From our archive</h2><a class="mtarchive" href="/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html"><img loading="lazy" src="/img/uploads/catala-warriors-jersey.jpg" alt="Catalá with the Warriors jersey">Spaniard Catalá handed the Warriors, and a ten-year promise</a>'
     lead+='<h2>More from the sports pages</h2>'+stories(arts[3:12])
+    home_strip(gs, now)
     page('', 'Zimbabwe sport, fixtures and results','Follow Zimbabwe cricket, rugby and football with World Cup calendars, Warriors qualifying results, league tables and player news.',lead,og=ART[future[0]['tour']] if future else None)
     page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.',og='psl',body='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Football</h1>'+pic('psl','mtpic mtlead')+'<p class="mtmore">'+link(CAF,'Warriors · AFCON group table →')+'</p>'+league(full=True)+latest+recent('Football'))
     page('zimbabweans-abroad','Zimbabweans abroad and player news','Track coverage of Zimbabwean cricketers, footballers and rugby players.','<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Player watch</h1>'+pic('stadium','mtpic mtlead')+tracked(arts),og='stadium')
     for k,(sport,name,desc,url) in TOURS.items():
         batch=[g for g in gs if g['tour']==k]
         html=f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>{name}</h1><p class="mtintro">{desc}</p>'+pic(ART[k],'mtpic mtlead')
-        if batch:html+=actions+panel(batch)
+        if batch:html=ld([event_ld(g,desc) for g in batch])+html+actions+panel(batch)
         if k==CAF:
             relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
             html+=group()+'<h2>CAF announcements</h2>'+caf_links(relevant[:3])+'<p class="mtmore">'+link('caf','All CAF releases →')+'</p>'
@@ -274,7 +334,7 @@ def build():
     for g in gs:
         sport,name,desc,url=TOURS[g['tour']]
         title='Zimbabwe v '+g['opp']
-        text=f'<nav class="mt-path" aria-label="Breadcrumb">{link(g["tour"],name)}</nav><h1>{title}</h1><p><small>{g["kind"]}</small></p><p class="mtintro">{stamp(g)}<br>{e(g["venue"])}</p>'+pic(ART[g['tour']],'mtpic mtlead')
+        text=ld([event_ld(g,desc)])+f'<nav class="mt-path" aria-label="Breadcrumb">{link(g["tour"],name)}</nav><h1>{title}</h1><p class="mtclock"{clock_attrs(g)}><small>{g["kind"]} <em class="mtstate"></em></small></p><p class="mtintro">{stamp(g)}<br>{e(g["venue"])}</p>'+pic(ART[g['tour']],'mtpic mtlead')
         if g['result']:text+=f'<h2>{e(g["result"])}</h2>'
         if g['timed']:text+='<p><small>Local time '+g['start'].strftime('%H:%M %Z')+'</small></p>'
         text+=actions+f'<p class="mtmore"><a href="{e(g["url"])}">Match details ↗</a></p>'

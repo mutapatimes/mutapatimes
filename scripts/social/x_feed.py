@@ -363,7 +363,7 @@ def story_page(it, items, idx, origs):
     open(os.path.join(PAGES, it['key'] + '.html'), 'w', encoding='utf-8').write(html)
 
 
-def write_feed(items):
+def write_feed(items, sport=()):
     now = format_datetime(datetime.now(timezone.utc))
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
@@ -384,6 +384,19 @@ def write_feed(items):
                 f"      <pubDate>{format_datetime(it['date'])}</pubDate>",
                 f'      <guid isPermaLink="true">{page}</guid>',
                 f"      <category>{escape(it['label'])}</category>",
+                f'      <media:content url="{img}" medium="image" type="image/jpeg" width="1080" height="1350"/>',
+                f'      <media:thumbnail url="{img}"/>',
+                f'      <enclosure url="{img}" type="image/jpeg" length="{it["size"]}"/>',
+                '    </item>']
+    for it in sport:
+        img = f"{BASE}/img/social/x/{it['key']}.jpg"
+        out += ['    <item>',
+                f"      <title>{escape(it['title'])}</title>",
+                f"      <link>{it['link']}</link>",
+                f"      <description>{escape(it['text'])}</description>",
+                f"      <pubDate>{format_datetime(it['date'])}</pubDate>",
+                f'      <guid isPermaLink="false">{it["key"]}</guid>',
+                f"      <category>Sport</category>",
                 f'      <media:content url="{img}" medium="image" type="image/jpeg" width="1080" height="1350"/>',
                 f'      <media:thumbnail url="{img}"/>',
                 f'      <enclosure url="{img}" type="image/jpeg" length="{it["size"]}"/>',
@@ -428,6 +441,13 @@ def main():
             last_text = state[it['key']]['style']
         it['size'] = os.path.getsize(path)
         keep.add(it['key'])
+    try:
+        from sport_social import items as sport_items
+        sport = sport_items()
+    except Exception as e:
+        print('sport posts skipped:', e)
+        sport = []
+    keep.update(it['key'] for it in sport)
     idx, origs = briefing_index(), originals()
     for it in items:
         story_page(it, items, idx, origs)
@@ -439,8 +459,8 @@ def main():
     old = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
     state = {k: v for k, v in state.items() if v['date'] >= old}
     json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
-    write_feed(items)
-    print(f'x-feed.xml: {len(items)} items, {made} new cards')
+    write_feed(items, sport)
+    print(f'x-feed.xml: {len(items)} items, {len(sport)} sport, {made} new cards')
 
 
 if __name__ == '__main__':
