@@ -46,6 +46,9 @@ jobs:
       - name: Render branded card per feed item (cached by URL hash)
         run: python3 scripts/build_feed_cards.py
 
+      - name: Sport weekly editions (weekend guide, Zimbabweans abroad)
+        run: python3 scripts/sport_desk.py --editions || echo "sport editions skipped"
+
       - name: X feed with the new cards (x-feed.xml, Metricool autolist)
         run: python3 scripts/social/x_feed.py || echo "x feed skipped"
 

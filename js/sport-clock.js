@@ -1,7 +1,9 @@
 /* Match states from the kick-off time: countdown, live, finished. */
 (() => {
   const items = Array.from(document.querySelectorAll('[data-start]'));
-  if (!items.length) return;
+  const counts = Array.from(document.querySelectorAll('[data-until]'));
+  if (!items.length && !counts.length) return;
+  const today = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Harare' }));
   const span = ms => {
     const m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60), d = Math.floor(h / 24);
     if (d >= 2) return d + ' days';
@@ -10,6 +12,15 @@
   };
   function tick() {
     const now = Date.now();
+    const t = today(); t.setHours(0, 0, 0, 0);
+    for (const el of counts) {
+      const [y, m, d] = el.dataset.until.split('-').map(Number);
+      const n = Math.round((new Date(y, m - 1, d) - t) / 864e5);
+      const b = el.querySelector('b');
+      if (b && n >= 0) b.textContent = n;
+      const s = el.querySelector('b + small');
+      if (s) s.textContent = n === 1 ? 'day' : 'days';
+    }
     for (const el of items) {
       const start = Date.parse(el.dataset.start), end = Date.parse(el.dataset.end);
       const out = el.querySelector('.mtstate');

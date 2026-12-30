@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mutapa Times//Zimbabwe sport//EN
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-15@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Zimbabwe v Australia - Group stage
+LOCATION:Harare
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-15
+END:VEVENT
+END:VCALENDAR

@@ -58,6 +58,7 @@
       "  text-decoration:none;color:#f5e8c8;font-size:.78rem;border-right:1px solid rgba(245,232,200,.1);}",
       "#mt-ticker .mt-tk-nm{opacity:.72;font-weight:600;letter-spacing:.01em;}",
       "#mt-ticker .mt-tk-vl{font-variant-numeric:tabular-nums;font-weight:600;}",
+      "#mt-ticker .mt-tk-slow{animation-duration:110s;}#mt-ticker .mt-tk-track>span{display:flex;}",
       "#mt-ticker .mt-tk-ch{font-weight:700;font-variant-numeric:tabular-nums;}",
       "#mt-ticker .up{color:#4ade80;}#mt-ticker .down{color:#ff6b6b;}#mt-ticker .flat{opacity:.6;}",
       "@keyframes mt-tk-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}",
@@ -151,7 +152,29 @@
     x.send();
   }
 
+  function sport(list) {
+    var items = list.map(function (x) {
+      return '<a class="mt-tk-item" href="' + esc(x.h) + '"><span class="mt-tk-nm">' + esc(x.n) +
+        '</span><span class="mt-tk-vl">' + esc(x.v) + "</span></a>";
+    });
+    lastSig = "sport";
+    style();
+    var seq = items.join("");
+    var html = '<a class="mt-tk-tag" href="/sport">Sport</a><div class="mt-tk-view"><div class="mt-tk-track mt-tk-slow">' +
+      seq + '<span aria-hidden="true">' + seq + "</span></div></div>";
+    var bar = document.getElementById("mt-ticker");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "mt-ticker";
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.innerHTML = html;
+    bar.removeAttribute("data-slot");
+    bar.setAttribute("aria-label", "Zimbabwe sport");
+  }
+
   function load() {
+    if (window.MT_SPORT_TICKER && window.MT_SPORT_TICKER.length) { sport(window.MT_SPORT_TICKER); return; }
     get(dataDir + "/zse-market-activity.json", function (d) {
       if (d && ((d.indices && d.indices.length) || (d.gainers && d.gainers.length))) {
         mount(fromActivity(d), d.as_of, (d.fetched_at || "") + "|" + (d.as_of || ""));
@@ -169,5 +192,5 @@
 
   load();
   // Auto-refresh so a left-open tab picks up the new close without a reload.
-  setInterval(load, 5 * 60 * 1000);
+  if (!window.MT_SPORT_TICKER) setInterval(load, 5 * 60 * 1000);
 })();

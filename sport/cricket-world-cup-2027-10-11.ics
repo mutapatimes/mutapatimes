@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mutapa Times//Zimbabwe sport//EN
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-11@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Zimbabwe v Afghanistan - Group stage
+LOCATION:Bulawayo
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-11
+END:VEVENT
+END:VCALENDAR

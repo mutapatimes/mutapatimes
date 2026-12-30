@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mutapa Times//Zimbabwe sport//EN
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-24@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:Zimbabwe v India - Group stage
+LOCATION:Mosi-oa-Tunya Stadium\, Victoria Falls
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-24
+END:VEVENT
+END:VCALENDAR
