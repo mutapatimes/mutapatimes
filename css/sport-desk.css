@@ -136,3 +136,23 @@ body .mtdesk a.mtarchive,body .mtdesk .mtreads a,body .mtdesk .mtgames a,body .m
   .mtresults :is(th,td):first-child{min-width:0;width:3.6em}
 }
 @media(max-width:740px){.mtstand :is(th,td):first-child{width:36%}}
+
+/* Photography */
+.mtpic{display:block;overflow:hidden;background:#e9e3da}
+.mtpic img{display:block;width:100%;height:100%;object-fit:cover}
+.mtlead{aspect-ratio:16/7;margin:28px 0 8px}
+.mttours .mtpic{aspect-ratio:16/9;margin:0 0 12px}
+.mthero--photo{background:var(--ink);min-height:clamp(340px,40vw,520px);display:flex;align-items:flex-end}
+.mthero--photo .mthero-pic{position:absolute;inset:0;z-index:-1}
+.mthero--photo .mthero-pic img{width:100%;height:100%;object-fit:cover}
+.mthero--photo:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#16110fe6 0%,#16110fb3 38%,#16110f1f 70%,transparent),linear-gradient(0deg,#16110fa6,transparent 55%)}
+.mthero--photo>div{max-width:620px}
+.mthero--photo i{color:#d8d3cb}
+.afcon-2027.mthero--photo:after{background:linear-gradient(90deg,#16110ff2 0%,#16110fd9 45%,#16110f66 75%,#16110f33)}
+@media(max-width:740px){
+  .mtlead{aspect-ratio:4/3;margin:20px -15px 6px;width:auto}
+  .mthero--photo{min-height:520px}
+  .mthero--photo>div{max-width:100%}
+  .mthero--photo:after{background:linear-gradient(0deg,#16110ff2 0%,#16110fcc 42%,#16110f33 75%,transparent)}
+  .mttours .mtpic{margin-bottom:10px}
+}

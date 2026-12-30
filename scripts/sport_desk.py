@@ -48,6 +48,17 @@ PLAYERS = {
     'Cricket': ['Sikandar Raza','Blessing Muzarabani','Richard Ngarava','Brian Bennett','Ryan Burl','Ben Curran','Brendan Taylor','Tadiwanashe Marumani']
 }
 
+ART = {INDIA:'cricket', CWC:'cricket', RWC:'rugby', CAF:'afcon', 'football':'psl', 'zimbabweans-abroad':'stadium'}
+ALT = {'cricket':'Floodlit cricket ground at dusk','rugby':'Rugby posts in a floodlit stadium','afcon':'Africa Cup of Nations 2027 artwork',
+       'psl':'Premier Soccer League match in Zimbabwe','stadium':'Football crowd in a full stadium'}
+TALL = {'cricket','rugby','afcon'}
+
+def pic(art, cls='mtpic', eager=False):
+    tall = f'<source media="(max-width:740px)" srcset="/img/sport/{art}-tall-780.jpg">' if art in TALL and cls=='mthero-pic' else ''
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<picture class="{cls}">{tall}<img src="/img/sport/{art}-900.jpg" srcset="/img/sport/{art}-900.jpg 900w, /img/sport/{art}-1800.jpg 1800w" '
+            f'sizes="(max-width:740px) 100vw, 1240px" alt="{ALT[art]}" {load} decoding="async"></picture>')
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -144,12 +155,12 @@ def tracked(records):
 def hubnav():
     return '<nav class="mt-secondary mtlinks" aria-label="In this section">'+''.join(link(k,v[1].replace(' 2027','').replace(' qualifying','')) for k,v in TOURS.items())+link('football','League tables')+link('caf','CAF releases')+link('zimbabweans-abroad','Player watch')+'</nav>'
 
-def page(key,title,desc,body):
+def page(key,title,desc,body,og=None):
     slug='/sport'+('/'+key if key else '')
     depth=int(bool(key))
-    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+'/img/sport-desk.png',depth=depth,robots='noindex, follow' if key=="caf" or key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
+    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" or key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
-    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=3"></head>')
+    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=4"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
     h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-desk.js?v=3"></script>',pfx='',region='zw')
     (ROOT/(slug[1:]+'.html')).write_text(h)
@@ -164,7 +175,7 @@ def group():
     <h2>Warriors results</h2>'''+table('Date Home Score Away',cls='mtresults',rows=[['24 Sep','Sierra Leone','2–3','Zimbabwe'],['28 Sep','Zimbabwe','1–2','DR Congo'],['12 Nov','Equatorial Guinea','0–0','Zimbabwe'],['16 Nov','Zimbabwe','3–0','Equatorial Guinea']])+'''<p class="mtmore"><a href="/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html">Catalá, the Warriors and a ten-year promise →</a></p>'''
 
 def tours():
-    return '<div class="mttours">'+''.join(link(k,f'<small>{label}</small><strong>{TOURS[k][1]}</strong><span>{txt} →</span>') for k,label,txt in [
+    return '<div class="mttours">'+''.join(link(k,f'{pic(ART[k])}<small>{label}</small><strong>{TOURS[k][1]}</strong><span>{txt} →</span>') for k,label,txt in [
         (CAF,'Football · Group E','Warriors points calculator'),(RWC,'Rugby · Australia','Sables kick-off times'),(CWC,'Cricket · Zimbabwe','Venues and travel guides')])+'</div>'
 
 def league(full=False):
@@ -228,9 +239,10 @@ def build():
     hero=''
     if future:
         g=future[0]
-        hero=f'''<section class="mthero {g['tour']}"><div><small>{TOURS[g['tour']][1]} · {g['kind']}</small>
+        art=ART[g['tour']]
+        hero=f'''<section class="mthero mthero--photo {g['tour']}">{pic(art,'mthero-pic',True)}<div><small>{TOURS[g['tour']][1]} · {g['kind']}</small>
         <h2>Zimbabwe <i>v</i> {g['opp']}</h2><p>{stamp(g)}<br>{e(g['venue'])}</p>
-        {link(g['key'],'Match centre →')}</div><span class="mtball" aria-hidden="true"></span></section>'''
+        {link(g['key'],'Match centre →')}</div></section>'''
     lead='<nav class="mt-path" aria-label="Breadcrumb"><a href="/">Zimbabwe</a></nav><h1>Sport</h1>'+actions+hero
     march = link(CAF,'March · Warriors qualifying scenarios →') if now.date().isoformat()<'2027-03-23' else link(CAF,'Warriors qualifying archive →')
     lead+='<div class="mtsplit"><div><h2>On the calendar</h2>'+panel(future[:3])+'<p class="mtmore">'+march+'</p></div>'
@@ -244,12 +256,12 @@ def build():
     lead+=latest
     lead+='<h2>From our archive</h2><a class="mtarchive" href="/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html"><img loading="lazy" src="/img/uploads/catala-warriors-jersey.jpg" alt="Catalá with the Warriors jersey">Spaniard Catalá handed the Warriors, and a ten-year promise</a>'
     lead+='<h2>More from the sports pages</h2>'+stories(arts[3:12])
-    page('', 'Zimbabwe sport, fixtures and results','Follow Zimbabwe cricket, rugby and football with World Cup calendars, Warriors qualifying results, league tables and player news.',lead)
-    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.','<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Football</h1><p class="mtmore">'+link(CAF,'Warriors · AFCON group table →')+'</p>'+league(full=True)+latest+recent('Football'))
-    page('zimbabweans-abroad','Zimbabweans abroad and player news','Track coverage of Zimbabwean cricketers, footballers and rugby players.','<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Player watch</h1>'+tracked(arts))
+    page('', 'Zimbabwe sport, fixtures and results','Follow Zimbabwe cricket, rugby and football with World Cup calendars, Warriors qualifying results, league tables and player news.',lead,og=ART[future[0]['tour']] if future else None)
+    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.',og='psl',body='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Football</h1>'+pic('psl','mtpic mtlead')+'<p class="mtmore">'+link(CAF,'Warriors · AFCON group table →')+'</p>'+league(full=True)+latest+recent('Football'))
+    page('zimbabweans-abroad','Zimbabweans abroad and player news','Track coverage of Zimbabwean cricketers, footballers and rugby players.','<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>Player watch</h1>'+pic('stadium','mtpic mtlead')+tracked(arts),og='stadium')
     for k,(sport,name,desc,url) in TOURS.items():
         batch=[g for g in gs if g['tour']==k]
-        html=f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>{name}</h1><p class="mtintro">{desc}</p>'
+        html=f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>{name}</h1><p class="mtintro">{desc}</p>'+pic(ART[k],'mtpic mtlead')
         if batch:html+=actions+panel(batch)
         if k==CAF:
             relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
@@ -258,16 +270,16 @@ def build():
         if k==INDIA:html+=f'<h2>Zimbabwe’s ODI squad</h2><p>Sikandar Raza (captain), Brian Bennett, Ryan Burl, Ben Curran, Brad Evans, Innocent Kaia, Wessly Madhevere, Tadiwanashe Marumani, Wellington Masakadza, Ernest Masuku, Blessing Muzarabani, Antum Naqvi, Newman Nyamhuri, Brendan Taylor and Tafadzwa Tsiga.</p><p class="mtmore"><a href="{SQUAD}">ICC squad announcement ↗</a></p>'
         if k==CWC:html+='<h2>Following Zimbabwe across three cities</h2><p>Bulawayo hosts the first two games only two days apart. The team moves to Harare for Australia and Pakistan before the group finale in Victoria Falls.</p>'+''.join(f'<p><a href="/articles/2026-06-02-where-to-stay-in-{city.lower().replace(" ","-")}.html">Where to stay in {city} →</a></p>' for city in ['Bulawayo','Harare','Victoria Falls'])+'<p><a href="/flights/">Flights to Zimbabwe →</a></p>'
         html+=f'<p class="mtmore"><a href="{url}">Official schedule ↗</a></p>'+recent(sport)
-        page(k,name+' · Zimbabwe',desc,html)
+        page(k,name+' · Zimbabwe',desc,html,og=ART[k])
     for g in gs:
         sport,name,desc,url=TOURS[g['tour']]
         title='Zimbabwe v '+g['opp']
-        text=f'<nav class="mt-path" aria-label="Breadcrumb">{link(g["tour"],name)}</nav><h1>{title}</h1><p><small>{g["kind"]}</small></p><p class="mtintro">{stamp(g)}<br>{e(g["venue"])}</p>'
+        text=f'<nav class="mt-path" aria-label="Breadcrumb">{link(g["tour"],name)}</nav><h1>{title}</h1><p><small>{g["kind"]}</small></p><p class="mtintro">{stamp(g)}<br>{e(g["venue"])}</p>'+pic(ART[g['tour']],'mtpic mtlead')
         if g['result']:text+=f'<h2>{e(g["result"])}</h2>'
         if g['timed']:text+='<p><small>Local time '+g['start'].strftime('%H:%M %Z')+'</small></p>'
         text+=actions+f'<p class="mtmore"><a href="{e(g["url"])}">Match details ↗</a></p>'
         text+='<h2>Also in this competition</h2>'+panel([a for a in gs if a!=g and a['tour']==g['tour']])+recent(sport)
-        page(g['key'],title+' · '+name,desc,text)
+        page(g['key'],title+' · '+name,desc,text,og=ART[g['tour']])
 
 if __name__=='__main__':
     build()
