@@ -130,7 +130,7 @@ jobs:
               if b'/js/sponsors.js' in clean:
                   clean = sponsor_src.sub(b'/js/sponsors.js?v=4"', clean)
               if b'/js/ticker-tape.js' in clean:
-                  clean = ticker_src.sub(b'/js/ticker-tape.js?v=5"', clean)
+                  clean = ticker_src.sub(b'/js/ticker-tape.js?v=6"', clean)
                   if b'id="zh-market"' not in clean and b'id="mt-ticker"' not in clean and b'</head>' in clean:
                       body = body_open.search(clean)
                       if body:
