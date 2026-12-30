@@ -97,8 +97,8 @@ def main():
     if args.region == 'zw':
         from sport_desk import build
         build()
-    else:
-        build_hub(args.region)
+        return
+    build_hub(args.region)
     for lg in LEAGUES:
         build_league(args.region, lg)
     print(f"Done: 1 hub + {len(LEAGUES)} league pages")

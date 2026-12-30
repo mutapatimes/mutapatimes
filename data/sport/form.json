@@ -1,35 +1,156 @@
 {
-  "cricket": {
-    "label": "Last five ODIs",
-    "sources": [
-      "https://en.wikipedia.org/wiki/Bangladeshi_cricket_team_in_Zimbabwe_in_2026",
-      "https://www.cricinfo.com/series/uae-odi-tri-series-2026-27-1555109/afghanistan-vs-zimbabwe-final-1556871/match-report"
-    ],
-    "results": [
-      {"date": "2026-07-09", "opp": "Bangladesh", "venue": "Harare", "r": "W", "text": "Won by 13 runs"},
-      {"date": "2026-07-11", "opp": "Bangladesh", "venue": "Harare", "r": "L", "text": "Lost by 7 wickets"},
-      {"date": "2026-10-17", "opp": "Bangladesh", "venue": "Abu Dhabi", "r": "W", "text": "Won by 99 runs"},
-      {"date": "2026-10-19", "opp": "Afghanistan", "venue": "Abu Dhabi", "r": "L", "text": "Lost by 158 runs"},
-      {"date": "2026-10-23", "opp": "Afghanistan", "venue": "Sharjah", "r": "L", "text": "Lost the tri-series final by 7 wickets"}
-    ]
+ "cricket": {
+  "label": "Last five ODIs",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bangladeshi_cricket_team_in_Zimbabwe_in_2026",
+   "https://www.cricinfo.com/series/uae-odi-tri-series-2026-27-1555109/afghanistan-vs-zimbabwe-final-1556871/match-report"
+  ],
+  "results": [
+   {
+    "date": "2026-07-09",
+    "opp": "Bangladesh",
+    "venue": "Harare",
+    "r": "W",
+    "text": "Won by 13 runs"
+   },
+   {
+    "date": "2026-07-11",
+    "opp": "Bangladesh",
+    "venue": "Harare",
+    "r": "L",
+    "text": "Lost by 7 wickets"
+   },
+   {
+    "date": "2026-10-17",
+    "opp": "Bangladesh",
+    "venue": "Abu Dhabi",
+    "r": "W",
+    "text": "Won by 99 runs"
+   },
+   {
+    "date": "2026-10-19",
+    "opp": "Afghanistan",
+    "venue": "Abu Dhabi",
+    "r": "L",
+    "text": "Lost by 158 runs"
+   },
+   {
+    "date": "2026-10-23",
+    "opp": "Afghanistan",
+    "venue": "Sharjah",
+    "r": "L",
+    "text": "Lost the tri-series final by 7 wickets"
+   }
+  ]
+ },
+ "football": {
+  "label": "AFCON qualifying",
+  "sources": [
+   "https://www.afrofootball.com/stage/africa-cup-2027-qualifiers-group-e.html"
+  ],
+  "results": [
+   {
+    "date": "2026-09-24",
+    "opp": "Sierra Leone",
+    "venue": "Away",
+    "r": "W",
+    "text": "Won 3–2"
+   },
+   {
+    "date": "2026-09-28",
+    "opp": "DR Congo",
+    "venue": "Home",
+    "r": "L",
+    "text": "Lost 1–2"
+   },
+   {
+    "date": "2026-11-12",
+    "opp": "Equatorial Guinea",
+    "venue": "Away",
+    "r": "D",
+    "text": "Drew 0–0"
+   },
+   {
+    "date": "2026-11-16",
+    "opp": "Equatorial Guinea",
+    "venue": "Home",
+    "r": "W",
+    "text": "Won 3–0"
+   }
+  ]
+ },
+ "h2h": {
+  "India": {
+   "format": "ODIs",
+   "played": 66,
+   "zimbabwe": 10,
+   "opponent": 54,
+   "tied": 2,
+   "since": 1983,
+   "last": "India won the 2022 series in Harare 3–0",
+   "source": "https://en.wikipedia.org/wiki/Zimbabwe_national_cricket_team#Records"
   },
-  "football": {
-    "label": "AFCON qualifying",
-    "sources": ["https://www.afrofootball.com/stage/africa-cup-2027-qualifiers-group-e.html"],
-    "results": [
-      {"date": "2026-09-24", "opp": "Sierra Leone", "venue": "Away", "r": "W", "text": "Won 3–2"},
-      {"date": "2026-09-28", "opp": "DR Congo", "venue": "Home", "r": "L", "text": "Lost 1–2"},
-      {"date": "2026-11-12", "opp": "Equatorial Guinea", "venue": "Away", "r": "D", "text": "Drew 0–0"},
-      {"date": "2026-11-16", "opp": "Equatorial Guinea", "venue": "Home", "r": "W", "text": "Won 3–0"}
-    ]
+  "Wales": {
+   "format": "tests",
+   "played": 3,
+   "zimbabwe": 0,
+   "opponent": 3,
+   "tied": 0,
+   "source": "https://en.wikipedia.org/wiki/Zimbabwe_national_rugby_union_team"
   },
-  "h2h": {
-    "India": {
-      "format": "ODIs",
-      "played": 66, "zimbabwe": 10, "opponent": 54, "tied": 2,
-      "since": 1983,
-      "last": "India won the 2022 series in Harare 3–0",
-      "source": "https://en.wikipedia.org/wiki/Zimbabwe_national_cricket_team#Records"
-    }
+  "Tonga": {
+   "format": "tests",
+   "played": 2,
+   "zimbabwe": 0,
+   "opponent": 2,
+   "tied": 0,
+   "last": "Tonga won 36–26 in Denver in July 2026",
+   "source": "https://en.wikipedia.org/wiki/Zimbabwe_national_rugby_union_team"
   }
+ },
+ "rugby": {
+  "label": "Last five matches",
+  "sources": [
+   "https://www.ultimaterugby.com/zimbabwe-sables/results",
+   "https://fanzone.co.zw/sables-survive-late-namibia-fightback-in-thrilling-harare-victory/",
+   "https://www.americasrugbynews.com/2026/11/14/uruguay-see-off-zimbabwe-in-world-rugby-nations-cup/"
+  ],
+  "results": [
+   {
+    "date": "2026-07-18",
+    "opp": "Canada",
+    "venue": "Winnipeg",
+    "r": "L",
+    "text": "Lost"
+   },
+   {
+    "date": "2026-10-24",
+    "opp": "Namibia",
+    "venue": "Harare",
+    "r": "W",
+    "text": "Won 36–33"
+   },
+   {
+    "date": "2026-11-07",
+    "opp": "Samoa",
+    "venue": "Wakefield",
+    "r": "L",
+    "text": "Lost 7–43"
+   },
+   {
+    "date": "2026-11-14",
+    "opp": "Uruguay",
+    "venue": "London",
+    "r": "L",
+    "text": "Lost 15–20"
+   },
+   {
+    "date": "2026-11-21",
+    "opp": "Chile",
+    "venue": "Angoulême",
+    "r": "L",
+    "text": "Lost 29–34"
+   }
+  ]
+ }
 }

@@ -1,0 +1,2681 @@
+{
+ "season": "2026",
+ "table": [
+  {
+   "pos": 1,
+   "team": "Hardrock",
+   "p": 34,
+   "w": 22,
+   "d": 7,
+   "l": 5,
+   "gf": 58,
+   "ga": 21,
+   "pts": 73,
+   "champions": true,
+   "relegated": false
+  },
+  {
+   "pos": 2,
+   "team": "Scottland",
+   "p": 34,
+   "w": 20,
+   "d": 11,
+   "l": 3,
+   "gf": 52,
+   "ga": 12,
+   "pts": 71,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 3,
+   "team": "Ngezi Platinum",
+   "p": 34,
+   "w": 15,
+   "d": 15,
+   "l": 4,
+   "gf": 41,
+   "ga": 27,
+   "pts": 60,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 4,
+   "team": "CAPS United",
+   "p": 34,
+   "w": 15,
+   "d": 12,
+   "l": 7,
+   "gf": 38,
+   "ga": 26,
+   "pts": 57,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 5,
+   "team": "Dynamos",
+   "p": 34,
+   "w": 13,
+   "d": 17,
+   "l": 4,
+   "gf": 43,
+   "ga": 25,
+   "pts": 56,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 6,
+   "team": "MWOS",
+   "p": 34,
+   "w": 12,
+   "d": 12,
+   "l": 10,
+   "gf": 37,
+   "ga": 26,
+   "pts": 48,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 7,
+   "team": "Herentals",
+   "p": 34,
+   "w": 14,
+   "d": 6,
+   "l": 14,
+   "gf": 32,
+   "ga": 39,
+   "pts": 48,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 8,
+   "team": "Chicken Inn",
+   "p": 34,
+   "w": 12,
+   "d": 11,
+   "l": 11,
+   "gf": 26,
+   "ga": 26,
+   "pts": 47,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 9,
+   "team": "FC Platinum",
+   "p": 34,
+   "w": 10,
+   "d": 16,
+   "l": 8,
+   "gf": 26,
+   "ga": 26,
+   "pts": 46,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 10,
+   "team": "Highlanders",
+   "p": 34,
+   "w": 9,
+   "d": 18,
+   "l": 7,
+   "gf": 30,
+   "ga": 27,
+   "pts": 45,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 11,
+   "team": "Simba Bhora",
+   "p": 34,
+   "w": 9,
+   "d": 14,
+   "l": 11,
+   "gf": 32,
+   "ga": 34,
+   "pts": 41,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 12,
+   "team": "Bulawayo Chiefs",
+   "p": 34,
+   "w": 10,
+   "d": 10,
+   "l": 14,
+   "gf": 29,
+   "ga": 37,
+   "pts": 40,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 13,
+   "team": "FC Hunters",
+   "p": 34,
+   "w": 8,
+   "d": 15,
+   "l": 11,
+   "gf": 29,
+   "ga": 40,
+   "pts": 39,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 14,
+   "team": "ZPC Kariba",
+   "p": 34,
+   "w": 7,
+   "d": 15,
+   "l": 12,
+   "gf": 20,
+   "ga": 28,
+   "pts": 36,
+   "champions": false,
+   "relegated": false
+  },
+  {
+   "pos": 15,
+   "team": "Agama",
+   "p": 34,
+   "w": 9,
+   "d": 7,
+   "l": 18,
+   "gf": 25,
+   "ga": 46,
+   "pts": 34,
+   "champions": false,
+   "relegated": true
+  },
+  {
+   "pos": 16,
+   "team": "Triangle United",
+   "p": 34,
+   "w": 6,
+   "d": 8,
+   "l": 20,
+   "gf": 27,
+   "ga": 45,
+   "pts": 26,
+   "champions": false,
+   "relegated": true
+  },
+  {
+   "pos": 17,
+   "team": "TelOne",
+   "p": 34,
+   "w": 4,
+   "d": 11,
+   "l": 19,
+   "gf": 26,
+   "ga": 51,
+   "pts": 23,
+   "champions": false,
+   "relegated": true
+  },
+  {
+   "pos": 18,
+   "team": "Manica Diamonds",
+   "p": 34,
+   "w": 4,
+   "d": 9,
+   "l": 21,
+   "gf": 14,
+   "ga": 49,
+   "pts": 21,
+   "champions": false,
+   "relegated": true
+  }
+ ],
+ "results": [
+  {
+   "round": 1,
+   "date": "2026-03-06",
+   "home": "FC Hunters",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 1,
+   "date": "2026-03-07",
+   "home": "Herentals",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 1,
+   "date": "2026-03-07",
+   "home": "Ngezi Platinum",
+   "away": "FC Platinum",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 1,
+   "date": "2026-03-07",
+   "home": "Triangle United",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 1,
+   "date": "2026-03-08",
+   "home": "TelOne",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 1,
+   "date": "2026-03-08",
+   "home": "CAPS United",
+   "away": "Agama",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 1,
+   "date": "2026-03-08",
+   "home": "Manica Diamonds",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 1,
+   "date": "2026-03-08",
+   "home": "Hardrock",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 1,
+   "date": "2026-03-08",
+   "home": "Highlanders",
+   "away": "Bulawayo Chiefs",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 2,
+   "date": "2026-03-13",
+   "home": "Scottland",
+   "away": "Ngezi Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "MWOS",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "Simba Bhora",
+   "away": "FC Hunters",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "FC Platinum",
+   "away": "Manica Diamonds",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "ZPC Kariba",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "Chicken Inn",
+   "away": "Triangle United",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 2,
+   "date": "2026-03-14",
+   "home": "CAPS United",
+   "away": "Herentals",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 2,
+   "date": "2026-03-15",
+   "home": "Agama",
+   "away": "Bulawayo Chiefs",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 2,
+   "date": "2026-03-15",
+   "home": "Dynamos",
+   "away": "Highlanders",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "FC Hunters",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "Triangle United",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "Hardrock",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "Ngezi Platinum",
+   "away": "ZPC Kariba",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "TelOne",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 3,
+   "date": "2026-03-18",
+   "home": "Highlanders",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 3,
+   "date": "2026-03-19",
+   "home": "Bulawayo Chiefs",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 3,
+   "date": "2026-03-19",
+   "home": "Manica Diamonds",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 3
+  },
+  {
+   "round": 3,
+   "date": "2026-03-19",
+   "home": "Herentals",
+   "away": "Agama",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-21",
+   "home": "Simba Bhora",
+   "away": "Highlanders",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-21",
+   "home": "CAPS United",
+   "away": "Hardrock",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-21",
+   "home": "Chicken Inn",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-21",
+   "home": "FC Platinum",
+   "away": "TelOne",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 4,
+   "date": "2026-03-22",
+   "home": "MWOS",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 4,
+   "date": "2026-03-22",
+   "home": "Scottland",
+   "away": "FC Hunters",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-22",
+   "home": "ZPC Kariba",
+   "away": "Manica Diamonds",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 4,
+   "date": "2026-03-22",
+   "home": "Agama",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 4,
+   "date": "2026-03-23",
+   "home": "Herentals",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "FC Hunters",
+   "away": "ZPC Kariba",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Triangle United",
+   "away": "Agama",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Hardrock",
+   "away": "Herentals",
+   "hs": 4,
+   "as": 1
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Ngezi Platinum",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "TelOne",
+   "away": "Scottland",
+   "hs": 2,
+   "as": 3
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Bulawayo Chiefs",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Manica Diamonds",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-02",
+   "home": "Dynamos",
+   "away": "MWOS",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 5,
+   "date": "2026-04-03",
+   "home": "Highlanders",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-05",
+   "home": "Simba Bhora",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 6,
+   "date": "2026-04-05",
+   "home": "CAPS United",
+   "away": "Manica Diamonds",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "Chicken Inn",
+   "away": "FC Hunters",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "ZPC Kariba",
+   "away": "TelOne",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "Triangle United",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "FC Platinum",
+   "away": "Bulawayo Chiefs",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "Scottland",
+   "away": "Highlanders",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 6,
+   "date": "2026-04-06",
+   "home": "Agama",
+   "away": "MWOS",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 6,
+   "date": "2026-04-07",
+   "home": "Herentals",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 7,
+   "date": "2026-04-11",
+   "home": "FC Hunters",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 7,
+   "date": "2026-04-11",
+   "home": "Hardrock",
+   "away": "Agama",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 7,
+   "date": "2026-04-11",
+   "home": "Ngezi Platinum",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 7,
+   "date": "2026-04-11",
+   "home": "TelOne",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 7,
+   "date": "2026-04-11",
+   "home": "Bulawayo Chiefs",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 7,
+   "date": "2026-04-12",
+   "home": "Highlanders",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 7,
+   "date": "2026-04-12",
+   "home": "Dynamos",
+   "away": "FC Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 7,
+   "date": "2026-04-12",
+   "home": "Manica Diamonds",
+   "away": "Herentals",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 7,
+   "date": "2026-04-12",
+   "home": "MWOS",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 8,
+   "date": "2026-04-18",
+   "home": "Herentals",
+   "away": "FC Hunters",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 8,
+   "date": "2026-04-19",
+   "home": "Agama",
+   "away": "Simba Bhora",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 8,
+   "date": "2026-04-19",
+   "home": "CAPS United",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 8,
+   "date": "2026-04-19",
+   "home": "Triangle United",
+   "away": "Manica Diamonds",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 8,
+   "date": "2026-04-19",
+   "home": "FC Platinum",
+   "away": "MWOS",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 8,
+   "date": "2026-04-19",
+   "home": "Hardrock",
+   "away": "Ngezi Platinum",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 8,
+   "date": "2026-04-22",
+   "home": "Scottland",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 8,
+   "date": "2026-04-22",
+   "home": "Chicken Inn",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 3
+  },
+  {
+   "round": 8,
+   "date": "2026-04-22",
+   "home": "ZPC Kariba",
+   "away": "Bulawayo Chiefs",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "FC Hunters",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "MWOS",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "Simba Bhora",
+   "away": "FC Platinum",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "Ngezi Platinum",
+   "away": "Agama",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "TelOne",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "Bulawayo Chiefs",
+   "away": "Chicken Inn",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 9,
+   "date": "2026-04-25",
+   "home": "Manica Diamonds",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 9,
+   "date": "2026-04-26",
+   "home": "Highlanders",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 9,
+   "date": "2026-04-26",
+   "home": "Dynamos",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 10,
+   "date": "2026-05-01",
+   "home": "Herentals",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 10,
+   "date": "2026-05-02",
+   "home": "Agama",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 10,
+   "date": "2026-05-02",
+   "home": "CAPS United",
+   "away": "Bulawayo Chiefs",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 10,
+   "date": "2026-05-02",
+   "home": "Hardrock",
+   "away": "FC Hunters",
+   "hs": 6,
+   "as": 1
+  },
+  {
+   "round": 10,
+   "date": "2026-05-02",
+   "home": "ZPC Kariba",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 10,
+   "date": "2026-05-03",
+   "home": "Ngezi Platinum",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 10,
+   "date": "2026-05-03",
+   "home": "Scottland",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 10,
+   "date": "2026-05-03",
+   "home": "Chicken Inn",
+   "away": "Dynamos",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 10,
+   "date": "2026-05-03",
+   "home": "Triangle United",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "FC Hunters",
+   "away": "Ngezi Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "MWOS",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "FC Platinum",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "TelOne",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 3
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "Simba Bhora",
+   "away": "ZPC Kariba",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "Bulawayo Chiefs",
+   "away": "Herentals",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 11,
+   "date": "2026-05-09",
+   "home": "Manica Diamonds",
+   "away": "Agama",
+   "hs": 3,
+   "as": 1
+  },
+  {
+   "round": 11,
+   "date": "2026-05-10",
+   "home": "Highlanders",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 11,
+   "date": "2026-05-10",
+   "home": "Dynamos",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Agama",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "CAPS United",
+   "away": "MWOS",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Ngezi Platinum",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Hardrock",
+   "away": "Highlanders",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "ZPC Kariba",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Manica Diamonds",
+   "away": "FC Hunters",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Chicken Inn",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 12,
+   "date": "2026-05-13",
+   "home": "Triangle United",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 12,
+   "date": "2026-05-14",
+   "home": "Herentals",
+   "away": "Dynamos",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "FC Hunters",
+   "away": "Agama",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "FC Platinum",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "TelOne",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "Simba Bhora",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "Bulawayo Chiefs",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 13,
+   "date": "2026-05-16",
+   "home": "Scottland",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 13,
+   "date": "2026-05-17",
+   "home": "Highlanders",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 13,
+   "date": "2026-05-17",
+   "home": "Dynamos",
+   "away": "Triangle United",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 13,
+   "date": "2026-05-17",
+   "home": "MWOS",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 14,
+   "date": "2026-05-23",
+   "home": "Herentals",
+   "away": "Simba Bhora",
+   "hs": 4,
+   "as": 1
+  },
+  {
+   "round": 14,
+   "date": "2026-05-23",
+   "home": "Agama",
+   "away": "ZPC Kariba",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 14,
+   "date": "2026-05-23",
+   "home": "Ngezi Platinum",
+   "away": "Bulawayo Chiefs",
+   "hs": 4,
+   "as": 2
+  },
+  {
+   "round": 14,
+   "date": "2026-05-23",
+   "home": "Chicken Inn",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 14,
+   "date": "2026-05-24",
+   "home": "FC Hunters",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 14,
+   "date": "2026-05-24",
+   "home": "Manica Diamonds",
+   "away": "Highlanders",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 14,
+   "date": "2026-05-24",
+   "home": "Triangle United",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 14,
+   "date": "2026-05-25",
+   "home": "CAPS United",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 14,
+   "date": "2026-07-09",
+   "home": "Hardrock",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 15,
+   "date": "2026-05-30",
+   "home": "Dynamos",
+   "away": "Ngezi Platinum",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 15,
+   "date": "2026-05-30",
+   "home": "MWOS",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "Highlanders",
+   "away": "FC Hunters",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "ZPC Kariba",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "FC Platinum",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "TelOne",
+   "away": "Agama",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "Simba Bhora",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 15,
+   "date": "2026-05-31",
+   "home": "Scottland",
+   "away": "CAPS United",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 15,
+   "date": "2026-06-01",
+   "home": "Bulawayo Chiefs",
+   "away": "Manica Diamonds",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 16,
+   "date": "2026-06-05",
+   "home": "FC Hunters",
+   "away": "Bulawayo Chiefs",
+   "hs": 3,
+   "as": 1
+  },
+  {
+   "round": 16,
+   "date": "2026-06-06",
+   "home": "Agama",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 16,
+   "date": "2026-06-06",
+   "home": "Ngezi Platinum",
+   "away": "MWOS",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 16,
+   "date": "2026-06-06",
+   "home": "TelOne",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 16,
+   "date": "2026-06-06",
+   "home": "Herentals",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 16,
+   "date": "2026-06-07",
+   "home": "CAPS United",
+   "away": "ZPC Kariba",
+   "hs": 3,
+   "as": 2
+  },
+  {
+   "round": 16,
+   "date": "2026-06-07",
+   "home": "Triangle United",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 16,
+   "date": "2026-06-07",
+   "home": "Manica Diamonds",
+   "away": "Dynamos",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 16,
+   "date": "2026-06-07",
+   "home": "Hardrock",
+   "away": "Simba Bhora",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-09",
+   "home": "Bulawayo Chiefs",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "ZPC Kariba",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "MWOS",
+   "away": "Manica Diamonds",
+   "hs": 3,
+   "as": 1
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "FC Platinum",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "Chicken Inn",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "Simba Bhora",
+   "away": "Ngezi Platinum",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-10",
+   "home": "Dynamos",
+   "away": "FC Hunters",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 17,
+   "date": "2026-06-11",
+   "home": "Scottland",
+   "away": "Triangle United",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 17,
+   "date": "2026-06-11",
+   "home": "Highlanders",
+   "away": "Agama",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-13",
+   "home": "FC Platinum",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 18,
+   "date": "2026-06-13",
+   "home": "Simba Bhora",
+   "away": "Manica Diamonds",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-13",
+   "home": "MWOS",
+   "away": "FC Hunters",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-13",
+   "home": "Chicken Inn",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-13",
+   "home": "Dynamos",
+   "away": "TelOne",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-14",
+   "home": "ZPC Kariba",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 18,
+   "date": "2026-06-14",
+   "home": "Scottland",
+   "away": "Hardrock",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 18,
+   "date": "2026-06-14",
+   "home": "Bulawayo Chiefs",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 18,
+   "date": "2026-06-14",
+   "home": "Agama",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 19,
+   "date": "2026-06-20",
+   "home": "Bulawayo Chiefs",
+   "away": "Agama",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 19,
+   "date": "2026-06-20",
+   "home": "TelOne",
+   "away": "MWOS",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 19,
+   "date": "2026-06-20",
+   "home": "FC Hunters",
+   "away": "Simba Bhora",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 19,
+   "date": "2026-06-20",
+   "home": "Ngezi Platinum",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 19,
+   "date": "2026-06-20",
+   "home": "Herentals",
+   "away": "CAPS United",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 19,
+   "date": "2026-06-21",
+   "home": "Hardrock",
+   "away": "ZPC Kariba",
+   "hs": 4,
+   "as": 0
+  },
+  {
+   "round": 19,
+   "date": "2026-06-21",
+   "home": "Manica Diamonds",
+   "away": "FC Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 19,
+   "date": "2026-06-21",
+   "home": "Triangle United",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 19,
+   "date": "2026-06-21",
+   "home": "Highlanders",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 20,
+   "date": "2026-06-26",
+   "home": "Scottland",
+   "away": "Manica Diamonds",
+   "hs": 5,
+   "as": 0
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "Simba Bhora",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "Chicken Inn",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "ZPC Kariba",
+   "away": "Ngezi Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "FC Platinum",
+   "away": "FC Hunters",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "CAPS United",
+   "away": "Triangle United",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 20,
+   "date": "2026-06-27",
+   "home": "MWOS",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 20,
+   "date": "2026-06-28",
+   "home": "Agama",
+   "away": "Herentals",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 20,
+   "date": "2026-06-28",
+   "home": "Dynamos",
+   "away": "Bulawayo Chiefs",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 21,
+   "date": "2026-07-04",
+   "home": "Bulawayo Chiefs",
+   "away": "MWOS",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 21,
+   "date": "2026-07-04",
+   "home": "TelOne",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 21,
+   "date": "2026-07-04",
+   "home": "FC Hunters",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 3
+  },
+  {
+   "round": 21,
+   "date": "2026-07-04",
+   "home": "Ngezi Platinum",
+   "away": "Chicken Inn",
+   "hs": 3,
+   "as": 2
+  },
+  {
+   "round": 21,
+   "date": "2026-07-05",
+   "home": "Hardrock",
+   "away": "CAPS United",
+   "hs": 3,
+   "as": 3
+  },
+  {
+   "round": 21,
+   "date": "2026-07-05",
+   "home": "Manica Diamonds",
+   "away": "ZPC Kariba",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 21,
+   "date": "2026-07-05",
+   "home": "Triangle United",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 21,
+   "date": "2026-07-05",
+   "home": "Highlanders",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 21,
+   "date": "2026-07-05",
+   "home": "Dynamos",
+   "away": "Agama",
+   "hs": 4,
+   "as": 0
+  },
+  {
+   "round": 22,
+   "date": "2026-07-10",
+   "home": "Scottland",
+   "away": "TelOne",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 22,
+   "date": "2026-07-11",
+   "home": "Simba Bhora",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 22,
+   "date": "2026-07-11",
+   "home": "Chicken Inn",
+   "away": "Manica Diamonds",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 22,
+   "date": "2026-07-11",
+   "home": "ZPC Kariba",
+   "away": "FC Hunters",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 22,
+   "date": "2026-07-11",
+   "home": "FC Platinum",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 22,
+   "date": "2026-07-11",
+   "home": "CAPS United",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 22,
+   "date": "2026-07-12",
+   "home": "MWOS",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 22,
+   "date": "2026-07-12",
+   "home": "Herentals",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 22,
+   "date": "2026-07-12",
+   "home": "Agama",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "Bulawayo Chiefs",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "TelOne",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "FC Hunters",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "Ngezi Platinum",
+   "away": "Herentals",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "MWOS",
+   "away": "Agama",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 23,
+   "date": "2026-07-18",
+   "home": "Manica Diamonds",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 23,
+   "date": "2026-07-19",
+   "home": "Hardrock",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 23,
+   "date": "2026-07-19",
+   "home": "Highlanders",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 23,
+   "date": "2026-07-19",
+   "home": "Dynamos",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 24,
+   "date": "2026-07-21",
+   "home": "Herentals",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 24,
+   "date": "2026-07-22",
+   "home": "Simba Bhora",
+   "away": "MWOS",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 24,
+   "date": "2026-07-22",
+   "home": "Chicken Inn",
+   "away": "TelOne",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 24,
+   "date": "2026-07-22",
+   "home": "ZPC Kariba",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 24,
+   "date": "2026-07-22",
+   "home": "FC Platinum",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 24,
+   "date": "2026-07-22",
+   "home": "Scottland",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 24,
+   "date": "2026-07-23",
+   "home": "Triangle United",
+   "away": "Ngezi Platinum",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 24,
+   "date": "2026-07-23",
+   "home": "Agama",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 24,
+   "date": "2026-07-23",
+   "home": "CAPS United",
+   "away": "FC Hunters",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 25,
+   "date": "2026-07-25",
+   "home": "MWOS",
+   "away": "FC Platinum",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "Manica Diamonds",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "Simba Bhora",
+   "away": "Agama",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "FC Hunters",
+   "away": "Herentals",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "Bulawayo Chiefs",
+   "away": "ZPC Kariba",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "TelOne",
+   "away": "CAPS United",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 25,
+   "date": "2026-07-26",
+   "home": "Ngezi Platinum",
+   "away": "Hardrock",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 25,
+   "date": "2026-08-19",
+   "home": "Highlanders",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 25,
+   "date": "2026-08-19",
+   "home": "Dynamos",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 26,
+   "date": "2026-07-31",
+   "home": "Herentals",
+   "away": "TelOne",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "Chicken Inn",
+   "away": "Bulawayo Chiefs",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "ZPC Kariba",
+   "away": "Dynamos",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "FC Platinum",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "Triangle United",
+   "away": "FC Hunters",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "Scottland",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "Agama",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 26,
+   "date": "2026-08-01",
+   "home": "Hardrock",
+   "away": "Manica Diamonds",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 26,
+   "date": "2026-08-02",
+   "home": "CAPS United",
+   "away": "Highlanders",
+   "hs": 4,
+   "as": 2
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "MWOS",
+   "away": "ZPC Kariba",
+   "hs": 4,
+   "as": 1
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "FC Platinum",
+   "away": "Agama",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "Simba Bhora",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "FC Hunters",
+   "away": "Hardrock",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "Bulawayo Chiefs",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 27,
+   "date": "2026-08-22",
+   "home": "TelOne",
+   "away": "Triangle United",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 27,
+   "date": "2026-08-23",
+   "home": "Manica Diamonds",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 27,
+   "date": "2026-08-23",
+   "home": "Dynamos",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 27,
+   "date": "2026-08-23",
+   "home": "Highlanders",
+   "away": "Herentals",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-02",
+   "home": "Scottland",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-04",
+   "home": "Herentals",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "Hardrock",
+   "away": "TelOne",
+   "hs": 4,
+   "as": 1
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "CAPS United",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "Agama",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "Chicken Inn",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "ZPC Kariba",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "Triangle United",
+   "away": "Highlanders",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 28,
+   "date": "2026-09-05",
+   "home": "Ngezi Platinum",
+   "away": "FC Hunters",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "FC Platinum",
+   "away": "ZPC Kariba",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "Simba Bhora",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "MWOS",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "Highlanders",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "TelOne",
+   "away": "Ngezi Platinum",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "FC Hunters",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 29,
+   "date": "2026-09-19",
+   "home": "Scottland",
+   "away": "Agama",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 29,
+   "date": "2026-09-20",
+   "home": "Bulawayo Chiefs",
+   "away": "Triangle United",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 29,
+   "date": "2026-09-20",
+   "home": "Dynamos",
+   "away": "Herentals",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-07",
+   "home": "Triangle United",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 30,
+   "date": "2026-10-08",
+   "home": "Ngezi Platinum",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "Herentals",
+   "away": "MWOS",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "Chicken Inn",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "Agama",
+   "away": "FC Hunters",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "Manica Diamonds",
+   "away": "TelOne",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "Hardrock",
+   "away": "Bulawayo Chiefs",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-10",
+   "home": "ZPC Kariba",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 30,
+   "date": "2026-10-11",
+   "home": "CAPS United",
+   "away": "Simba Bhora",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "ZPC Kariba",
+   "away": "Agama",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "Simba Bhora",
+   "away": "Herentals",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "MWOS",
+   "away": "Triangle United",
+   "hs": 3,
+   "as": 0
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "Bulawayo Chiefs",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "TelOne",
+   "away": "FC Hunters",
+   "hs": 2,
+   "as": 3
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "Dynamos",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 31,
+   "date": "2026-10-17",
+   "home": "FC Platinum",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 2
+  },
+  {
+   "round": 31,
+   "date": "2026-10-18",
+   "home": "Highlanders",
+   "away": "Manica Diamonds",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 31,
+   "date": "2026-11-04",
+   "home": "Scottland",
+   "away": "Chicken Inn",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 32,
+   "date": "2026-10-24",
+   "home": "Herentals",
+   "away": "FC Platinum",
+   "hs": 0,
+   "as": 3
+  },
+  {
+   "round": 32,
+   "date": "2026-10-24",
+   "home": "Ngezi Platinum",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 32,
+   "date": "2026-10-24",
+   "home": "Chicken Inn",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 32,
+   "date": "2026-10-25",
+   "home": "Triangle United",
+   "away": "Simba Bhora",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 32,
+   "date": "2026-10-25",
+   "home": "Agama",
+   "away": "TelOne",
+   "hs": 3,
+   "as": 2
+  },
+  {
+   "round": 32,
+   "date": "2026-10-25",
+   "home": "Manica Diamonds",
+   "away": "Bulawayo Chiefs",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 32,
+   "date": "2026-10-25",
+   "home": "Hardrock",
+   "away": "MWOS",
+   "hs": 3,
+   "as": 2
+  },
+  {
+   "round": 32,
+   "date": "2026-10-25",
+   "home": "FC Hunters",
+   "away": "Highlanders",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 32,
+   "date": "2026-10-29",
+   "home": "CAPS United",
+   "away": "Scottland",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "ZPC Kariba",
+   "away": "CAPS United",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "FC Platinum",
+   "away": "Triangle United",
+   "hs": 4,
+   "as": 3
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "MWOS",
+   "away": "Ngezi Platinum",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "Bulawayo Chiefs",
+   "away": "FC Hunters",
+   "hs": 2,
+   "as": 0
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "Chicken Inn",
+   "away": "Agama",
+   "hs": 3,
+   "as": 1
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "Scottland",
+   "away": "Herentals",
+   "hs": 4,
+   "as": 0
+  },
+  {
+   "round": 33,
+   "date": "2026-11-07",
+   "home": "Simba Bhora",
+   "away": "Hardrock",
+   "hs": 0,
+   "as": 0
+  },
+  {
+   "round": 33,
+   "date": "2026-11-08",
+   "home": "Highlanders",
+   "away": "TelOne",
+   "hs": 2,
+   "as": 2
+  },
+  {
+   "round": 33,
+   "date": "2026-11-08",
+   "home": "Dynamos",
+   "away": "Manica Diamonds",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 34,
+   "date": "2026-11-21",
+   "home": "TelOne",
+   "away": "Bulawayo Chiefs",
+   "hs": 0,
+   "as": 1
+  },
+  {
+   "round": 34,
+   "date": "2026-11-21",
+   "home": "Ngezi Platinum",
+   "away": "Simba Bhora",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 34,
+   "date": "2026-11-21",
+   "home": "FC Hunters",
+   "away": "Dynamos",
+   "hs": 1,
+   "as": 1
+  },
+  {
+   "round": 34,
+   "date": "2026-11-21",
+   "home": "Hardrock",
+   "away": "FC Platinum",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 34,
+   "date": "2026-11-21",
+   "home": "Triangle United",
+   "away": "Scottland",
+   "hs": 1,
+   "as": 2
+  },
+  {
+   "round": 34,
+   "date": "2026-11-22",
+   "home": "CAPS United",
+   "away": "Chicken Inn",
+   "hs": 1,
+   "as": 0
+  },
+  {
+   "round": 34,
+   "date": "2026-11-25",
+   "home": "Agama",
+   "away": "Highlanders",
+   "hs": 2,
+   "as": 1
+  },
+  {
+   "round": 34,
+   "date": "2026-11-25",
+   "home": "Herentals",
+   "away": "ZPC Kariba",
+   "hs": 0,
+   "as": 2
+  }
+ ]
+}

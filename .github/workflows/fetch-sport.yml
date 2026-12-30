@@ -11,7 +11,7 @@ on:
 jobs:
   fetch-sport:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -32,6 +32,17 @@ jobs:
       - name: Refresh official CAF press archive
         continue-on-error: true
         run: python3 scripts/sport_caf.py
+
+      - name: Castle Lager PSL results (RSSSF)
+        continue-on-error: true
+        run: python3 scripts/sport_psl.py
+
+      - name: Club fixtures for Zimbabweans abroad (every 6 hours)
+        continue-on-error: true
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: |
+          if [ "$(( $(date +%H) % 6 ))" = "0" ] || [ ! -f data/sport/clubs.json ]; then timeout 420 python3 scripts/sport_clubs.py; fi
 
       - name: Commit updated sport data
         run: |

@@ -25,6 +25,8 @@
   filters.forEach(button=>button.onclick=()=>{
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     document.querySelectorAll('#mtschedule [data-tour]').forEach(d=>d.hidden=!!button.dataset.filter && d.dataset.tour!==button.dataset.filter);
+    document.querySelectorAll('#mtplayers section[data-sport]').forEach(d=>d.hidden=!!button.dataset.filter && d.dataset.sport!==button.dataset.filter);
+    if($('mtsearch')) $('mtsearch').oninput();
   });
   const sim = document.querySelector('.mtsim');
   if(sim) {
@@ -39,8 +41,9 @@
       let count=0;
       document.querySelectorAll('.mtplayer').forEach(d=>{
         d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes($('mtsearch').value.trim().toLowerCase());
-        if(!d.hidden)count++;
+        if(!d.hidden && !d.closest('section[hidden]'))count++;
       });
+      document.querySelectorAll('#mtplayers section').forEach(sec=>sec.classList.toggle('mtempty',!sec.querySelector('.mtplayer:not([hidden])')));
       $('mtcount').textContent=count+(count===1?' player':' players');
     };
     $('mtsearch').oninput();

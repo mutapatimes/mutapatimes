@@ -1,0 +1,342 @@
+{
+ "133599": {
+  "next": [
+   {
+    "utc": "2027-01-01T12:30:00",
+    "home": "Millwall",
+    "away": "Wolverhampton Wanderers",
+    "hs": null,
+    "as": null,
+    "league": "English League Championship",
+    "venue": "The Den"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-26T15:00:00",
+    "home": "Wolverhampton Wanderers",
+    "away": "Swansea City",
+    "hs": "2",
+    "as": "2",
+    "league": "English League Championship",
+    "venue": "Molineux Stadium"
+   }
+  ]
+ },
+ "133622": {
+  "next": [
+   {
+    "utc": "2026-12-30T20:15:00",
+    "home": "Ipswich Town",
+    "away": "Chelsea",
+    "hs": null,
+    "as": null,
+    "league": "English Premier League",
+    "venue": "Portman Road"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-26T15:00:00",
+    "home": "Ipswich Town",
+    "away": "Brentford",
+    "hs": "0",
+    "as": "0",
+    "league": "English Premier League",
+    "venue": "Portman Road"
+   }
+  ]
+ },
+ "133624": {
+  "next": [
+   {
+    "utc": "2027-01-01T15:00:00",
+    "home": "Watford",
+    "away": "Queens Park Rangers",
+    "hs": null,
+    "as": null,
+    "league": "English League Championship",
+    "venue": "Vicarage Road"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-29T19:45:00",
+    "home": "Watford",
+    "away": "Wolverhampton Wanderers",
+    "hs": "0",
+    "as": "0",
+    "league": "English League Championship",
+    "venue": "Vicarage Road"
+   }
+  ]
+ },
+ "133633": {
+  "next": [
+   {
+    "utc": "2027-01-01T15:00:00",
+    "home": "Reading",
+    "away": "Milton Keynes Dons",
+    "hs": null,
+    "as": null,
+    "league": "English League 1",
+    "venue": "Select Car Leasing Stadium"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-29T20:00:00",
+    "home": "Reading",
+    "away": "Peterborough United",
+    "hs": "1",
+    "as": "2",
+    "league": "English League 1",
+    "venue": "Select Car Leasing Stadium"
+   }
+  ]
+ },
+ "133640": {
+  "next": [
+   {
+    "utc": "2026-12-30T19:45:00",
+    "home": "Aberdeen",
+    "away": "Motherwell",
+    "hs": null,
+    "as": null,
+    "league": "Scottish Premier League",
+    "venue": "Pittodrie Stadium"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-19T15:00:00",
+    "home": "Motherwell",
+    "away": "Dundee",
+    "hs": "2",
+    "as": "0",
+    "league": "Scottish Premier League",
+    "venue": "Fir Park"
+   }
+  ]
+ },
+ "133751": {
+  "next": [],
+  "last": [
+   {
+    "utc": "2026-12-07T17:00:00",
+    "home": "Panetolikos",
+    "away": "Atromitos",
+    "hs": "2",
+    "as": "1",
+    "league": "Greek Super League 1",
+    "venue": "Panetolikos Stadium"
+   }
+  ]
+ },
+ "133787": {
+  "next": [
+   {
+    "utc": "2027-01-16T19:45:00",
+    "home": "Antwerp",
+    "away": "Mechelen",
+    "hs": null,
+    "as": null,
+    "league": "Belgian Pro League",
+    "venue": "Bosuilstadion"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-27T18:15:00",
+    "home": "Mechelen",
+    "away": "Zulte Waregem",
+    "hs": "2",
+    "as": "1",
+    "league": "Belgian Pro League",
+    "venue": "AFAS Stadion Mechelen"
+   }
+  ]
+ },
+ "133837": {
+  "next": [
+   {
+    "utc": "2027-01-01T15:00:00",
+    "home": "Sheffield Wednesday",
+    "away": "Huddersfield Town",
+    "hs": null,
+    "as": null,
+    "league": "English League 1",
+    "venue": "Hillsborough"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-29T19:45:00",
+    "home": "Sheffield Wednesday",
+    "away": "Mansfield Town",
+    "hs": "5",
+    "as": "0",
+    "league": "English League 1",
+    "venue": "Hillsborough"
+   }
+  ]
+ },
+ "134013": {
+  "next": [
+   {
+    "utc": "2027-02-06T16:00:00",
+    "home": "FK Sarajevo",
+    "away": "Radnik Bijeljina",
+    "hs": null,
+    "as": null,
+    "league": "Bosnian Premier Liga",
+    "venue": "Stadion Koševo"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-13T16:30:00",
+    "home": "FK Sarajevo",
+    "away": "Čelik Zenica",
+    "hs": "3",
+    "as": "1",
+    "league": "Bosnian Premier Liga",
+    "venue": "Stadion Koševo"
+   }
+  ]
+ },
+ "135206": {
+  "next": [
+   {
+    "utc": "2027-01-03T15:00:00",
+    "home": "Northampton Saints",
+    "away": "Sale Sharks",
+    "hs": null,
+    "as": null,
+    "league": "English Prem Rugby",
+    "venue": "Franklin's Gardens"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-19T17:30:00",
+    "home": "Northampton Saints",
+    "away": "Exeter Chiefs",
+    "hs": "19",
+    "as": "19",
+    "league": "English Prem Rugby",
+    "venue": "Franklin's Gardens"
+   }
+  ]
+ },
+ "136670": {
+  "next": [
+   {
+    "utc": "2027-01-03T14:00:00",
+    "home": "Stormers",
+    "away": "Bulls",
+    "hs": null,
+    "as": null,
+    "league": "United Rugby Championship",
+    "venue": "DHL Stadium"
+   }
+  ],
+  "last": []
+ },
+ "139475": {
+  "next": [
+   {
+    "utc": "2027-01-10T13:30:00",
+    "home": "Amazulu",
+    "away": "TS Galaxy",
+    "hs": null,
+    "as": null,
+    "league": "South African Premier Soccer League",
+    "venue": "Moses Mabhida Stadium"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-20T09:00:00",
+    "home": "Amazulu",
+    "away": "Kruger United",
+    "hs": "1",
+    "as": "0",
+    "league": "South African Premier Soccer League",
+    "venue": "Moses Mabhida Stadium"
+   }
+  ]
+ },
+ "139488": {
+  "next": [
+   {
+    "utc": "2027-01-09T16:00:00",
+    "home": "Golden Arrows",
+    "away": "Richards Bay",
+    "hs": null,
+    "as": null,
+    "league": "South African Premier Soccer League",
+    "venue": "Sugar Ray Xulu Stadium"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-05T13:30:00",
+    "home": "Golden Arrows",
+    "away": "Kruger United",
+    "hs": "3",
+    "as": "0",
+    "league": "South African Premier Soccer League",
+    "venue": "Sugar Ray Xulu Stadium"
+   }
+  ]
+ },
+ "144862": {
+  "next": [
+   {
+    "utc": "2027-01-08T18:30:00",
+    "home": "SU Agen Lot-et-Garonne",
+    "away": "Nevers",
+    "hs": null,
+    "as": null,
+    "league": "French Pro D2",
+    "venue": "Stade Armandie"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-18T18:00:00",
+    "home": "Nevers",
+    "away": "Provence",
+    "hs": "29",
+    "as": "31",
+    "league": "French Pro D2",
+    "venue": ""
+   }
+  ]
+ },
+ "151525": {
+  "next": [
+   {
+    "utc": "2027-01-08T17:30:00",
+    "home": "Milford",
+    "away": "Marumo Gallants",
+    "hs": null,
+    "as": null,
+    "league": "South African Premier Soccer League",
+    "venue": "Princess Magogo Stadium"
+   }
+  ],
+  "last": [
+   {
+    "utc": "2026-12-19T13:30:00",
+    "home": "Marumo Gallants",
+    "away": "Kaizer Chiefs",
+    "hs": "0",
+    "as": "0",
+    "league": "South African Premier Soccer League",
+    "venue": "Dr. Petrus Molemela Stadium"
+   }
+  ]
+ }
+}
