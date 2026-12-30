@@ -16,6 +16,7 @@ ZIP = 'https://cricsheet.org/downloads/zimbabwe_json.zip'
 NAMES = 'https://cricsheet.org/register/names.csv'
 PEOPLE = 'https://cricsheet.org/register/people.csv'
 CACHE = ROOT / 'data/sport/cricket-names.json'
+IDS = ROOT / 'data/sport/cricket-ids.json'
 WIKIDATA = 'https://query.wikidata.org/sparql'
 ZW = 'Zimbabwe'
 FORMATS = {('male', 'ODI'): 'odi', ('male', 'T20'): 't20i', ('male', 'Test'): 'test',
@@ -107,6 +108,45 @@ def resolve(files, npath=None, ppath=None):
                     cache[i] = full
         CACHE.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=0))
     return {i: cache.get(i, s) for i, s in short.items()}
+
+
+def profiles(files, names, ppath=None):
+    """Display name -> ESPNcricinfo and Wikidata ids, cached by Cricsheet id."""
+    ids = {}
+    for _, data in files:
+        try:
+            info = json.loads(data)['info']
+        except ValueError:
+            continue
+        reg = info.get('registry', {}).get('people', {})
+        for p in info.get('players', {}).get(ZW, []):
+            if reg.get(p):
+                ids[reg[p]] = p
+    cache = json.loads(IDS.read_text()) if IDS.exists() else {}
+    need = [i for i in ids if i not in cache]
+    if need:
+        people = {r['identifier']: r.get('key_cricinfo', '') for r in csv.DictReader(io.StringIO(Path(ppath).read_text() if ppath else fetch(PEOPLE).decode('utf-8')))}
+        keys = sorted({people[i] for i in need if people.get(i)})
+        qids = {}
+        for n in range(0, len(keys), 120):
+            if n:
+                time.sleep(65)
+            q = 'SELECT ?id ?p WHERE { VALUES ?id {%s} ?p wdt:P2697 ?id. }' % ' '.join('"%s"' % k for k in keys[n:n + 120])
+            req = urllib.request.Request(WIKIDATA, data=urllib.parse.urlencode({'query': q}).encode(),
+                                         headers={'User-Agent': 'MutapaTimesSportDesk/1.0 (https://mutapatimes.com)', 'Accept': 'application/sparql-results+json',
+                                                  'Content-Type': 'application/x-www-form-urlencoded'})
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    for b in json.load(r)['results']['bindings']:
+                        qids[b['id']['value']] = b['p']['value'].rsplit('/', 1)[-1]
+            except Exception as err:
+                print('Wikidata ids:', err)
+        for i in need:
+            c = people.get(i, '')
+            if c:
+                cache[i] = {'cricinfo': c, 'wikidata': qids.get(c, '')}
+        IDS.write_text(json.dumps(dict(sorted(cache.items())), indent=0))
+    return {names.get(i, s): cache[i] for i, s in ids.items() if i in cache}
 
 
 def overs(balls):
@@ -284,10 +324,12 @@ if __name__ == '__main__':
     raw_zip = Path(zpath).read_bytes() if zpath else fetch(ZIP)
     with zipfile.ZipFile(io.BytesIO(raw_zip)) as z:
         files = [(n, z.read(n)) for n in z.namelist() if n.endswith('.json')]
-    stats = build(files, resolve(files, arg('--names'), arg('--people')))
+    names = resolve(files, arg('--names'), arg('--people'))
+    stats = build(files, names)
+    ids = profiles(files, names, arg('--people'))
     if sum(len(v['matches']) for v in stats.values()) < 400:
         sys.exit('Too few matches parsed; keeping the old file')
-    stats = {'source': 'Cricsheet', 'updated': max(m['d'] for v in stats.values() for m in v['matches']), 'formats': stats}
+    stats = {'source': 'Cricsheet', 'updated': max(m['d'] for v in stats.values() for m in v['matches']), 'formats': stats, 'ids': ids}
     OUT.write_text(json.dumps(stats, ensure_ascii=False, separators=(',', ':')))
     for k, v in stats['formats'].items():
         print(k, len(v['matches']), v['matches'][0]['d'], v['matches'][-1]['d'])

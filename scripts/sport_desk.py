@@ -319,10 +319,20 @@ def ticker_items(gs, now, arts):
         out.append({'n':code,'v':title,'h':url})
     return out
 
-def page(key,title,desc,body,og=None):
+def crumbs(body, title, url):
+    nav=re.search(r'<nav class="mt-path"[^>]*>(.*?)</nav>',body,re.S)
+    if not nav:
+        return ''
+    items=[(re.sub(r'<[^>]+>','',t).strip(),BASE_URL+h if h.startswith('/') else h) for h,t in re.findall(r'<a href="([^"]+)">(.*?)</a>',nav.group(1))]
+    items.append((title,url))
+    return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':i+1,'name':n,'item':u} for i,(n,u) in enumerate(items)]},ensure_ascii=False)+'</script>'
+
+def page(key,title,desc,body,og=None,robots=None,crumb=None):
     slug='/sport'+('/'+key if key else '')
     depth=key.count('/')+1 if key else 0
-    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" else 'index, follow',pfx='')
+    body=crumbs(body,crumb or title.split(':')[0].split(' · ')[0],BASE_URL+slug)+body
+    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots=robots or ('noindex, follow' if key=="caf" else 'index, follow'),pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
     h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=9"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
@@ -647,7 +657,7 @@ def psl_pages(arts):
           +'<h2>Results</h2>'+round_picker(d)+'</div>'
           +'<aside class="mtside">'+pic('psl','mtpic mtsidepic')+f'<h2>Season {d["season"]}</h2>'+season
           +(('<h2>In the news</h2>'+headlines(news_[:6])) if news_ else '')+'</aside></div></div>')
-    page('castle-lager-psl',f'Castle Lager PSL {d["season"]}: table, results and form',f'Castle Lager PSL {d["season"]} final table, form, results for every round and club records.',body,og='psl')
+    page('castle-lager-psl',f'Castle Lager PSL log {d["season"]}: final table, results and form',f'Castle Lager PSL {d["season"]} final log, form, results for every round and club records. {champ["team"]} are champions.',body,og='psl',crumb='Castle Lager PSL')
     for t in T:
         crs=club_results(d,t['team'])
         h=[r for r in crs if r['home_side']]; a_=[r for r in crs if not r['home_side']]
@@ -667,7 +677,9 @@ def psl_pages(arts):
               +f'<aside class="mtside"><h2>Season {d["season"]}</h2>'+side+'<h2>Last five</h2>'+mini_dots(crs[-5:])
               +'<h2>Table</h2>'+mini_table(d,t['team'])
               +(('<h2>In the news</h2>'+headlines(cn[:5])) if cn else '')+'</aside></div></div>')
-        page('club/'+slug(t['team']),f'{t["team"]}: Castle Lager PSL {d["season"]} results and form',f'{t["team"]} in the Castle Lager PSL {d["season"]}: position, form, home and away record and every result.',body,og='psl')
+        team_ld='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'SportsTeam','name':t['team'],'sport':'Football','url':BASE_URL+'/sport/club/'+slug(t['team']),
+            'memberOf':{'@type':'SportsOrganization','name':'Castle Lager Premier Soccer League'},'location':{'@type':'Country','name':'Zimbabwe'}},ensure_ascii=False)+'</script>'
+        page('club/'+slug(t['team']),f'{t["team"]} results and PSL log position {d["season"]}',f'{t["team"]} finished {ordinal(t["pos"])} in the Castle Lager PSL {d["season"]} with {t["pts"]} points: every result, form, home and away record.',team_ld+body,og='psl',crumb=t['team'])
     return [slug(t['team']) for t in T]
 
 def mini_table(d, me):
@@ -714,6 +726,7 @@ def caf_archive(rows):
 
 # Cricket records from Cricsheet ball-by-ball data (scripts/sport_cricket.py).
 CRIC=read(DATA/'cricket-stats.json') if (DATA/'cricket-stats.json').exists() else {}
+MIN_INDEX=20
 FMT={'odi':"Men’s ODIs",'t20i':"Men’s T20 internationals",'test':'Men’s Tests','women-odi':"Women’s ODIs",'women-t20i':"Women’s T20 internationals"}
 FMT_SHORT={'odi':'ODI','t20i':'T20I','test':'Test','women-odi':'Women’s ODI','women-t20i':'Women’s T20I'}
 RES={'W':'Won','L':'Lost','T':'Tied','NR':'No result','D':'Drawn'}
@@ -820,7 +833,7 @@ def format_page(f, d, known):
     if v: body+='<h2>Home grounds</h2>'+v
     years=sorted({m['d'][:4] for m in ms},reverse=True)
     body+='<h2>All results</h2>'+''.join(f'<details class="mtround"><summary>{y}<small>{sum(m["d"][:4]==y for m in ms)} matches</small></summary>{cric_matches([m for m in reversed(ms) if m["d"][:4]==y],known)}</details>' for y in years)
-    page('cricket/'+f,f'Zimbabwe {FMT[f]}: records, results and leading players',f'Zimbabwe in {len(ms)} {FMT[f].lower()} since {month(ms[0]["d"])}: most runs, most wickets, best figures, team totals and every result.',body,og='cricket')
+    page('cricket/'+f,f'Zimbabwe {FMT[f]} records and stats: most runs, wickets and results',f'Zimbabwe in {len(ms)} {FMT[f].lower()} since {month(ms[0]["d"])}: most runs, most wickets, best figures, team totals and every result.',body,og='cricket')
 
 def player_page(n, lines, known):
     order=[f for f in FMT if f in lines]
@@ -842,7 +855,14 @@ def player_page(n, lines, known):
     if big or hauls:
         rows=[[FMT_SHORT[f],f'{r[1]}{"*" if r[3] else ""} ({r[2]} balls)',e(r[4]),short_day(r[6])] for f,r in big]+[[FMT_SHORT[f],f'{r[1]}/{r[2]}',e(r[4]),short_day(r[6])] for f,r in hauls]
         body+='<h2>Among Zimbabwe’s best</h2>'+cric_table(['Format','Performance','Opponent','Date'],rows)
-    page('cricket/player/'+slug(n),f'{n}: Zimbabwe cricket career record',f'{n} for Zimbabwe: {total} internationals, batting and bowling by format.',body,og='cricket')
+    runs=sum(lines[f]['runs'] for f in order); wk=sum(lines[f]['wk'] for f in order)
+    ids=CRIC.get('ids',{}).get(n,{})
+    same=[f'https://www.espncricinfo.com/cricketers/player-{ids["cricinfo"]}'] if ids.get('cricinfo') else []
+    if ids.get('wikidata'): same.append('https://www.wikidata.org/wiki/'+ids['wikidata'])
+    person='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'Person','name':n,'nationality':{'@type':'Country','name':'Zimbabwe'},
+        'memberOf':{'@type':'SportsTeam','name':'Zimbabwe national cricket team'},'url':BASE_URL+'/sport/cricket/player/'+slug(n),**({'sameAs':same} if same else {})},ensure_ascii=False)+'</script>'
+    page('cricket/player/'+slug(n),f'{n} stats: runs, wickets and records for Zimbabwe',f'{n} for Zimbabwe: {total} internationals on record, {runs:,} runs and {wk} wickets, with batting and bowling by format.',person+body,og='cricket',
+         robots='index, follow' if total>=MIN_INDEX else 'noindex, follow',crumb=n)
 
 def cricket_pages(now):
     if not CRIC.get('formats'):
@@ -886,7 +906,7 @@ def cricket_pages(now):
         if f in F: format_page(f,F[f],known)
     for n,v in known.items():
         player_page(n,v,known)
-    return ['cricket',*('cricket/'+f for f in FMT if f in F),*('cricket/player/'+slug(n) for n in known)]
+    return ['cricket',*('cricket/'+f for f in FMT if f in F),*('cricket/player/'+slug(n) for n,v in known.items() if sum(x['m'] for x in v.values())>=MIN_INDEX)]
 
 
 def squad_block(names, f='odi'):
@@ -1014,7 +1034,7 @@ def tour_page(k, gs, arts, releases):
           f'<div class="mtcols"><div class="mtmain">{main}</div><aside class="mtside">{side}</aside></div></div>')
     if batch:
         body=ld([event_ld(g,desc) for g in batch])+body
-    page(k,name+' · Zimbabwe',desc,body,og=ART[k])
+    page(k,f'{name}: Zimbabwe fixtures, times and results',desc,body,og=ART[k],crumb=name)
 
 def build():
     sitemap=ROOT/'sitemap.xml'
@@ -1109,7 +1129,9 @@ def build():
         text+=recent(sport)
         if cricket and CRIC.get('formats'):
             text+='<p class="mtmore">'+link('cricket','Zimbabwe cricket records →')+'</p>'
-        page(g['key'],title+' · '+name,desc,text,og=ART[g['tour']])
+        vs='Zimbabwe vs '+g['opp']
+        d_=g['start'].astimezone(CAT)
+        page(g['key'],f'{vs}: {g["kind"]}, {d_:%a} {d_.day} {d_:%b %Y} · {name}',f'{vs}, {g["kind"]} at {g["venue"]} on {d_:%A} {d_.day} {d_:%B %Y}'+(f', {d_:%H:%M} CAT' if g['timed'] else '')+(f'. {g["result"]}.' if g['result'] else ': kick-off time, where to watch, form and head to head.'),text,og=ART[g['tour']],crumb=title)
 
 def masthead():
     """Apply the house masthead now, so built pages match the live site."""
