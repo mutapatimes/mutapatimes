@@ -1012,7 +1012,8 @@ def publish():
     for guide in [*Path('fx').glob('*/index.html'),*Path('flights').glob('*/index.html'),*Path('airports').glob('*/index.html')]:
         decorate(guide, menu)
     for folder in folders:
-        for path in Path(folder).glob('*.html'):
+        # Sport pages sit in nested folders (club, cricket, weekend, abroad).
+        for path in (Path(folder).rglob('*.html') if folder=='sport' else Path(folder).glob('*.html')):
             decorate(path,menu)
     # Article previews opt in to the full site header; other previews stay bare.
     for path in Path('preview').glob('*.html'):
