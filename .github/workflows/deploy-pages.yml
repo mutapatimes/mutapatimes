@@ -106,6 +106,12 @@ jobs:
           import re
           from pathlib import Path
           POLISH_RULES = b'<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[rel~=nofollow],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>'
+          TICKER_HEAD = (b'<style>#mt-ticker{display:block;background:#141414;height:34px;padding-top:var(--mt-top,env(safe-area-inset-top,0px));box-sizing:content-box;border-bottom:1px solid rgba(245,232,200,.14)}</style>'
+              b'<script>(function(){var c=window.Capacitor;if(!(c&&c.isNativePlatform&&c.isNativePlatform()))return;var d=document.documentElement,p=document.createElement("div");p.style.cssText="position:fixed;top:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";d.appendChild(p);var t=parseFloat(getComputedStyle(p).paddingTop)||0;p.remove();if(t>0&&screen.height-innerHeight>=t-2)d.style.setProperty("--mt-top","0px")})()</script>')
+          TICKER_SLOT = b'<div id="mt-ticker" data-slot aria-label="ZSE market ticker (end of day)"></div>'
+          ticker_src = re.compile(rb'/js/ticker-tape\.js(\?v=[0-9]+)?"')
+          sponsor_src = re.compile(rb'/js/sponsors\.js(\?v=[0-9]+)?"')
+          body_open = re.compile(rb'<body\b[^>]*>', re.I)
           link = re.compile(rb'<link\b[^>]*href="[^"]*/feed\.xml"[^>]*>|<li>\s*<a href="[^"]*/feed\.xml">RSS feed</a>\s*</li>', re.I)
           for page in Path('.').rglob('*.html'):
               raw = page.read_bytes()
@@ -120,6 +126,15 @@ jobs:
                       head = b'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' + head
                   clean = clean.replace(b'</head>', head + b'</head>', 1)
                   clean = clean.replace(b'</body>', b'<script defer src="/js/polish.js?v=2"></script></body>', 1)
+              if b'/js/sponsors.js' in clean:
+                  clean = sponsor_src.sub(b'/js/sponsors.js?v=4"', clean)
+              if b'/js/ticker-tape.js' in clean:
+                  clean = ticker_src.sub(b'/js/ticker-tape.js?v=4"', clean)
+                  if b'id="zh-market"' not in clean and b'id="mt-ticker"' not in clean and b'</head>' in clean:
+                      body = body_open.search(clean)
+                      if body:
+                          clean = clean[:body.end()] + TICKER_SLOT + clean[body.end():]
+                          clean = clean.replace(b'</head>', TICKER_HEAD + b'</head>', 1)
               if raw != clean:
                   page.write_bytes(clean)
           PYTHON

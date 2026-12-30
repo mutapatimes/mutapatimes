@@ -139,7 +139,7 @@
     var main = document.querySelector('main');
     var anchor = paper || main || document.body.firstElementChild;
     if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(strip, anchor);
+      anchor.parentNode.insertBefore(strip, anchor.nextSibling);
     }
   }
 

@@ -10,7 +10,8 @@
  */
 (function () {
   "use strict";
-  if (document.getElementById("mt-ticker")) return;
+  var pre = document.getElementById("mt-ticker");
+  if (pre && !pre.hasAttribute("data-slot")) return;
 
   var slot = document.getElementById("zh-market");
   var dataDir = window.MT_DATA_DIR ? "/" + window.MT_DATA_DIR : "/data";
@@ -123,6 +124,7 @@
     var bar = document.getElementById("mt-ticker");
     if (bar) {
       bar.innerHTML = tag + track;   // refresh in place
+      bar.removeAttribute("data-slot");
     } else {
       bar = document.createElement("div");
       bar.id = "mt-ticker";
@@ -157,6 +159,10 @@
       }
       get(dataDir + "/zse-ticker.json", function (t) {
         if (t) mount(fromTicker(t), null, t.fetched_at || "ticker");
+        else if (!lastSig) {
+          var empty = document.querySelector("#mt-ticker[data-slot]");
+          if (empty) empty.remove();
+        }
       });
     });
   }
