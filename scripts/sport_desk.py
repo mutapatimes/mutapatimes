@@ -953,6 +953,69 @@ def series_strip(g, gs):
                 f'<strong>{d:%a} {d.day} {d:%b}</strong><span>{e(x["result"] or x["venue"])}</span></a>')
     return '<nav class="mtseries" aria-label="Series">'+items+'</nav>'
 
+
+def h2h_fact(opp):
+    d=FORM.get('h2h',{}).get(opp)
+    if not d:
+        return None
+    return (f'v {e(opp)}',f'{d["played"]} {d["format"]} · won {d["zimbabwe"]}, lost {d["opponent"]}'+(f', tied {d["tied"]}' if d['tied'] else ''))
+
+def tie_rows(batch):
+    out=''
+    for g in batch:
+        d=g['start'].astimezone(CAT)
+        t=d.strftime('%H:%M CAT') if g['timed'] else 'Time TBC'
+        out+=(f'<a class="mttie" href="/sport/{g["key"]}"{clock_attrs(g)}><span class="mttie-when"><b>{d:%a} {d.day} {d:%b}</b><small>{t}</small></span>'
+              f'<span class="mttie-what"><strong>Zimbabwe <i>v</i> {e(g["opp"])}</strong><small>{e(g["result"] or g["venue"])} · {e(g["kind"])} <em class="mtstate"></em></small></span>'
+              f'<span class="mttie-go">Match centre</span></a>')
+    return '<div class="mtties">'+out+'</div>'
+
+def tour_page(k, gs, arts, releases):
+    sport,name,desc,url=TOURS[k]
+    batch=[g for g in gs if g['tour']==k]
+    now=datetime.now(CAT)
+    nxt=next((g for g in batch if g['start']>now),None)
+    fl=[]
+    if batch:
+        fl.append(('Matches',len(batch)))
+        fl.append(('First match',f'{batch[0]["start"].astimezone(CAT):%a} {batch[0]["start"].astimezone(CAT).day} {batch[0]["start"].astimezone(CAT):%b %Y}'))
+    if nxt:
+        days=(nxt['start'].astimezone(CAT).date()-now.date()).days
+        fl.append(('Next match',f'<span data-until="{nxt["start"].astimezone(CAT).date().isoformat()}"><b>{days}</b> <small>days</small></span>'))
+    code=CODE[k].lower()
+    if FORM.get(code):
+        fl.append(('Form','<span class="mtformtxt">'+' '.join(r['r'] for r in FORM[code]['results'])+'</span>'))
+    opps=list(dict.fromkeys(g['opp'] for g in batch))
+    h=[x for x in (h2h_fact(o) for o in opps) if x]
+    watch_rows=WATCH.get(k) or []
+    main='<h2>Fixtures</h2>'+tie_rows(batch) if batch else ''
+    main+='<div class="mtactions">'+'<a href="/sport/zimbabwe.ics" download>Add to calendar</a><button type="button" id="mtzone" aria-pressed="false">Local time</button></div>' if batch else ''
+    if k==INDIA:
+        main+=squad_block(SQUAD_INDIA)+f'<p class="mtmore"><a href="{SQUAD}">ICC squad announcement ↗</a></p>'
+    if k==CAF:
+        relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
+        main+=group()+'<h2>CAF announcements</h2>'+caf_links(relevant[:3])+'<p class="mtmore">'+link('caf','All CAF releases →')+'</p>'
+    if k==RWC:
+        main+='<h2>Watching from Zimbabwe</h2><p class="mtbody">Adelaide changes its clocks between the Wales and England games. The opening match starts at 04:45 in Harare. England kick off against the Sables at 11:45. Townsville stays on Queensland time, putting the Tonga match at 12:15 in Zimbabwe.</p>'
+    if k==CWC:
+        main+='<h2>Following Zimbabwe across three cities</h2><p class="mtbody">Bulawayo hosts the first two games only two days apart. The team moves to Harare for Australia and Pakistan before the group finale in Victoria Falls.</p><ul class="mtlinkslist">'+''.join(f'<li><a href="/articles/2026-06-02-where-to-stay-in-{city.lower().replace(" ","-")}.html">Where to stay in {city}</a></li>' for city in ['Bulawayo','Harare','Victoria Falls'])+'<li><a href="/flights/">Flights to Zimbabwe</a></li></ul>'
+    if FORM.get(code) and k!=CAF:
+        main+=form_list(code)
+    main+=f'<p class="mtmore"><a href="{url}">Official schedule ↗</a></p>'
+    side=pic(ART[k],'mtpic mtsidepic')+f'<h2>{e(name)}</h2>'+facts(fl)
+    if watch_rows:
+        side+='<h2>Where to watch</h2>'+facts([(e(c),e(w)) for c,w in watch_rows])
+    if h:
+        side+='<h2>Head to head</h2>'+facts(h)
+    news_=[r for r in arts if r[1]==sport][:6]
+    if news_:
+        side+='<h2>In the news</h2>'+headlines(news_)
+    body=(f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><div class="mtdata"><header class="mthead"><h1>{e(name)}</h1><p class="mtstand">{desc}</p></header>'
+          f'<div class="mtcols"><div class="mtmain">{main}</div><aside class="mtside">{side}</aside></div></div>')
+    if batch:
+        body=ld([event_ld(g,desc) for g in batch])+body
+    page(k,name+' · Zimbabwe',desc,body,og=ART[k])
+
 def build():
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
@@ -1023,18 +1086,8 @@ def build():
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'  <url><loc>{loc}</loc></url>\n</urlset>')
     sitemap.write_text(xml)
-    for k,(sport,name,desc,url) in TOURS.items():
-        batch=[g for g in gs if g['tour']==k]
-        html=f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav><h1>{name}</h1><p class="mtintro">{desc}</p>'+pic(ART[k],'mtpic mtlead')
-        if batch:html=ld([event_ld(g,desc) for g in batch])+html+actions+panel(batch)
-        if k==CAF:
-            relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
-            html+=group()+'<h2>CAF announcements</h2>'+caf_links(relevant[:3])+'<p class="mtmore">'+link('caf','All CAF releases →')+'</p>'
-        if k==RWC:html+=form_list('rugby')+h2h('Wales')+h2h('Tonga')+'<h2>Watching from Zimbabwe</h2><p>Adelaide changes its clocks between the Wales and England games. The opening match starts at 04:45 in Harare. England kick off against the Sables at 11:45. Townsville stays on Queensland time, putting the Tonga match at 12:15 in Zimbabwe.</p>'
-        if k==INDIA:html+=watch(INDIA)+h2h('India')+form_list('cricket')+f''+squad_block(SQUAD_INDIA)+f'<p class="mtmore"><a href="{SQUAD}">ICC squad announcement ↗</a></p>'
-        if k==CWC:html+='<h2>Following Zimbabwe across three cities</h2><p>Bulawayo hosts the first two games only two days apart. The team moves to Harare for Australia and Pakistan before the group finale in Victoria Falls.</p>'+''.join(f'<p><a href="/articles/2026-06-02-where-to-stay-in-{city.lower().replace(" ","-")}.html">Where to stay in {city} →</a></p>' for city in ['Bulawayo','Harare','Victoria Falls'])+'<p><a href="/flights/">Flights to Zimbabwe →</a></p>'
-        html+=f'<p class="mtmore"><a href="{url}">Official schedule ↗</a></p>'+recent(sport)
-        page(k,name+' · Zimbabwe',desc,html,og=ART[k])
+    for k in TOURS:
+        tour_page(k, gs, arts, releases)
     for g in gs:
         sport,name,desc,url=TOURS[g['tour']]
         title='Zimbabwe v '+g['opp']
