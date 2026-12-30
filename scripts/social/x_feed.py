@@ -396,6 +396,12 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(PAGES, exist_ok=True)
     items = collect()
+    # Headline-only wire posts go when a day already has four posts that add a fact.
+    full = {}
+    for it in items:
+        if it['original'] or fact_line(it):
+            d = it['date'].date(); full[d] = full.get(d, 0) + 1
+    items = [it for it in items if it['original'] or fact_line(it) or full.get(it['date'].date(), 0) < 4]
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     keep, made = set(), 0
     for it in items:
