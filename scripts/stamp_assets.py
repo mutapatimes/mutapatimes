@@ -31,6 +31,7 @@ ASSETS = {
     # (which changes the file) auto-busts the cache and never misroutes /xx.
     "js/region.js": "js/region.js",
     "js/stories.js": "js/stories.js",
+    "js/harare-hotels.js": "js/harare-hotels.js",
 }
 
 SKIP_DIRS = ("node_modules", ".git", "ios", "android")
@@ -50,8 +51,11 @@ def build_patterns(versions):
         # match  .../js/nav.js  optionally followed by ?v=xxxx, capturing the
         # leading path so relative ("../js/nav.js") and absolute ("/js/nav.js")
         # references are both handled.
-        rx = re.compile(r'((?:[^"\'\s=()]*?)' + re.escape(ref) + r')(\?v=[0-9a-zA-Z]+)?')
-        pats.append((rx, "?v=" + ver))
+        # The leading path stays as written, so only the reference and its
+        # version are matched. (A lazy prefix group here backtracked over
+        # every long token and took ~40 minutes on a full walk.)
+        rx = re.compile('(' + re.escape(ref) + r')(\?v=[0-9a-zA-Z]+)?')
+        pats.append((ref, rx, "?v=" + ver))
     return pats
 
 
@@ -89,8 +93,9 @@ def main():
             except OSError:
                 continue
             new = html
-            for rx, repl in pats:
-                new = rx.sub(lambda m: m.group(1) + repl, new)
+            for ref, rx, repl in pats:
+                if ref in new:
+                    new = rx.sub(lambda m: m.group(1) + repl, new)
             if new != html:
                 open(fp, "w", encoding="utf-8").write(new)
                 changed += 1
@@ -130,8 +135,9 @@ def main():
             except OSError:
                 continue
             new = html
-            for rx, repl in pats:
-                new = rx.sub(lambda m: m.group(1) + repl, new)
+            for ref, rx, repl in pats:
+                if ref in new:
+                    new = rx.sub(lambda m: m.group(1) + repl, new)
             if new != html:
                 open(fp, "w", encoding="utf-8").write(new)
                 changed += 1

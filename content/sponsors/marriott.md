@@ -1,7 +1,7 @@
 ---
 name: Marriott Bonvoy
 active: true
-strip_copy: "Sponsored briefing by Marriott Bonvoy — the night you land, properly: 30+ brands across the diaspora's home cities."
+strip_copy: "Sponsored by Marriott Bonvoy"
 url: "https://marriott.pxf.io/c/7333540/3881539/4937"
 impression_pixel: "https://marriott.pxf.io/i/7333540/3881539/4937"
 
@@ -24,7 +24,6 @@ creative_url: "//a.impactradius-go.com/display-ad/4937-3881539"
 creative_width: 300
 creative_height: 250
 creative_eyebrow: "Presented by Marriott Bonvoy"
-creative_caption: "Book the night you land. 30+ brands across the diaspora's home cities →"
 
 weight: 1.0
 start_date: 2026-05-26T00:00:00.000Z

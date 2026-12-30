@@ -5,8 +5,9 @@
  *   Articles   one NordVPN lifestyle card after paragraph 4.
  *   Home       billboard after the lead, sidebar half-page,
  *              leaderboard before the footer.
- *   Travel     /flights, /airports, /diaspora, Victoria Falls: Booking.com
- *              widget and a panorama band.
+ *   Travel     /flights, /airports, /diaspora, Victoria Falls: one brand.
+ *              Pages with the Hotels.com strip show nothing more; others
+ *              show the Booking.com stays or flights search.
  *
  * Each unit says "Partner" and "Presented by {Brand}". Units never carry
  * editorial labels. One brand per page; brand chosen first (weighted by page
@@ -207,66 +208,182 @@
     return unitBlock(u, slot, 'mtp--card mtp--wide', maxW);
   }
 
-  // Booking.com search widget, pre-filled where the page names a place.
-  var sdkPromise = null;
-  function bookingSdk() {
-    if (sdkPromise) return sdkPromise;
-    sdkPromise = new Promise(function (res, rej) {
-      if (W.Booking && W.Booking.AffiliateWidget) return res();
-      var s = D.createElement('script');
-      s.src = 'https://www.booking.com/affiliate/prelanding_sdk';
-      s.async = true;
-      s.onload = function () { res(); };
-      s.onerror = rej;
-      D.head.appendChild(s);
-    });
-    return sdkPromise;
-  }
   function ymd(d) { return d.toISOString().slice(0, 10); }
-  function widgetBlock(kind, dest, slot) {
+
+  // Hotel search drawn in the house style; opens Booking.com results through the CJ link.
+  function field(lab, input) {
+    var f = el('label', 'mtp-field');
+    var t = el('span', 'mtp-field-label');
+    t.textContent = lab;
+    f.appendChild(t);
+    f.appendChild(input);
+    return f;
+  }
+  function input(type, value, name) {
+    var n = D.createElement('input');
+    n.type = type; n.value = value; n.name = name;
+    if (type === 'text') n.autocomplete = 'off';
+    return n;
+  }
+  function staysSearch(dest, slot) {
     if (used.booking || (solo && solo !== 'booking')) return null;
     var w = null;
-    DATA.widgets.forEach(function (x) { if (x.kind === kind) w = x; });
-    if (!w || !w.wid) return null;
+    DATA.widgets.forEach(function (x) { if (x.kind === 'multi' || (!w && x.kind === 'stays')) w = x; });
+    if (!w) return null;
     used.booking = true;
     var box = el('aside', 'mtp mtp--widget');
     box.setAttribute('aria-label', 'Partner: Booking.com');
     var head = el('div', 'mtp-widget-head');
     var h = el('h2', 'mtp-widget-title');
-    h.textContent = dest ? 'Stays in ' + dest : (kind === 'flights' ? 'Flights' : 'Stays');
+    h.textContent = dest ? 'Stays in ' + dest : 'Stays';
     head.appendChild(label());
     head.appendChild(h);
     box.appendChild(head);
-    var id = 'bookingAffiliateWidget_' + w.wid;
-    var holder = el('div', 'mtp-widget-body');
-    holder.id = id;
-    holder.innerHTML = '&nbsp;';
-    box.appendChild(holder);
-    box.appendChild(byline(w));
-    if (w.px) { var px = new Image(1, 1); px.alt = ''; px.className = 'mtp-px'; px.src = w.px; box.appendChild(px); }
+
     var start = new Date(); start.setDate(start.getDate() + 21 + ((5 - start.getDay() + 7) % 7));
     var end = new Date(start); end.setDate(end.getDate() + 3);
+    var form = el('form', 'mtp-search');
+    var where = input('text', dest || '', 'ss');
+    var cin = input('date', ymd(start), 'checkin');
+    var cout = input('date', ymd(end), 'checkout');
+    var guests = input('number', '2', 'group_adults');
+    guests.min = '1'; guests.max = '30';
+    cin.min = ymd(new Date());
+    cin.addEventListener('change', function () {
+      if (cout.value <= cin.value) {
+        var d = new Date(cin.value); d.setDate(d.getDate() + 1); cout.value = ymd(d);
+      }
+      cout.min = cin.value;
+    });
+    form.appendChild(field('Destination', where));
+    form.appendChild(field('Check-in', cin));
+    form.appendChild(field('Check-out', cout));
+    form.appendChild(field('Guests', guests));
+    var btn = el('button', 'mtp-search-go');
+    btn.type = 'submit';
+    btn.textContent = 'Search';
+    form.appendChild(btn);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = 'ss=' + encodeURIComponent(where.value.trim() || dest || 'Zimbabwe') +
+        (cin.value ? '&checkin=' + cin.value : '') +
+        (cout.value ? '&checkout=' + cout.value : '') +
+        '&group_adults=' + encodeURIComponent(guests.value || '2') + '&no_rooms=1';
+      go(w, slot, 'https://www.booking.com/searchresults.html?' + q);
+    });
+    box.appendChild(form);
+    box.appendChild(byline(w));
+    if (w.px) { var px = new Image(1, 1); px.alt = ''; px.className = 'mtp-px'; px.src = w.px; box.appendChild(px); }
     box.__unit = w; box.__slot = slot;
     if (viewObs) viewObs.observe(box);
-    holder.addEventListener('pointerdown', function () { ga('partner_click', w, slot); }, { once: true });
-    bookingSdk().then(function () {
-      var settings = {
-        destinationurloverride: w.href + '?sid=' + encodeURIComponent(slot + '-' + pageKey),
-        languagecode: 'en-gb',
-        selected_currency: 'USD',
-        clickLabel: 'mutapatimes-' + slot
-      };
-      if (dest && kind === 'multi') {
-        settings.ss = dest;
-        settings.start = ymd(start);
-        settings.end = ymd(end);
-      }
-      new W.Booking.AffiliateWidget({
-        iframeSettings: { selector: id, responsive: true },
-        widgetSettings: settings
-      });
-    }).catch(function (e) { if (W.console) console.warn("mtp booking", e); box.remove(); });
     return box;
+  }
+  // Flight search in the same style; opens Booking.com flights through the CJ link.
+  var IATA = {
+    'harare': 'HRE', 'victoria falls': 'VFA', 'bulawayo': 'BUQ', 'kariba': 'KAB',
+    'london': 'LHR', 'manchester': 'MAN', 'birmingham': 'BHX', 'johannesburg': 'JNB',
+    'cape town': 'CPT', 'durban': 'DUR', 'dubai': 'DXB', 'doha': 'DOH',
+    'addis ababa': 'ADD', 'nairobi': 'NBO', 'lusaka': 'LUN', 'gaborone': 'GBE',
+    'lilongwe': 'LLW', 'maputo': 'MPM', 'windhoek': 'WDH', 'lagos': 'LOS',
+    'new york': 'JFK', 'washington': 'IAD', 'atlanta': 'ATL', 'toronto': 'YYZ',
+    'sydney': 'SYD', 'melbourne': 'MEL', 'perth': 'PER', 'auckland': 'AKL',
+    'paris': 'CDG', 'amsterdam': 'AMS', 'frankfurt': 'FRA', 'istanbul': 'IST'
+  };
+  var HOME = { GB: 'London', IE: 'London', ZA: 'Johannesburg', US: 'New York', CA: 'Toronto',
+               AU: 'Sydney', NZ: 'Auckland', AE: 'Dubai', BW: 'Gaborone', ZM: 'Lusaka', ZW: 'Harare' };
+  function cap(t) { return t.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+  function code(v) {
+    v = String(v || '').trim();
+    if (/^[A-Za-z]{3}$/.test(v) && !IATA[v.toLowerCase()]) return v.toUpperCase();
+    return IATA[v.toLowerCase()] || null;
+  }
+  function route() {
+    var m = /^\/flights\/([a-z-]+)-to-([a-z-]+)/.exec(path);
+    if (m) return { from: cap(m[1].replace(/-/g, ' ')), to: cap(m[2].replace(/-/g, ' ')) };
+    m = /^\/(?:flights\/([a-z-]+)-airport|airports\/([a-z-]+))/.exec(path);
+    if (m) return { from: '', to: cap((m[1] || m[2]).replace(/-/g, ' ')) };
+    if (/^\/flights\/from-harare/.test(path)) return { from: 'Harare', to: '' };
+    return { from: '', to: 'Harare' };
+  }
+  function flightsSearch(slot) {
+    if (used.booking || (solo && solo !== 'booking')) return null;
+    var w = null;
+    DATA.widgets.forEach(function (x) { if (x.kind === 'flights') w = x; });
+    if (!w) return null;
+    used.booking = true;
+    var r = route();
+    var box = el('aside', 'mtp mtp--widget');
+    box.setAttribute('aria-label', 'Partner: Booking.com');
+    var head = el('div', 'mtp-widget-head');
+    var h = el('h2', 'mtp-widget-title');
+    h.textContent = r.to ? 'Flights to ' + r.to : 'Flights from ' + r.from;
+    head.appendChild(label());
+    head.appendChild(h);
+    box.appendChild(head);
+
+    var list = el('datalist');
+    list.id = 'mtp-airports';
+    Object.keys(IATA).forEach(function (k) { var o = D.createElement('option'); o.value = cap(k); list.appendChild(o); });
+    var start = new Date(); start.setDate(start.getDate() + 28);
+    var back = new Date(start); back.setDate(back.getDate() + 14);
+    var form = el('form', 'mtp-search mtp-search--flights');
+    var from = input('text', r.from, 'from');
+    var to = input('text', r.to, 'to');
+    from.setAttribute('list', 'mtp-airports'); to.setAttribute('list', 'mtp-airports');
+    var dep = input('date', ymd(start), 'depart');
+    var ret = input('date', ymd(back), 'return');
+    var pax = input('number', '1', 'adults');
+    pax.min = '1'; pax.max = '9';
+    dep.min = ymd(new Date());
+    dep.addEventListener('change', function () {
+      if (ret.value && ret.value <= dep.value) {
+        var d = new Date(dep.value); d.setDate(d.getDate() + 7); ret.value = ymd(d);
+      }
+      ret.min = dep.value;
+    });
+    if (!r.from) geoReady.then(function (g) {
+      if (from.value) return;
+      var home = (g && HOME[g.cc]) || 'London';
+      from.value = home.toLowerCase() === to.value.toLowerCase() ? 'Johannesburg' : home;
+    });
+    if (!r.to) to.value = 'Johannesburg';
+    form.appendChild(list);
+    form.appendChild(field('From', from));
+    form.appendChild(field('To', to));
+    form.appendChild(field('Depart', dep));
+    form.appendChild(field('Return', ret));
+    form.appendChild(field('Travellers', pax));
+    var btn = el('button', 'mtp-search-go');
+    btn.type = 'submit';
+    btn.textContent = 'Search';
+    form.appendChild(btn);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = code(from.value), b = code(to.value), target = 'https://flights.booking.com/';
+      if (a && b) {
+        var trip = ret.value ? 'ROUNDTRIP' : 'ONEWAY';
+        target += 'flights/' + a + '.AIRPORT-' + b + '.AIRPORT/?type=' + trip +
+          '&adults=' + encodeURIComponent(pax.value || '1') + '&cabinClass=ECONOMY' +
+          '&from=' + a + '.AIRPORT&to=' + b + '.AIRPORT' +
+          (dep.value ? '&depart=' + dep.value : '') + (ret.value ? '&return=' + ret.value : '') + '&sort=BEST';
+      }
+      go(w, slot, target);
+    });
+    box.appendChild(form);
+    box.appendChild(byline(w));
+    if (w.px) { var px = new Image(1, 1); px.alt = ''; px.className = 'mtp-px'; px.src = w.px; box.appendChild(px); }
+    box.__unit = w; box.__slot = slot;
+    if (viewObs) viewObs.observe(box);
+    return box;
+  }
+  function go(w, slot, target) {
+    var href = w.href + '?sid=' + encodeURIComponent(slot + '-' + pageKey) + '&url=' + encodeURIComponent(target);
+    ga('partner_click', w, slot);
+    var win = W.open(href, '_blank');
+    if (win) win.opener = null; else location.href = href;
+  }
+  function widgetBlock(kind, dest, slot) {
+    return kind === 'flights' ? flightsSearch(slot) : staysSearch(dest, slot);
   }
 
   // ── Page layouts ───────────────────────────────────────────────────
@@ -586,13 +703,16 @@
     }
   }
 
+  // One travel brand a page: the Hotels.com strip where a page has one,
+  // otherwise the Booking.com search, and a banner only when neither runs.
   function layoutTravel() {
+    if (D.querySelector('[data-hotels-city]')) return;
     var anchor = D.querySelector('section.essential-subscribe, footer');
     if (!anchor) return;
     var kind = /^\/(flights|airports)/.test(path) ? 'flights' : 'multi';
     var dest = kind === 'multi' ? destination() : null;
     var w = widgetBlock(kind, dest, 'travel');
-    if (w) anchor.parentNode.insertBefore(w, anchor);
+    if (w) { anchor.parentNode.insertBefore(w, anchor); return; }
     var pu = vw() >= 900 ? pick(['panorama', 'billboard'], { brands: ['booking', 'expedia', 'pariscityvision', 'hotels'] })
                          : pick(['card', 'mrec'], { brands: ['booking', 'expedia', 'pariscityvision', 'hotels'] });
     if (pu) anchor.parentNode.insertBefore(interlude(pu, 'travel-band', vw() >= 900 ? 970 : 340), anchor);

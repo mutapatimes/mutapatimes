@@ -32,6 +32,9 @@
 (function () {
   'use strict';
   if (document.querySelector('.article-partner-line')) return;
+  // Travel pages carry one travel brand, placed by harare-hotels.js or partners.js.
+  if (document.querySelector('[data-hotels-city]') ||
+      /^\/(flights|airports|diaspora|victoria-falls-news)/.test(location.pathname)) return;
   var mtUrl = window.mtUrl || function (p) { return p; };
 
   function detectPage() {
@@ -213,7 +216,7 @@
 
     var caption = document.createElement('p');
     caption.className = 'sponsor-card-caption';
-    caption.textContent = s.creative_caption || s.strip_copy || '';
+    caption.textContent = s.creative_caption || '';
     if (caption.textContent) card.appendChild(caption);
 
     firePixel(card, s.impression_pixel);

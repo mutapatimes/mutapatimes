@@ -41,9 +41,9 @@ CITIES = [
     ("harare",         "Harare",         None,                  True),
     ("bulawayo",       "Bulawayo",       "bulawayo.xlsx",       True),
     ("victoria-falls", "Victoria Falls", "victoria-falls.xlsx", True),
-    ("mutare",         "Mutare",         "mutare.xlsx",         False),
-    ("masvingo",       "Masvingo",       "masvingo.xlsx",       False),
-    ("gweru",          "Gweru",          "gweru.xlsx",          False),
+    ("mutare",         "Mutare",         "mutare.xlsx",         True),
+    ("masvingo",       "Masvingo",       "masvingo.xlsx",       True),
+    ("gweru",          "Gweru",          "gweru.xlsx",          True),
 ]
 
 MAX_PER_CITY = 14   # cap so a carousel stays snappy

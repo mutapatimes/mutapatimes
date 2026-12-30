@@ -1,7 +1,7 @@
 ---
 name: Hyatt
 active: true
-strip_copy: "Sponsored briefing by World of Hyatt — layover and arrival hotels along the diaspora flight routes home."
+strip_copy: "Sponsored by World of Hyatt"
 url: "https://hyatt.jewn.net/c/7333540/3902393/4882"
 impression_pixel: "https://hyatt.jewn.net/i/7333540/3902393/4882"
 
@@ -23,7 +23,6 @@ creative_url: "//a.impactradius-go.com/display-ad/4882-3902393"
 creative_width: 728
 creative_height: 90
 creative_eyebrow: "Presented by World of Hyatt"
-creative_caption: "Layover and arrival hotels along the diaspora flight routes home →"
 
 weight: 1.0
 start_date: 2026-05-26T00:00:00.000Z

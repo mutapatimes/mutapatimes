@@ -1,7 +1,7 @@
 ---
 name: Belkin UK
 active: true
-strip_copy: "Sponsored briefing by Belkin UK — every device you ship home, properly charged."
+strip_copy: "Sponsored by Belkin UK"
 url: "https://belkinuk.evyy.net/c/7333540/1574040/3769"
 impression_pixel: "https://belkinuk.evyy.net/i/7333540/1574040/3769"
 
@@ -17,7 +17,6 @@ creative_url: "//a.impactradius-go.com/display-ad/3769-1573378"
 creative_width: 300
 creative_height: 250
 creative_eyebrow: "Presented by Belkin UK"
-creative_caption: "Every device you ship home, properly charged →"
 
 weight: 0.8
 start_date: 2026-05-26T00:00:00.000Z

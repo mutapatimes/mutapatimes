@@ -1,7 +1,7 @@
 ---
 name: Hyatt Regency Harare The Meikles
 active: false
-strip_copy: "Sponsored briefing by Hyatt Regency Harare The Meikles, the 1915 landmark on Africa Unity Square."
+strip_copy: "Sponsored by Hyatt Regency Harare The Meikles"
 url: "https://www.hyatt.com/hyatt-regency/en-US/hrerh-hyatt-regency-harare-the-meikles"
 impression_pixel: ""
 
@@ -24,7 +24,6 @@ creative_url: ""
 creative_width: 728
 creative_height: 90
 creative_eyebrow: "Presented by Hyatt Regency Harare The Meikles"
-creative_caption: "Harare's grand hotel, on the square since 1915 →"
 
 # Weight above the travel partners so the takeover sponsor wins the
 # rotation on shared surfaces for the week.

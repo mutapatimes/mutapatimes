@@ -1,7 +1,7 @@
 ---
 name: Shopify
 active: true
-strip_copy: "Sponsored briefing by Shopify — where the Zimbabwean diaspora builds the next consumer brand."
+strip_copy: "Sponsored by Shopify"
 url: "https://shopify.pxf.io/c/7333540/3797171/13624"
 impression_pixel: "https://imp.pxf.io/i/7333540/3797171/13624"
 
@@ -25,7 +25,6 @@ creative_url: "//a.impactradius-go.com/display-ad/13624-3797165"
 creative_width: 728
 creative_height: 90
 creative_eyebrow: "Presented by Shopify"
-creative_caption: "Where the Zimbabwean diaspora builds the next consumer brand →"
 
 weight: 1.0
 start_date: 2026-05-26T00:00:00.000Z

@@ -70,11 +70,28 @@
     return n;
   }
 
+  // Listing names come from the feed as typed by the property.
+  function cleanName(n) {
+    var small = /^(a|an|and|at|by|for|in|of|on|the|to|with|&)$/;
+    return String(n || '').replace(/(\d+)-bedd?roomed/i, '$1-bedroom').replace(/\s+-\s+/g, ', ')
+      .replace(/\s+/g, ' ').trim().replace(/'S\b/g, "'s")
+      .split(' ').map(function (w, i) {
+        return (i === 0 || !small.test(w)) && /^[a-z]/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+      }).join(' ');
+  }
+
+  // The feed files Livingstone hotels under Victoria Falls; the booking URL names the town.
+  function areaOf(h) {
+    var u = '';
+    try { u = decodeURIComponent(h.url || ''); } catch (e) { u = h.url || ''; }
+    return /-livingstone-zambia\//.test(u) ? 'Livingstone, Zambia' : h.area;
+  }
+
   function arrow(dir) {
-    var svg = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">' +
+    var svg = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
       (dir === 'prev'
-        ? '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-        : '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>') +
+        ? '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>') +
       '</svg>';
     return el('button', {
       type: 'button',
@@ -136,10 +153,13 @@
     slot.innerHTML = '';
     slot.className = (slot.className || '') + ' hh-rail hh-rail--' + variant;
 
+    var prevBtn = arrow('prev'), nextBtn = arrow('next');
     slot.appendChild(el('div', { class: 'hh-rail-head' }, [
-      el('p', { class: 'hh-rail-eyebrow', text: 'Sponsored stays' }),
-      el('h2', { class: 'hh-rail-title', text: block.title || 'Where to stay' }),
-      el('p', { class: 'hh-rail-sub', text: 'Handpicked stays, booked through Hotels.com.' })
+      el('div', { class: 'hh-rail-heading' }, [
+        el('p', { class: 'hh-rail-eyebrow', text: 'Sponsored \u00b7 Hotels.com' }),
+        el('h2', { class: 'hh-rail-title', text: block.title || 'Where to stay' })
+      ]),
+      el('div', { class: 'hh-rail-controls' }, [prevBtn, nextBtn])
     ]));
 
     var track = el('div', {
@@ -158,19 +178,17 @@
         target: '_blank',
         rel: 'noopener sponsored nofollow',
         'data-area': h.area || '',
-        'aria-label': h.name + '. Book on Hotels.com'
+        'aria-label': cleanName(h.name) + ', on Hotels.com'
       }, [
         el('div', { class: 'hh-card-imgwrap' }, [img]),
         el('div', { class: 'hh-card-body' }, [
-          el('p', { class: 'hh-card-area', text: h.area || '' }),
-          el('h3', { class: 'hh-card-name', text: h.name }),
-          el('p', { class: 'hh-card-cta', text: 'Book on Hotels.com' })
+          el('h3', { class: 'hh-card-name', text: cleanName(h.name) }),
+          areaOf(h) ? el('p', { class: 'hh-card-area', text: areaOf(h) }) : null
         ])
       ]));
     });
 
-    var prevBtn = arrow('prev'), nextBtn = arrow('next');
-    var stage = el('div', { class: 'hh-rail-stage' }, [prevBtn, track, nextBtn]);
+    var stage = el('div', { class: 'hh-rail-stage' }, [track]);
     slot.appendChild(stage);
     setupCarousel(stage, track, prevBtn, nextBtn);
   }
