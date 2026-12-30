@@ -806,7 +806,7 @@ def reading_edition(doc, raw):
     doc = house_style(doc, raw)
     if not home and '<article class="article-full' not in doc:
         return doc
-    css = '<link rel="stylesheet" href="/css/edition.css?v=2">'
+    css = '<link rel="stylesheet" href="/css/edition.css?v=3">'
     if raw=='/index.html':
         css += '<link rel="stylesheet" href="/css/cover.css?v=4">'
     doc = doc.replace('</head>',css+'\n</head>',1)
@@ -826,7 +826,7 @@ def reading_edition(doc, raw):
         credit = re.search(r'<p class="article-longform-credit">.*?</p>',doc,re.S)
         if credit:
             doc = doc.replace(credit[0],'',1).replace('</header>',credit[0]+'</header>',1)
-        doc = doc.replace('</body>','<script defer src="/js/edition.js?v=4"></script></body>',1)
+        doc = doc.replace('</body>','<script defer src="/js/edition.js?v=5"></script></body>',1)
         doc = re.sub(r'<script defer src="/js/article-parallax.js[^"]*"></script>','',doc)
     return doc
 
