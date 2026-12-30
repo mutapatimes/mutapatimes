@@ -324,11 +324,11 @@ def page(key,title,desc,body,og=None):
     depth=key.count('/')+1 if key else 0
     h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
-    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=8"></head>')
+    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=9"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
     if TICKER:
         h+='<script>window.MT_SPORT_TICKER='+json.dumps(TICKER,ensure_ascii=False).replace('</','<\\/')+'</script>'
-    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-clock.js?v=3"></script><script defer src="/js/sport-desk.js?v=5"></script>',pfx='',region='zw')
+    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-clock.js?v=3"></script><script defer src="/js/sport-desk.js?v=6"></script>',pfx='',region='zw')
     path=ROOT/(slug[1:]+'.html')
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(h)
@@ -595,37 +595,87 @@ def psl_numbers(d):
     return ('<div class="mtnumbers">'+''.join(f'<div><b>{a}</b><small>{e(b)}</small></div>' for a,b in facts)+'</div>'
             f'<p class="mtnote">Biggest win: {e(big["home"])} {big["hs"]}–{big["as"]} {e(big["away"])}, round {big["round"]}.</p>')
 
+def and_list(xs):
+    xs=list(xs)
+    return xs[0] if len(xs)==1 else ', '.join(xs[:-1])+' and '+xs[-1]
+
+def headlines(records):
+    return '<ol class="mtheadlines">'+''.join(f'<li><a href="{e(url)}"><small>{e(host.removeprefix("www."))} · {short_day(date)}</small>{e(title)}</a></li>' for date,code,title,url,host in records)+'</ol>'
+
+def facts(rows):
+    return '<dl class="mtfacts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in rows)+'</dl>'
+
+def fixture_lines(ms, me=None):
+    out=''
+    for m in ms:
+        cls=lambda t:' class="mtme"' if me and t==me else ''
+        out+=(f'<li><a{cls(m["home"])} href="/sport/club/{slug(m["home"])}">{e(m["home"])}</a>'
+              f'<b>{m["hs"]}–{m["as"]}</b><a{cls(m["away"])} href="/sport/club/{slug(m["away"])}">{e(m["away"])}</a></li>')
+    return '<ol class="mtfx">'+out+'</ol>'
+
+def round_picker(d):
+    rounds=sorted({m['round'] for m in d['results']},reverse=True)
+    by=lambda r:[m for m in d['results'] if m['round']==r]
+    opts=''.join(f'<option value="{r}">Round {r} · {short_day(by(r)[0]["date"])}</option>' for r in rounds)
+    lists=''.join(f'<div data-round="{r}"{"" if i==0 else " hidden"}>{fixture_lines(by(r))}</div>' for i,r in enumerate(rounds))
+    return f'<div class="mtroundpick"><label class="vh" for="mtround">Round</label><select id="mtround">{opts}</select></div>{lists}'
+
 def psl_pages(arts):
     d=psl_data()
     if not d:
         return
-    champ=next((t['team'] for t in d['table'] if t.get('champions')),d['table'][0]['team'])
-    rounds=sorted({m['round'] for m in d['results']},reverse=True)
-    by=lambda r:[m for m in d['results'] if m['round']==r]
+    T=d['table']
+    champ=next((t for t in T if t.get('champions')),T[0]); second=T[1] if T[0] is champ else T[0]
+    gap=champ['pts']-second['pts']
+    down=[t['team'] for t in T if t.get('relegated')]
+    margin=f'by {gap} point{"s" if gap!=1 else ""}' if gap else 'on goal difference'
+    stand=(f'{e(champ["team"])} won the {d["season"]} title {margin} from {e(second["team"])}, with {e(T[2]["team"])} third. '
+           +(f'{e(and_list(down))} were relegated.' if down else ''))
+    rs=d['results']; n=len(rs)
+    goals=sum(m['hs']+m['as'] for m in rs)
+    big=max(rs,key=lambda m:(abs(m['hs']-m['as']),m['hs']+m['as']))
+    attack=max(T,key=lambda x:x['gf']); defence=min(T,key=lambda x:x['ga']); draws=max(T,key=lambda x:x['d'])
+    season=facts([('Matches',n),('Goals',f'{goals} · {goals/n:.2f} a game'),('Home wins',f'{sum(m["hs"]>m["as"] for m in rs)/n*100:.0f}%'),
+                  ('Draws',f'{sum(m["hs"]==m["as"] for m in rs)/n*100:.0f}%'),('Most goals',f'{e(attack["team"])} · {attack["gf"]}'),
+                  ('Fewest conceded',f'{e(defence["team"])} · {defence["ga"]}'),('Most draws',f'{e(draws["team"])} · {draws["d"]}'),
+                  ('Biggest win',f'{e(big["home"])} {big["hs"]}–{big["as"]} {e(big["away"])}')])
     path='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a><a href="/sport/football">Football</a></nav>'
-    clubs={t['team'] for t in d['table']}
+    clubs={t['team'] for t in T}
     news_=[a for a in arts if any(c.lower() in a[2].lower() for c in clubs)]
-    body=(path+f'<h1>Castle Lager PSL</h1><p class="mtintro">{d["season"]} season · {e(champ)} champions</p>'+pic('psl','mtpic mtlead')
-          +'<h2>Final table</h2>'+psl_table(d)+'<h2>Season in numbers</h2>'+psl_numbers(d)
-          +f'<h2>Round {rounds[0]}</h2>'+result_rows(by(rounds[0]))
-          +'<h2>All results</h2>'+''.join(f'<details class="mtround"><summary>Round {r}<small>{day(by(r)[0]["date"])}</small></summary>{result_rows(by(r))}</details>' for r in rounds[1:])
-          +(('<h2>From the sports pages</h2>'+stories(news_[:6])) if news_ else ''))
+    body=(path+f'<div class="mtdata"><header class="mthead"><h1>Castle Lager PSL</h1><p class="mtstand">{stand}</p></header>'
+          f'<div class="mtcols"><div class="mtmain"><h2>Final table {d["season"]}</h2>'+psl_table(d)
+          +'<h2>Results</h2>'+round_picker(d)+'</div>'
+          +'<aside class="mtside">'+pic('psl','mtpic mtsidepic')+f'<h2>Season {d["season"]}</h2>'+season
+          +(('<h2>In the news</h2>'+headlines(news_[:6])) if news_ else '')+'</aside></div></div>')
     page('castle-lager-psl',f'Castle Lager PSL {d["season"]}: table, results and form',f'Castle Lager PSL {d["season"]} final table, form, results for every round and club records.',body,og='psl')
-    for t in d['table']:
-        rs=club_results(d,t['team'])
-        h=[r for r in rs if r['home_side']]; a=[r for r in rs if not r['home_side']]
-        split=lambda xs:[len(xs),sum(r['r']=='W' for r in xs),sum(r['r']=='D' for r in xs),sum(r['r']=='L' for r in xs),sum(r['f'] for r in xs),sum(r['a'] for r in xs),sum(3 if r['r']=='W' else r['r']=='D' for r in xs)]
-        nums=[(t['pos'],'Position'),(t['pts'],'Points'),(f'{t["w"]}–{t["d"]}–{t["l"]}','Won, drawn, lost'),(f'{t["gf"]}–{t["ga"]}','Goals')]
-        res='<div class="mttable mtresults mtclubres"><table><thead><tr><th>Date</th><th>Opponent</th><th></th><th>Score</th><th></th></tr></thead><tbody>'+''.join(
-            f'<tr><td>{day(r["date"]).rsplit(",",1)[0]}</td><td><a href="/sport/club/{slug(r["opp"])}">{e(r["opp"])}</a></td><td>{"Home" if r["home_side"] else "Away"}</td><td>{r["f"]}–{r["a"]}</td><td><b class="mtf-{r["r"].lower()}">{r["r"]}</b></td></tr>' for r in reversed(rs))+'</tbody></table></div>'
+    for t in T:
+        crs=club_results(d,t['team'])
+        h=[r for r in crs if r['home_side']]; a_=[r for r in crs if not r['home_side']]
+        rec=lambda xs:f'{sum(r["r"]=="W" for r in xs)}–{sum(r["r"]=="D" for r in xs)}–{sum(r["r"]=="L" for r in xs)}'
+        status=' Champions.' if t.get('champions') else ' Relegated.' if t.get('relegated') else ''
+        ordinal=lambda n:str(n)+('th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th'))
+        stand=(f'{e(t["team"])} finished {ordinal(t["pos"])} in the {d["season"]} Castle Lager PSL with {t["pts"]} points from '
+               f'{t["w"]} wins, {t["d"]} draws and {t["l"]} defeats.{status}')
+        side=facts([('Position',ordinal(t['pos'])),('Points',t['pts']),('Won–drawn–lost',f'{t["w"]}–{t["d"]}–{t["l"]}'),('Goals',f'{t["gf"]} for · {t["ga"]} against'),
+                    ('At home',rec(h)),('Away',rec(a_))])
+        res='<div class="mttable mtclubres"><table><thead><tr><th>Round</th><th>Date</th><th>Opponent</th><th></th><th>Score</th><th></th></tr></thead><tbody>'+''.join(
+            f'<tr><td>{r.get("round","")}</td><td>{short_day(r["date"])}</td><td><a href="/sport/club/{slug(r["opp"])}">{e(r["opp"])}</a></td><td>{"H" if r["home_side"] else "A"}</td><td>{r["f"]}–{r["a"]}</td><td><b class="mtf-{r["r"].lower()}">{r["r"]}</b></td></tr>' for r in reversed(crs))+'</tbody></table></div>'
         cn=[x for x in arts if t['team'].lower() in x[2].lower()]
-        status=' · Champions' if t.get('champions') else ' · Relegated' if t.get('relegated') else ''
-        body=(path.replace('</nav>','<a href="/sport/castle-lager-psl">Castle Lager PSL</a></nav>')+f'<h1>{e(t["team"])}</h1><p class="mtintro">Castle Lager PSL {d["season"]}{status}</p>'
-              +'<div class="mtnumbers mtnumbers--4">'+''.join(f'<div><b>{a}</b><small>{b}</small></div>' for a,b in nums)+'</div>'
-              +'<h2>Form</h2>'+mini_dots(rs[-5:])+'<h2>Home and away</h2>'+table('Venue P W D L GF GA Pts',[['Home',*split(h)],['Away',*split(a)]])
-              +'<h2>Results</h2>'+res+(('<h2>From the sports pages</h2>'+stories(cn[:6])) if cn else ''))
+        body=(path.replace('</nav>','<a href="/sport/castle-lager-psl">Castle Lager PSL</a></nav>')
+              +f'<div class="mtdata"><header class="mthead"><h1>{e(t["team"])}</h1><p class="mtstand">{stand}</p></header>'
+              +'<div class="mtcols"><div class="mtmain"><h2>Results</h2>'+res+'</div>'
+              +f'<aside class="mtside"><h2>Season {d["season"]}</h2>'+side+'<h2>Last five</h2>'+mini_dots(crs[-5:])
+              +'<h2>Table</h2>'+mini_table(d,t['team'])
+              +(('<h2>In the news</h2>'+headlines(cn[:5])) if cn else '')+'</aside></div></div>')
         page('club/'+slug(t['team']),f'{t["team"]}: Castle Lager PSL {d["season"]} results and form',f'{t["team"]} in the Castle Lager PSL {d["season"]}: position, form, home and away record and every result.',body,og='psl')
-    return [slug(t['team']) for t in d['table']]
+    return [slug(t['team']) for t in T]
+
+def mini_table(d, me):
+    T=d['table']; i=next(k for k,t in enumerate(T) if t['team']==me)
+    lo=max(0,min(i-2,len(T)-5))
+    me_cls=' class="mtme"'
+    rows=''.join(f'<tr{me_cls if t["team"]==me else ""}><td>{t["pos"]}</td><td><a href="/sport/club/{slug(t["team"])}">{e(t["team"])}</a></td><td>{t["p"]}</td><td>{t["pts"]}</td></tr>' for t in T[lo:lo+5])
+    return f'<div class="mttable mtmini"><table><thead><tr><th></th><th>Club</th><th>P</th><th>Pts</th></tr></thead><tbody>{rows}</tbody></table></div><p class="mtmore"><a href="/sport/castle-lager-psl">Full table →</a></p>'
 
 def league_page(key, league_name):
     f=DATA/(key+'.json')
@@ -1008,9 +1058,24 @@ def build():
             text+='<p class="mtmore">'+link('cricket','Zimbabwe cricket records →')+'</p>'
         page(g['key'],title+' · '+name,desc,text,og=ART[g['tour']])
 
+def masthead():
+    """Apply the house masthead now, so built pages match the live site."""
+    try:
+        import os, build_navigation as nav
+        here=os.getcwd(); os.chdir(ROOT)
+        try:
+            menu={p:nav.menus(p) for p in ('','/za')}
+            for f in [Path('sport.html'),*Path('sport').rglob('*.html')]:
+                nav.decorate(f,menu)
+        finally:
+            os.chdir(here)
+    except Exception as err:
+        print('Masthead left to the deploy step:',err)
+
 if __name__=='__main__':
     import sys
     if '--editions' in sys.argv:
         update_editions()
     else:
         build()
+        masthead()

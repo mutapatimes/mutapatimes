@@ -74,3 +74,11 @@
   byId('controls').hidden=false;
   show();
 })();
+
+(() => {
+  const pick = document.getElementById('mtround');
+  if (!pick) return;
+  pick.addEventListener('change', () => {
+    document.querySelectorAll('[data-round]').forEach(el => { el.hidden = el.dataset.round !== pick.value; });
+  });
+})();
