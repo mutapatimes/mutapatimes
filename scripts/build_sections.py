@@ -19,7 +19,7 @@ HEADINGS = {
 def stamp(page):
     page = re.sub(r'(css/front\.css)(?:\?v=[\w-]+)?"',r'\1?v=rail4"',page)
     page = re.sub(r'(js/config\.js)(?:\?v=[\w-]+)?"',r'\1?v=weather5"',page)
-    return re.sub(r'((?:css/main\.css|js/(?:nav|sponsors|shopify-ads)\.js))(?:\?v=[\w-]+)?"',r'\1?v=sections3"',page)
+    return re.sub(r'((?:css/main\.css|js/(?:nav|sponsors|shopify-ads)\.js))(?:\?v=[\w-]+)?"',r'\1?v=sections4"',page)
 
 
 def section(path):
@@ -79,7 +79,7 @@ def section(path):
     if key=='originals':
         page = page.replace('Search articles...', 'Search Originals')
     page = stamp(page)
-    page = re.sub(r'(js/(?:articles|property-listings|jobs|city)\.js)(?:\?v=[\w-]+)?"',r'\1?v=sections3"',page)
+    page = re.sub(r'(js/(?:articles|property-listings|jobs|city)\.js)(?:\?v=[\w-]+)?"',r'\1?v=sections4"',page)
     page = page.replace('</head>','<link rel="stylesheet" href="/css/sections.css?v=3">\n</head>',1)
     page = re.sub(r'<body\b',f'<body data-section="{key}"',page,count=1)
     path.write_text(page)

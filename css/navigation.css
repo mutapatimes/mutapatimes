@@ -165,8 +165,8 @@ html body:not(.series-page) #topbar .topbar-brand,html body:not(.series-page) #t
 }
 html body .folio #mainNav a {white-space:normal;text-align:center;line-height:1.15;align-content:start}
 @media(max-width:768px) {
- html body #topbar {transform:none;pointer-events:auto;box-shadow:none;height:calc(56px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
- html body {padding-top:calc(56px + env(safe-area-inset-top))}
+ html body #topbar {transform:none;pointer-events:auto;box-shadow:none;height:calc(56px + var(--mt-top,env(safe-area-inset-top,0px)));padding-top:var(--mt-top,env(safe-area-inset-top,0px))}
+ html body {padding-top:calc(56px + var(--mt-top,env(safe-area-inset-top,0px)))}
  html body .folio :is(.title-link,.section-brand) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  html body .section-heading:has(~ .desk-lead)>img {display:none}
 }

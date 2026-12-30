@@ -1,3 +1,18 @@
+/* App builds with contentInset "always" already start the page below the status
+ * bar, yet still report the status bar as a safe area: count it once. */
+(function () {
+  var cap = window.Capacitor;
+  if (!(cap && cap.isNativePlatform && cap.isNativePlatform())) return;
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px)';
+  document.documentElement.appendChild(probe);
+  var top = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+  probe.remove();
+  if (top > 0 && screen.height - window.innerHeight >= top - 2) {
+    document.documentElement.style.setProperty('--mt-top', '0px');
+  }
+})();
+
 function centreTab(bar, tab) {
   var b = bar.getBoundingClientRect(), t = tab.getBoundingClientRect();
   bar.scrollLeft += (t.left + t.width / 2) - (b.left + b.width / 2);
@@ -502,8 +517,8 @@ function centreTab(bar, tab) {
     'html.is-native-app{-webkit-tap-highlight-color:transparent;}' +
     /* keep the sticky topbar (menu / logo / Subscribe) clear of the status
        bar and Dynamic Island in the app: pad it down by the safe-area inset */
-    'html.is-app-like .topbar{height:calc(56px + env(safe-area-inset-top,0px));' +
-    'padding-top:env(safe-area-inset-top,0px);}' +
+    'html.is-app-like .topbar{height:calc(56px + var(--mt-top,env(safe-area-inset-top,0px)));' +
+    'padding-top:var(--mt-top,env(safe-area-inset-top,0px));}' +
     'html.is-native-app nav,html.is-native-app .mt-tabbar,html.is-native-app .nav-drawer,' +
     'html.is-native-app .nav-hamburger,html.is-native-app button{-webkit-touch-callout:none;' +
     '-webkit-user-select:none;user-select:none;}' +
@@ -526,7 +541,7 @@ function centreTab(bar, tab) {
     'html.is-native-app .essential-subscribe,html.is-native-app .atlantic-foot{display:none!important;}' +
     /* pull to refresh */
     '.mt-ptr{position:fixed;top:0;left:50%;z-index:10000;width:36px;height:36px;' +
-    'margin-top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;' +
+    'margin-top:calc(var(--mt-top,env(safe-area-inset-top,0px)) + 8px);display:flex;align-items:center;' +
     'justify-content:center;border-radius:50%;background:rgba(255,255,255,.97);' +
     'box-shadow:0 6px 20px rgba(0,0,0,.18);color:#c41e1e;opacity:0;pointer-events:none;' +
     'transform:translateX(-50%) translateY(0);}' +
@@ -540,7 +555,7 @@ function centreTab(bar, tab) {
     /* offline fallback (app contexts) so a dropped connection never shows a
        blank web view — a clean branded screen with a Retry button instead */
     '.mt-offline{position:fixed;inset:0;z-index:100000;display:none;align-items:center;' +
-    'justify-content:center;padding:24px;padding-top:calc(env(safe-area-inset-top,0px) + 24px);' +
+    'justify-content:center;padding:24px;padding-top:calc(var(--mt-top,env(safe-area-inset-top,0px)) + 24px);' +
     'background:#fafaf7;color:#1a1a1a;font-family:Inter,system-ui,-apple-system,sans-serif;}' +
     '.mt-offline.is-on{display:flex;}' +
     '.mt-offline-card{max-width:340px;text-align:center;}' +

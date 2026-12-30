@@ -42,7 +42,7 @@
       // Clears the iOS status bar/notch when this page loads inside the
       // native app's edge-to-edge WKWebView (viewport-fit=cover). Resolves
       // to 0 in a normal browser, so this is always safe to include.
-      "  padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;}",
+      "  padding-top:var(--mt-top,env(safe-area-inset-top,0px));box-sizing:content-box;}",
       "#mt-ticker .mt-tk-tag{flex:0 0 auto;z-index:2;background:#c41e1e;color:#fff;font-weight:800;",
       "  font-size:.62rem;letter-spacing:0;text-transform:none;padding:0 12px;height:34px;",
       "  display:flex;align-items:center;text-decoration:none;}",
