@@ -28,8 +28,6 @@
 	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves story images to your photo library.</string>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This lets us show more relevant ads, which helps fund our journalism. You can decline and still use the app fully.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
