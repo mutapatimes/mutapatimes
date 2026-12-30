@@ -121,7 +121,7 @@ def city_pages(jobs,schools,stories):
     housing = read('property-listings')
     for path in Path('.').glob('*-news.html'):
         match = re.search(r'data-city-name="([^"]+)"',path.read_text())
-        if not match:
+        if not match or 'class="city-side"' in path.read_text():
             continue
         city = match[1]
         slug = path.stem[:-5]

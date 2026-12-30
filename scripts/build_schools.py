@@ -801,7 +801,7 @@ DETAIL_CSS = """
 body { background: #fffcf7 !important; }
 .sc { --ink:#201c1c; --meta:#575750; --hair:#d8cec4; max-width:1152px; margin:0 auto; padding:28px 20px 72px; color:var(--ink); text-align:left; }
 .sc a { color:inherit; }
-main.sc p.sc-path { margin:0 0 18px; padding:0; font:14px/1.4 Georgia,serif; text-align:left; letter-spacing:0; text-transform:none; }
+.sc p.sc-path { margin:0 0 18px; padding:0; font:14px/1.4 Georgia,serif; text-align:left; letter-spacing:0; text-transform:none; }
 .sc-path a { color:var(--meta); text-decoration:none; }
 .sc-path a:hover { color:var(--ink); text-decoration:underline; }
 .sc-head { max-width:860px; padding:0 0 26px; }
@@ -938,7 +938,8 @@ def render_detail(s):
 </head>
 <body>
 {TOPBAR}
-<main class="sc">
+<main>
+<div class="sc">
   <p class="sc-path"><a href="./">Schools</a></p>
   <header class="sc-head">
     <h1>{name}</h1>
@@ -961,6 +962,7 @@ def render_detail(s):
       <p class="sc-note">Sources: {", ".join(sources)}</p>
     </aside>
   </div>
+</div>
 </main>
 {SITE_FOOTER}
 </body>

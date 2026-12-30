@@ -27,6 +27,8 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
@@ -150,6 +152,19 @@ def render_side(city, other_cities, pfx):
     # Jobs and homes for this city, filled by js/city.js (Zimbabwe data only).
     local = ('<section id="cityJobs" class="city-side-block" hidden></section>'
              '<section id="cityHomes" class="city-side-block" hidden></section>') if not pfx else ""
+    schools = []
+    if not pfx:
+        try:
+            schools = [x for x in json.loads(Path("data/ats-schools.json").read_text())["schools"]
+                       if x.get("city", "").lower() == city["name"].lower()
+                       and Path("schools", x["slug"] + ".html").is_file()]
+        except (OSError, ValueError, KeyError):
+            schools = []
+    school_html = (
+        '<h2>Schools</h2><ul class="city-side-list">'
+        + "".join(f'<li><a href="/schools/{x["slug"]}.html">{esc(x["name"])}</a></li>' for x in schools[:6])
+        + f'</ul><p class="city-side-more"><a href="/schools/?city={quote(city["name"])}">All schools</a></p>'
+    ) if schools else ""
     others = "".join(
         f'<li><a href="{pfx}/{c["slug"]}-news">{esc(c["name"])}</a></li>' for c in other_cities)
     return (
@@ -161,7 +176,7 @@ def render_side(city, other_cities, pfx):
         f'<div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div>'
         f'<div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div>'
         f'</dl>'
-        f'{local}'
+        f'{local}{school_html}'
         f'<h2>Cities</h2><ul class="city-side-list">{others}</ul>'
         f'</aside>'
     )
