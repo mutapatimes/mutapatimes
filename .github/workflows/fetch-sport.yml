@@ -11,7 +11,7 @@ on:
 jobs:
   fetch-sport:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
     steps:
@@ -28,6 +28,10 @@ jobs:
       - name: Check India series against BCCI
         continue-on-error: true
         run: python3 scripts/sport_india.py
+
+      - name: Refresh official CAF press archive
+        continue-on-error: true
+        run: python3 scripts/sport_caf.py
 
       - name: Commit updated sport data
         run: |

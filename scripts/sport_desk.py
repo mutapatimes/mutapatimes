@@ -138,16 +138,16 @@ def tracked(records):
     return out
 
 def hubnav():
-    return '<nav class="mtlinks" aria-label="Sport sections"><a href="/sport">Sport</a>'+''.join(link(k,v[1].replace(' 2027','').replace(' qualifying','')) for k,v in TOURS.items())+link('football','League tables')+link('zimbabweans-abroad','Player watch')+'</nav>'
+    return '<nav class="mtlinks" aria-label="Sport sections"><a href="/sport">Sport</a>'+''.join(link(k,v[1].replace(' 2027','').replace(' qualifying','')) for k,v in TOURS.items())+link('football','League tables')+link('caf','CAF releases')+link('zimbabweans-abroad','Player watch')+'</nav>'
 
 def page(key,title,desc,body):
     slug='/sport'+('/'+key if key else '')
     depth=int(bool(key))
-    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+'/img/sport-desk.png',depth=depth,robots='noindex, follow' if key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
+    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+'/img/sport-desk.png',depth=depth,robots='noindex, follow' if key=="caf" or key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
-    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=1"></head>')
+    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=2"></head>')
     h+='<main class="mtdesk">'+hubnav()+body+'</main>'
-    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-desk.js?v=1"></script>',pfx='',region='zw')
+    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-desk.js?v=2"></script>',pfx='',region='zw')
     (ROOT/(slug[1:]+'.html')).write_text(h)
 
 def group():
@@ -182,6 +182,26 @@ def league(full=False):
             html+='<p>'+link(k,e(club['name'])+' fixtures and results →')+'</p>'
     return html
 
+def caf_links(rows):
+    return '<div class="mtreads">'+''.join(
+        f'<a href="{e(r["url"])}"><small>{e(r["date"])} · CAF</small>{e(r["title"])}</a>'
+        for r in rows)+'</div>'
+
+def caf_archive(rows):
+    years=sorted({r['date'][:4] for r in rows},reverse=True)
+    choices=''.join(f'<option>{year}</option>' for year in years)
+    page('caf','CAF press releases','Search official Confederation of African Football announcements by headline and year.',f"""
+    <h1>CAF press releases</h1>
+    <p>Each headline opens the original statement from the <a href="https://www.cafonline.com/media/press-releases/">Confederation of African Football</a>.</p>
+    <div id="cafcontrols" hidden>
+      <input id="cafterm" aria-label="Search CAF headlines" type="search" placeholder="Search headlines">
+      <select id="cafyear" aria-label="Publication year"><option value="">All years</option>{choices}</select>
+      <button type="button" id="cafreset">Clear</button>
+      <p id="cafcount" role="status"></p>
+    </div>
+    <div id="cafitems">{caf_links(rows)}</div>
+    <button id="cafmore" type="button" hidden>Show more</button>""")
+
 def build():
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
@@ -195,6 +215,10 @@ def build():
     gs=matches()
     calendar(gs)
     arts=news()
+    releases=read(DATA/'caf-press.json')
+    caf_archive(releases)
+    latest='<h2>CAF press releases</h2>'+caf_links(releases[:3])+link('caf','Search all CAF releases →')
+
     actions='<div class="mtactions"><a href="/sport/zimbabwe.ics" download>Add schedule to calendar</a><button type="button" id="mtzone">Show my local time</button></div>'
     recent=lambda sport: '<h2>From the sports pages</h2>'+stories([r for r in arts if r[1]==sport][:6]) if any(r[1]==sport for r in arts) else ''
     future=[g for g in gs if g['start'].astimezone(CAT).date()>=now.date() and not g['result']]
@@ -214,16 +238,19 @@ def build():
     lead+='<h2>Fixtures &amp; results</h2><div class="mtfilters">'+''.join(f'<button data-filter="{k}" aria-pressed="{str(not k).lower()}">{n}</button>' for k,n in [('', 'All dates'),(INDIA,'India series'),(RWC,'Rugby World Cup'),(CWC,'Cricket World Cup')])+'</div>'
     lead+='<div id="mtschedule">'+''.join(f'<div data-tour="{g["tour"]}">{panel([g])}</div>' for g in gs)+'</div><p>Schedules from the BCCI, ICC and Rugby World Cup. Calendar entries without a confirmed start time are all-day reminders.</p>'
     lead+='<div class="mtsplit"><div>'+league()+'</div><div><h2>Zimbabweans abroad</h2>'+link('zimbabweans-abroad','Follow player coverage →')+stories([r for r in arts if any(n.lower() in r[2].lower() for group in PLAYERS.values() for n in group)][:3])+'</div></div>'
+    lead+=latest
     lead+='<h2>From our archive</h2><a class="mtarchive" href="/articles/2026-08-20-spaniard-catala-warriors-ten-year-promise.html"><img loading="lazy" src="/img/uploads/catala-warriors-jersey.jpg" alt="Catalá with the Warriors jersey">Spaniard Catalá handed the Warriors, and a ten-year promise</a>'
     lead+='<h2>More from the sports pages</h2>'+stories(arts[3:12])
     page('', 'Zimbabwe sport, fixtures and results','Follow Zimbabwe cricket, rugby and football with World Cup calendars, Warriors qualifying results, league tables and player news.',lead)
-    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.','<h1>Football</h1>'+link(CAF,'Warriors · AFCON group table →')+league(full=True)+recent('Football'))
+    page('football','Football in Zimbabwe','Castle Lager PSL table and football coverage from Zimbabwe.','<h1>Football</h1>'+link(CAF,'Warriors · AFCON group table →')+league(full=True)+latest+recent('Football'))
     page('zimbabweans-abroad','Zimbabweans abroad and player news','Track coverage of Zimbabwean cricketers, footballers and rugby players.','<h1>Player watch</h1>'+tracked(arts))
     for k,(sport,name,desc,url) in TOURS.items():
         batch=[g for g in gs if g['tour']==k]
         html=f'<h1>{name}</h1><p class="mtintro">{desc}</p>'
         if batch:html+=actions+panel(batch)
-        if k==CAF:html+=group()
+        if k==CAF:
+            relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
+            html+=group()+'<h2>CAF announcements</h2>'+caf_links(relevant[:3])+link('caf','Search all CAF releases →')
         if k==RWC:html+='<h2>Watching from Zimbabwe</h2><p>Adelaide changes its clocks between the Wales and England games. The opening match starts at 04:45 in Harare. England kick off against the Sables at 11:45. Townsville stays on Queensland time, putting the Tonga match at 12:15 in Zimbabwe.</p>'
         if k==INDIA:html+=f'<h2>Zimbabwe’s ODI squad</h2><p>Sikandar Raza (captain), Brian Bennett, Ryan Burl, Ben Curran, Brad Evans, Innocent Kaia, Wessly Madhevere, Tadiwanashe Marumani, Wellington Masakadza, Ernest Masuku, Blessing Muzarabani, Antum Naqvi, Newman Nyamhuri, Brendan Taylor and Tafadzwa Tsiga.</p><p><a href="{SQUAD}">ICC squad announcement</a></p>'
         if k==CWC:html+='<h2>Following Zimbabwe across three cities</h2><p>Bulawayo hosts the first two games only two days apart. The team moves to Harare for Australia and Pakistan before the group finale in Victoria Falls.</p>'+''.join(f'<p><a href="/articles/2026-06-02-where-to-stay-in-{city.lower().replace(" ","-")}.html">Where to stay in {city} →</a></p>' for city in ['Bulawayo','Harare','Victoria Falls'])+'<p><a href="/flights/">Compare routes to Zimbabwe</a></p>'

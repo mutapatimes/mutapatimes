@@ -46,3 +46,28 @@
     $('mtsearch').oninput();
   }
 })();
+
+(() => {
+  const byId = id => document.getElementById('caf'+id);
+  if (!byId('items')) return;
+  const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const entries = Array.from(byId('items').querySelectorAll('a'), a =>
+    ({a, year:a.firstElementChild.textContent.slice(0,4), title:normal(a.textContent)}));
+  function show(limit=24) {
+    const terms=normal(byId('term').value.trim()).split(/\s+/);
+    const year=byId('year').value;
+    let total=0;
+    for(const item of entries) {
+      const match=(!year || item.year===year) && terms.every(t=>item.title.includes(t));
+      if(match) total++;
+      item.a.hidden=!match || total>limit;
+    }
+    byId('count').textContent=total ? 'Showing '+Math.min(limit,total)+' of '+total : 'No releases found. Try another year or keyword.';
+    byId('more').hidden=total<=limit;
+    byId('more').onclick=()=>show(limit+24);
+  }
+  byId('reset').onclick=()=>{byId('term').value=byId('year').value='';show();};
+  byId('term').oninput=byId('year').onchange=()=>show();
+  byId('controls').hidden=false;
+  show();
+})();

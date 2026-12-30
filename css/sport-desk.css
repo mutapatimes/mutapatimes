@@ -53,3 +53,7 @@
 }
 .mtdesk .mtlinks{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;gap:18px;scrollbar-width:thin}
 .mtdesk .mtlinks a{padding:4px 0;letter-spacing:0;flex-shrink:0}
+#cafcontrols input,#cafcontrols select{font:inherit;font-size:16px;background:transparent;color:inherit;border:1px solid currentColor;padding:10px;max-width:100%;margin:4px 6px 4px 0}
+#cafcontrols input{width:min(420px,100%)}
+#cafitems a[hidden],#cafmore[hidden]{display:none}
+#cafmore{margin:24px auto}
