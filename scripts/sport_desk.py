@@ -217,7 +217,7 @@ def hubnav():
 def page(key,title,desc,body,og=None):
     slug='/sport'+('/'+key if key else '')
     depth=int(bool(key))
-    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" or key.endswith(tuple(g[1][:5] for g in GAMES)) else 'index, follow',pfx='')
+    h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
     h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=5"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
@@ -278,7 +278,7 @@ def caf_archive(rows):
 def build():
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
-    for slug in [*TOURS,'football','zimbabweans-abroad']:
+    for slug in [*TOURS,'football','zimbabweans-abroad',*(g['key'] for g in matches())]:
         loc=BASE_URL+'/sport/'+slug
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'  <url><loc>{loc}</loc></url>\n</urlset>')
