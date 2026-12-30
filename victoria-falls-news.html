@@ -172,20 +172,12 @@
       <h1 class="page-hero-headline">Victoria Falls</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Victoria Falls weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Victoria Falls is Zimbabwe&#x27;s premier tourist town and home to the Victoria Falls Stock Exchange (VFEX).</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -210,7 +202,7 @@
     </div>
 
     <div class="city-articles" id="cityArticles">
-<article class="city-article city-article--pinned"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="/img/flights/london-to-victoria-falls.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-victoria-falls.html">Where to Stay in Victoria Falls: The Best Hotels and Lodges in 2026</a></h3>  <p class="city-article-summary">A guide to where to stay in Victoria Falls, from the historic</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
+<article class="city-article city-article--pinned"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-victoria-falls.html">Where to Stay in Victoria Falls: The Best Hotels and Lodges in 2026</a></h3>  <p class="city-article-summary">A guide to where to stay in Victoria Falls, from the historic</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.bulawayo24.com/articles/victoria%29falls_bulawayo_detour_highway.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://bulawayo24.com/index-id-news-sc-national-byo-268513.html">Poor roads threaten Victoria Falls domestic tourism growth</a></h3><p class="city-article-summary">DOMESTIC tourism at the Victoria Falls Rainforest recorded an 8,4 percent increase in visitors during Christmas, but deteriorating road infrastructure threatens...</p><p class="city-article-meta"><time>December 28, 2026</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.heraldonline.co.zw/go-rural-for-talent-says-hwange-former-striker-mbesuma/">Go rural for talent, says Hwange former striker Mbesuma</a></h3><p class="city-article-summary">Lovemore Dube FORMER Hwange striker Vusa “Mbesuma” Ndlovu believes the club’s long-term survival in the Zimbabwe Premiership depends on tapping into…</p><p class="city-article-meta"><time>December 25, 2026</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-12-14-metals-one-set-to-make-history-with-first-vfex-listing-witho.html">Metals One set to make history with first VFEX listing without Zimbabwe assets</a></h3><p class="city-article-summary">Business Reporter BRITISH-listed mining and metals company Metals One Plc is seeking a secondary listing on the Victoria Falls Stock Exchange (VFEX),…</p><p class="city-article-meta"><time>December 14, 2026</time></p></div></article>
@@ -275,16 +267,9 @@
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://thezimbabwemail.com/wp-content/uploads/2026/08/Old-Mutual-Return-Gives-VFEX-Major-Liquidity-Boost.jpeg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-08-07-old-mutual-return-gives-vfex-major-liquidity-boost-as-zimbab.html">Old Mutual return Gives VFEX major liquidity boost as Zimbabwe deepens dollar capital markets</a></h3><p class="city-article-summary">VICTORIA FALLS — The return of Old Mutual Limited to active trading in Zimbabwe through the Victoria Falls Stock Exchange (VFEX) is expected to inject greater liquidity and institutional depth into the country’s capital markets, while stren</p><p class="city-article-meta"><time>August 7, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other Zimbabwe cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/harare-news">Harare news</a></li>
-<li><a href="/bulawayo-news">Bulawayo news</a></li>
-<li><a href="/mutare-news">Mutare news</a></li>
-<li><a href="/gweru-news">Gweru news</a></li>
-<li><a href="/masvingo-news">Masvingo news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Victoria Falls"><img class="city-side-pic" src="/img/flights/london-to-victoria-falls.jpg" alt="Victoria Falls" loading="lazy" decoding="async"><h2>Victoria Falls</h2><dl class="city-facts"><div><dt>Province</dt><dd>Matabeleland North</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/harare-news">Harare</a></li><li><a href="/bulawayo-news">Bulawayo</a></li><li><a href="/mutare-news">Mutare</a></li><li><a href="/gweru-news">Gweru</a></li><li><a href="/masvingo-news">Masvingo</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -298,7 +283,7 @@
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
 <script defer src="/js/sponsors.js"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script defer src="/js/harare-hotels.js?v=8f17d505"></script>
 <script>
 if ('serviceWorker' in navigator) {

@@ -158,20 +158,12 @@
       <h1 class="page-hero-headline">Gqeberha</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Gqeberha weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Gqeberha, formerly Port Elizabeth, is the industrial and automotive hub of the Eastern Cape and a key deep-water port.</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -258,15 +250,9 @@
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://techcentral.co.za/wp-content/uploads/2024/06/peugeot-landtrek-1500-800.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/za/articles/2026-07-01-stellantis-reworks-gqeberha-plant-plans-as-market-shifts.html">Stellantis reworks Gqeberha plant plans as market shifts</a></h3><p class="city-article-summary">Stellantis MD Mike Whitfield insists the greenfield project is merely on hold, not abandoned, amid market upheaval.</p><p class="city-article-meta"><time>July 1, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other South Africa cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/za/johannesburg-news">Johannesburg news</a></li>
-<li><a href="/za/cape-town-news">Cape Town news</a></li>
-<li><a href="/za/durban-news">Durban news</a></li>
-<li><a href="/za/pretoria-news">Pretoria news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Gqeberha"><h2>Gqeberha</h2><dl class="city-facts"><div><dt>Province</dt><dd>Eastern Cape</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/za/johannesburg-news">Johannesburg</a></li><li><a href="/za/cape-town-news">Cape Town</a></li><li><a href="/za/durban-news">Durban</a></li><li><a href="/za/pretoria-news">Pretoria</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -280,7 +266,7 @@
 <script defer src="/js/region.js?v=ec2db694"></script>
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() { navigator.serviceWorker.register('/sw.js'); });

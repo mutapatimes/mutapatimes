@@ -42,37 +42,30 @@
     71: ['Light snow', '🌨'], 73: ['Snow', '🌨'], 75: ['Heavy snow', '🌨'],
     80: ['Rain showers', '🌧'], 81: ['Heavy rain showers', '⛈'],
     82: ['Violent rain showers', '⛈'],
-    95: ['Thunderstorm', '⛈'], 96: ['Storm + hail', '⛈'], 99: ['Storm + hail', '⛈'],
+    95: ['Thunderstorm', '⛈'], 96: ['Storm with hail', '⛈'], 99: ['Storm with hail', '⛈'],
   };
 
-  function paintWeather(data, cityName) {
-    var temp = document.getElementById('cityWxTemp');
-    var desc = document.getElementById('cityWxDesc');
-    var extra = document.getElementById('cityWxExtra');
-    if (!temp || !desc) return;
+  function paintWeather(data) {
     var cur = data.current || data.current_weather;
     var d = data.daily || {};
-    if (!cur) {
-      var box = document.getElementById('cityWeather');
-      if (box) box.hidden = true;
-      return;
+    if (!cur) return;
+    function put(id, text) {
+      var n = document.getElementById(id);
+      if (!n || !text) return;
+      n.textContent = text;
+      n.parentNode.hidden = false;
     }
     var code = cur.weather_code != null ? cur.weather_code : cur.weathercode;
-    var info = WX_CODE[code] || ['Conditions', '·'];
-    temp.textContent = Math.round(cur.temperature_2m != null ? cur.temperature_2m : cur.temperature) + '°';
-    desc.textContent = info[0];
-    var bits = [];
+    var info = WX_CODE[code];
+    var t = Math.round(cur.temperature_2m != null ? cur.temperature_2m : cur.temperature) + '°';
+    put('cityWxNow', info ? t + ' · ' + info[0] : t);
     if (d.temperature_2m_max && d.temperature_2m_min) {
-      bits.push('High ' + Math.round(d.temperature_2m_max[0]) +
-                '° · Low ' + Math.round(d.temperature_2m_min[0]) + '°');
+      put('cityWxRange', Math.round(d.temperature_2m_max[0]) + '° / ' + Math.round(d.temperature_2m_min[0]) + '°');
     }
     if (d.precipitation_probability_max && d.precipitation_probability_max[0] != null) {
-      bits.push(d.precipitation_probability_max[0] + '% chance of rain');
+      put('cityWxRain', d.precipitation_probability_max[0] + '%');
     }
-    if (cur.wind_speed_10m != null) {
-      bits.push(Math.round(cur.wind_speed_10m) + ' km/h wind');
-    }
-    extra.textContent = bits.join(' · ');
+    if (cur.wind_speed_10m != null) put('cityWxWind', Math.round(cur.wind_speed_10m) + ' km/h');
   }
 
   function loadWeather() {
@@ -91,10 +84,9 @@
     fetch(url, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (d && d.current) paintWeather(d, name);
-        else document.getElementById('cityWeather').hidden = true;
+        if (d && d.current) paintWeather(d);
       })
-      .catch(function () { document.getElementById('cityWeather').hidden = true; });
+      .catch(function () {});
   }
 
   // ── Article list refresh ────────────────────────────────────────

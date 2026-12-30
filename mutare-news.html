@@ -172,20 +172,12 @@
       <h1 class="page-hero-headline">Mutare</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Mutare weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Mutare is the largest city in eastern Zimbabwe, the gateway to the Eastern Highlands and the headquarters of major agribusiness and tea-growing operations.</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -275,16 +267,9 @@
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-04-09-winter-wheat-cropping-preps-gather-momentum.html">Winter wheat cropping preps gather momentum</a></h3><p class="city-article-summary">Lovemore Kadzura Post Reporter MANICALAND is intensifying preparations for the upcoming winter cropping season as the summer harvest nears completion in all districts, with farmers having begun land preparation, irrigation&amp;#8230;The post Wi</p><p class="city-article-meta"><time>April 9, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other Zimbabwe cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/harare-news">Harare news</a></li>
-<li><a href="/bulawayo-news">Bulawayo news</a></li>
-<li><a href="/gweru-news">Gweru news</a></li>
-<li><a href="/masvingo-news">Masvingo news</a></li>
-<li><a href="/victoria-falls-news">Victoria Falls news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Mutare"><h2>Mutare</h2><dl class="city-facts"><div><dt>Province</dt><dd>Manicaland</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/harare-news">Harare</a></li><li><a href="/bulawayo-news">Bulawayo</a></li><li><a href="/gweru-news">Gweru</a></li><li><a href="/masvingo-news">Masvingo</a></li><li><a href="/victoria-falls-news">Victoria Falls</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -298,7 +283,7 @@
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
 <script defer src="/js/sponsors.js"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script defer src="/js/harare-hotels.js?v=8f17d505"></script>
 <script>
 if ('serviceWorker' in navigator) {

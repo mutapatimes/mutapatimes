@@ -109,7 +109,7 @@ def stay_slug(city_slug):
     return f"{STAY_DATE}-where-to-stay-in-{city_slug}"
 
 
-def render_pinned_stay(a, pfx=""):
+def render_pinned_stay(a, pfx="", photo=True):
     """A pinned 'Where to stay' guide row at the top of the city feed."""
     slug = a["slug"]
     title = a["title"]
@@ -117,7 +117,7 @@ def render_pinned_stay(a, pfx=""):
     href = a["source_url"] if a.get("outbound") else f"{pfx}/articles/{slug}.html"
     summary_block = f'  <p class="city-article-summary">{esc(summary)}</p>' if summary else ""
     return (
-        f'<article class="city-article city-article--pinned">{city_photo(a)}<div class="city-article-body">'
+        f'<article class="city-article city-article--pinned">{city_photo(a) if photo else ""}<div class="city-article-body">'
         f'<span class="city-article-cat">Where to stay</span>'
         f'<h3 class="city-article-title"><a href="{esc(href)}">{esc(title)}</a></h3>'
         f'{summary_block}'
@@ -125,6 +125,42 @@ def render_pinned_stay(a, pfx=""):
         f'</div></article>'
     )
 
+
+
+# Right-hand column facts: province only where it is certain.
+PROVINCES = {
+    "harare": "Harare", "bulawayo": "Bulawayo", "mutare": "Manicaland",
+    "gweru": "Midlands", "masvingo": "Masvingo", "victoria-falls": "Matabeleland North",
+    "johannesburg": "Gauteng", "pretoria": "Gauteng", "cape-town": "Western Cape",
+    "durban": "KwaZulu-Natal", "gqeberha": "Eastern Cape",
+}
+CITY_PHOTOS = {
+    "harare": ("/img/harare-palms.jpg", "Palm trees in Harare"),
+    "bulawayo": ("/img/flights/_bulawayo-cbd.jpg", "Central Bulawayo"),
+    "victoria-falls": ("/img/flights/london-to-victoria-falls.jpg", "Victoria Falls"),
+}
+
+
+def render_side(city, other_cities, pfx):
+    photo = CITY_PHOTOS.get(city["slug"]) if not pfx else None
+    pic = (f'<img class="city-side-pic" src="{photo[0]}" alt="{esc(photo[1])}" '
+           f'loading="lazy" decoding="async">') if photo else ""
+    prov = PROVINCES.get(city["slug"])
+    prov_row = f'<div><dt>Province</dt><dd>{esc(prov)}</dd></div>' if prov else ""
+    others = "".join(
+        f'<li><a href="{pfx}/{c["slug"]}-news">{esc(c["name"])}</a></li>' for c in other_cities)
+    return (
+        f'<aside class="city-side" aria-label="{esc(city["name"])}">{pic}'
+        f'<h2>{esc(city["name"])}</h2>'
+        f'<dl class="city-facts">{prov_row}'
+        f'<div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div>'
+        f'<div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div>'
+        f'<div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div>'
+        f'<div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div>'
+        f'</dl>'
+        f'<h2>Cities</h2><ul class="city-side-list">{others}</ul>'
+        f'</aside>'
+    )
 
 
 def plain_context(text):
@@ -245,7 +281,9 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 
     rows = "\n".join(row_list)
     if stay_article:
-        rows = render_pinned_stay(stay_article, pfx) + "\n" + rows
+        side_pic = CITY_PHOTOS.get(city["slug"]) if not pfx else None
+        same = bool(side_pic) and stay_article.get("image") == side_pic[0]
+        rows = render_pinned_stay(stay_article, pfx, photo=not same) + "\n" + rows
     if not row_list:
         rows = '<p class="loading-msg">Fresh coverage will appear here as news comes in.</p>'
 
@@ -253,6 +291,8 @@ def build_page(city, all_articles, other_cities, meta, pfx):
         f'<script type="application/ld+json">{json.dumps(s)}</script>'
         for s in build_schema(city, articles, meta, pfx)
     )
+
+    side = render_side(city, other_cities, pfx)
 
     related = "\n".join(
         f'<li><a href="{pfx}/{c["slug"]}-news">{esc(c["name"])} news</a></li>'
@@ -445,20 +485,12 @@ def build_page(city, all_articles, other_cities, meta, pfx):
       <h1 class="page-hero-headline">{esc(city['name'])}</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="{esc(city['name'])} weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>{esc(plain_context(city['context']))}</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -486,12 +518,9 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 {rows}
     </div>
 {hotels_rail}
-    <aside class="city-related" aria-label="Other {country} cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-{related}
-      </ul>
-    </aside>
+    </div>
+    {side}
+    </div>
 
   </main>
 
@@ -504,7 +533,7 @@ def build_page(city, all_articles, other_cities, meta, pfx):
 <script defer src="/js/vendor/modernizr-3.8.0.min.js"></script>
 {region_js}<script defer src="/js/stories.js"></script>
 <script defer src="/js/nav.js"></script>
-{sponsors_script}<script defer src="/js/city.js?v=rows2"></script>
+{sponsors_script}<script defer src="/js/city.js?v=side1"></script>
 {hotels_script}<script>
 if ('serviceWorker' in navigator) {{
   window.addEventListener('load', function() {{ navigator.serviceWorker.register('/sw.js'); }});

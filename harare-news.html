@@ -172,20 +172,12 @@
       <h1 class="page-hero-headline">Harare</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Harare weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Harare is the capital and largest city of Zimbabwe, headquarters of the Reserve Bank of Zimbabwe, the Zimbabwe Stock Exchange, every major bank and most listed industrial groups.</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -210,7 +202,7 @@
     </div>
 
     <div class="city-articles" id="cityArticles">
-<article class="city-article city-article--pinned"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="/img/harare-palms.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-harare.html">Where to Stay in Harare: The Best Hotels and Neighbourhoods in 2026</a></h3>  <p class="city-article-summary">A neighbourhood-by-neighbourhood guide to where to stay in Harare,</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
+<article class="city-article city-article--pinned"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-harare.html">Where to Stay in Harare: The Best Hotels and Neighbourhoods in 2026</a></h3>  <p class="city-article-summary">A neighbourhood-by-neighbourhood guide to where to stay in Harare,</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.zimbabwesituation.com/news/gold-lithium-drive-us119billion-mining-haul/">Gold, lithium drive US$11,9billion mining haul - Zimbabwe Situation</a></h3><p class="city-article-summary">Kudakwashe Mugari, Harare Bureau ZIMBABWE’S mining sector delivered a defining performance in 2026, demonstrating resilience and setting the industry on a growth path despite volatile global commodity prices. Permanent Secretary in the Mini</p><p class="city-article-meta"><time>December 29, 2026</time></p></div></article>
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://iharare.com/wp-content/uploads/2025/07/CT-water.jpg.webp" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://iharare.com/harare-faces-fresh-water-cuts-as-morton-jaffray-plant-shuts-down-for-zesa-works/">Harare faces fresh water cuts as Morton Jaffray plant shuts down for ZESA works</a></h3><p class="city-article-summary">Harare residents must prepare for another interruption to their water supplies following a scheduled shutdown of major pumping facilities. The City of Harare will temporarily close Morton Jaffray Water Treatment Plant and Warren Pump Statio</p><p class="city-article-meta"><time>December 28, 2026</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.thestar.com.my/news/world/2026/12/29/zimbabwe039s-trade-deficit-widens-further-in-november-as-export-falls">Zimbabwe&#x27;s trade deficit widens further in November as export falls</a></h3><p class="city-article-summary">HARARE, Dec. 28 (Xinhua) -- Zimbabwe&#x27;s trade deficit widened to 554.3 million U.S. dollars in November 2026, up from 205.1 million dollars in October, as exports declined, the Zimbabwe National Statistics Agency (ZIMSTAT) said on Monday.</p><p class="city-article-meta"><time>December 28, 2026</time></p></div></article>
@@ -275,16 +267,9 @@
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-10-28-the-terrace-moves-into-the-pocket.html">The terrace moves into the pocket</a></h3><p class="city-article-summary">Across Harare and Lagos, the football fan with a phone is no longer content only to watch and argue. Increasingly, supporters measure, compare and compete, and that changes what it means to follow a team. The terrace moves into the pocket F</p><p class="city-article-meta"><time>October 28, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other Zimbabwe cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/bulawayo-news">Bulawayo news</a></li>
-<li><a href="/mutare-news">Mutare news</a></li>
-<li><a href="/gweru-news">Gweru news</a></li>
-<li><a href="/masvingo-news">Masvingo news</a></li>
-<li><a href="/victoria-falls-news">Victoria Falls news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Harare"><img class="city-side-pic" src="/img/harare-palms.jpg" alt="Palm trees in Harare" loading="lazy" decoding="async"><h2>Harare</h2><dl class="city-facts"><div><dt>Province</dt><dd>Harare</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/bulawayo-news">Bulawayo</a></li><li><a href="/mutare-news">Mutare</a></li><li><a href="/gweru-news">Gweru</a></li><li><a href="/masvingo-news">Masvingo</a></li><li><a href="/victoria-falls-news">Victoria Falls</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -298,7 +283,7 @@
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
 <script defer src="/js/sponsors.js"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script defer src="/js/harare-hotels.js?v=8f17d505"></script>
 <script>
 if ('serviceWorker' in navigator) {

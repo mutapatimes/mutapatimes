@@ -172,20 +172,12 @@
       <h1 class="page-hero-headline">Bulawayo</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Bulawayo weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Bulawayo is Zimbabwe&#x27;s second city, the historic capital of Matabeleland and the country&#x27;s industrial heartland.</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -210,7 +202,7 @@
     </div>
 
     <div class="city-articles" id="cityArticles">
-<article class="city-article city-article--pinned"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="/img/flights/_bulawayo-cbd.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-bulawayo.html">Where to Stay in Bulawayo: The Best Hotels and Guest Houses in 2026</a></h3>  <p class="city-article-summary">A guide to where to stay in Bulawayo, from the grand old hotels of</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
+<article class="city-article city-article--pinned"><div class="city-article-body"><span class="city-article-cat">Where to stay</span><h3 class="city-article-title"><a href="/articles/2026-06-02-where-to-stay-in-bulawayo.html">Where to Stay in Bulawayo: The Best Hotels and Guest Houses in 2026</a></h3>  <p class="city-article-summary">A guide to where to stay in Bulawayo, from the grand old hotels of</p><p class="city-article-meta"><time>Tendai Kuwanda</time></p></div></article>
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://newzimlive.s3.eu-west-2.amazonaws.com/wp-content/uploads/2026/12/30040422/joshua-nkomo-airport-scaled.jpg" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.newzimbabwe.com/danish-nationals-denied-entry-into-zimbabwe-over-security-concerns/">Danish nationals denied entry into Zimbabwe over security concerns - NewZimbabwe</a></h3><p class="city-article-summary">Two Danish nationals have been denied entry into Zimbabwe after immigration officials reportedly labelled them “persons of security concern”. Ulrikke Trampedach and Emma-Luna Lowe Jensen were stopped at Joshua Mqabuko Nkomo International Ai</p><p class="city-article-meta"><time>December 30, 2026</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.zimbabwesituation.com/news/bulawayo-city-council-proposes-us405k-boost-for-ingwebu/">BULAWAYO City Council proposes US$405k boost for Ingwebu</a></h3><p class="city-article-summary">Vusumuzi Dube, Deputy Radar Editor BULAWAYO City Council has recommended a US$405 000 working capital facility for its brewing subsidiary, Ingwebu Breweries, in a move aimed at sustaining production, maximising the benefits of a major retoo</p><p class="city-article-meta"><time>December 27, 2026</time></p></div></article>
 <article class="city-article"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="https://www.zimbabwesituation.com/news/busy-day-in-bulawayo-as-last-minute-christmas-rush-grips-city/">Busy day in Bulawayo as last-minute Christmas rush grips city</a></h3><p class="city-article-summary">Raymond Jaravaza and Gibson Mhaka Zimpapers Reporters BULAWAYO was a hive of activity yesterday as shoppers scrambled for last-minute Christmas purchases while scores of travellers thronged bus termini to catch transport to their rural home</p><p class="city-article-meta"><time>December 26, 2026</time></p></div></article>
@@ -275,16 +267,9 @@
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.bulawayo24.com/articles/bulawayo24.png" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-09-20-bulawayo-residents-resist-cio-sponsored-tour-to-force-geo-po.html">Bulawayo residents resist CIO-sponsored tour to force Geo Pomona</a></h3><p class="city-article-summary">The Zimbabwe National Organisation of Associations and Residents Trust (ZNOART), an alleged CIO-sponsored organisation, is seeking to conduct a tour of Bulawayo&#x27;s Richmond Landfill, popularly known as...</p><p class="city-article-meta"><time>September 20, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other Zimbabwe cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/harare-news">Harare news</a></li>
-<li><a href="/mutare-news">Mutare news</a></li>
-<li><a href="/gweru-news">Gweru news</a></li>
-<li><a href="/masvingo-news">Masvingo news</a></li>
-<li><a href="/victoria-falls-news">Victoria Falls news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Bulawayo"><img class="city-side-pic" src="/img/flights/_bulawayo-cbd.jpg" alt="Central Bulawayo" loading="lazy" decoding="async"><h2>Bulawayo</h2><dl class="city-facts"><div><dt>Province</dt><dd>Bulawayo</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/harare-news">Harare</a></li><li><a href="/mutare-news">Mutare</a></li><li><a href="/gweru-news">Gweru</a></li><li><a href="/masvingo-news">Masvingo</a></li><li><a href="/victoria-falls-news">Victoria Falls</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -298,7 +283,7 @@
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
 <script defer src="/js/sponsors.js"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script defer src="/js/harare-hotels.js?v=8f17d505"></script>
 <script>
 if ('serviceWorker' in navigator) {

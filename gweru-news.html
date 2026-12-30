@@ -172,20 +172,12 @@
       <h1 class="page-hero-headline">Gweru</h1>
     </header>
 
-    <!-- Weather card — populated by /js/city.js on load -->
-    <section class="city-weather" id="cityWeather" aria-label="Gweru weather">
-      <div class="city-weather-inner">
-        <div class="city-weather-temp" id="cityWxTemp">—°</div>
-        <div class="city-weather-desc" id="cityWxDesc"></div>
-        <div class="city-weather-extra" id="cityWxExtra"></div>
-      </div>
-    </section>
-
-    <!-- SEO-anchor copy -->
     <section class="city-context">
       <p>Gweru is the capital of the Midlands province, a key industrial, education and military town in central Zimbabwe.</p>
     </section>
 
+    <div class="city-cols">
+    <div class="city-main">
     <h2 class="city-section-heading">Latest</h2>
 
     <!-- Search across this city's coverage — wired in js/city.js -->
@@ -273,16 +265,9 @@
 <article class="city-article"><img class="archive-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.bulawayo24.com/articles/bulawayo24.png" alt="" onerror="this.remove()"><div class="city-article-body"><span class="city-article-cat">Business</span><h3 class="city-article-title"><a href="/articles/2026-02-27-rituals-gone-wrong-as-2-drown.html">Rituals gone wrong as 2 drown</a></h3><p class="city-article-summary">Tragedy struck at Clydesdale Dam on February 24, 2025, when two men drowned while participating in traditional rituals, authorities confirmed.Midlands provincial police spokesperson, Inspector Emmanue...</p><p class="city-article-meta"><time>February 27, 2026</time></p></div></article>
     </div>
 
-    <aside class="city-related" aria-label="Other Zimbabwe cities">
-      <h2 class="city-section-heading">Cities</h2>
-      <ul class="city-related-list">
-<li><a href="/harare-news">Harare news</a></li>
-<li><a href="/bulawayo-news">Bulawayo news</a></li>
-<li><a href="/mutare-news">Mutare news</a></li>
-<li><a href="/masvingo-news">Masvingo news</a></li>
-<li><a href="/victoria-falls-news">Victoria Falls news</a></li>
-      </ul>
-    </aside>
+    </div>
+    <aside class="city-side" aria-label="Gweru"><h2>Gweru</h2><dl class="city-facts"><div><dt>Province</dt><dd>Midlands</dd></div><div class="city-wx" id="cityWeather" hidden><dt>Now</dt><dd id="cityWxNow"></dd></div><div class="city-wx" hidden><dt>High / low</dt><dd id="cityWxRange"></dd></div><div class="city-wx" hidden><dt>Rain</dt><dd id="cityWxRain"></dd></div><div class="city-wx" hidden><dt>Wind</dt><dd id="cityWxWind"></dd></div></dl><h2>Cities</h2><ul class="city-side-list"><li><a href="/harare-news">Harare</a></li><li><a href="/bulawayo-news">Bulawayo</a></li><li><a href="/mutare-news">Mutare</a></li><li><a href="/masvingo-news">Masvingo</a></li><li><a href="/victoria-falls-news">Victoria Falls</a></li></ul></aside>
+    </div>
 
   </main>
 
@@ -296,7 +281,7 @@
 <script defer src="/js/stories.js?v=33bd3b87"></script>
 <script defer src="/js/nav.js?v=75bb139c"></script>
 <script defer src="/js/sponsors.js"></script>
-<script defer src="/js/city.js?v=rows2"></script>
+<script defer src="/js/city.js?v=side1"></script>
 <script defer src="/js/harare-hotels.js?v=8f17d505"></script>
 <script>
 if ('serviceWorker' in navigator) {
