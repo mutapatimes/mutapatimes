@@ -22,6 +22,8 @@ ICC = 'https://www.icc-cricket.com/media-releases/fixture-schedule-announced-for
 SQUAD = 'https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/zimbabwe-name-squad-for-odi-series-in-india'
 RUGBY = 'https://experiences.rugbyworldcup.com/rwc2027/hospitality-packages/browse-by-team/zimbabwe'
 AFRICA = 'https://www.afrofootball.com/stage/africa-cup-2027-qualifiers-group-e.html'
+SQUAD_INDIA = ['Sikandar Raza','Brian Bennett','Ryan Burl','Ben Curran','Brad Evans','Innocent Kaia','Wessly Madhevere','Tadiwanashe Marumani','Wellington Masakadza','Ernest Masuku','Blessing Muzarabani','Antum Naqvi','Newman Nyamhuri','Brendan Taylor','Tafadzwa Tsiga']
+CRIC_ALIAS = {'Wessly Madhevere':'Wesley Madhevere'}
 TOURS = {
     INDIA: ('Cricket', 'Zimbabwe in India', 'Raza’s men play three one-day internationals in seven days. Eden Gardens opens the series before the teams travel to Hyderabad and Mumbai.', BCCI),
     CWC: ('Cricket', 'Cricket World Cup 2027', 'Zimbabwe’s five group matches take the Chevrons from Bulawayo to Harare and on to Victoria Falls, where they meet India on 24 October.', ICC),
@@ -293,7 +295,7 @@ def tracked(records):
     return out
 
 def hubnav():
-    return '<nav class="mt-secondary mtlinks" aria-label="In this section">'+''.join(link(k,v[1].replace(' 2027','').replace(' qualifying','')) for k,v in TOURS.items())+link('football','League tables')+link('caf','CAF releases')+link('zimbabweans-abroad','Players abroad')+link('castle-lager-psl','PSL')+'</nav>'
+    return '<nav class="mt-secondary mtlinks" aria-label="In this section">'+''.join(link(k,v[1].replace(' 2027','').replace(' qualifying','')) for k,v in TOURS.items())+link('football','League tables')+link('caf','CAF releases')+link('zimbabweans-abroad','Players abroad')+link('castle-lager-psl','PSL')+link('cricket','Cricket records')+'</nav>'
 
 TICKER=[]
 
@@ -322,11 +324,11 @@ def page(key,title,desc,body,og=None):
     depth=key.count('/')+1 if key else 0
     h=page_head(title+' | The Mutapa Times',desc,BASE_URL+slug,'website',BASE_URL+(f'/img/sport/{og}-1800.jpg' if og else '/img/sport-desk.png'),depth=depth,robots='noindex, follow' if key=="caf" else 'index, follow',pfx='')
     h+=page_nav(active='sport',depth=depth,pfx='',region='zw')
-    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=7"></head>')
+    h=h.replace('</head>','<link rel="stylesheet" href="/css/sport-desk.css?v=8"></head>')
     h+=hubnav()+'<main class="desk mtdesk">'+body+'</main>'
     if TICKER:
         h+='<script>window.MT_SPORT_TICKER='+json.dumps(TICKER,ensure_ascii=False).replace('</','<\\/')+'</script>'
-    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-clock.js?v=2"></script><script defer src="/js/sport-desk.js?v=4"></script>',pfx='',region='zw')
+    h+=page_footer(depth=depth,extra_scripts='<script defer src="/js/sport-clock.js?v=3"></script><script defer src="/js/sport-desk.js?v=5"></script>',pfx='',region='zw')
     path=ROOT/(slug[1:]+'.html')
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(h)
@@ -659,6 +661,248 @@ def caf_archive(rows):
     <div id="cafitems">{caf_links(rows)}</div>
     <button id="cafmore" type="button" hidden>Show more</button>""")
 
+
+# Cricket records from Cricsheet ball-by-ball data (scripts/sport_cricket.py).
+CRIC=read(DATA/'cricket-stats.json') if (DATA/'cricket-stats.json').exists() else {}
+FMT={'odi':"Men’s ODIs",'t20i':"Men’s T20 internationals",'test':'Men’s Tests','women-odi':"Women’s ODIs",'women-t20i':"Women’s T20 internationals"}
+FMT_SHORT={'odi':'ODI','t20i':'T20I','test':'Test','women-odi':'Women’s ODI','women-t20i':'Women’s T20I'}
+RES={'W':'Won','L':'Lost','T':'Tied','NR':'No result','D':'Drawn'}
+
+def month(iso):
+    return datetime.strptime(iso,'%Y-%m-%d').strftime('%B %Y')
+
+def short_day(iso):
+    d=datetime.strptime(iso,'%Y-%m-%d')
+    return f'{d.day} {d:%b %Y}'
+
+def cric_players():
+    """Display name -> {format: career line} for players with five or more internationals."""
+    out={}
+    for f,d in CRIC.get('formats',{}).items():
+        for p in d['players']:
+            out.setdefault(p['p'],{})[f]=p
+    return {n:v for n,v in out.items() if sum(x['m'] for x in v.values())>=5}
+
+def cname(n, known):
+    return f'<a href="/sport/cricket/player/{slug(n)}">{e(n)}</a>' if n in known else e(n)
+
+def cric_result(m):
+    word=RES[m['res']]
+    tail=f' by {m["by"]}' if m['by'] and m['res'] in 'WL' else (f' · {m["by"]}' if m['by'] else '')
+    return word+tail
+
+def ovs(b):
+    return f'{b//6}.{b%6}' if b%6 else str(b//6)
+
+def avg(a,b):
+    return f'{a/b:.2f}' if b else '–'
+
+def cric_table(head, rows, cls=''):
+    return ('<div class="mttable mtcric'+(' '+cls if cls else '')+'"><table><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'
+            +''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>')
+
+def cric_matches(ms, known):
+    rows=[]
+    for m in ms:
+        score=' & '.join(m['zw'])+' · '+' & '.join(m['op'])
+        rows.append([short_day(m['d']),'v '+e(m['opp']),f'<b class="mtf-{m["res"].lower() if m["res"] in "WL" else "d"}">{m["res"] if m["res"] in "WLD" else "–"}</b> '+e(cric_result(m)),
+                     e(score),e(m['venue']+(', '+m['city'] if m['city'] and m['city'] not in m['venue'] else ''))])
+    return cric_table(['Date','Opponent','Result','Scores','Venue'],rows,'mtcricres')
+
+def cric_record(ms):
+    c={k:sum(m['res']==k for m in ms) for k in RES}
+    decided=c['W']+c['L']
+    nums=[(len(ms),'Played'),(c['W'],'Won'),(c['L'],'Lost'),(f'{c["W"]/decided*100:.0f}%' if decided else '–','Won of decided')]
+    return '<div class="mtnumbers mtnumbers--4">'+''.join(f'<div><b>{a}</b><small>{b}</small></div>' for a,b in nums)+'</div>'
+
+def opponents(ms):
+    by={}
+    for m in ms:
+        by.setdefault(m['opp'],[]).append(m)
+    rows=[]
+    for o,xs in sorted(by.items(),key=lambda kv:(-len(kv[1]),kv[0])):
+        w=sum(m['res']=='W' for m in xs); l=sum(m['res']=='L' for m in xs)
+        last=xs[-1]
+        rows.append([e(o),len(xs),w,l,len(xs)-w-l,f'{short_day(last["d"])} · {RES[last["res"]].lower()}'])
+    return cric_table(['Opponent','P','W','L','Other','Last meeting'],rows)
+
+def venues(ms):
+    by={}
+    for m in ms:
+        if m['home']:
+            by.setdefault(m['venue'],[]).append(m)
+    rows=[[e(v),len(xs),sum(m['res']=='W' for m in xs),sum(m['res']=='L' for m in xs),xs[0]['d'][:4]+'–'+xs[-1]['d'][2:4]] for v,xs in sorted(by.items(),key=lambda kv:-len(kv[1]))]
+    return cric_table(['Ground','P','W','L','Years'],rows) if rows else ''
+
+def on_this_day(now, known):
+    md=now.strftime('-%m-%d')
+    hits=sorted([m for d in CRIC.get('formats',{}).values() for m in d['matches'] if m['d'].endswith(md) and m['d'][:4]<str(now.year)],key=lambda m:m['d'],reverse=True)
+    out=[]
+    for m in hits[:6]:
+        star=''
+        if m.get('bat') and m['bat'][1]>=50:
+            star=f' · {cname(m["bat"][0],known)} {m["bat"][1]}{"*" if m["bat"][3] else ""}'
+        elif m.get('bowl') and m['bowl'][1]>=3:
+            star=f' · {cname(m["bowl"][0],known)} {m["bowl"][1]}/{m["bowl"][2]}'
+        out.append(f'<li><small>{m["d"][:4]} · {FMT_SHORT[m["f"]]}</small><span>Zimbabwe v {e(m["opp"])}</span><span>{e(cric_result(m))}{star}</span></li>')
+    return ('<ol class="mtcricday">'+''.join(out)+'</ol>') if out else ''
+
+def format_page(f, d, known):
+    ms=d['matches']; P=d['players']
+    bats=sorted(P,key=lambda x:-x['runs'])[:12]
+    bowls=sorted([x for x in P if x['wk']],key=lambda x:(-x['wk'],x['rc']))[:12]
+    path='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a><a href="/sport/cricket">Cricket records</a></nav>'
+    body=(path+f'<h1>{FMT[f]}</h1><p class="mtintro">{len(ms)} matches on record · {month(ms[0]["d"])} to {month(ms[-1]["d"])}</p>'+cric_record(ms)
+          +'<h2>Latest results</h2>'+cric_matches(list(reversed(ms[-8:])),known)
+          +'<h2>Most runs</h2>'+cric_table(['Player','M','Runs','HS','Avg','SR','100','50'],
+              [[cname(x['p'],known),x['m'],f'{x["runs"]:,}',x['hs'],avg(x['runs'],x['inn']-x['no']),avg(x['runs']*100,x['bf']).replace('.00','') if x['bf'] else '–',x['100'],x['50']] for x in bats])
+          +'<h2>Most wickets</h2>'+cric_table(['Player','M','Wkts','Best','Avg','Econ'],
+              [[cname(x['p'],known),x['m'],x['wk'],x['best'],avg(x['rc'],x['wk']),avg(x['rc']*6,x['bb'])] for x in bowls])
+          +'<h2>Highest innings</h2>'+cric_table(['Player','Score','Balls','Opponent','Date'],
+              [[cname(r[0],known),f'{r[1]}{"*" if r[3] else ""}',r[2],e(r[4]),short_day(r[6])] for r in d['top_innings'][:10]])
+          +'<h2>Best bowling</h2>'+cric_table(['Player','Figures','Overs','Opponent','Date'],
+              [[cname(r[0],known),f'{r[1]}/{r[2]}',ovs(r[3]),e(r[4]),short_day(r[6])] for r in d['top_bowling'][:10]]))
+    tot=lambda rs:[[f'{r[0]}{"" if r[1]==10 else "/"+str(r[1])}{"d" if r[3] else ""}',e(r[4]),e(r[5]),short_day(r[6])] for r in rs]
+    body+='<div class="mtsplit"><div><h2>Highest totals</h2>'+cric_table(['Total','Opponent','Ground','Date'],tot(d['high_totals'][:6]))+'</div>'
+    body+='<div><h2>Lowest totals</h2>'+cric_table(['Total','Opponent','Ground','Date'],tot(d['low_totals'][:6]))+'</div></div>'
+    body+='<h2>Record by opponent</h2>'+opponents(ms)
+    v=venues(ms)
+    if v: body+='<h2>Home grounds</h2>'+v
+    years=sorted({m['d'][:4] for m in ms},reverse=True)
+    body+='<h2>All results</h2>'+''.join(f'<details class="mtround"><summary>{y}<small>{sum(m["d"][:4]==y for m in ms)} matches</small></summary>{cric_matches([m for m in reversed(ms) if m["d"][:4]==y],known)}</details>' for y in years)
+    page('cricket/'+f,f'Zimbabwe {FMT[f]}: records, results and leading players',f'Zimbabwe in {len(ms)} {FMT[f].lower()} since {month(ms[0]["d"])}: most runs, most wickets, best figures, team totals and every result.',body,og='cricket')
+
+def player_page(n, lines, known):
+    order=[f for f in FMT if f in lines]
+    first=min(lines[f]['first'] for f in order); last=max(lines[f]['last'] for f in order)
+    total=sum(lines[f]['m'] for f in order)
+    reg=next((p for p in REGISTER if p['sport']=='Cricket' and p['name']==n),None)
+    path='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a><a href="/sport/cricket">Cricket records</a></nav>'
+    body=path+f'<h1>{e(n)}</h1><p class="mtintro">{total} Zimbabwe internationals on record · {month(first)} to {month(last)}</p>'
+    if reg and reg.get('role'):
+        body=body.replace('</p>',f' · {e(reg["role"])}</p>',1)
+    body+='<h2>Batting</h2>'+cric_table(['Format','M','Inns','Runs','HS','Avg','SR','100','50'],
+        [[FMT_SHORT[f],x['m'],x['inn'],f'{x["runs"]:,}',x['hs'] or '–',avg(x['runs'],x['inn']-x['no']),avg(x['runs']*100,x['bf']) if x['bf'] else '–',x['100'],x['50']] for f in order for x in [lines[f]]])
+    bowled=[f for f in order if lines[f]['bb']]
+    if bowled:
+        body+='<h2>Bowling</h2>'+cric_table(['Format','M','Overs','Wkts','Best','Avg','Econ'],
+            [[FMT_SHORT[f],x['m'],ovs(x['bb']),x['wk'],x['best'] or '–',avg(x['rc'],x['wk']),avg(x['rc']*6,x['bb'])] for f in bowled for x in [lines[f]]])
+    big=[(f,r) for f in order for r in CRIC['formats'][f]['top_innings'] if r[0]==n]
+    hauls=[(f,r) for f in order for r in CRIC['formats'][f]['top_bowling'] if r[0]==n]
+    if big or hauls:
+        rows=[[FMT_SHORT[f],f'{r[1]}{"*" if r[3] else ""} ({r[2]} balls)',e(r[4]),short_day(r[6])] for f,r in big]+[[FMT_SHORT[f],f'{r[1]}/{r[2]}',e(r[4]),short_day(r[6])] for f,r in hauls]
+        body+='<h2>Among Zimbabwe’s best</h2>'+cric_table(['Format','Performance','Opponent','Date'],rows)
+    page('cricket/player/'+slug(n),f'{n}: Zimbabwe cricket career record',f'{n} for Zimbabwe: {total} internationals, batting and bowling by format.',body,og='cricket')
+
+def cricket_pages(now):
+    if not CRIC.get('formats'):
+        return []
+    known=cric_players()
+    F=CRIC['formats']
+    allm=[m for d in F.values() for m in d['matches']]
+    first=min(m['d'] for m in allm); last=max(m['d'] for m in allm)
+    rows=[]
+    for f in FMT:
+        if f not in F: continue
+        ms=F[f]['matches']; w=sum(m['res']=='W' for m in ms); l=sum(m['res']=='L' for m in ms)
+        top=max(F[f]['players'],key=lambda x:x['runs']); wk=max(F[f]['players'],key=lambda x:x['wk'])
+        rows.append([link('cricket/'+f,FMT[f]),len(ms),w,l,len(ms)-w-l,cname(top['p'],known)+f' {top["runs"]:,}',cname(wk['p'],known)+f' {wk["wk"]}'])
+    latest=sorted(allm,key=lambda m:m['d'])[-6:]
+    path='<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a></nav>'
+    day_=on_this_day(now, known)
+    O=F.get('odi',{})
+    tiles=[]
+    if O:
+        tb=max(O['players'],key=lambda x:x['runs']); tw=max(O['players'],key=lambda x:x['wk'])
+        hi=O['top_innings'][0]; bb=O['top_bowling'][0]; tt=O['high_totals'][0]
+        tiles=[(f'{tb["runs"]:,}',cname(tb['p'],known),'Most ODI runs'),(str(tw['wk']),cname(tw['p'],known),'Most ODI wickets'),
+               (f'{hi[1]}{"*" if hi[3] else ""}',cname(hi[0],known),f'Highest ODI score · v {e(hi[4])}, {hi[6][:4]}'),
+               (f'{bb[1]}/{bb[2]}',cname(bb[0],known),f'Best ODI bowling · v {e(bb[4])}, {bb[6][:4]}'),
+               (f'{tt[0]}/{tt[1]}',f'v {e(tt[4])}',f'Highest ODI total · {tt[6][:4]}')]
+    tests=F.get('test',{})
+    if tests:
+        tb=max(tests['players'],key=lambda x:x['runs'])
+        tiles.append((f'{tb["runs"]:,}',cname(tb['p'],known),'Most Test runs'))
+    body=(path+f'<section class="mthero mthero--photo mtmatchhero">{pic("cricket","mthero-pic",True)}<div><small>{month(first)} to {month(last)}</small><h1>Cricket records</h1><p>{len(allm)} Zimbabwe internationals with ball-by-ball records</p></div></section>'
+          +('<div class="mtnumbers mtbest">'+''.join(f'<div><b>{a}</b><strong>{b}</strong><small>{c}</small></div>' for a,b,c in tiles)+'</div>' if tiles else '')
+          +('<h2>On this day</h2>'+day_ if day_ else '')
+          +'<h2>By format</h2>'+cric_table(['Format','P','W','L','Other','Most runs','Most wickets'],rows,'mtcricfmt')
+          +'<h2>Latest results</h2>'+cric_matches([dict(m,opp=m['opp']+' · '+FMT_SHORT[m['f']]) for m in reversed(latest)],known)
+          +'<h2>Players</h2><input id="mtsearch" type="search" placeholder="Player" aria-label="Player"><p id="mtcount" aria-live="polite"></p><div class="mtcricplayers" id="mtplayers">'
+          +''.join(f'<a class="mtplayer" href="/sport/cricket/player/{slug(n)}"><span>{e(n)}</span><small>{sum(x["m"] for x in v.values())} matches</small></a>'
+                   for n,v in sorted(known.items(),key=lambda kv:(-int(max(x['last'] for x in kv[1].values())[:4]),-sum(x['m'] for x in kv[1].values()))))+'</div>')
+    page('cricket','Zimbabwe cricket records and statistics',f'Records from {len(allm)} Zimbabwe internationals since {month(first)}: leading run scorers and wicket takers, results by opponent, on this day.',body,og='cricket')
+    for f in FMT:
+        if f in F: format_page(f,F[f],known)
+    for n,v in known.items():
+        player_page(n,v,known)
+    return ['cricket',*('cricket/'+f for f in FMT if f in F),*('cricket/player/'+slug(n) for n in known)]
+
+
+def squad_block(names, f='odi'):
+    if not CRIC.get('formats',{}).get(f):
+        return '<h2>Squad</h2><p>'+', '.join(e(n) for n in names)+'</p>'
+    P={x['p']:x for x in CRIC['formats'][f]['players']}
+    known=cric_players()
+    rows=[]
+    for n in names:
+        x=P.get(CRIC_ALIAS.get(n,n))
+        nm=cname(CRIC_ALIAS.get(n,n),known)+(' <small>Captain</small>' if n=='Sikandar Raza' else '')
+        rows.append((-(x['m'] if x else 0),[nm,x['m'] if x else '–',f'{x["runs"]:,}' if x else '–',(x['hs'] or '–') if x else '–',x['wk'] if x else '–',(x['best'] or '–') if x else '–']))
+    rows.sort(key=lambda r:r[0])
+    return '<h2>Zimbabwe squad</h2><p class="mtsub">ODIs on record since 2003</p>'+cric_table(['Player','ODIs','Runs','HS','Wkts','Best'],[r for _,r in rows],'mtsquad')
+
+def meetings(opp, f='odi'):
+    ms=[m for m in CRIC.get('formats',{}).get(f,{}).get('matches',[]) if m['opp']==opp]
+    if not ms:
+        return ''
+    known=cric_players()
+    out='<h2>Recent meetings</h2><ol class="mtformlist mtmeet">'
+    for m in reversed(ms[-5:]):
+        star=''
+        if m.get('bat'):
+            star=f'{cname(m["bat"][0],known)} {m["bat"][1]}{"*" if m["bat"][3] else ""}'
+        if m.get('bowl'):
+            star+=(' · ' if star else '')+f'{cname(m["bowl"][0],known)} {m["bowl"][1]}/{m["bowl"][2]}'
+        r=m['res'] if m['res'] in 'WLD' else 'D'
+        out+=(f'<li><b class="mtf-{r.lower()}">{m["res"] if m["res"] in "WL" else "–"}</b><span><strong>{" & ".join(m["zw"])} <i>v</i> {" & ".join(m["op"])}</strong><em>{e(m["venue"])}</em></span>'
+              f'<span><strong>{e(cric_result(m))}</strong><em>{star}</em></span><small>{short_day(m["d"])}</small></li>')
+    out+='</ol>'
+    bats=sorted([m for m in ms if m.get('bat')],key=lambda m:-m['bat'][1])[:3]
+    bowls=sorted([m for m in ms if m.get('bowl')],key=lambda m:(-m['bowl'][1],m['bowl'][2]))[:3]
+    tiles=[(f'{m["bat"][1]}{"*" if m["bat"][3] else ""}',cname(m['bat'][0],known),f'{m["bat"][2]} balls · {m["d"][:4]}') for m in bats]
+    tiles+=[(f'{m["bowl"][1]}/{m["bowl"][2]}',cname(m['bowl'][0],known),f'{e(m["venue"])} · {m["d"][:4]}') for m in bowls]
+    if tiles:
+        out+=f'<h2>Best against {e(opp)}</h2><p class="mtsub">Since {month(ms[0]["d"])}</p><div class="mtnumbers mtbest">'+''.join(f'<div><b>{a}</b><strong>{b}</strong><small>{c}</small></div>' for a,b,c in tiles)+'</div>'
+    return out
+
+def match_hero(g, name):
+    when_=g['start'].astimezone(CAT)
+    count=''
+    if g['timed'] and not g['result']:
+        count=(f'<p class="mtcount" data-count="{g["start"].astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}">'
+               '<span><b>–</b><small>days</small></span><span><b>–</b><small>hours</small></span><span><b>–</b><small>minutes</small></span></p>')
+    code=form_code(g)
+    return (f'<section class="mthero mthero--photo mtmatchhero {g["tour"]}"{clock_attrs(g)}>{pic(ART[g["tour"]],"mthero-pic",True)}<div>'
+            f'<small>{e(name)} · {g["kind"]} <em class="mtstate"></em></small>'
+            f'<h1>Zimbabwe <i>v</i> {e(g["opp"])}</h1>'
+            +(f'<p class="mtscore">{e(g["result"])}</p>' if g['result'] else '')
+            +f'<p>{stamp(g)}<br>{e(g["venue"])}</p>'+count
+            +(f'<div class="mtheroform"><small>Zimbabwe form</small>{dots(code)}</div>' if code and FORM.get(code) else '')
+            +'</div></section>')
+
+def series_strip(g, gs):
+    batch=[x for x in gs if x['tour']==g['tour']]
+    if len(batch)<2:
+        return ''
+    items=''
+    for x in batch:
+        cur=' aria-current="page"' if x is g else ''
+        d=x['start'].astimezone(CAT)
+        items+=(f'<a href="/sport/{x["key"]}"{cur}{clock_attrs(x)}><small>{x["kind"]} <em class="mtstate"></em></small>'
+                f'<strong>{d:%a} {d.day} {d:%b}</strong><span>{e(x["result"] or x["venue"])}</span></a>')
+    return '<nav class="mtseries" aria-label="Series">'+items+'</nav>'
+
 def build():
     sitemap=ROOT/'sitemap.xml'
     xml=sitemap.read_text()
@@ -722,8 +966,9 @@ def build():
     clubs=psl_pages(arts) or []
     league_page('dstv-premiership','South African Premiership')
     league_page('premier-league','Premier League')
+    cric=cricket_pages(now)
     xml=sitemap.read_text()
-    for sl in ['castle-lager-psl','dstv-premiership','premier-league',*('club/'+c for c in clubs)]:
+    for sl in ['castle-lager-psl','dstv-premiership','premier-league',*('club/'+c for c in clubs),*cric]:
         loc=BASE_URL+'/sport/'+sl
         if '<loc>'+loc+'</loc>' not in xml:
             xml=xml.replace('</urlset>',f'  <url><loc>{loc}</loc></url>\n</urlset>')
@@ -736,19 +981,31 @@ def build():
             relevant=[r for r in releases if re.search(r'AFCON|Africa Cup of Nations',r['title'],re.I) and '2027' in r['title']]
             html+=group()+'<h2>CAF announcements</h2>'+caf_links(relevant[:3])+'<p class="mtmore">'+link('caf','All CAF releases →')+'</p>'
         if k==RWC:html+=form_list('rugby')+h2h('Wales')+h2h('Tonga')+'<h2>Watching from Zimbabwe</h2><p>Adelaide changes its clocks between the Wales and England games. The opening match starts at 04:45 in Harare. England kick off against the Sables at 11:45. Townsville stays on Queensland time, putting the Tonga match at 12:15 in Zimbabwe.</p>'
-        if k==INDIA:html+=watch(INDIA)+h2h('India')+form_list('cricket')+f'<h2>Zimbabwe’s ODI squad</h2><p>Sikandar Raza (captain), Brian Bennett, Ryan Burl, Ben Curran, Brad Evans, Innocent Kaia, Wessly Madhevere, Tadiwanashe Marumani, Wellington Masakadza, Ernest Masuku, Blessing Muzarabani, Antum Naqvi, Newman Nyamhuri, Brendan Taylor and Tafadzwa Tsiga.</p><p class="mtmore"><a href="{SQUAD}">ICC squad announcement ↗</a></p>'
+        if k==INDIA:html+=watch(INDIA)+h2h('India')+form_list('cricket')+f''+squad_block(SQUAD_INDIA)+f'<p class="mtmore"><a href="{SQUAD}">ICC squad announcement ↗</a></p>'
         if k==CWC:html+='<h2>Following Zimbabwe across three cities</h2><p>Bulawayo hosts the first two games only two days apart. The team moves to Harare for Australia and Pakistan before the group finale in Victoria Falls.</p>'+''.join(f'<p><a href="/articles/2026-06-02-where-to-stay-in-{city.lower().replace(" ","-")}.html">Where to stay in {city} →</a></p>' for city in ['Bulawayo','Harare','Victoria Falls'])+'<p><a href="/flights/">Flights to Zimbabwe →</a></p>'
         html+=f'<p class="mtmore"><a href="{url}">Official schedule ↗</a></p>'+recent(sport)
         page(k,name+' · Zimbabwe',desc,html,og=ART[k])
     for g in gs:
         sport,name,desc,url=TOURS[g['tour']]
         title='Zimbabwe v '+g['opp']
-        text=ld([event_ld(g,desc)])+f'<nav class="mt-path" aria-label="Breadcrumb">{link(g["tour"],name)}</nav><h1>{title}</h1><p class="mtclock"{clock_attrs(g)}><small>{g["kind"]} <em class="mtstate"></em></small></p><p class="mtintro">{stamp(g)}<br>{e(g["venue"])}</p>'+pic(ART[g['tour']],'mtpic mtlead')
-        if g['result']:text+=f'<h2>{e(g["result"])}</h2>'
-        if g['timed']:text+='<p><small>Local time '+g['start'].strftime('%H:%M %Z')+'</small></p>'
         code=form_code(g)
-        text+=match_actions(g)+watch(g['tour'])+h2h(g['opp'])+(form_list(code) if code else '')+f'<p class="mtmore"><a href="{e(g["url"])}">Match details ↗</a></p>'
-        text+='<h2>Also in this competition</h2>'+panel([a for a in gs if a!=g and a['tour']==g['tour']])+recent(sport)
+        text=ld([event_ld(g,desc)])+f'<nav class="mt-path" aria-label="Breadcrumb"><a href="/sport">Sport</a>{link(g["tour"],name)}</nav>'+match_hero(g,name)
+        text+=match_actions(g)+series_strip(g,gs)
+        cricket=CODE[g['tour']]=='Cricket'
+        side=watch(g['tour'])
+        text+=(f'<div class="mtsplit"><div>{side}</div><div>{h2h(g["opp"])}</div></div>' if side and h2h(g['opp']) else side+h2h(g['opp']))
+        if cricket:
+            text+=meetings(g['opp'])
+            if g['tour']==INDIA:
+                text+=squad_block(SQUAD_INDIA)
+        text+=(form_list(code) if code else '')
+        if g['timed']:
+            text+='<p class="mtnote">Local time '+g['start'].strftime('%H:%M %Z')+f' · <a href="{e(g["url"])}">Match details ↗</a></p>'
+        else:
+            text+=f'<p class="mtmore"><a href="{e(g["url"])}">Match details ↗</a></p>'
+        text+=recent(sport)
+        if cricket and CRIC.get('formats'):
+            text+='<p class="mtmore">'+link('cricket','Zimbabwe cricket records →')+'</p>'
         page(g['key'],title+' · '+name,desc,text,og=ART[g['tour']])
 
 if __name__=='__main__':

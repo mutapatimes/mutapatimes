@@ -40,7 +40,7 @@
     $('mtsearch').oninput=()=>{
       let count=0;
       document.querySelectorAll('.mtplayer').forEach(d=>{
-        d.hidden=!d.querySelector('summary').textContent.toLowerCase().includes($('mtsearch').value.trim().toLowerCase());
+        d.hidden=!(d.querySelector('summary')||d).textContent.toLowerCase().includes($('mtsearch').value.trim().toLowerCase());
         if(!d.hidden && !d.closest('section[hidden]'))count++;
       });
       document.querySelectorAll('#mtplayers section').forEach(sec=>sec.classList.toggle('mtempty',!sec.querySelector('.mtplayer:not([hidden])')));

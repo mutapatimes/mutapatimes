@@ -296,3 +296,59 @@ h2+.mtminiform li{width:28px;height:28px;font-size:13px}
   .mtclubfx strong{grid-row:auto;grid-column:auto}
 }
 .mtnumbers--4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:740px){.mtnumbers--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Match centre */
+body:not(.series-page) .mtdesk .mtmatchhero h1{color:#fffcf7;font:400 clamp(44px,6.4vw,92px)/.96 Georgia,serif;letter-spacing:-.05em;margin:12px 0 18px}
+.mtmatchhero .mtscore{font:400 clamp(22px,2.4vw,30px)/1.2 Georgia,serif;margin:0 0 12px}
+.mtcount{display:flex;gap:28px;margin:22px 0 0!important}
+.mtcount span{display:flex;flex-direction:column}
+.mtcount b{font:400 clamp(40px,4.6vw,64px)/1 Georgia,serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#fffcf7}
+.mtcount small{margin:4px 0 0;font:13px/1.3 Arial,sans-serif}
+.mtheroform{display:flex;align-items:center;gap:12px;margin-top:22px}
+.mtheroform small{margin:0}
+.mtheroform .mtform li.mtf-l{color:#fffcf7;box-shadow:inset 0 0 0 1px #fffcf7}
+.mtseries{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--wine);margin-top:28px}
+.mtdesk .mtseries a{display:block;text-align:left;padding:14px 16px 15px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
+.mtseries a+a{padding-left:16px;border-left:1px solid var(--hair)}
+.mtseries a[aria-current]{box-shadow:inset 0 3px 0 var(--wine)}
+.mtseries small{display:block;margin:0}
+.mtseries strong{display:block;font:400 clamp(22px,2vw,28px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:6px 0 4px}
+.mtseries span{font:13px/1.4 Arial,sans-serif;color:var(--meta)}
+.mtmeet li{grid-template-columns:24px minmax(0,1.1fr) minmax(0,1fr) 7em}
+.mtmeet li span{display:flex;flex-direction:column;gap:3px}
+.mtmeet li span:nth-child(3){color:var(--ink)!important}
+.mtmeet strong{font-weight:400}
+.mtmeet li span:nth-child(3) strong{font:14px/1.4 Arial,sans-serif}
+.mtmeet em{font:13px/1.4 Arial,sans-serif;font-style:normal;color:var(--meta);letter-spacing:0}
+.mtmeet i{color:var(--meta)}
+.mtbest strong{display:block;margin-top:8px;font:400 18px/1.2 Georgia,serif;letter-spacing:-.02em}
+.mtbest strong a{color:inherit}
+.mtsquad small{margin:0 0 0 6px;display:inline}
+.mtcric td a,.mtmeet a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
+.mtcric td:last-child{font-weight:400}
+.mtcricres :is(th,td){text-align:left!important}
+.mtcricres td{white-space:normal}
+.mtcricres td:first-child{white-space:nowrap}
+.mtcricres td b{display:inline-grid;place-items:center;width:20px;height:20px;font:700 11px/1 Arial,sans-serif;color:#fffcf7;background:var(--wine);margin-right:6px}
+.mtcricres td b.mtf-l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mtcricres td b.mtf-d{background:var(--hair);color:var(--ink)}
+.mtcricday{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--wine)}
+.mtcricday li{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair)}
+.mtcricday small{margin:0}
+.mtcricday span:nth-child(2){font:400 20px/1.2 Georgia,serif;letter-spacing:-.02em}
+.mtcricday span:nth-child(3){font:14px/1.4 Arial,sans-serif;color:var(--meta)}
+.mtcricday a{color:inherit}
+.mtcricplayers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--wine);margin-top:12px}
+.mtdesk .mtcricplayers a{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);font:400 17px/1.25 Georgia,serif}
+.mtcricplayers small{margin:0;white-space:nowrap}
+@media (max-width:760px){
+  .mtcount{gap:20px}
+  .mtseries{grid-template-columns:1fr}
+  .mtseries a+a{padding-left:0;border-left:0}
+  .mtseries a[aria-current]{box-shadow:inset 3px 0 0 var(--wine);padding-left:12px}
+  .mtmeet li{grid-template-columns:24px 1fr;gap:4px 12px}
+  .mtmeet li span:nth-child(3),.mtmeet li small{grid-column:2;text-align:left}
+  .mtcricday li{grid-template-columns:1fr;gap:2px}
+  .mtcricplayers{grid-template-columns:1fr 1fr;gap:0 16px}
+}
+.mtdesk .mtcricplayers a[hidden]{display:none}
