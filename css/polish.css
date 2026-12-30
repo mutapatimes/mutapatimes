@@ -1,4 +1,5 @@
 /* Site-wide polish: transitions, loading, typography. Added to every page at deploy. */
+html:not(:has(body.series-page)) { background-color: #fffcf7; }
 
 /* House fonts: Georgia for headlines, Arial for labels.
    Inter draws with Arial; upright Playfair draws with Georgia.
@@ -60,9 +61,11 @@ table, .num, td, th { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) {
   /* Page transitions */
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: pl-out .18s ease-in both; }
-  ::view-transition-new(root) { animation: pl-in .32s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes pl-out { to { opacity: 0; } }
+  /* Crossfade on paper: the old page stays solid under the new one, so the
+     app's dark backdrop never shows between pages. */
+  ::view-transition { background: #fffcf7; }
+  ::view-transition-old(root) { animation: none; opacity: 1; }
+  ::view-transition-new(root) { animation: pl-in .22s ease-out both; mix-blend-mode: normal; }
   @keyframes pl-in { from { opacity: 0; } }
 
   /* Content rises in */
