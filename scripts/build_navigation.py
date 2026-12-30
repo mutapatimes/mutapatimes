@@ -15,7 +15,7 @@ import market_views
 ROOT = 'https://mutapatimes.com'
 MOSI = 'https://mosimarket.com'
 # Every section in this bar opens on news that changes daily. Directories live in the drawer.
-PRIMARY = [('Originals','/originals'),('News','/news/'),('Business','/business/'),('Markets','/markets'),
+PRIMARY = [('Originals','/originals'),('News','/news/'),('Business','/business/'),('Markets','/markets'),('Sport','/sport'),
            ('Embassy news','/topics/embassies/'),('Economy','/economy'),('Mining','/mining/'),('Property','/property')]
 CATEGORIES = {'Business':'business','Tech':'technology','Policy':'policy','Sport':'sport-news',
               'Health':'health','Education':'education','Environment':'environment','Culture':'culture'}
@@ -602,7 +602,7 @@ def menus(prefix):
     else:
         primary = available(PRIMARY)
         newsroom = [('Home','/'),('Latest news','/news/'),('Embassy news','/topics/embassies/'),('Originals','/originals')]+topics
-        newsroom += available([('Topics','/topics/'),('People','/people/'),('Series','/series/'),('Authors','/authors/'),('Archive','/articles'),('Sport tables','/sport'),('Diaspora','/diaspora/')])
+        newsroom += available([('Topics','/topics/'),('People','/people/'),('Series','/series/'),('Authors','/authors/'),('Archive','/articles'),('Sport','/sport'),('Diaspora','/diaspora/')])
         newsroom.append(('Travel','/travel/'))
         drawer = group_menu('The newspaper',newsroom)+group_menu('Markets and data',FINANCE)
         drawer += group_menu('Directories',[('All directories','/directories/')]+DIRECTORY_LINKS)

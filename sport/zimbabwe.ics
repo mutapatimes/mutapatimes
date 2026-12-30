@@ -1,0 +1,93 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mutapa Times//Zimbabwe sport//EN
+X-WR-CALNAME:Zimbabwe sport
+BEGIN:VEVENT
+UID:india-odis-01-03@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270103T083000Z
+SUMMARY:Zimbabwe v India - 1st ODI
+LOCATION:Eden Gardens\, Kolkata
+URL:https://mutapatimes.com/sport/india-odis-01-03
+END:VEVENT
+BEGIN:VEVENT
+UID:india-odis-01-06@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T083000Z
+SUMMARY:Zimbabwe v India - 2nd ODI
+LOCATION:Rajiv Gandhi International Stadium\, Hyderabad
+URL:https://mutapatimes.com/sport/india-odis-01-06
+END:VEVENT
+BEGIN:VEVENT
+UID:india-odis-01-09@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270109T083000Z
+SUMMARY:Zimbabwe v India - 3rd ODI
+LOCATION:Wankhede Stadium\, Mumbai
+URL:https://mutapatimes.com/sport/india-odis-01-09
+END:VEVENT
+BEGIN:VEVENT
+UID:rugby-world-cup-2027-10-02@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20271002T024500Z
+SUMMARY:Zimbabwe v Wales - Pool stage
+LOCATION:Adelaide Oval\, Adelaide
+URL:https://mutapatimes.com/sport/rugby-world-cup-2027-10-02
+END:VEVENT
+BEGIN:VEVENT
+UID:rugby-world-cup-2027-10-08@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20271008T094500Z
+SUMMARY:Zimbabwe v England - Pool stage
+LOCATION:Adelaide Oval\, Adelaide
+URL:https://mutapatimes.com/sport/rugby-world-cup-2027-10-08
+END:VEVENT
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-09@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271009
+SUMMARY:Zimbabwe v Qualifier - Group stage
+LOCATION:Bulawayo
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-09
+END:VEVENT
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-11@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271011
+SUMMARY:Zimbabwe v Afghanistan - Group stage
+LOCATION:Bulawayo
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-11
+END:VEVENT
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-15@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271015
+SUMMARY:Zimbabwe v Australia - Group stage
+LOCATION:Harare
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-15
+END:VEVENT
+BEGIN:VEVENT
+UID:rugby-world-cup-2027-10-15@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART:20271015T101500Z
+SUMMARY:Zimbabwe v Tonga - Pool stage
+LOCATION:North Queensland Stadium\, Townsville
+URL:https://mutapatimes.com/sport/rugby-world-cup-2027-10-15
+END:VEVENT
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-19@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271019
+SUMMARY:Zimbabwe v Pakistan - Group stage
+LOCATION:Harare
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-19
+END:VEVENT
+BEGIN:VEVENT
+UID:cricket-world-cup-2027-10-24@mutapatimes.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20271024
+SUMMARY:Zimbabwe v India - Group stage
+LOCATION:Mosi-oa-Tunya Stadium\, Victoria Falls
+URL:https://mutapatimes.com/sport/cricket-world-cup-2027-10-24
+END:VEVENT
+END:VCALENDAR
