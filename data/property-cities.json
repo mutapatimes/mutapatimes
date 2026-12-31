@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T06:15:13.158826+00:00",
+ "fetched_at": "2026-12-31T14:39:39.032409+00:00",
  "cities": {
   "harare": [
    {
@@ -112,6 +112,13 @@
     "beds": "5"
    },
    {
+    "url": "https://www.property.co.zw/for-sale/houses-eea262114",
+    "price": "USD 125,000",
+    "location": "Fern valley, Mutare",
+    "image": "https://www.property.co.zw/uploadedfiles/e4/82/5e/e4825ece-251a-44b1-8acd-6edcdbffd821_thumbnail360.webp",
+    "beds": "3"
+   },
+   {
     "url": "https://www.property.co.zw/for-sale/houses-gat255292",
     "price": "USD 75,000",
     "location": "Chikanga, Mutare",
@@ -124,13 +131,6 @@
     "location": "Avenues, Mutare",
     "image": "https://www.property.co.zw/uploadedfiles/7c/5e/c4/7c5ec41d-4dd7-48cb-9af5-0c84f2b0c522_thumbnail360.webp",
     "beds": "3"
-   },
-   {
-    "url": "https://www.property.co.zw/for-sale/houses-xds237509",
-    "price": "USD 80,000",
-    "location": "Chikanga, Mutare",
-    "image": "https://www.property.co.zw/uploadedfiles/d6/ad/78/d6ad7889-6876-4c96-8d0a-00ee0433fa8c_thumbnail360.webp",
-    "beds": "5"
    }
   ],
   "gweru": [

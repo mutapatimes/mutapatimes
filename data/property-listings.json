@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T06:15:03.990746+00:00",
+  "fetched_at": "2026-12-31T14:39:33.178466+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -339,15 +339,6 @@
       "baths": "3"
     },
     {
-      "title": "5 Bed house to rent",
-      "url": "https://www.property.co.zw/for-rent/houses-aegp249834",
-      "price": "USD 1,500",
-      "location": "Arlington, Harare South",
-      "image": "https://www.property.co.zw/uploadedfiles/7f/f0/f3/7ff0f37b-34dd-4598-a22e-8de62bb92699_thumbnail591.webp",
-      "beds": "5",
-      "baths": "5"
-    },
-    {
       "title": "Crowhill Ruyamuro Cottage to Rent",
       "url": "https://www.property.co.zw/for-rent/cottages-t27251912",
       "price": "USD 300",
@@ -400,8 +391,17 @@
       "image": "https://www.property.co.zw/uploadedfiles/56/7c/a4/567ca49c-dc4d-4f13-88ff-8bb95841b277_thumbnail591.webp",
       "beds": "2",
       "baths": "1"
+    },
+    {
+      "title": "Dzivarasekwa house for rent",
+      "url": "https://www.property.co.zw/for-rent/houses-kha257716",
+      "price": "USD 350",
+      "location": "Dzivarasekwa, Harare High Density",
+      "image": "https://www.property.co.zw/uploadedfiles/02/66/a5/0266a538-ad93-4eaf-95b1-3c5fc4746472_thumbnail591.webp",
+      "beds": "3",
+      "baths": "1"
     }
   ],
-  "rentals_fetched_at": "2026-12-31T06:15:05.143732+00:00",
+  "rentals_fetched_at": "2026-12-31T14:39:34.070516+00:00",
   "rentals_source": "https://www.property.co.zw/houses-for-rent"
 }
