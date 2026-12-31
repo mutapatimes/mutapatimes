@@ -283,6 +283,8 @@ def build_page(city, all_articles, other_cities, meta, pfx):
     stay_article = next((a for a in all_articles if a["slug"] == sslug), None)
     articles = [a for a in articles if a["slug"] != sslug]
 
+    if stay_article:
+        articles = [a for a in articles if a.get("slug") != stay_article.get("slug")]
     row_list = [render_article_row(a, i, pfx) for i, a in enumerate(articles[:60])]
 
     # Mid-feed sponsored stays carousel — sits amongst the articles as a
