@@ -520,7 +520,7 @@ DESK_LEADS = [
      r'real estate|housing|mortgages?|landlords?|tenants?|rentals?|rents|property|properties|reits?|residential stands|land (?:use|tenure|titles?|developers?)|property developers?|shelter afrique|malls?|office space'),
     ('fx.html','Currency news','<div class="fx-send-section">',
      r'zig|zwg|zimbabwe gold|exchange rates?|currency|currencies|forex|rbz|reserve bank|remittances?|de-?dollari\w*|us dollar|interbank|parallel market|monetary policy'),
-    ('schools/index.html','Education news','<div class="sd-quickfacts" role="list">',
+    ('schools/index.html','Education news','<div class="sd-top"></div>',
      r'schools?|universit\w*|students?|exams?|zimsec|teachers?|learners?|education|colleges?|graduat\w*|scholarships?|tuition|pupils?|lecturers?|curriculum'),
 ]
 DESK_OFF = re.compile(r'\b(?:killed|kills?|murder\w*|beaten|death|dead|dies|stabb\w*|arrest\w*|assault\w*|rape\w*|accident|crash|court|jailed|sentenced|fc|stars|striker|midfielder|left-back|psl|coach|guide|tips|contractors?|scam\w*|fraud\w*|fires?|floods?)\b',re.I)

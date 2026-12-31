@@ -673,6 +673,7 @@ f'''    <a class="sd-card" href="./{s["slug"]}.html"
     <hr class="sd-rule">
   </header>
   {hub_banner_html()}
+  <div class="sd-top"></div>
   <div class="sd-filterbar">
     <input type="search" class="sd-search" id="sdSearch"
            placeholder="School or town"
