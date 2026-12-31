@@ -1,42 +1,42 @@
 {
-  "fetched_at": "2026-12-30T21:14:30.824653+00:00",
-  "as_of": "2026-12-30",
+  "fetched_at": "2026-12-31T18:38:48.469199+00:00",
+  "as_of": "2026-12-31",
   "source": "Zimbabwe Stock Exchange (public market-data API)",
   "source_url": "https://www.zse.co.zw",
   "currency": "ZWG",
   "activity": {
     "trades": 50,
-    "turnover": 5376066.11,
-    "volume": 437100.0,
-    "market_cap": 122391083267.82
+    "turnover": 8514210.09,
+    "volume": 2877400.0,
+    "market_cap": 124353079942.54
   },
   "indices": [
     {
       "name": "ALL SHARE",
-      "value": 536.15,
-      "change_pct": 0.3,
-      "change_points": 1.61,
+      "value": 543.88,
+      "change_pct": 1.44,
+      "change_points": 7.73,
       "direction": "up"
     },
     {
       "name": "ZSE TOP 10",
-      "value": 523.18,
-      "change_pct": 0.26,
-      "change_points": 1.36,
+      "value": 531.85,
+      "change_pct": 1.66,
+      "change_points": 8.67,
       "direction": "up"
     },
     {
       "name": "ZSE TOP 15",
-      "value": 535.22,
-      "change_pct": 0.26,
-      "change_points": 1.4,
+      "value": 543.37,
+      "change_pct": 1.52,
+      "change_points": 8.15,
       "direction": "up"
     },
     {
       "name": "MID CAP INDEX",
-      "value": 628.73,
-      "change_pct": 0.47,
-      "change_points": 2.93,
+      "value": 631.76,
+      "change_pct": 0.48,
+      "change_points": 3.03,
       "direction": "up"
     },
     {
@@ -48,23 +48,23 @@
     },
     {
       "name": "CONSUMER DISCRETIONARY INDEX",
-      "value": 952.19,
-      "change_pct": 14.97,
-      "change_points": 124.0,
+      "value": 1085.38,
+      "change_pct": 13.99,
+      "change_points": 133.19,
       "direction": "up"
     },
     {
       "name": "CONSUMER STAPLES INDEX",
-      "value": 330.33,
-      "change_pct": -1.46,
-      "change_points": -4.9,
-      "direction": "down"
+      "value": 333.28,
+      "change_pct": 0.89,
+      "change_points": 2.95,
+      "direction": "up"
     },
     {
       "name": "FINANCIALS INDEX",
-      "value": 674.98,
-      "change_pct": 1.56,
-      "change_points": 10.35,
+      "value": 679.43,
+      "change_pct": 0.66,
+      "change_points": 4.45,
       "direction": "up"
     },
     {
@@ -76,9 +76,9 @@
     },
     {
       "name": "MATERIALS INDEX",
-      "value": 249.4,
-      "change_pct": 0.1,
-      "change_points": 0.26,
+      "value": 263.68,
+      "change_pct": 5.73,
+      "change_points": 14.28,
       "direction": "up"
     },
     {
@@ -90,99 +90,105 @@
     },
     {
       "name": "MODIFIED CONSUMER STAPLES",
-      "value": 433.25,
-      "change_pct": -1.65,
-      "change_points": -7.28,
-      "direction": "down"
+      "value": 435.76,
+      "change_pct": 0.58,
+      "change_points": 2.51,
+      "direction": "up"
     },
     {
       "name": "NEW INDUSTRIAL INDEX",
-      "value": 306.96,
-      "change_pct": 0.0,
-      "change_points": 0.0,
-      "direction": "flat"
+      "value": 325.44,
+      "change_pct": 6.02,
+      "change_points": 18.48,
+      "direction": "up"
     },
     {
       "name": "OLD INDUSTRIAL INDEX",
-      "value": 525.21,
-      "change_pct": 0.3,
-      "change_points": 1.56,
+      "value": 532.69,
+      "change_pct": 1.42,
+      "change_points": 7.48,
       "direction": "up"
     },
     {
       "name": "REAL ESTATE INDEX",
-      "value": 707.0,
-      "change_pct": -0.9,
-      "change_points": -6.41,
-      "direction": "down"
+      "value": 713.12,
+      "change_pct": 0.87,
+      "change_points": 6.12,
+      "direction": "up"
     },
     {
       "name": "ZIM NATIONAL",
-      "value": 193.95,
-      "change_pct": 0.21,
-      "change_points": 0.4,
+      "value": 193.98,
+      "change_pct": 0.02,
+      "change_points": 0.03,
       "direction": "up"
     },
     {
       "name": "ZSE AGRICULTURE INDEX",
-      "value": 364.9,
-      "change_pct": 0.02,
-      "change_points": 0.07,
+      "value": 370.15,
+      "change_pct": 1.44,
+      "change_points": 5.25,
       "direction": "up"
     },
     {
       "name": "ZSE ETF INDEX",
-      "value": 559.14,
-      "change_pct": -2.96,
-      "change_points": -17.08,
-      "direction": "down"
+      "value": 610.38,
+      "change_pct": 9.16,
+      "change_points": 51.24,
+      "direction": "up"
     },
     {
       "name": "ZSE TOP 25",
-      "value": 579.6,
-      "change_pct": 0.3,
-      "change_points": 1.76,
+      "value": 587.46,
+      "change_pct": 1.36,
+      "change_points": 7.86,
       "direction": "up"
     }
   ],
   "gainers": [
     {
+      "name": "Proplastics Limited",
+      "symbol": "PROL.ZW",
+      "price": 253.0,
+      "change_pct": 15.0
+    },
+    {
       "name": "Rainbow Tourism Group Limited",
       "symbol": "RTG.ZW",
-      "price": 189.55,
-      "change_pct": 14.97
+      "price": 216.06,
+      "change_pct": 13.99
     },
     {
-      "name": "First Mutual Holdings Limited",
-      "symbol": "FML.ZW",
-      "price": 541.5,
-      "change_pct": 3.69
+      "name": "Cafca Limited",
+      "symbol": "CAFCA.ZW",
+      "price": 3500.0,
+      "change_pct": 12.9
     },
     {
-      "name": "Tn Cybertech Investments Holdings Limited",
-      "symbol": "TNCI.ZW",
-      "price": 84.75,
-      "change_pct": 2.47
+      "name": "Masimba Holdings Limited",
+      "symbol": "MSHL.ZW",
+      "price": 553.72,
+      "change_pct": 10.74
     },
     {
-      "name": "Cbz Holdings Limited",
-      "symbol": "CBZ.ZW",
-      "price": 4833.33,
-      "change_pct": 2.17
-    },
-    {
-      "name": "Willdale Limited",
-      "symbol": "WILD.ZW",
-      "price": 5.14,
-      "change_pct": 1.74
+      "name": "Ariston Holdings Limited",
+      "symbol": "ARIS.ZW",
+      "price": 18.5,
+      "change_pct": 5.98
     }
   ],
   "losers": [
     {
-      "name": "Delta Corporation Limited",
-      "symbol": "DLTA.ZW",
-      "price": 3113.21,
-      "change_pct": -2.1
+      "name": "Tn Cybertech Investments Holdings Limited",
+      "symbol": "TNCI.ZW",
+      "price": 81.12,
+      "change_pct": -4.28
+    },
+    {
+      "name": "Starafricacorporation Limited",
+      "symbol": "SACL.ZW",
+      "price": 6.0,
+      "change_pct": -0.05
     }
   ],
   "notices": [
