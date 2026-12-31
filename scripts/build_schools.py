@@ -390,9 +390,12 @@ body { background: #fff !important; }
 .sd-pill--boarding { background: #f5ecd9; }
 .sd-pill--gender { background: #efe6f5; }
 .sd-card-meta { font-family: 'Inter', system-ui, sans-serif; font-size: 0.74em;
-  color: var(--text-light); margin: 2px 0 0; padding-top: 8px;
-  border-top: 1px solid var(--rule); letter-spacing: 0.02em; }
+  color: var(--text-light); margin: 0; padding: 0;
+  border: 0; letter-spacing: 0; }
 .sd-card[hidden] { display: none; }
+.sd-count:empty { display: none; }
+.sd-note { max-width: 1100px; margin: 28px auto 48px; padding: 0 20px; font: 13px/1.5 Arial, sans-serif; color: #575750; }
+.sd-note a { color: inherit; }
 
 /* Per-school detail page */
 .sd-detail-head { max-width: 820px; margin: 0 auto; padding: 28px 20px 12px; }
@@ -670,35 +673,19 @@ f'''    <a class="sd-card" href="./{s["slug"]}.html"
     <hr class="sd-rule">
   </header>
   {hub_banner_html()}
-  {quickfacts}
   <div class="sd-filterbar">
     <input type="search" class="sd-search" id="sdSearch"
-           placeholder="Search by school name or town…"
+           placeholder="School or town"
            aria-label="Search schools">
     <div class="sd-chips" role="group" aria-label="Filter by category">
       {chr(10).join("      " + c for c in chips)}
     </div>
   </div>
-  <p class="sd-count" id="sdCount" aria-live="polite">Showing all {n_total} schools.</p>
+  <p class="sd-count" id="sdCount" aria-live="polite"></p>
   <div class="sd-grid" id="sdGrid">
 {cards_html}
   </div>
-  <section class="sd-news" aria-label="Latest from The Mutapa Times">
-    <h2 class="sd-news-h2">Latest from The Mutapa Times</h2>
-    <div class="sd-news-grid">
-{recent_news_html}
-    </div>
-  </section>
-  <section class="sd-sources" aria-label="About this directory">
-    <h2>About this directory</h2>
-    <ul>
-      <li>School roster and coordinates are sourced from the <a href="https://atszim.org/school-directory/" rel="noopener" target="_blank">ATS school directory</a>.</li>
-      <li>City and province labels are assigned by The Mutapa Times based on the published coordinates.</li>
-      <li>School profile detail (founded date, head, denomination, motto, enrolment) comes from Wikipedia where a verified article exists.</li>
-      <li>We do not publish fees, pass rates or admission criteria here &mdash; these change every term and must be verified directly with the school.</li>
-    </ul>
-    <p class="sd-sources-note">Are you affiliated with one of these schools and have an update? Email <a href="mailto:news@mutapatimes.com?subject=ATS%20directory%20update">news@mutapatimes.com</a>.</p>
-  </section>
+  <p class="sd-note">Sources: <a href="https://atszim.org/school-directory/" rel="noopener">Association of Trust Schools</a>, Wikipedia, OpenStreetMap</p>
 </main>
 {FOOTER}
 <script>
@@ -727,9 +714,9 @@ f'''    <a class="sd-card" href="./{s["slug"]}.html"
       if (ok) shown++;
     }});
     if (q || active.size) {{
-      countEl.textContent = 'Showing ' + shown + ' of ' + total + ' schools.';
+      countEl.textContent = shown + ' of ' + total;
     }} else {{
-      countEl.textContent = 'Showing all ' + total + ' schools.';
+      countEl.textContent = '';
     }}
   }}
 

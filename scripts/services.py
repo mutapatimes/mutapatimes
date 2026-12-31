@@ -112,8 +112,7 @@ def schools():
     Path('data/school-comparison.json').write_text(json.dumps(profiles,ensure_ascii=False))
     add('schools/index.html','<div class="sd-filterbar">','''<details class="service-panel" id="school-compare">
       <summary>Compare schools</summary><div class="service-controls"></div><div class="service-comparison"></div>
-      <p>Confirm current fees, levies, curriculum and availability with the school.
-      <a href="https://atszim.org/school-directory/">Find school contacts</a></p></details>''')
+      <p><a href="https://atszim.org/school-directory/">School contacts</a></p></details>''')
     return profiles
 
 

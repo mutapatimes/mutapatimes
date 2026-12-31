@@ -275,6 +275,9 @@ html body .city-page .city-section-heading {color:#201c1c!important}
  .city-page .city-cols {grid-template-columns:1fr}
  .city-page .city-side {padding-top:8px}
  .city-page .city-side-pic {display:none}
+ .city-page .city-context {padding-bottom:0;margin-bottom:8px}
+ .city-page .city-context p:last-child {margin-bottom:0}
+ .city-page .city-main > .city-section-heading:first-child {margin-top:20px}
 }
 .city-page .city-article--pinned {border:0;border-top:1px solid #201c1c;border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
 .city-page .city-article--pinned .city-article-cat {color:#575750}

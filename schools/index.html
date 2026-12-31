@@ -143,9 +143,12 @@ body { background: #fff !important; }
 .sd-pill--boarding { background: #f5ecd9; }
 .sd-pill--gender { background: #efe6f5; }
 .sd-card-meta { font-family: 'Inter', system-ui, sans-serif; font-size: 0.74em;
-  color: var(--text-light); margin: 2px 0 0; padding-top: 8px;
-  border-top: 1px solid var(--rule); letter-spacing: 0.02em; }
+  color: var(--text-light); margin: 0; padding: 0;
+  border: 0; letter-spacing: 0; }
 .sd-card[hidden] { display: none; }
+.sd-count:empty { display: none; }
+.sd-note { max-width: 1100px; margin: 28px auto 48px; padding: 0 20px; font: 13px/1.5 Arial, sans-serif; color: #575750; }
+.sd-note a { color: inherit; }
 
 /* Per-school detail page */
 .sd-detail-head { max-width: 820px; margin: 0 auto; padding: 28px 20px 12px; }
@@ -303,15 +306,9 @@ body { background: #fff !important; }
     <hr class="sd-rule">
   </header>
   
-  <div class="sd-quickfacts" role="list">
-        <div class="sd-fact"><p class="sd-fact-label">ATS members listed</p><p class="sd-fact-value">64</p></div>
-        <div class="sd-fact"><p class="sd-fact-label">Towns &amp; cities</p><p class="sd-fact-value">19</p></div>
-        <div class="sd-fact"><p class="sd-fact-label">Boarding schools</p><p class="sd-fact-value">22</p></div>
-        <div class="sd-fact"><p class="sd-fact-label">Primary &middot; Senior</p><p class="sd-fact-value">28 &middot; 10</p></div>
-    </div>
   <div class="sd-filterbar">
     <input type="search" class="sd-search" id="sdSearch"
-           placeholder="Search by school name or town…"
+           placeholder="School or town"
            aria-label="Search schools">
     <div class="sd-chips" role="group" aria-label="Filter by category">
             <button class="sd-chip" data-filter="primary" aria-pressed="false">Primary</button>
@@ -324,7 +321,7 @@ body { background: #fff !important; }
       <button class="sd-clear" id="sdClear">Clear filters</button>
     </div>
   </div>
-  <p class="sd-count" id="sdCount" aria-live="polite">Showing all 64 schools.</p>
+  <p class="sd-count" id="sdCount" aria-live="polite"></p>
   <div class="sd-grid" id="sdGrid">
     <a class="sd-card" href="./ariel-primary-school.html"
        data-name="ariel primary school"
@@ -1287,27 +1284,7 @@ body { background: #fff !important; }
       <p class="sd-card-meta">Founded 1942</p>
     </a>
   </div>
-  <section class="sd-news" aria-label="Latest from The Mutapa Times">
-    <h2 class="sd-news-h2">Latest from The Mutapa Times</h2>
-    <div class="sd-news-grid">
-      <a class="sd-news-card" href="/articles/2026-12-16-france-zw-harare-visa-closure.html"><p class="sd-news-date">2026-12-16</p><h3 class="sd-news-title">French visa office in Harare announces two-week December closure</h3></a>
-      <a class="sd-news-card" href="/articles/2026-12-04-france-zw-debt-talks.html"><p class="sd-news-date">2026-12-04</p><h3 class="sd-news-title">Zimbabwe takes debt clearance talks to the French Treasury</h3></a>
-      <a class="sd-news-card" href="/articles/2026-11-25-france-zw-zimparks-management.html"><p class="sd-news-date">2026-11-25</p><h3 class="sd-news-title">French funding backs ten-year plans for four Zimbabwe wildlife areas</h3></a>
-      <a class="sd-news-card" href="/articles/2026-11-18-france-zw-digital-lab.html"><p class="sd-news-date">2026-11-18</p><h3 class="sd-news-title">Digital Lab Africa opens Harare training programme for 60 creators</h3></a>
-      <a class="sd-news-card" href="/articles/2026-11-12-france-zw-armistice.html"><p class="sd-news-date">2026-11-12</p><h3 class="sd-news-title">Harare school marks Armistice Day with a call for reconciliation</h3></a>
-      <a class="sd-news-card" href="/articles/2026-10-21-france-zw-consular-workshop.html"><p class="sd-news-date">2026-10-21</p><h3 class="sd-news-title">Harare hosts regional workshop on visa document fraud</h3></a>
-    </div>
-  </section>
-  <section class="sd-sources" aria-label="About this directory">
-    <h2>About this directory</h2>
-    <ul>
-      <li>School roster and coordinates are sourced from the <a href="https://atszim.org/school-directory/" rel="noopener" target="_blank">ATS school directory</a>.</li>
-      <li>City and province labels are assigned by The Mutapa Times based on the published coordinates.</li>
-      <li>School profile detail (founded date, head, denomination, motto, enrolment) comes from Wikipedia where a verified article exists.</li>
-      <li>We do not publish fees, pass rates or admission criteria here &mdash; these change every term and must be verified directly with the school.</li>
-    </ul>
-    <p class="sd-sources-note">Are you affiliated with one of these schools and have an update? Email <a href="mailto:news@mutapatimes.com?subject=ATS%20directory%20update">news@mutapatimes.com</a>.</p>
-  </section>
+  <p class="sd-note">Sources: <a href="https://atszim.org/school-directory/" rel="noopener">Association of Trust Schools</a>, Wikipedia, OpenStreetMap</p>
 <style>
 .rr-rail { max-width: 1100px; margin: 40px auto; padding: 0 20px;
   font-family: 'Inter', system-ui, sans-serif; }
@@ -1402,9 +1379,9 @@ body { background: #fff !important; }
       if (ok) shown++;
     });
     if (q || active.size) {
-      countEl.textContent = 'Showing ' + shown + ' of ' + total + ' schools.';
+      countEl.textContent = shown + ' of ' + total;
     } else {
-      countEl.textContent = 'Showing all ' + total + ' schools.';
+      countEl.textContent = '';
     }
   }
 
