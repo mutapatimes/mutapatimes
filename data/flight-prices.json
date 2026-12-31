@@ -65,10 +65,10 @@
           "currency": ""
         },
         {
-          "price": 624,
-          "airline": "WB",
-          "departure_at": "2027-06-02",
-          "return_at": "2027-06-14",
+          "price": 598,
+          "airline": "ET",
+          "departure_at": "2027-06-10",
+          "return_at": "2027-06-29",
           "stops": 1,
           "duration": null,
           "currency": ""
@@ -161,7 +161,7 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 28,
+          "n": 30,
           "error": null
         },
         {
@@ -185,11 +185,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 28,
+          "n": 30,
           "error": null
         }
       ],
-      "observations": 60
+      "observations": 65
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -197,7 +197,7 @@
       "currency": "AUD",
       "currency_sym": "A$",
       "cheapest_overall": {
-        "price": 1156,
+        "price": 1159,
         "airline": "EY",
         "departure_at": "2027-01-05",
         "return_at": "",
@@ -208,7 +208,7 @@
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 1185,
+          "price": 1187,
           "airline": "EY",
           "departure_at": "2026-12-31",
           "return_at": "",
@@ -217,7 +217,7 @@
           "currency": ""
         },
         {
-          "price": 1156,
+          "price": 1159,
           "airline": "EY",
           "departure_at": "2027-01-05",
           "return_at": "",
@@ -228,7 +228,7 @@
       ],
       "by_airline": [
         {
-          "price": 1156,
+          "price": 1159,
           "airline": "EY",
           "departure_at": "2027-01-05",
           "return_at": "",
@@ -347,7 +347,7 @@
           "currency": ""
         },
         {
-          "price": 7919,
+          "price": 7967,
           "airline": "Tickets",
           "departure_at": "",
           "return_at": "",
@@ -356,7 +356,7 @@
           "currency": ""
         },
         {
-          "price": 7973,
+          "price": 8022,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -399,7 +399,7 @@
       "currency": "ZAR",
       "currency_sym": "R",
       "cheapest_overall": {
-        "price": 1416,
+        "price": 1422,
         "airline": "FA",
         "departure_at": "2027-01-25",
         "return_at": "",
@@ -408,7 +408,7 @@
         "currency": ""
       },
       "cheapest_direct": {
-        "price": 1416,
+        "price": 1422,
         "airline": "FA",
         "departure_at": "2027-01-25",
         "return_at": "",
@@ -427,7 +427,7 @@
           "currency": ""
         },
         {
-          "price": 1416,
+          "price": 1422,
           "airline": "FA",
           "departure_at": "2027-01-25",
           "return_at": "",
@@ -456,7 +456,7 @@
       ],
       "by_airline": [
         {
-          "price": 1416,
+          "price": 1422,
           "airline": "FA",
           "departure_at": "2027-01-25",
           "return_at": "",
@@ -465,7 +465,7 @@
           "currency": ""
         },
         {
-          "price": 3179,
+          "price": 3198,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -474,7 +474,7 @@
           "currency": ""
         },
         {
-          "price": 3297,
+          "price": 3317,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -483,7 +483,7 @@
           "currency": ""
         },
         {
-          "price": 3505,
+          "price": 3527,
           "airline": "Trip.com",
           "departure_at": "",
           "return_at": "",
@@ -650,25 +650,7 @@
           "currency": ""
         },
         {
-          "price": 2005,
-          "airline": "Turna.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1930,
-          "currency": ""
-        },
-        {
-          "price": 2464,
-          "airline": "Mytrip.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1280,
-          "currency": ""
-        },
-        {
-          "price": 2860,
+          "price": 2878,
           "airline": "City.Travel",
           "departure_at": "",
           "return_at": "",
@@ -687,7 +669,7 @@
         {
           "endpoint": "monthly",
           "origin": "DXB",
-          "n": 1,
+          "n": 0,
           "error": null
         },
         {
@@ -699,11 +681,11 @@
         {
           "endpoint": "v2",
           "origin": "DXB",
-          "n": 3,
+          "n": 1,
           "error": null
         }
       ],
-      "observations": 16
+      "observations": 13
     },
     "toronto-to-harare": {
       "origin": "YYZ",
