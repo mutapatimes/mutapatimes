@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T06:49:11.655055+00:00",
+  "fetched_at": "2027-01-01T19:49:30.195745+00:00",
   "source": "https://www.property.co.zw/houses-for-sale",
   "count": 22,
   "listings": [
@@ -276,15 +276,6 @@
       "baths": "3"
     },
     {
-      "title": "Brand New House!",
-      "url": "https://www.property.co.zw/for-rent/houses-cld230285",
-      "price": "USD 1,400",
-      "location": "The Grange, Harare North",
-      "image": "https://www.property.co.zw/uploadedfiles/0c/e5/53/0ce55334-ae80-4933-98df-ef83b853968e_thumbnail591.webp",
-      "beds": "3",
-      "baths": "2"
-    },
-    {
       "title": "Spacious Double Storey Family Home With Entertainment Facilities",
       "url": "https://www.property.co.zw/for-rent/houses-fac222496",
       "price": "USD 1,500",
@@ -400,8 +391,17 @@
       "image": "https://www.property.co.zw/uploadedfiles/da/55/03/da55035d-2879-42dd-b3b1-bced3116765a_thumbnail591.webp",
       "beds": "5",
       "baths": "2"
+    },
+    {
+      "title": "Secure, Self-Sufficient 2-Bedroom Cottage to Rent in Borrowdale",
+      "url": "https://www.property.co.zw/for-rent/cottages-hos261723",
+      "price": "USD 1,000",
+      "location": "Borrowdale, Harare North",
+      "image": "https://www.property.co.zw/uploadedfiles/56/7c/a4/567ca49c-dc4d-4f13-88ff-8bb95841b277_thumbnail591.webp",
+      "beds": "2",
+      "baths": "1"
     }
   ],
-  "rentals_fetched_at": "2027-01-01T06:49:13.920329+00:00",
+  "rentals_fetched_at": "2027-01-01T19:49:32.799781+00:00",
   "rentals_source": "https://www.property.co.zw/houses-for-rent"
 }
