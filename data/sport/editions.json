@@ -1,4 +1,91 @@
 {
  "abroad": {},
- "weekend": {}
+ "weekend": {
+  "2027-01-01": {
+   "fixtures": [
+    "india-odis-01-03"
+   ],
+   "clubs": [
+    {
+     "utc": "2027-01-01T12:30:00",
+     "home": "Millwall",
+     "away": "Wolverhampton Wanderers",
+     "hs": null,
+     "as": null,
+     "league": "English League Championship",
+     "venue": "The Den",
+     "club": "Wolverhampton Wanderers",
+     "players": [
+      "Marshall Munetsi",
+      "Tawanda Chirewa"
+     ]
+    },
+    {
+     "utc": "2027-01-01T15:00:00",
+     "home": "Reading",
+     "away": "Milton Keynes Dons",
+     "hs": null,
+     "as": null,
+     "league": "English League 1",
+     "venue": "Select Car Leasing Stadium",
+     "club": "Reading",
+     "players": [
+      "Andy Rinomhota"
+     ]
+    },
+    {
+     "utc": "2027-01-01T15:00:00",
+     "home": "Sheffield Wednesday",
+     "away": "Huddersfield Town",
+     "hs": null,
+     "as": null,
+     "league": "English League 1",
+     "venue": "Hillsborough",
+     "club": "Sheffield Wednesday",
+     "players": [
+      "Sean Fusire"
+     ]
+    },
+    {
+     "utc": "2027-01-01T15:00:00",
+     "home": "Watford",
+     "away": "Queens Park Rangers",
+     "hs": null,
+     "as": null,
+     "league": "English League Championship",
+     "venue": "Vicarage Road",
+     "club": "Watford",
+     "players": [
+      "Jordan Zemura"
+     ]
+    },
+    {
+     "utc": "2027-01-03T14:00:00",
+     "home": "Stormers",
+     "away": "Bulls",
+     "hs": null,
+     "as": null,
+     "league": "United Rugby Championship",
+     "venue": "DHL Stadium",
+     "club": "Stormers",
+     "players": [
+      "Gary Porter"
+     ]
+    },
+    {
+     "utc": "2027-01-03T15:00:00",
+     "home": "Northampton Saints",
+     "away": "Sale Sharks",
+     "hs": null,
+     "as": null,
+     "league": "English Prem Rugby",
+     "venue": "Franklin's Gardens",
+     "club": "Northampton Saints",
+     "players": [
+      "Cleopas Kundiona"
+     ]
+    }
+   ]
+  }
+ }
 }
