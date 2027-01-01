@@ -9,23 +9,23 @@
       "currency": "GBP",
       "currency_sym": "£",
       "cheapest_overall": {
-        "price": 320,
-        "airline": "PC",
-        "departure_at": "2027-01-18",
+        "price": 445,
+        "airline": "VF",
+        "departure_at": "2027-01-14",
         "return_at": "",
         "stops": 3,
-        "duration": 2335,
+        "duration": 1495,
         "currency": ""
       },
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 320,
-          "airline": "PC",
-          "departure_at": "2027-01-18",
+          "price": 445,
+          "airline": "VF",
+          "departure_at": "2027-01-14",
           "return_at": "",
           "stops": 3,
-          "duration": 2335,
+          "duration": 1495,
           "currency": ""
         },
         {
@@ -94,24 +94,6 @@
       ],
       "by_airline": [
         {
-          "price": 320,
-          "airline": "PC",
-          "departure_at": "2027-01-18",
-          "return_at": "",
-          "stops": 3,
-          "duration": 2335,
-          "currency": ""
-        },
-        {
-          "price": 428,
-          "airline": "QR",
-          "departure_at": "2027-01-18",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1475,
-          "currency": ""
-        },
-        {
           "price": 445,
           "airline": "VF",
           "departure_at": "2027-01-14",
@@ -130,6 +112,15 @@
           "currency": ""
         },
         {
+          "price": 500,
+          "airline": "QR",
+          "departure_at": "2027-01-14",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1425,
+          "currency": ""
+        },
+        {
           "price": 539,
           "airline": "ET",
           "departure_at": "2027-01-25",
@@ -137,13 +128,22 @@
           "stops": 1,
           "duration": null,
           "currency": ""
+        },
+        {
+          "price": 545,
+          "airline": "Farera",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1830,
+          "currency": ""
         }
       ],
       "endpoints_tried": [
         {
           "endpoint": "v3",
           "origin": "LON",
-          "n": 3,
+          "n": 2,
           "error": null
         },
         {
@@ -155,19 +155,19 @@
         {
           "endpoint": "calendar",
           "origin": "LON",
-          "n": 1,
+          "n": 0,
           "error": null
         },
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 15,
+          "n": 14,
           "error": null
         },
         {
           "endpoint": "v3",
           "origin": "LHR",
-          "n": 3,
+          "n": 2,
           "error": null
         },
         {
@@ -179,17 +179,17 @@
         {
           "endpoint": "calendar",
           "origin": "LHR",
-          "n": 1,
+          "n": 0,
           "error": null
         },
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 15,
+          "n": 14,
           "error": null
         }
       ],
-      "observations": 45
+      "observations": 39
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -273,21 +273,21 @@
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 5954,
+          "price": 3727,
           "airline": "FA",
-          "departure_at": "2027-01-03",
+          "departure_at": "2027-01-07",
           "return_at": "",
           "stops": 1,
-          "duration": 1595,
+          "duration": 1560,
           "currency": ""
         },
         {
-          "price": 3854,
-          "airline": "FA",
+          "price": 3707,
+          "airline": "4Z",
           "departure_at": "2027-03-01",
           "return_at": "",
           "stops": 1,
-          "duration": 1430,
+          "duration": 445,
           "currency": ""
         },
         {
@@ -311,12 +311,21 @@
           "currency": ""
         },
         {
-          "price": 3854,
-          "airline": "FA",
+          "price": 3707,
+          "airline": "4Z",
           "departure_at": "2027-03-01",
           "return_at": "",
           "stops": 1,
-          "duration": 1430,
+          "duration": 445,
+          "currency": ""
+        },
+        {
+          "price": 3727,
+          "airline": "FA",
+          "departure_at": "2027-01-07",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1560,
           "currency": ""
         },
         {
@@ -333,7 +342,7 @@
         {
           "endpoint": "v3",
           "origin": "CPT",
-          "n": 3,
+          "n": 4,
           "error": null
         },
         {
@@ -355,7 +364,7 @@
           "error": null
         }
       ],
-      "observations": 5
+      "observations": 6
     },
     "johannesburg-to-harare": {
       "origin": "JNB",
@@ -487,11 +496,11 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 14,
+          "n": 13,
           "error": null
         }
       ],
-      "observations": 26
+      "observations": 25
     },
     "new-york-to-harare": {
       "origin": "NYC",
@@ -680,6 +689,47 @@
       "destination": "VFA",
       "currency": "GBP",
       "currency_sym": "£",
+      "cheapest_overall": {
+        "price": 1088,
+        "airline": "KQ",
+        "departure_at": "2027-07-25",
+        "return_at": "2027-08-13",
+        "stops": 1,
+        "duration": null,
+        "currency": ""
+      },
+      "cheapest_direct": null,
+      "monthly": [
+        {
+          "price": 1088,
+          "airline": "KQ",
+          "departure_at": "2027-07-25",
+          "return_at": "2027-08-13",
+          "stops": 1,
+          "duration": null,
+          "currency": ""
+        }
+      ],
+      "by_airline": [
+        {
+          "price": 1088,
+          "airline": "KQ",
+          "departure_at": "2027-07-25",
+          "return_at": "2027-08-13",
+          "stops": 1,
+          "duration": null,
+          "currency": ""
+        },
+        {
+          "price": 1097,
+          "airline": "City.Travel",
+          "departure_at": "",
+          "return_at": "",
+          "stops": 1,
+          "duration": 1660,
+          "currency": ""
+        }
+      ],
       "endpoints_tried": [
         {
           "endpoint": "v3",
@@ -690,7 +740,7 @@
         {
           "endpoint": "monthly",
           "origin": "LON",
-          "n": 0,
+          "n": 1,
           "error": null
         },
         {
@@ -702,7 +752,7 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 0,
+          "n": 1,
           "error": null
         },
         {
@@ -714,7 +764,7 @@
         {
           "endpoint": "monthly",
           "origin": "LHR",
-          "n": 0,
+          "n": 1,
           "error": null
         },
         {
@@ -726,11 +776,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 0,
+          "n": 1,
           "error": null
         }
       ],
-      "observations": 0
+      "observations": 4
     }
   }
 }
