@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31",
+  "fetched_at": "2027-01-01",
   "source": "Travelpayouts Data API (v3 prices_for_dates, v2 latest, v1 monthly, v1 calendar)",
   "status": "ok",
   "corridors": {
@@ -56,10 +56,10 @@
           "currency": ""
         },
         {
-          "price": 574,
-          "airline": "ET",
-          "departure_at": "2027-05-10",
-          "return_at": "2027-05-24",
+          "price": 641,
+          "airline": "WB",
+          "departure_at": "2027-05-28",
+          "return_at": "2027-06-14",
           "stops": 1,
           "duration": null,
           "currency": ""
@@ -161,7 +161,7 @@
         {
           "endpoint": "v2",
           "origin": "LON",
-          "n": 30,
+          "n": 15,
           "error": null
         },
         {
@@ -185,11 +185,11 @@
         {
           "endpoint": "v2",
           "origin": "LHR",
-          "n": 30,
+          "n": 15,
           "error": null
         }
       ],
-      "observations": 64
+      "observations": 45
     },
     "sydney-to-harare": {
       "origin": "SYD",
@@ -232,7 +232,7 @@
         {
           "endpoint": "v3",
           "origin": "SYD",
-          "n": 2,
+          "n": 1,
           "error": null
         },
         {
@@ -254,7 +254,7 @@
           "error": null
         }
       ],
-      "observations": 2
+      "observations": 1
     },
     "cape-town-to-harare": {
       "origin": "CPT",
@@ -273,12 +273,12 @@
       "cheapest_direct": null,
       "monthly": [
         {
-          "price": 4056,
+          "price": 5954,
           "airline": "FA",
-          "departure_at": "2027-01-01",
+          "departure_at": "2027-01-03",
           "return_at": "",
           "stops": 1,
-          "duration": 730,
+          "duration": 1595,
           "currency": ""
         },
         {
@@ -288,15 +288,6 @@
           "return_at": "",
           "stops": 1,
           "duration": 1430,
-          "currency": ""
-        },
-        {
-          "price": 7867,
-          "airline": "SA",
-          "departure_at": "2027-04-17",
-          "return_at": "2027-04-26",
-          "stops": 1,
-          "duration": null,
           "currency": ""
         },
         {
@@ -329,30 +320,12 @@
           "currency": ""
         },
         {
-          "price": 7867,
-          "airline": "SA",
-          "departure_at": "2027-04-17",
-          "return_at": "2027-04-26",
-          "stops": 1,
-          "duration": null,
-          "currency": ""
-        },
-        {
-          "price": 8077,
+          "price": 8018,
           "airline": "Tickets",
           "departure_at": "",
           "return_at": "",
           "stops": 1,
           "duration": 1465,
-          "currency": ""
-        },
-        {
-          "price": 8132,
-          "airline": "Kiwi.com",
-          "departure_at": "",
-          "return_at": "",
-          "stops": 1,
-          "duration": 1120,
           "currency": ""
         }
       ],
@@ -360,13 +333,13 @@
         {
           "endpoint": "v3",
           "origin": "CPT",
-          "n": 4,
+          "n": 3,
           "error": null
         },
         {
           "endpoint": "monthly",
           "origin": "CPT",
-          "n": 2,
+          "n": 1,
           "error": null
         },
         {
@@ -378,11 +351,11 @@
         {
           "endpoint": "v2",
           "origin": "CPT",
-          "n": 2,
+          "n": 1,
           "error": null
         }
       ],
-      "observations": 8
+      "observations": 5
     },
     "johannesburg-to-harare": {
       "origin": "JNB",
@@ -390,7 +363,7 @@
       "currency": "ZAR",
       "currency_sym": "R",
       "cheapest_overall": {
-        "price": 1420,
+        "price": 1407,
         "airline": "FA",
         "departure_at": "2027-01-20",
         "return_at": "",
@@ -399,7 +372,7 @@
         "currency": ""
       },
       "cheapest_direct": {
-        "price": 1420,
+        "price": 1407,
         "airline": "FA",
         "departure_at": "2027-01-20",
         "return_at": "",
@@ -409,7 +382,7 @@
       },
       "monthly": [
         {
-          "price": 1420,
+          "price": 1407,
           "airline": "FA",
           "departure_at": "2027-01-20",
           "return_at": "",
@@ -427,6 +400,15 @@
           "currency": ""
         },
         {
+          "price": 4436,
+          "airline": "4Z",
+          "departure_at": "2027-03-01",
+          "return_at": "2027-03-15",
+          "stops": 0,
+          "duration": null,
+          "currency": ""
+        },
+        {
           "price": 3778,
           "airline": "FN",
           "departure_at": "2027-04-17",
@@ -438,7 +420,7 @@
       ],
       "by_airline": [
         {
-          "price": 1420,
+          "price": 1407,
           "airline": "FA",
           "departure_at": "2027-01-20",
           "return_at": "",
@@ -447,7 +429,7 @@
           "currency": ""
         },
         {
-          "price": 3242,
+          "price": 3218,
           "airline": "Kiwi.com",
           "departure_at": "",
           "return_at": "",
@@ -456,7 +438,7 @@
           "currency": ""
         },
         {
-          "price": 3363,
+          "price": 3338,
           "airline": "Farera",
           "departure_at": "",
           "return_at": "",
@@ -465,7 +447,7 @@
           "currency": ""
         },
         {
-          "price": 3575,
+          "price": 3549,
           "airline": "Trip.com",
           "departure_at": "",
           "return_at": "",
@@ -493,7 +475,7 @@
         {
           "endpoint": "monthly",
           "origin": "JNB",
-          "n": 3,
+          "n": 4,
           "error": null
         },
         {
@@ -505,11 +487,11 @@
         {
           "endpoint": "v2",
           "origin": "JNB",
-          "n": 10,
+          "n": 14,
           "error": null
         }
       ],
-      "observations": 21
+      "observations": 26
     },
     "new-york-to-harare": {
       "origin": "NYC",
